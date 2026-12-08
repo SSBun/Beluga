@@ -1,0 +1,299 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-whale-icon",
+  "files": [
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "d6b2cc931af7dcef09863a391ed0482ca641fd18c6a7d1b5b4d064b76ed85759",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "assets/branding/originals/whale-tail-app.png",
+      "sha256": "61149f8e6e134b29349de356a7887443bbac4ebc695127b71611c32827a485b6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "assets/branding/originals/whale-tail-mark.png",
+      "sha256": "2d6e50e2df5ea766c2b8bf3c740dd105bfed01a4b158d1d77492a34b97fa7c2e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "scripts/prepare-apple-icons.py",
+      "sha256": "ff68fd0c7fdb27e9d6da58ad5dace693402abccc22b5da27fc845d6d25f74620",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/Info.plist",
+      "sha256": "06f1c0134c966c44f82481ab3fec85eae0d3058213bc8837a3804cf0992be8d2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/128x128.png",
+      "sha256": "45a790d5cf5fd73dd8d2372c1c1dfa5f2c5c7146e82cd2ee9a9efdedd6444993",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/128x128@2x.png",
+      "sha256": "f1cabd9561052c42f56eda137d2e994433987d6c2cc01c103072aaf87da40735",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/32x32.png",
+      "sha256": "c9d085a1506066c5640af92fe85f62143101802de306c02eb571617c7942e0cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/AppIcon.icon/Assets/whale-background.png",
+      "sha256": "544154a53424b5df69f2fad636a70e0d92353eb2bf47d28e56715b650d2e37ce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/AppIcon.icon/icon.json",
+      "sha256": "007daca13be6af90cac99c3c78c57a0b0fcd928bf7de807b6bd78dcc3513759e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/Assets.car",
+      "sha256": "3483cc1af7d1988c7c0c3a9f20f7ddf1729550900d432ee894cd3dc65ef09dba",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/icon.icns",
+      "sha256": "641a4365de765022fb8aeb6567a047ec87a2963feb810327e71d033a9f3d730f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/icon.png",
+      "sha256": "3bd8eb93bf70a5531bce4c66780299fc9b7e0775adbd35d20f6a062bcd70ca96",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "75e85c9e48e7655a5c29d270811d98e41b675aa2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "75e85c9e48e7655a5c29d270811d98e41b675aa2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "69888b31234a8eb16e77b415cd24994dd3d999997eeb3c58e5bba5a352dfdc61",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a33eaf46015de36b22fd971f70c4cb60f3be452"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a33eaf46015de36b22fd971f70c4cb60f3be452",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "14e9947680ba879ccd3e46bd82c1424c25d602d2ae367e07a32f35617448395d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b7ce8b51eede5b6fe7bf4e5d110ab28f0fa21ceb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b7ce8b51eede5b6fe7bf4e5d110ab28f0fa21ceb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/PermissionGuide.tsx",
+      "sha256": "68954ab2314fe7883137329e48648ea10395bdbb878fe6f3c657bbbc2b886438",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ccd7538af9a5eaba570eafa203fb7d8ed8abe80d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ccd7538af9a5eaba570eafa203fb7d8ed8abe80d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/assets/app-icon.png",
+      "sha256": "67e14c0f7773d9f974e1ea2257868184c8cbe3b7aeb96315fd8399ac051caf2d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/assets/whale-mark.png",
+      "sha256": "f047037fc01292839899b1a3e2403c6bb71b2558b2cd9036bb3c2d7666a47789",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c97a8a001ce55c0e2775b6513b96c807babaf0c7f977465673b503b93ce675cb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "89213d6309856ab75b63da0f4cadf4b964d44917"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "89213d6309856ab75b63da0f4cadf4b964d44917",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-Assets-car-核验.json",
+      "sha256": "a5ea8a109bc59e7f1584cd0e08344c4e6e82a8e7b880a143d2d6428d28859fcc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-传统母版.png",
+      "sha256": "3bd8eb93bf70a5531bce4c66780299fc9b7e0775adbd35d20f6a062bcd70ca96",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-包与素材核验.json",
+      "sha256": "c7b0d1c089b19e758ee3097f1d45a8cc07ae0889743f57071f665f2e7e4addff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-图标预览.png",
+      "sha256": "3aec864e948f66062e17c8f13ffb8b2733a87be40f9c404255ff0edb60b94ecf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-小尺寸对照-16-32-64-128.png",
+      "sha256": "27fbfd18ae0816c245af9494250ffbfaebe952ce5dce9ee674a846a1f0a2b7fb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-新包窗口.png",
+      "sha256": "358ecad17f5e08166c1e9b099cb40749a94354dd194be15aa0dc0394ff3b0ab2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-浅色背景.png",
+      "sha256": "9de814700aeda433314cba0504dc1ab67ed2bc674824b352184c31cac5939c55",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-深色背景.png",
+      "sha256": "062361abc80a952e87682fd3017c58cb814e3dae5cea1a1eae0560d49cf6707e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-系统读取图标.png",
+      "sha256": "881ab77f49e656339e3d364d13bfe7204a44514524abb35c8b0defd0ee200fde",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-运行中图标.png",
+      "sha256": "881ab77f49e656339e3d364d13bfe7204a44514524abb35c8b0defd0ee200fde",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/SOP-运行窗口.json",
+      "sha256": "17879973a275353e7a8f693e89f78151d45a22f41e7b0b80fb3736cd6fbb24c4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/验证记录.md",
+      "sha256": "0cb3a13190882ae59bc4501979b952971d08bcf3a184ddb745a7f5ee53620b27",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

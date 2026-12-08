@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty";
 type Page = "general" | "terminals" | "permissions" | "about";
@@ -82,7 +83,7 @@ export function App() {
   return <div className="settings-shell">
     <aside className="sidebar">
       <div className="sidebar-titlebar" data-tauri-drag-region aria-hidden="true" />
-      <div className="sidebar-brand" data-tauri-drag-region="deep"><span className="brand-mark" aria-hidden="true">›_</span><div>Fig-Verge<small>终端上下文补全</small></div></div>
+      <div className="sidebar-brand" data-tauri-drag-region="deep"><img className="brand-mark" src={appIcon} alt="" draggable={false} /><div>Fig-Verge<small>终端上下文补全</small></div></div>
       <nav aria-label="设置分类">{pages.map((item) => <button key={item.id} data-page={item.id} aria-current={page === item.id ? "page" : undefined} onClick={() => setPage(item.id)} className={`navigation-item ${page === item.id ? "selected" : ""}`}>
         <span className={`navigation-icon ${item.color}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg></span>{item.name}
       </button>)}</nav>
@@ -92,7 +93,7 @@ export function App() {
       <header className="page-header" data-tauri-drag-region="deep"><h1>{pages.find((item) => item.id === page)?.name}</h1></header>
       <div className="settings-content" id="settings-content">
         {page === "general" && <>
-          <div className="application-summary"><span className="brand-mark large" aria-hidden="true">›_</span><div><h2>Fig-Verge</h2><p>在命令输入时获取上下文候选。</p></div><span className="phase">{phase}</span></div>
+          <div className="application-summary"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><div><h2>Fig-Verge</h2><p>在命令输入时获取上下文候选。</p></div><span className="phase">{phase}</span></div>
           <Group title="补全"><Row title="自动补全" description="关闭后隐藏候选面板并停止按键拦截。"><button className={`switch ${status?.enabled ? "is-on" : ""}`} role="switch" aria-label="自动补全" aria-checked={Boolean(status?.enabled)} disabled={!status || busy !== null} onClick={() => void toggle()}><span /></button></Row>
             <Row title="补全引擎"><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{status?.candidateReady ? "已就绪" : "正在加载"}</span></Row>
           </Group>
@@ -118,7 +119,7 @@ export function App() {
           <button className="text-button" disabled={busy !== null} onClick={() => void refresh().catch((e) => setError(String(e)))}>重新检测</button>
         </>}
         {page === "permissions" && <><p className="page-description">权限由 macOS 管理。Fig-Verge 会在返回应用时检查实际授权状态。</p><Group title="系统权限">{permissionRow}</Group><Group title="授权恢复"><Row title="显示当前应用" description="如果系统开关已开启，但应用仍未获授权，请移除旧条目，再添加当前版本。"><button className="button" data-action="reveal-app" disabled={busy !== null} onClick={() => void reveal()}>在 Finder 中显示</button></Row></Group><p className="section-note">本地开发版本重新构建后，macOS 可能要求重新授权。</p></>}
-        {page === "about" && <><div className="about-heading"><span className="brand-mark large" aria-hidden="true">›_</span><h2>Fig-Verge</h2><p>终端上下文补全</p><span className="status-label">版本 {status?.version ?? "—"}</span></div><Group title="应用信息"><Row title="应用位置"><button className="button" onClick={() => void reveal()}>在 Finder 中显示</button></Row><Row title="开源许可" description="基于旧版 Fig / Amazon Q CLI 的补全核心，保留上游 MIT 与 Apache-2.0 许可证。" /></Group></>}
+        {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Fig-Verge</h2><p>终端上下文补全</p><span className="status-label">版本 {status?.version ?? "—"}</span></div><Group title="应用信息"><Row title="应用位置"><button className="button" onClick={() => void reveal()}>在 Finder 中显示</button></Row><Row title="开源许可" description="基于旧版 Fig / Amazon Q CLI 的补全核心，保留上游 MIT 与 Apache-2.0 许可证。" /></Group></>}
         {notice && <p className="feedback" role="status">{notice}</p>}
         {error && <p className="feedback error" role="alert">{error}</p>}
       </div>

@@ -1,0 +1,243 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-whale-icon",
+  "files": [
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "9d4d32d801177074bf35cde79ab2b54062716385096e4435579a14287b9b95b2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "assets/branding/originals/whale-tail-app.png",
+      "sha256": "61149f8e6e134b29349de356a7887443bbac4ebc695127b71611c32827a485b6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "assets/branding/originals/whale-tail-mark.png",
+      "sha256": "2d6e50e2df5ea766c2b8bf3c740dd105bfed01a4b158d1d77492a34b97fa7c2e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/128x128.png",
+      "sha256": "9e20fe4520f2cc26a701d589bcf4b50d0f7be050ae5f9c67dec7fcf85bd44db4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/128x128@2x.png",
+      "sha256": "67e14c0f7773d9f974e1ea2257868184c8cbe3b7aeb96315fd8399ac051caf2d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/32x32.png",
+      "sha256": "64cb3e7b5b016051d7e6f41a2baa112d61325481271e6c6fe17f2b6e959c0ae0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/icon.icns",
+      "sha256": "ccc32fe41e190ba1dd9fb5c9e14f35dc095dfe5072dc88db9cdd3749788a60b5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/icons/icon.png",
+      "sha256": "bdbb0669a320bf750faad9cbe2a6fa1e0b6836e05e3610c88d21c11612926001",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "75e85c9e48e7655a5c29d270811d98e41b675aa2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "75e85c9e48e7655a5c29d270811d98e41b675aa2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "e51d42858bc16e9e7c462a5a42ed0d1c0630fb3f377ca69f3a0efa341f07cb39",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a33eaf46015de36b22fd971f70c4cb60f3be452"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a33eaf46015de36b22fd971f70c4cb60f3be452",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "14e9947680ba879ccd3e46bd82c1424c25d602d2ae367e07a32f35617448395d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b7ce8b51eede5b6fe7bf4e5d110ab28f0fa21ceb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b7ce8b51eede5b6fe7bf4e5d110ab28f0fa21ceb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/PermissionGuide.tsx",
+      "sha256": "68954ab2314fe7883137329e48648ea10395bdbb878fe6f3c657bbbc2b886438",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ccd7538af9a5eaba570eafa203fb7d8ed8abe80d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ccd7538af9a5eaba570eafa203fb7d8ed8abe80d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/assets/app-icon.png",
+      "sha256": "67e14c0f7773d9f974e1ea2257868184c8cbe3b7aeb96315fd8399ac051caf2d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/assets/whale-mark.png",
+      "sha256": "f047037fc01292839899b1a3e2403c6bb71b2558b2cd9036bb3c2d7666a47789",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c97a8a001ce55c0e2775b6513b96c807babaf0c7f977465673b503b93ce675cb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "89213d6309856ab75b63da0f4cadf4b964d44917"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "89213d6309856ab75b63da0f4cadf4b964d44917",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Info.plist",
+      "sha256": "99d97b57725e9973bc8bd38854384cb8694ed7ef0831da1566b0710815c8f3fa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge",
+      "sha256": "a3cf928144d87ae5f94ae2dc77fdda33ea63b37dcc9c530ff493989bf178d7b4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "sha256": "43fa36ba740af253fa8e4d14e4063fd31aa5d85973026838cb0f966dfe8619ec",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "43fa36ba740af253fa8e4d14e4063fd31aa5d85973026838cb0f966dfe8619ec",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/icon.icns",
+      "sha256": "ccc32fe41e190ba1dd9fb5c9e14f35dc095dfe5072dc88db9cdd3749788a60b5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "876f6915ef1b30ecea4b1fa5ba1b4b452a1811e927ef7c3c6ba0c5d1f9c38489",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/系统读取的应用图标.png",
+      "sha256": "0f9beaa465c4840def2f6824ce1f6ac5771a132b378179559c924c4ef4bb6c15",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/验证记录.md",
+      "sha256": "5bf9566fc8b06063e446b0740a27f876f8b75bafe743b2ffc5c0defd87ba240d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/鲸尾图标关于页.png",
+      "sha256": "c0c61786393773665a76c747c40ab7d7fff70ad3dfdd0e8b69bf9807f513ee76",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-whale-icon/evidence/鲸尾图标设置页.png",
+      "sha256": "6f4b39c8c2996cd6109f5946f0b6b66c8a4ce7899a8ac42b1d8e960ea85396f7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

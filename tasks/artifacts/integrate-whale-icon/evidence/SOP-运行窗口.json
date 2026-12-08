@@ -1,0 +1,28 @@
+{
+  "app_name": "Fig-Verge",
+  "capture_id": "capture_126bb0923aae470085653ac4f86c8efe_0000000000000169",
+  "element_count": 57,
+  "elements_complete": false,
+  "pid": 97525,
+  "returned_element_count": 57,
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1003,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1366,
+  "snapshot_id": "s0000058a",
+  "timeout_ms": 1000,
+  "total_element_count": 57,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Fig-Verge\" [actions=[raise]]\n  - [1] AXWebArea (Fig-Verge)\n    - [2] AXStaticText = \"Fig-Verge\"\n    - [3] AXStaticText = \"终端上下文补全\"\n    - AXGroup \"设置分类\"\n      - [4] AXButton \"通用\" [actions=[press]]\n      - [5] AXButton \"终端集成\" [actions=[press]]\n      - [6] AXButton \"权限\" [actions=[press]]\n      - [7] AXButton \"关于\" [actions=[press]]\n    - [8] AXStaticText = \"等待授权\"\n    - [9] AXStaticText = \"版本 0.1.0\"\n    - [10] AXHeading \"通用\"\n    - [12] AXHeading \"Fig-Verge\"\n    - [14] AXStaticText = \"在命令输入时获取上下文候选。\"\n    - [15] AXStaticText = \"等待授权\"\n    - AXGroup \"补全\"\n      - [16] AXHeading \"补全\"\n      - [18] AXHeading \"自动补全\"\n      - [20] AXStaticText = \"关闭后隐藏候选面板并停止按键拦截。\"\n      - [21] AXCheckBox \"自动补全\" [actions=[press]]\n      - [22] AXHeading \"补全引擎\"\n      - [24] AXStaticText = \"已就绪\"\n    - AXGroup \"终端\"\n      - [25] AXHeading \"终端\"\n      - [27] AXHeading \"终端支持\"\n      - [29] AXStaticText = \"为常用终端安装支持，新开的 zsh 会话会自动接入。\"\n      - [30] AXButton \"管理终端\" [actions=[press]]\n      - [31] AXHeading \"当前连接\"\n      - [33] AXStaticText = \"也可以直接打开一个接入补全的 Terminal 窗口。\"\n      - [34] AXButton \"连接终端\" [actions=[press]]\n    - AXGroup \"权限\"\n      - [35] AXHeading \"权限\"\n      - [37] AXHeading \"辅助功能权限\"\n      - [39] AXStaticText = \"允许 Fig-Verge 读取终端光标位置。返回应用后会自动检查授权状态。\"\n      - [40] AXStaticText = \"未授权\"\n      - [41] AXButton \"设置权限\" [actions=[press]]\n      - [42] AXHeading \"当前应用\"\n      - [44] AXStaticText = \"授权未生效时，可定位当前版本并重新添加。\"\n      - [45] AXButton \"显示当前应用\" [actions=[press]]\n  - [46] AXButton [actions=[press]]\n  - [47] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [48] AXButton [actions=[press]]\n- [49] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [50] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [51] AXMenuBarItem \"Fig-Verge\" [actions=[cancel,press,pick]]\n  - [52] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [53] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [54] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [55] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [56] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796704389964919,
+  "window_bounds": {
+    "height": 690.0,
+    "width": 940.0,
+    "x": 1025.0,
+    "y": 588.0
+  },
+  "window_id": 83514,
+  "window_title": "Fig-Verge"
+}

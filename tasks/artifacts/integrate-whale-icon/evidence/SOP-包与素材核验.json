@@ -1,0 +1,25 @@
+{
+  "pid": 97525,
+  "windowId": 83514,
+  "applicationPath": "/Users/caishilin/Desktop/Fig-Verge/target/debug/bundle/macos/Fig-Verge.app",
+  "bundleIdentifier": "com.ssbun.fig-verge",
+  "bundleIconName": "AppIcon",
+  "bundleIconFile": "icon.icns",
+  "assetsMatch": true,
+  "icnsMatch": true,
+  "systemIconSHA256": "881ab77f49e656339e3d364d13bfe7204a44514524abb35c8b0defd0ee200fde",
+  "runningIconSHA256": "881ab77f49e656339e3d364d13bfe7204a44514524abb35c8b0defd0ee200fde",
+  "applicationBytes": 53890400,
+  "originalAlpha50Bounds": "1123x1112+63+68",
+  "completePanelAlpha50Bounds": "1123x1112+8+16",
+  "crop": "1144x1144+55+52",
+  "traditionalMasterAlpha50Bounds": "848x840+86+92",
+  "nativeBackgroundOpaque": true,
+  "fullRustOrFrontendRecompile": false,
+  "unitTestsRun": false,
+  "dockScreenshotCaptured": false,
+  "sourceHashes": {
+    "whale-tail-app.png": "61149f8e6e134b29349de356a7887443bbac4ebc695127b71611c32827a485b6",
+    "whale-tail-mark.png": "2d6e50e2df5ea766c2b8bf3c740dd105bfed01a4b158d1d77492a34b97fa7c2e"
+  }
+}

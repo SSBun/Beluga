@@ -1,0 +1,7 @@
+{
+  "bundleIconName": "AppIcon",
+  "bundleIconFile": "icon.icns",
+  "identifier": "com.ssbun.fig-verge",
+  "assetsMatch": true,
+  "icnsMatch": true
+}

@@ -19,8 +19,8 @@ button:focus-visible { outline: 3px solid rgb(10 133 255 / 70%); outline-offset:
 .sidebar-titlebar { position: absolute; inset: 0 0 auto; height: 58px; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 30px; font-size: 14px; font-weight: 600; }
 .sidebar-brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 4px; }
-.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; flex-shrink: 0; border-radius: 10px; background: linear-gradient(145deg, #62b6bc, #26777e); color: #f1ffff; font: 700 23px ui-monospace, SFMono-Regular, monospace; border: 1px solid rgb(255 255 255 / 13%); box-shadow: inset 0 1px rgb(255 255 255 / 15%); }
-.brand-mark.large { width: 52px; height: 52px; border-radius: 13px; font-size: 31px; }
+.brand-mark { width: 36px; height: 36px; display: block; object-fit: contain; flex-shrink: 0; -webkit-user-drag: none; }
+.brand-mark.large { width: 52px; height: 52px; }
 .navigation-item { width: 100%; min-height: 39px; display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin: 3px 0; border: 0; border-radius: 7px; background: transparent; color: #dfdfe5; text-align: left; }
 .navigation-item:hover { background: rgb(255 255 255 / 4%); }
 .navigation-item.selected { background: rgb(255 255 255 / 11%); color: #fff; font-weight: 600; }

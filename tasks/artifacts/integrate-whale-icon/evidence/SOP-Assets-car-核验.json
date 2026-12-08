@@ -1,0 +1,119 @@
+[
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 32,
+    "PixelWidth": 32,
+    "RenditionName": "AppIcon16x16_NSAppearanceNameSystem_8B2F0BC6-2525-4183-84C0-1AD1E92BCAE7-54026-000015BFD61E0EC5.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 64,
+    "PixelWidth": 64,
+    "RenditionName": "AppIcon32x32_NSAppearanceNameSystem_61472089-BB39-4A0F-B5F4-2B526FF5B9C1-54026-000015BFD61F7EE6.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 128,
+    "PixelWidth": 128,
+    "RenditionName": "AppIcon64x64_NSAppearanceNameSystem_32590B18-09BE-49B1-98CE-A5419EB39BCB-54026-000015BFD61FFC0D.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 256,
+    "PixelWidth": 256,
+    "RenditionName": "AppIcon128x128_NSAppearanceNameSystem_EFD557F3-2E25-4CE7-8E61-5EDBCAACC6D5-54026-000015BFD6211DEF.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 512,
+    "PixelWidth": 512,
+    "RenditionName": "AppIcon256x256_NSAppearanceNameSystem_BB4E40CF-82CB-4343-88CC-6DEB39FB1A1F-54026-000015BFD624692B.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 1024,
+    "PixelWidth": 1024,
+    "RenditionName": "AppIcon512x512_NSAppearanceNameSystem_95704DF5-C030-495D-847F-4B145813190A-54026-000015BFD6309464.png",
+    "Scale": 2
+  },
+  {
+    "AssetType": "Icon Image",
+    "ColorModel": "RGB",
+    "Colorspace": "srgb",
+    "Name": "AppIcon",
+    "PixelHeight": 1024,
+    "PixelWidth": 1024,
+    "RenditionName": "AppIcon1024x1024_NSAppearanceNameSystem_60C81CF4-87B7-421B-B817-A7C217C7D673-54026-000015BFD6655F34.png",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconGroup",
+    "Colorspace": "generic",
+    "Name": "AppIcon/Group",
+    "RenditionName": "IconGroup",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconGroup",
+    "Colorspace": "generic",
+    "Name": "AppIcon/Group",
+    "RenditionName": "IconGroup",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconGroup",
+    "Colorspace": "generic",
+    "Name": "AppIcon/Group",
+    "RenditionName": "IconGroup",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconImageStack",
+    "Colorspace": "generic",
+    "Name": "AppIcon",
+    "RenditionName": "AppIcon.iconstack",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconImageStack",
+    "Colorspace": "generic",
+    "Name": "AppIcon",
+    "RenditionName": "AppIcon.iconstack",
+    "Scale": 1
+  },
+  {
+    "AssetType": "IconImageStack",
+    "Colorspace": "generic",
+    "Name": "AppIcon",
+    "RenditionName": "AppIcon.iconstack",
+    "Scale": 1
+  },
+  {
+    "AssetType": "MultiSized Image",
+    "Name": "AppIcon",
+    "Scale": 1
+  }
+]

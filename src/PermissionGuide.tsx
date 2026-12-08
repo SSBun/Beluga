@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import whaleMark from "./assets/whale-mark.png";
 
 type GuideInfo = { granted: boolean; appPath?: string | null; error?: string | null };
 
@@ -56,7 +57,7 @@ export function PermissionGuide() {
     <div className="permission-guide-body">
       <div className={`permission-app-drag ${info?.appPath ? "" : "unavailable"} ${dragging ? "dragging" : ""}`} role="img" aria-label="拖动当前 Fig-Verge 应用图标到系统设置" aria-busy={dragging}
         onPointerDown={pointerDown} onPointerMove={(event) => void pointerMove(event)} onPointerUp={() => { origin.current = undefined; }} onPointerCancel={() => { origin.current = undefined; }} onLostPointerCapture={() => { origin.current = undefined; }}>
-        {image ? <img src={image} alt="" draggable={false} /> : <span className="brand-mark large" aria-hidden="true">›_</span>}
+        {image ? <img src={image} alt="" draggable={false} /> : <img src={whaleMark} alt="" draggable={false} />}
       </div>
       <h2>Fig-Verge.app</h2><p className="permission-guide-version">当前运行版本 · 按住图标拖动</p>
       <ol className="permission-steps"><li>拖到系统设置的应用列表。</li><li>打开 Fig-Verge 右侧的开关。</li></ol>

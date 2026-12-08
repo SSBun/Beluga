@@ -56,6 +56,10 @@
 
 ## Recovery Checkpoint
 
+2026-12-08 图标接入更新：应用图标资源、App.tsx、PermissionGuide.tsx 的占位图和 style.css 已变更，应用包已重新构建。原快照与界面证据仅代表历史版本。续作必须针对新包刷新自检与快照，R2 Required 义务和系统提示阻塞保持不变。
+
+2026-12-08 按 Apple 图标 SOP 进一步修正图标裁边：图标资源、应用资源封装与签名再次更新，最终常用包仍为 `target/debug/bundle/macos/Fig-Verge.app`，最新运行 PID 97525、主窗口 83514。此次只编译图标资源并重封装，未修复原生文件拖动，也未操作系统授权。恢复时重新发现进程和引导窗口；旧资源快照继续仅作历史证据，Blocked、R2 Required 与原有安全边界保持不变。
+
 代码及最终包保留在当前 Fig-Verge 工作区。当前应用包为 `target/debug/bundle/macos/Fig-Verge.app`，恢复后 PID 81165、主窗口 80683、引导窗 80695；续作必须重新发现。用户已接受原 Target，不重问同一目标。先只读复查系统提示与应用状态，在当前允许范围完成剩余真实文件拖动、状态、窗口移动/关闭/重开与保留性检查，再刷新自检、快照、R2 独立只读审查和最终验证。若再次被安全检查拒绝，停止该输入路线并报告，不换方法规避。
 
 ## Result
@@ -66,7 +70,7 @@
 
 - Schema: task-review-assessment/v1
 - Level: R2
-- State: Current
+- State: Stale
 - Reason: 原生文件拖动与 AppKit 窗口边界必须独立审查；当前系统安全检查阻塞，不能降级或完成。
 - Snapshot: snapshot:tasks/artifacts/permission-guide-file-drag/evidence/582e32adab9fc62d5638de78d34847732b70300469d593e0d1d171a70a6e8403.json#582e32adab9fc62d5638de78d34847732b70300469d593e0d1d171a70a6e8403
 - Evidence: 当前自检及未通过结果已记录，保留 Required，待用户处理系统提示后继续验证。
