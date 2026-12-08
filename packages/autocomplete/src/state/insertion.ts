@@ -1,17 +1,17 @@
 import logger from "loglevel";
 import { StoreApi } from "zustand";
-import { Shell } from "@aws/amazon-q-developer-cli-api-bindings";
+import { Shell } from "@beluga/api-bindings";
 import { SpecLocationSource } from "@fig/autocomplete-shared";
 import {
   SpecLocation,
   Suggestion,
-} from "@aws/amazon-q-developer-cli-shared/internal";
+} from "@beluga/shared/internal";
 import {
   makeArray,
   longestCommonPrefix,
   ensureTrailingSlash,
-} from "@aws/amazon-q-developer-cli-shared/utils";
-import { SETTINGS } from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/shared/utils";
+import { SETTINGS } from "@beluga/api-bindings-wrappers";
 import { trackEvent } from "../telemetry";
 import { NamedSetState, AutocompleteState, Visibility } from "./types";
 import {
@@ -31,7 +31,7 @@ const sendTextToTerminal = (
 ) => {
   const {
     parserResult: { searchTerm },
-    figState: { buffer },
+    terminalState: { buffer },
   } = state;
   const queryTerm = getQueryTermForSuggestion(item, searchTerm);
   // See if we need to move the cursor
@@ -81,7 +81,7 @@ const sendTextToTerminal = (
   Shell.insert(
     finalStringToInsert,
     { insertionBuffer: buffer },
-    state.figState.shellContext?.sessionId,
+    state.terminalState.shellContext?.sessionId,
   );
   return {
     insertedChars: valToInsert.length,
@@ -139,9 +139,9 @@ const insertString = (
     insertionLength: `${inserted.insertedChars}`,
     // Includes backspaces and cursor adjustments.
     insertionLengthFull: `${inserted.insertedCharsFull}`,
-    app: fig.constants?.version || "",
-    terminal: state.figState.shellContext?.terminal ?? null,
-    shell: state.figState.shellContext?.shellPath?.split("/")?.at(-1) ?? null,
+    app: beluga.constants?.version || "",
+    terminal: state.terminalState.shellContext?.terminal ?? null,
+    shell: state.terminalState.shellContext?.shellPath?.split("/")?.at(-1) ?? null,
   });
 
   logger.info("Inserted string, updating visibility");

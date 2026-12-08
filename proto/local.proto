@@ -1,7 +1,7 @@
 syntax = "proto3";
 package local;
 
-import "fig_common.proto";
+import "common.proto";
 
 message LocalMessage {
   oneof type {
@@ -100,7 +100,7 @@ message DiagnosticsCommand {}
 message ReportWindowCommand {
   string report = 1;
   string path = 2;
-  string fig_env_var = 3;
+  string beluga_env_var = 3;
   string terminal = 4;
 }
 
@@ -184,7 +184,7 @@ message TerminalCursorCoordinates {
 }
 
 message EditBufferHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 
   string text = 2;
   int64 cursor = 3;
@@ -194,7 +194,7 @@ message EditBufferHook {
 }
 
 message InitHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 
   bool called_direct = 2;
   string bundle = 3;
@@ -203,17 +203,17 @@ message InitHook {
 }
 
 message PromptHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 }
 
 message PreExecHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 
   optional string command = 2; // the full command that was run in the shell
 }
 
 message PostExecHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 
   optional string command = 2; // the full command that was run in the shell
   optional int32 exit_code = 3; // the exit code of the command
@@ -230,7 +230,7 @@ message TmuxPaneChangedHook {
 }
 
 message OpenedSSHConnectionHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
 
   string control_path = 2;
   string remote_hostname = 3;
@@ -282,7 +282,7 @@ message CaretPositionHook {
 message FocusChangeHook {}
 
 message InterceptedKeyHook {
-  fig_common.ShellContext context = 1;
+  beluga.common.ShellContext context = 1;
   string key = 2;
   string action = 3;
 }
@@ -353,7 +353,7 @@ message DiagnosticsResponse {
   // The best guess attempt at most recent terminal session data
   optional string edit_buffer_string = 23;
   optional int64 edit_buffer_cursor = 24;
-  optional fig_common.ShellContext shell_context = 25;
+  optional beluga.common.ShellContext shell_context = 25;
   optional bool intercept_enabled = 26;
   optional bool intercept_global_enabled = 27;
 }

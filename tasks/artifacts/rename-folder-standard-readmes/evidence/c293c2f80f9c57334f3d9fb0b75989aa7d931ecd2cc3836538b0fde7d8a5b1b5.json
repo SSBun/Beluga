@@ -1,0 +1,106 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "rename-folder-standard-readmes",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2bd005639316983a147207831a389e1e99f8dc96a506629c17ac3006d05e399e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "27c785d28d15928ca8e1d82b455cd0743445017f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "27c785d28d15928ca8e1d82b455cd0743445017f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "b5afe046ee781f886ced8b9235976c4692ce4109f738bee1198f8f502ba29507",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "791ec1fb5e218fbda608db4ce843b04f0b24bbe0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "791ec1fb5e218fbda608db4ce843b04f0b24bbe0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/social-preview.png",
+      "sha256": "d9629346a388e5d8f5e17b489d555c6b9ca85d328dd06a76ad9be1573e00543d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "assets/branding/social-preview.svg",
+      "sha256": "cba3112a54e520f95773947f846c83ea713cd7ce47261c1ef6911eb1146127e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "1ee4a5ee65bc5a748e7daa209f687e18ed0dcc6cddac484c4ba7647872de3033",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/images/settings-general.png",
+      "sha256": "2783b00c7816a066a2394b625cd0aaf9039c0544dced15bf2a9fe3967f657e89",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/终端集成.md",
+      "sha256": "523ae0dff0d55702df7a3489a0bd5c0a92345f816a45172d01c47e7227d840a3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "11a4700f8e9b2e44845a7114fd13af68fc020fe4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "11a4700f8e9b2e44845a7114fd13af68fc020fe4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/迁移覆盖.md",
+      "sha256": "0a5cd4e0a4bd0c3aea0d3da89207bdf611a99206afa9da3105ca46536b7a9f28",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b38eb35f1043885617fe51fa6a5d80cf5d5f251f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b38eb35f1043885617fe51fa6a5d80cf5d5f251f",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

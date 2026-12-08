@@ -3,23 +3,14 @@ import {
   type ClientOriginatedMessage,
   ClientOriginatedMessageSchema,
   ServerOriginatedMessageSchema,
-} from "@aws/amazon-q-developer-cli-proto/fig";
+} from "@beluga/proto/bridge";
+import { create, fromJson, toJson } from "@bufbuild/protobuf";
 
-import { b64ToBytes, bytesToBase64 } from "./utils.js";
-import { create, fromBinary, toBinary, toJson, fromJson } from "@bufbuild/protobuf";
-
-interface GlobalAPIError {
-  error: string;
-}
-
-const FigGlobalErrorOccurred = "FigGlobalErrorOccurred";
-const FigProtoMessageReceived = "FigProtoMessageReceived";
-
-type shouldKeepListening = boolean;
+type ShouldKeepListening = boolean;
 
 export type APIResponseHandler = (
   response: ServerOriginatedMessage["submessage"],
-) => shouldKeepListening | void;
+) => ShouldKeepListening | void;
 
 let messageId = 0;
 const handlers: Record<string, APIResponseHandler> = {};
@@ -35,14 +26,11 @@ export const receivedMessage = (response: ServerOriginatedMessage): void => {
 
   const id = response.id.toString();
   const handler = handlers[id];
-
   if (!handler) {
     return;
   }
 
-  const keepListeningOnID = handlers[id](response.submessage);
-
-  if (!keepListeningOnID) {
+  if (!handler(response.submessage)) {
     delete handlers[id];
   }
 };
@@ -51,94 +39,30 @@ export function sendMessage(
   submessage: ClientOriginatedMessage["submessage"],
   handler?: APIResponseHandler,
 ) {
-  const request: ClientOriginatedMessage = create(
-    ClientOriginatedMessageSchema,
-    {
-      id: BigInt((messageId += 1)),
-      submessage,
-    },
-  );
+  const request = create(ClientOriginatedMessageSchema, {
+    id: BigInt((messageId += 1)),
+    submessage,
+  });
 
-  if (handler && request.id) {
-    handlers[request.id.toString()] = handler;
+  if (handler && request.id !== undefined) {
+    setHandlerForId(handler, request.id.toString());
   }
 
-  const verge = (window as unknown as { figVergeRequest?: (request: unknown) => Promise<unknown> }).figVergeRequest;
-  if (verge) {
-    verge(toJson(ClientOriginatedMessageSchema, request)).then((response) => {
-      receivedMessage(fromJson(ServerOriginatedMessageSchema, response as Parameters<typeof fromJson>[1]));
-    }).catch((error) => {
-      receivedMessage(create(ServerOriginatedMessageSchema, {
-        id: request.id,
-        submessage: { case: "error", value: String(error) },
-      }));
-    });
+  const send = window.belugaRequest;
+  if (!send) {
+    receivedMessage(create(ServerOriginatedMessageSchema, {
+      id: request.id,
+      submessage: { case: "error", value: "Beluga 应用连接尚未就绪。" },
+    }));
     return;
   }
 
-  const buffer = toBinary(ClientOriginatedMessageSchema, request);
-
-  if (
-    window?.fig?.constants?.supportApiProto &&
-    window?.fig?.constants?.apiProtoUrl
-  ) {
-    const url = new URL(window.fig.constants.apiProtoUrl);
-
-    if (typeof request.submessage?.case === "string") {
-      url.pathname = `/${request.submessage.case}`;
-    } else {
-      url.pathname = "/unknown";
-    }
-
-    fetch(url, {
-      method: "POST",
-      headers: {
-        "content-type": "application/fig-api",
-      },
-      body: buffer,
-    }).then(async (res) => {
-      const body = new Uint8Array(await res.arrayBuffer());
-      const message = fromBinary(ServerOriginatedMessageSchema, body);
-      receivedMessage(message);
-    });
-    return;
-  }
-
-  const b64 = bytesToBase64(buffer);
-
-  if (window.ipc && window.ipc.postMessage) {
-    window.ipc.postMessage(b64);
-  } else if (window.webkit) {
-    if (!window.webkit?.messageHandlers?.proto) {
-      console.error(
-        "This version of Amazon Q does not support using protocol buffers. Please update.",
-      );
-      return;
-    }
-    window.webkit.messageHandlers.proto.postMessage(b64);
-  } else {
-    console.error(
-      "Cannot send request. Fig.js is not supported in this browser.",
-    );
-  }
-}
-
-const setupEventListeners = (): void => {
-  document.addEventListener(FigGlobalErrorOccurred, (event: Event) => {
-    const response = (event as CustomEvent).detail as GlobalAPIError;
-    console.error(response.error);
+  send(toJson(ClientOriginatedMessageSchema, request)).then((response) => {
+    receivedMessage(fromJson(ServerOriginatedMessageSchema, response as Parameters<typeof fromJson>[1]));
+  }).catch((error) => {
+    receivedMessage(create(ServerOriginatedMessageSchema, {
+      id: request.id,
+      submessage: { case: "error", value: String(error) },
+    }));
   });
-
-  document.addEventListener(FigProtoMessageReceived, (event: Event) => {
-    const raw = (event as CustomEvent).detail as string;
-    const bytes = b64ToBytes(raw);
-    const message = fromBinary(ServerOriginatedMessageSchema, bytes);
-    receivedMessage(message);
-  });
-};
-
-// We want this to be run automatically
-if (!window?.fig?.quiet) {
-  console.log("[q] setting up event listeners...");
 }
-setupEventListeners();

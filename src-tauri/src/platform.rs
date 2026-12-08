@@ -79,26 +79,52 @@ fn attribute(element: CF, name: &str) -> Option<Owned> {
     (status == 0 && !result.is_null()).then_some(Owned(result))
 }
 pub fn file_icon(path: &str) -> Option<Vec<u8>> {
-    use objc2::{class, msg_send, runtime::AnyObject};
-    use objc2_foundation::NSString;
-    objc2::rc::autoreleasepool(|_| unsafe {
+    use objc2::{class, msg_send, rc::Retained, runtime::AnyObject};
+    use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
+    use std::{
+        collections::HashMap,
+        sync::OnceLock,
+        time::{Duration, Instant},
+    };
+    static CACHE: OnceLock<parking_lot::Mutex<HashMap<String, (Instant, Vec<u8>)>>> =
+        OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    let mut cache = cache.lock();
+    if let Some((created, bytes)) = cache.get(path) {
+        if created.elapsed() < Duration::from_secs(300) {
+            return Some(bytes.clone());
+        }
+    }
+    let bytes = objc2::rc::autoreleasepool(|_| unsafe {
         let workspace: *mut AnyObject = msg_send![class!(NSWorkspace), sharedWorkspace];
         let path = NSString::from_str(path);
         let image: *mut AnyObject = msg_send![workspace, iconForFile: &*path];
         if image.is_null() {
             return None;
         }
-        let tiff: *mut AnyObject = msg_send![image, TIFFRepresentation];
-        if tiff.is_null() {
+        let bitmap: *mut AnyObject = msg_send![class!(NSBitmapImageRep), alloc];
+        let bitmap: *mut AnyObject = msg_send![bitmap,
+            initWithBitmapDataPlanes:ptr::null_mut::<*mut u8>(),
+            pixelsWide:64isize, pixelsHigh:64isize, bitsPerSample:8isize,
+            samplesPerPixel:4isize, hasAlpha:true, isPlanar:false,
+            colorSpaceName:&*NSString::from_str("NSDeviceRGBColorSpace"),
+            bytesPerRow:0isize, bitsPerPixel:0isize];
+        let bitmap = Retained::<AnyObject>::from_raw(bitmap)?;
+        let context: *mut AnyObject =
+            msg_send![class!(NSGraphicsContext), graphicsContextWithBitmapImageRep:&*bitmap];
+        if context.is_null() {
             return None;
         }
-        let bitmap: *mut AnyObject = msg_send![class!(NSBitmapImageRep), imageRepWithData: tiff];
-        if bitmap.is_null() {
-            return None;
-        }
+        let _: () = msg_send![class!(NSGraphicsContext), saveGraphicsState];
+        let _: () = msg_send![class!(NSGraphicsContext), setCurrentContext:context];
+        let _: () = msg_send![image,
+            drawInRect:NSRect::new(NSPoint::new(0., 0.), NSSize::new(64., 64.)),
+            fromRect:NSRect::new(NSPoint::new(0., 0.), NSSize::new(0., 0.)),
+            operation:2usize, fraction:1.0f64];
+        let _: () = msg_send![class!(NSGraphicsContext), restoreGraphicsState];
         let properties: *mut AnyObject = msg_send![class!(NSDictionary), dictionary];
         let png: *mut AnyObject =
-            msg_send![bitmap, representationUsingType: 4usize, properties: properties];
+            msg_send![&*bitmap, representationUsingType: 4usize, properties: properties];
         if png.is_null() {
             return None;
         }
@@ -108,7 +134,12 @@ pub fn file_icon(path: &str) -> Option<Vec<u8>> {
             return None;
         }
         Some(std::slice::from_raw_parts(bytes, length).to_vec())
-    })
+    })?;
+    if cache.len() >= 128 {
+        cache.clear();
+    }
+    cache.insert(path.to_string(), (Instant::now(), bytes.clone()));
+    Some(bytes)
 }
 
 // 只读取系统设置窗口的 PID、层级和边界；不读取窗口标题或屏幕内容。

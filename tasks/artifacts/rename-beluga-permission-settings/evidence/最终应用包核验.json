@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "CFBundleDevelopmentRegion": "English",
+    "CFBundleDisplayName": "Beluga",
+    "CFBundleExecutable": "fig-verge",
+    "CFBundleIdentifier": "com.ssbun.fig-verge",
+    "CFBundleInfoDictionaryVersion": "6.0",
+    "CFBundleName": "Beluga",
+    "CFBundlePackageType": "APPL",
+    "CFBundleShortVersionString": "0.1.0",
+    "CFBundleVersion": "0.1.0",
+    "CSResourcesFileMapped": true,
+    "LSMinimumSystemVersion": "10.13",
+    "CFBundleIconFile": "icon.icns",
+    "LSRequiresCarbon": true,
+    "NSHighResolutionCapable": true,
+    "CFBundleIconName": "AppIcon"
+  },
+  "sha256": {
+    "Contents/Info.plist": "15bb01e18d667cd9b7fd9450dd7761bcbf12ed9fe8da2069a256b15ff7ebdadd",
+    "Contents/MacOS/fig-verge": "45ef064e4f75864e3d218e39facb1ed9133fc484190adaf5fd87fff7828a7134",
+    "Contents/MacOS/fig-verge-term": "81e0aa2cb7ce4b525083bd48fb353fd95cb76828e7cd0b8bb92c59edb95e9577",
+    "Contents/Resources/bin/fig-verge-term": "81e0aa2cb7ce4b525083bd48fb353fd95cb76828e7cd0b8bb92c59edb95e9577",
+    "Contents/Resources/icon.icns": "641a4365de765022fb8aeb6567a047ec87a2963feb810327e71d033a9f3d730f",
+    "Contents/Resources/Assets.car": "3483cc1af7d1988c7c0c3a9f20f7ddf1729550900d432ee894cd3dc65ef09dba"
+  },
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "target/debug/bundle/macos/Beluga.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "target/debug/bundle/macos/Beluga.app/Contents/Resources/bin/fig-verge-term"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "target/debug/bundle/macos/Beluga.app/Contents/Resources/bin/fig-verge-term",
+        "--probe"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/zsh",
+        "-n",
+        "/Users/caishilin/Library/Application Support/Fig-Verge/shell/launch.zsh"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "iconMatches": {
+    "Contents/Resources/icon.icns": true,
+    "Contents/Resources/Assets.car": true
+  }
+}

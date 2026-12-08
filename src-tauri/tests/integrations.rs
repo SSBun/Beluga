@@ -1,11 +1,11 @@
-use fig_verge::integrations::{IntegrationManager, Terminal};
+use beluga::integrations::{IntegrationManager, Terminal};
 use std::os::unix::fs::PermissionsExt;
 
 fn fixture() -> (std::path::PathBuf, IntegrationManager) {
     let home =
-        std::path::PathBuf::from("/tmp").join(format!("fv-it-{}", uuid::Uuid::new_v4().simple()));
+        std::path::PathBuf::from("/tmp").join(format!("beluga-it-{}", uuid::Uuid::new_v4().simple()));
     std::fs::create_dir_all(&home).unwrap();
-    let binary = home.join("helper's path/fig-verge-term");
+    let binary = home.join("helper's path/beluga-term");
     std::fs::create_dir_all(binary.parent().unwrap()).unwrap();
     std::fs::write(&binary, "#!/bin/sh\nexit 0\n").unwrap();
     std::fs::set_permissions(&binary, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -39,7 +39,7 @@ fn install_is_scoped_idempotent_and_preserves_startup_bytes() {
 #[test]
 fn interrupted_managed_block_is_rejected_without_touching_user_data() {
     let (home, manager) = fixture();
-    let original = "# >>> Fig-Verge >>>\nuser edits\n";
+    let original = "# >>> Beluga >>>\nuser edits\n";
     std::fs::write(home.join(".zshenv"), original).unwrap();
     assert!(manager.configure(Terminal::Terminal, true).is_err());
     assert_eq!(
@@ -78,7 +78,7 @@ fn special_startup_file_is_rejected_without_blocking_or_overwriting() {
 fn missing_execute_permission_does_not_install_a_broken_entry() {
     let (home, manager) = fixture();
     std::fs::set_permissions(
-        home.join("helper's path/fig-verge-term"),
+        home.join("helper's path/beluga-term"),
         std::fs::Permissions::from_mode(0o600),
     )
     .unwrap();
@@ -100,7 +100,7 @@ fn terminal_identity_is_explicit() {
 
 #[test]
 fn grid_fallback_uses_actual_view_and_rejects_invalid_cursor() {
-    use fig_verge::{
+    use beluga::{
         geometry::{grid_caret, Rect},
         terminal_model::CursorGrid,
     };
@@ -130,11 +130,11 @@ fn startup_entry_is_scoped_and_falls_through_when_app_is_offline() {
     use std::os::unix::net::UnixListener;
     let (home, manager) = fixture();
     manager.configure(Terminal::Ghostty, true).unwrap();
-    let data = home.join("Library/Application Support/Fig-Verge");
+    let data = home.join("Library/Application Support/Beluga");
     let _listener = UnixListener::bind(data.join("broker.sock")).unwrap();
-    let binary = home.join("helper's path/fig-verge-term");
+    let binary = home.join("helper's path/beluga-term");
     let marker = home.join("activated");
-    std::fs::write(&binary, format!("#!/bin/sh\n[ \"$1\" = '--probe' ] && exit 0\nprintf '%s' \"$FIG_VERGE_TERMINAL\" > {}\n", fig_verge::integrations::shell_quote(&marker.to_string_lossy()))).unwrap();
+    std::fs::write(&binary, format!("#!/bin/sh\n[ \"$1\" = '--probe' ] && exit 0\nprintf '%s' \"$BELUGA_TERMINAL\" > {}\n", beluga::integrations::shell_quote(&marker.to_string_lossy()))).unwrap();
     let launch = |program: &str| {
         std::process::Command::new("/usr/bin/script")
             .args([
@@ -148,7 +148,7 @@ fn startup_entry_is_scoped_and_falls_through_when_app_is_offline() {
             .env("HOME", &home)
             .env("TERM_PROGRAM", program)
             .env_remove("ZDOTDIR")
-            .env_remove("FIG_VERGE_ACTIVE")
+            .env_remove("BELUGA_ACTIVE")
             .env_remove("SSH_CONNECTION")
             .env_remove("TMUX")
             .env_remove("STY")

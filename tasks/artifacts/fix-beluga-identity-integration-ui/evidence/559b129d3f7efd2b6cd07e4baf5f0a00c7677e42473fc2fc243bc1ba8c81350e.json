@@ -1,0 +1,247 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-beluga-identity-integration-ui",
+  "files": [
+    {
+      "path": "scripts/sign-local-app.ts",
+      "sha256": "1fbc35bc5cb0cc9507e8f9d5d7d97c2a102c50987db3962bf5f56d9d5ffebdfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "029342ce39bb1d37955e7a62e8270643a9a574f7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "029342ce39bb1d37955e7a62e8270643a9a574f7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "b5991eb74ba6b6954bdb9d63bdf2dff007d329e9d5483c93dbbf99ff846a3b5b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b46d2581fb1e3d9508a79f8d5007756e27792cf7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b46d2581fb1e3d9508a79f8d5007756e27792cf7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "dd23931dc0bf9afb44b01c67245fd7a02f07ff2a8305d4d43037f4ea92aaab79",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/integrations.rs",
+      "sha256": "0f6a20b6064bdaaa8382e76c06b12fb5585d2a03b9a3d591f90bc353d9ef3da5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/permission_guide.rs",
+      "sha256": "8b88b845fad8c98d2fe7e05957f37a6def12c3b0ed86ff796c93e6e617f9d16a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c83fe98fc35d4b94187536df6bd233886a074ae1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c83fe98fc35d4b94187536df6bd233886a074ae1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "a5106678afbe676864931a7fe9356087e9030c6183af4296a4481c05709468ea",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "8136012c41a1996bbb87bdc98151ac34b75fc7dce309abd09238e7b7851005cd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/src-tauri/Cargo.toml",
+      "sha256": "11ed170926386e5d32ad7d293d84a465849b52dc3ecddc34fb1fa6dc81e7cf78",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/src-tauri/src/app.rs",
+      "sha256": "1924803e5f1be357105a623b317c3df8af625f1b49a9eb142dd5817c4edca92e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/src-tauri/src/integrations.rs",
+      "sha256": "8defbd6457a0db72e9da7404eff66644425303bd7863e01732aea1602ee3b210",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/src-tauri/src/platform.rs",
+      "sha256": "44af0c801c1f793601a3fd9f5c142039aea1823cca8f1892aaa72459c583fdb3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/src/App.tsx",
+      "sha256": "ccfc3096c5d589d255a5c0ed4f17582bb82378ecd2108336c96ed139a1778403",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/baseline/tests/settings.ui.test.tsx",
+      "sha256": "d88e2e92f0d7c61c8e8e02aafdbbf5525dd347db14bcb5128b315b1eafd8eafb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/build.log",
+      "sha256": "0d297e49cf7d1b2b767b20eb01f9e49cb9b27f225ed14eec2f434cd9db3d4bfa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/first-terminal-status.json",
+      "sha256": "927e7fde728acf108625525835df835c6a82f3c414e74e8624c644fea2e54e34",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/simplified-pages.json",
+      "sha256": "37f6cacbd47ac5db4063b02552d4f9035fbab55cb16ef008c1ed8e0e8133bfbf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/user-config.json",
+      "sha256": "33a28acae8284ee0bd143b2195de6842ed055a23cacfe57b1fc33745b9518024",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-beluga-identity-integration-ui/evidence/verified.json",
+      "sha256": "b3d9c9cff787b34dbb49c1337a1f3e1d38bcc3037c0c9b1b5f833f9ffe048411",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/controls.ui.test.tsx",
+      "sha256": "80b2489f85fa5116569e816bc8e8f1f2bd0406ea0518b69f42fb5a1202036925",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9aeb8eca2288e2ee11051b031e79bc97ed84626c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9aeb8eca2288e2ee11051b031e79bc97ed84626c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/settings.ui.test.tsx",
+      "sha256": "dcfc4caf9fd2493b02b83230483e89f111ad895378be8fc64858a208f8e6675e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0e46146fc7be3babd6c9aa1c8feca0dab2ae1b55"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0e46146fc7be3babd6c9aa1c8feca0dab2ae1b55",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

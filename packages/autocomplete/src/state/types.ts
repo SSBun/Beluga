@@ -1,8 +1,8 @@
-import { Suggestion } from "@aws/amazon-q-developer-cli-shared/internal";
-import { ArgumentParserResult } from "@aws/amazon-q-developer-cli-autocomplete-parser";
-import { Command } from "@aws/amazon-q-developer-cli-shell-parser";
-import { SettingsMap } from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
-import { FigState } from "../fig/hooks";
+import { Suggestion } from "@beluga/shared/internal";
+import { ArgumentParserResult } from "@beluga/autocomplete-parser";
+import { Command } from "@beluga/shell-parser";
+import { SettingsMap } from "@beluga/api-bindings-wrappers";
+import { TerminalState } from "../beluga/hooks";
 import { GeneratorState } from "../generators/helpers";
 
 export enum Visibility {
@@ -32,7 +32,7 @@ type AutocompleteActions = {
   error: (error: string) => void;
   setVisibleState: (visibleState: Visibility) => void;
   scroll: (index: number, visibleState: Visibility) => void;
-  setFigState: React.Dispatch<React.SetStateAction<FigState>>;
+  setTerminalState: React.Dispatch<React.SetStateAction<TerminalState>>;
   updateVisibilityPostInsert: (
     suggestion: Suggestion,
     isFullCompletion: boolean,
@@ -45,7 +45,7 @@ type AutocompleteActions = {
 };
 
 export type AutocompleteState = {
-  figState: FigState;
+  terminalState: TerminalState;
   parserResult: ArgumentParserResult;
   generatorStates: GeneratorState[];
   command: Command | null;

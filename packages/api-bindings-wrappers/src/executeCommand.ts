@@ -4,8 +4,8 @@
  * If it gets bundled in the same file as the functions that call it
  * vitest is not able to mock it (because of esm restrictions).
  */
-import { withTimeout } from "@aws/amazon-q-developer-cli-shared/utils";
-import { Process } from "@aws/amazon-q-developer-cli-api-bindings";
+import { withTimeout } from "@beluga/shared/utils";
+import { Process } from "@beluga/api-bindings";
 import logger from "loglevel";
 
 export const cleanOutput = (output: string) =>
@@ -18,7 +18,7 @@ export const cleanOutput = (output: string) =>
 
 export const executeCommandTimeout = async (
   input: Fig.ExecuteCommandInput,
-  timeout = window.fig.constants?.os === "windows" ? 20000 : 5000,
+  timeout = window.beluga.constants?.os === "windows" ? 20000 : 5000,
 ): Promise<Fig.ExecuteCommandOutput> => {
   const command = [input.command, ...input.args].join(" ");
   try {

@@ -1,0 +1,10 @@
+{
+  "zshenv_unchanged": true,
+  "mode": "0o644",
+  "enabled": [
+    "ghostty",
+    "iterm2",
+    "rex",
+    "terminal"
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""验证真实 PTY 中的 zsh 输入、执行和退出；要求 Fig-Verge 已启动。"""
+"""验证真实 PTY 中的 zsh 输入、执行和退出；要求 Beluga 已启动。"""
 import os
 import pty
 import select
@@ -11,7 +11,7 @@ import time
 import fcntl
 from pathlib import Path
 
-binary = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "target/debug/fig-verge-term"
+binary = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "target/debug/beluga-term"
 pid, fd = pty.fork()
 if pid == 0:
     os.execv(str(binary), [str(binary)])
@@ -36,8 +36,8 @@ def wait_for(marker, timeout=15):
 try:
     wait_for(b"\x1b]697;NewCmd=")
     output.clear()
-    os.write(fd, b"printf '\\106\\126\\137\\120\\124\\131\\137\\117\\113\\n'\r")
-    wait_for(b"FV_PTY_OK")
+    os.write(fd, b"printf '\\102\\105\\114\\125\\107\\101\\137\\120\\124\\131\\137\\117\\113\\n'\r")
+    wait_for(b"BELUGA_PTY_OK")
     wait_for(b"\x1b]697;NewCmd=")
     os.write(fd, b"exit\r")
     deadline = time.monotonic() + 10

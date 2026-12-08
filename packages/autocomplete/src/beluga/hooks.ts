@@ -1,0 +1,148 @@
+import React, { useEffect } from "react";
+import {
+  EditBufferNotifications,
+  Event,
+  Keybindings,
+  Settings,
+  Shell,
+  Types,
+} from "@beluga/api-bindings";
+import { AliasMap } from "@beluga/shell-parser";
+import {
+  SettingsMap,
+  updateSettings,
+} from "@beluga/api-bindings-wrappers";
+import { clearSpecIndex } from "@beluga/autocomplete-parser";
+import { updateSelectSuggestionKeybindings } from "../actions";
+import { generatorCache } from "../generators/helpers";
+
+// TODO: expose Subscription type from API binding library
+type Unwrap<T> = T extends Promise<infer U> ? U : T;
+type Subscription = Unwrap<
+  NonNullable<ReturnType<(typeof EditBufferNotifications)["subscribe"]>>
+>;
+
+export type TerminalState = {
+  buffer: string;
+  cursorLocation: number;
+  cwd: string | null;
+  processUserIsIn: string | null;
+  sshContextString: string | null;
+  aliases: AliasMap;
+  environmentVariables: Record<string, string>;
+  shellContext?: Types.ShellContext | undefined;
+};
+
+export const initialTerminalState: TerminalState = {
+  buffer: "",
+  cursorLocation: 0,
+  cwd: null,
+  processUserIsIn: null,
+  sshContextString: null,
+  aliases: {},
+  environmentVariables: {},
+  shellContext: undefined,
+};
+
+export const useBelugaSubscriptionEffect = (
+  getSubscription: () => Promise<Subscription> | undefined,
+  deps?: React.DependencyList,
+) => {
+  useEffect(() => {
+    let unsubscribe: () => void;
+    let isStale = false;
+    // if the component is unmounted before the subscription is awaited we
+    // unsubscribe from the event
+    getSubscription()?.then((result) => {
+      unsubscribe = result.unsubscribe;
+      if (isStale) unsubscribe();
+    });
+    return () => {
+      if (unsubscribe) unsubscribe();
+      isStale = true;
+    };
+  }, deps);
+};
+
+export const useBelugaSettings = (
+  setSettings: React.Dispatch<React.SetStateAction<Record<string, unknown>>>,
+) => {
+  useEffect(() => {
+    Settings.current().then((settings) => {
+      setSettings(settings);
+      updateSettings(settings as SettingsMap);
+      updateSelectSuggestionKeybindings(settings as SettingsMap);
+    });
+  }, []);
+
+  useBelugaSubscriptionEffect(
+    () =>
+      Settings.didChange.subscribe((notification) => {
+        const settings = JSON.parse(notification.jsonBlob ?? "{}");
+        setSettings(settings);
+        updateSettings(settings);
+        updateSelectSuggestionKeybindings(settings as SettingsMap);
+        return { unsubscribe: false };
+      }),
+    [],
+  );
+};
+
+export const useBelugaKeypress = (
+  keypressCallback: Parameters<typeof Keybindings.pressed>[0],
+) => {
+  useBelugaSubscriptionEffect(
+    () => Keybindings.pressed(keypressCallback),
+    [keypressCallback],
+  );
+};
+
+export const useBelugaAutocomplete = (
+  setTerminalState: React.Dispatch<React.SetStateAction<TerminalState>>,
+) => {
+  useBelugaSubscriptionEffect(
+    () =>
+      EditBufferNotifications.subscribe((notification) => {
+        const buffer = notification.buffer ?? "";
+        const cursorLocation = notification.cursor ?? buffer.length;
+
+        const cwd = notification.context?.currentWorkingDirectory ?? null;
+        const shellContext = notification.context;
+        setTerminalState((terminalState) => ({
+          ...terminalState,
+          buffer,
+          cursorLocation,
+          cwd,
+          shellContext,
+        }));
+        return { unsubscribe: false };
+      }),
+    [],
+  );
+
+  useBelugaSubscriptionEffect(
+    () =>
+      Shell.processDidChange.subscribe((notification) => {
+        const { newProcess } = notification;
+        setTerminalState((terminalState) => ({
+          ...terminalState,
+          processUserIsIn: newProcess?.executable ?? null,
+          cwd: newProcess?.directory ?? null,
+        }));
+        return { unsubscribe: false };
+      }),
+    [],
+  );
+};
+
+export const useBelugaClearCache = () => {
+  useBelugaSubscriptionEffect(() =>
+    Event.subscribe("clear-cache", () => {
+      console.log("clearing cache");
+      window.resetCaches?.();
+      generatorCache.clear();
+      clearSpecIndex();
+      return { unsubscribe: false };
+    }),
+  );
+};

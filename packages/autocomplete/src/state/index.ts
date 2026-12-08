@@ -3,26 +3,26 @@ import logger from "loglevel";
 import { Mutate, StateCreator, StoreApi } from "zustand";
 import { createWithEqualityFn } from "zustand/traditional";
 
-import { Suggestion } from "@aws/amazon-q-developer-cli-shared/internal";
+import { Suggestion } from "@beluga/shared/internal";
 import {
   fieldsAreEqual,
   makeArray,
   memoizeOne,
-} from "@aws/amazon-q-developer-cli-shared/utils";
-import { AliasMap, getCommand } from "@aws/amazon-q-developer-cli-shell-parser";
+} from "@beluga/shared/utils";
+import { AliasMap, getCommand } from "@beluga/shell-parser";
 import {
   ArgumentParserResult,
   initialParserState,
-} from "@aws/amazon-q-developer-cli-autocomplete-parser";
+} from "@beluga/autocomplete-parser";
 import {
   getSetting,
   SETTINGS,
   SettingsMap,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
-import { type Types } from "@aws/amazon-q-developer-cli-api-bindings";
+} from "@beluga/api-bindings-wrappers";
+import { type Types } from "@beluga/api-bindings";
 import { detailedDiff } from "deep-object-diff";
 import { trackEvent } from "../telemetry.js";
-import { FigState, initialFigState } from "../fig/hooks";
+import { TerminalState, initialTerminalState } from "../beluga/hooks";
 import { AutocompleteState, NamedSetState, Visibility } from "./types";
 
 import { updatePriorities } from "../suggestions/sorting";
@@ -39,7 +39,7 @@ import { createGeneratorState } from "./generators";
 import { createInsertionState } from "./insertion";
 
 const initialState: Partial<AutocompleteState> = {
-  figState: initialFigState,
+  terminalState: initialTerminalState,
   parserResult: initialParserState,
   generatorStates: [] as GeneratorState[],
   command: null,
@@ -102,7 +102,7 @@ const computeSuggestions = (
   const {
     parserResult,
     command,
-    figState: { buffer, processUserIsIn },
+    terminalState: { buffer, processUserIsIn },
   } = state;
   const { annotations } = parserResult;
 
@@ -130,7 +130,7 @@ const computeSuggestions = (
         existingNames.add(name || ""),
       );
     });
-    // Remove suggestions whose names are already in fig's suggestions
+    // Remove suggestions whose names are already in the generated suggestions
     suggestions.push(
       ...historySuggestions.filter((x) => !existingNames.has(x.name)),
     );
@@ -210,7 +210,7 @@ const updateSuggestions =
             "generatorStates",
             "historyModeEnabled",
           ]) ||
-          !fieldsAreEqual(updatedState.figState, state.figState, [
+          !fieldsAreEqual(updatedState.terminalState, state.terminalState, [
             "cwd",
             "buffer",
           ]);
@@ -231,7 +231,7 @@ const updateSuggestions =
         const suggestions = computeSuggestions(updatedState, settings);
         logger.info("Recomputed suggestions", { suggestions });
 
-        if (willBeVisible && !updatedState.figState.cwd) {
+        if (willBeVisible && !updatedState.terminalState.cwd) {
           trackEvent("autocomplete-no-context", {});
         }
 
@@ -427,16 +427,16 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
                 : userFuzzySearchEnabled,
           })),
 
-        setFigState: (newFigState: React.SetStateAction<FigState>) =>
+        setTerminalState: (newTerminalState: React.SetStateAction<TerminalState>) =>
           /*
            * IMPORTANT: any computation in this function must be memoized,
            * otherwise it will trigger setParserResult every time it's called
            */
-          setNamed("setFigState", (state) => {
-            const figState =
-              typeof newFigState === "function"
-                ? newFigState(state.figState)
-                : newFigState;
+          setNamed("setTerminalState", (state) => {
+            const terminalState =
+              typeof newTerminalState === "function"
+                ? newTerminalState(state.terminalState)
+                : newTerminalState;
 
             const {
               sshContextString,
@@ -445,7 +445,7 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
               cursorLocation,
               aliases,
               shellContext,
-            } = figState;
+            } = terminalState;
 
             // Set globalCWD and SSH string for completion specs that use executeShellCommand
             if (sshContextString) {
@@ -456,13 +456,13 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
               window.globalTerminalSessionId = shellContext.sessionId;
 
               if (shellContext.environmentVariables) {
-                figState.environmentVariables = getEnvVarsMemoized(
+                terminalState.environmentVariables = getEnvVarsMemoized(
                   shellContext.environmentVariables,
                 );
               }
 
               if (shellContext.alias) {
-                figState.aliases = getAliasMemoized(
+                terminalState.aliases = getAliasMemoized(
                   shellContext.alias,
                   shellContext.shellPath,
                 );
@@ -475,7 +475,7 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
                 ...state,
                 ...initialState,
                 settings: state.settings,
-                figState,
+                terminalState,
               };
             };
 
@@ -496,7 +496,7 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
                 aliases,
                 cursorLocation,
               );
-              return { figState, command };
+              return { terminalState, command };
             } catch (err) {
               return error(`Failed to get token array: ${err}`);
             }
@@ -507,7 +507,7 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
             logger.warn(error);
             return {
               ...initialState,
-              figState: state.figState,
+              terminalState: state.terminalState,
               settings: state.settings,
             };
           }),

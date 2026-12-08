@@ -1,0 +1,26 @@
+{
+  "newRoot": "/Users/caishilin/Desktop/Beluga",
+  "unchangedTrackedFiles": 457,
+  "changedOutsideScope": [],
+  "localLinksChecked": 55,
+  "linkErrors": [],
+  "screenshotMatchesOriginal": true,
+  "deliverableHashes": {
+    "README.md": "2bd005639316983a147207831a389e1e99f8dc96a506629c17ac3006d05e399e",
+    "docs/README.md": "1ee4a5ee65bc5a748e7daa209f687e18ed0dcc6cddac484c4ba7647872de3033",
+    "docs/终端集成.md": "523ae0dff0d55702df7a3489a0bd5c0a92345f816a45172d01c47e7227d840a3",
+    "docs/迁移覆盖.md": "0a5cd4e0a4bd0c3aea0d3da89207bdf611a99206afa9da3105ca46536b7a9f28",
+    "assets/branding/README.md": "b5afe046ee781f886ced8b9235976c4692ce4109f738bee1198f8f502ba29507",
+    "assets/branding/social-preview.svg": "cba3112a54e520f95773947f846c83ea713cd7ce47261c1ef6911eb1146127e4",
+    "assets/branding/social-preview.png": "d9629346a388e5d8f5e17b489d555c6b9ca85d328dd06a76ad9be1573e00543d",
+    "docs/images/settings-general.png": "2783b00c7816a066a2394b625cd0aaf9039c0544dced15bf2a9fe3967f657e89"
+  },
+  "verificationLimits": [
+    "未运行测试套件",
+    "未重新执行原生构建、签名或运行交互",
+    "仅本地 Markdown 预览，未配置 GitHub Social preview",
+    "项目中文文档规则下未生成其余九种语言 README"
+  ],
+  "oldRootEntryAbsent": true,
+  "finalRoot": "/Users/caishilin/Desktop/Beluga"
+}

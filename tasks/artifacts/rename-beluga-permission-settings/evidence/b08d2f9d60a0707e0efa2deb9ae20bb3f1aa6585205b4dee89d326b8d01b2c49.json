@@ -1,0 +1,511 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "rename-beluga-permission-settings",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "da472185349bc33e17d87f77e9d2e7ad6d19697dd7929b6afcace5e1f13885d0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "27c785d28d15928ca8e1d82b455cd0743445017f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "27c785d28d15928ca8e1d82b455cd0743445017f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "autocomplete.html",
+      "sha256": "1a3d299cb954775af868b6acd06a35d084e8e0e20c9b9436f90290403d4af5f2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fdc046d650bc359d34091a016cd4f2c0622e9b04"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fdc046d650bc359d34091a016cd4f2c0622e9b04",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "index.html",
+      "sha256": "cdf37d0558c9c685cc78bc1b6508a7337929f192401f338e6370772eaa0f05de",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "713615b191896c7aed80ada86c44671ae11a4715"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "713615b191896c7aed80ada86c44671ae11a4715",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "4321bd869c9bc81c9ee0de49a859a1a7adc0a8c7e394a31f00c4dcbd24f2405a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2d497973f04b7656ef1e84bcf8a07f359526cf10"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2d497973f04b7656ef1e84bcf8a07f359526cf10",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/sign-local-app.ts",
+      "sha256": "1fbc35bc5cb0cc9507e8f9d5d7d97c2a102c50987db3962bf5f56d9d5ffebdfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "029342ce39bb1d37955e7a62e8270643a9a574f7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "029342ce39bb1d37955e7a62e8270643a9a574f7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Info.plist",
+      "sha256": "06f1c0134c966c44f82481ab3fec85eae0d3058213bc8837a3804cf0992be8d2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a388de52d9029a7d8227fd159f61e4a259dd6ce"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a388de52d9029a7d8227fd159f61e4a259dd6ce",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/icons/Assets.car",
+      "sha256": "3483cc1af7d1988c7c0c3a9f20f7ddf1729550900d432ee894cd3dc65ef09dba",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "350ac6caf40f245b534029e92521a81e9a8ee42d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "350ac6caf40f245b534029e92521a81e9a8ee42d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/icons/icon.icns",
+      "sha256": "641a4365de765022fb8aeb6567a047ec87a2963feb810327e71d033a9f3d730f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f83dbe73c73f9d4f89679cfb24d5c739021a3c3b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f83dbe73c73f9d4f89679cfb24d5c739021a3c3b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "134a689b5110210b9b13649674914f34f7ce376ddd46723e25f5e114f3a02946",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/fig-verge-term.rs",
+      "sha256": "50768ed0e59db078f151aecf9f8e2e31c254c1e8d0ea68837cc6778399903dc1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "26c3c72acba85fa671050ae65f2551eb5d587173"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "26c3c72acba85fa671050ae65f2551eb5d587173",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/integrations.rs",
+      "sha256": "78038fc6864c59df79ebd09f25b74b478f74e9aaeab5f227c30b0a35a0123afb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/permission_guide.rs",
+      "sha256": "8b88b845fad8c98d2fe7e05957f37a6def12c3b0ed86ff796c93e6e617f9d16a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c83fe98fc35d4b94187536df6bd233886a074ae1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c83fe98fc35d4b94187536df6bd233886a074ae1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "a5106678afbe676864931a7fe9356087e9030c6183af4296a4481c05709468ea",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "07f592345043278c2c4fac5ae8e8adda101f6c8d2f8c195c82b57918d3944e1c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/PermissionGuide.tsx",
+      "sha256": "9367e4e88895aaf3e36f7ed64e575fde4914c3e5c6db00ca622548e7fd722549",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "92d9664a836c7ad3b3ec255e517f4c9a37312d36"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "92d9664a836c7ad3b3ec255e517f4c9a37312d36",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/assets/app-icon.png",
+      "sha256": "67e14c0f7773d9f974e1ea2257868184c8cbe3b7aeb96315fd8399ac051caf2d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "164172891549b933106de7bc97cdd5c65babe062"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "164172891549b933106de7bc97cdd5c65babe062",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/assets/whale-mark.png",
+      "sha256": "f047037fc01292839899b1a3e2403c6bb71b2558b2cd9036bb3c2d7666a47789",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ff03683c1c6c6816e2358072ffc22a5b093f3b4e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ff03683c1c6c6816e2358072ffc22a5b093f3b4e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/Info.plist",
+      "sha256": "15bb01e18d667cd9b7fd9450dd7761bcbf12ed9fe8da2069a256b15ff7ebdadd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/MacOS/fig-verge",
+      "sha256": "45ef064e4f75864e3d218e39facb1ed9133fc484190adaf5fd87fff7828a7134",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/MacOS/fig-verge-term",
+      "sha256": "81e0aa2cb7ce4b525083bd48fb353fd95cb76828e7cd0b8bb92c59edb95e9577",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/Resources/Assets.car",
+      "sha256": "3483cc1af7d1988c7c0c3a9f20f7ddf1729550900d432ee894cd3dc65ef09dba",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "81e0aa2cb7ce4b525083bd48fb353fd95cb76828e7cd0b8bb92c59edb95e9577",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/Resources/icon.icns",
+      "sha256": "641a4365de765022fb8aeb6567a047ec87a2963feb810327e71d033a9f3d730f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "20d0c5ee9556a7854816ccb0da9bfd578a5578828902d830ab24cc28e6751bee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/关于页.json",
+      "sha256": "731cebec2233847ea0637a7767f1aed2a785c43d974eb19594d0f6248917c440",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/关于页.png",
+      "sha256": "6a02c0e900ed9d0eeba603b2baf0a5396c95c301e60849aa7701a4de9a1b4a96",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/历史数据库核验.json",
+      "sha256": "384fceabff312e14b2964dcf6ea16aedf590e421555af9867e2c14f0fcc4d928",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/启动脚本预期指纹.json",
+      "sha256": "b04ceb95735101bd5ac1273b3c6205671e7846febcdfc1d95521a6f9b2aeda5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/授权引导.json",
+      "sha256": "a95b6ce7ad2316ac05aa6ad2791cd613a0d2e693bdd26061b2f2dd77e1bd046e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/授权引导.png",
+      "sha256": "642fbcd3e5fd179ffa0367e22f637de384ecdd996485865fed9e9c15fd39edeb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/最终应用包核验.json",
+      "sha256": "5f7aaa8b1a3aeaf091a9a37390f6edd6c36f86717d645e0889ee2af60d8e471d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/最终数据核验.json",
+      "sha256": "f4867a898614484ff4c6d6239b85bd79d1c0bc43aedd065f3d0d246b7ed0ea5b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/最终构建日志.txt",
+      "sha256": "c6bf1f55d06533f1cbbc48020cd736f60ea50932a8e410e934d41d5bf21b3423",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/权限页.json",
+      "sha256": "06f4c71c1e6a9c9277a44b74e0bfca22123312d0962945ae24ed32aaae9d1df7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/权限页.png",
+      "sha256": "63c952385927ae79c03ce47fe5449cc7aea724c0185f9c67359da6ee91594641",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/构建日志.txt",
+      "sha256": "ef81832178ac78251feb96e7139329c13e6bbe9646ccfa90fd7a9e9f5ae01dd5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/界面最终构建日志.txt",
+      "sha256": "803a08540281eb723d2391c072f383d75abb92b4e26a5a606efb1283e0390b91",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/终端集成页.json",
+      "sha256": "62050d6b8d34d4181bc26d9893ebdc134d277aad19d327c1fbe425c12e26beaf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/终端集成页.png",
+      "sha256": "dc321fe3465e2341f57661dc7b00bb252f564a63f307bd8df588b6dc6f804666",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/通用页.json",
+      "sha256": "25803de7755ddcafe08441939e58472e6dccebda9c5783a3e183ce9d81ca1ac9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/通用页.png",
+      "sha256": "2783b00c7816a066a2394b625cd0aaf9039c0544dced15bf2a9fe3967f657e89",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/重启前数据指纹.json",
+      "sha256": "d60cfc324fb4936be7e9dadb2baee35095219e8ddebdaf0459cc3b97a4ec45e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/重启后数据核验.json",
+      "sha256": "c7862bbb81061ed02094d8ee98f2cc0607aa268491beaf6c6991c96c3803924d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-beluga-permission-settings/evidence/验证记录.md",
+      "sha256": "be27a06f40959349f58da5bec33e7cbef833094b4ae9a73d858e1cd65bdb92a1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

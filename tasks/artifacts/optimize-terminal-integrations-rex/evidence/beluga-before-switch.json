@@ -1,0 +1,130 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "window 85234 of pid 91718",
+      "line": 1,
+      "ms": 21,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 2,
+      "detail": "on [4] AXButton \"通用\"",
+      "line": 1,
+      "ms": 4995,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 3,
+      "detail": "on [5] AXButton \"终端集成\"",
+      "line": 1,
+      "ms": 2901,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 4,
+      "detail": "window 85234 of pid 91718",
+      "line": 1,
+      "ms": 58,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 5,
+      "detail": "window_id=85234 pid=91718 elements=21 snapshot_id=s000006e6 ui_tree_revision=1796712398031257",
+      "line": null,
+      "ms": 5142,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 6,
+      "detail": "on [4] AXButton \"通用\"",
+      "line": 1,
+      "ms": 4548,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 7,
+      "detail": "on [5] AXButton \"终端集成\"",
+      "line": 1,
+      "ms": 3140,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 8,
+      "detail": "window 85234 of pid 91718",
+      "line": 1,
+      "ms": 22,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 9,
+      "detail": "window_id=85234 pid=91718 elements=49 snapshot_id=s000006e9 ui_tree_revision=1796712406521259",
+      "line": null,
+      "ms": 765,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 10,
+      "detail": "on [4] AXButton \"通用\"",
+      "line": 1,
+      "ms": 1950,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 11,
+      "detail": "on [5] AXButton \"终端集成\"",
+      "line": 1,
+      "ms": 5656,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 12,
+      "detail": "window 85234 of pid 91718",
+      "line": 1,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 13,
+      "detail": "window_id=85234 pid=91718 elements=49 snapshot_id=s000006ec ui_tree_revision=1796712410531326",
+      "line": null,
+      "ms": 85,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 14,
+      "detail": "the script's wall-time limit was reached",
+      "line": 1,
+      "ms": 676,
+      "ok": false,
+      "op": "click"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 14,
+  "elapsed_ms": 30002,
+  "error": {
+    "call": null,
+    "code": null,
+    "kind": "timeout",
+    "line": null,
+    "message": "the script's wall-time limit was reached",
+    "op": null
+  },
+  "max_calls": 100,
+  "ok": false
+}

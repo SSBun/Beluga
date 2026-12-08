@@ -1,0 +1,29 @@
+{
+  "after": {
+    "Library/Application Support/Fig-Verge/settings.json": {
+      "size": 32,
+      "sha256": "12cffea185c9c611d8c323dc8de6dc6424b6a482fbae832b4ef8a3fa1bd6ad6c"
+    },
+    "Library/Application Support/Fig-Verge/history.sqlite": {
+      "size": 16384,
+      "sha256": "738bf4e0956b28792d3aa0e2d90abcc77aefcb52382e2467f514204148c4d7db"
+    },
+    "Library/Application Support/Fig-Verge/integrations.json": {
+      "size": 66,
+      "sha256": "9bae7e925cfb69796b7b86a72d0ab883307abfc9ab9426afaa5a8c4719026df1"
+    },
+    "Library/Application Support/Fig-Verge/shell/launch.zsh": {
+      "size": 853,
+      "sha256": "ff165ef5f7e480fd7a320081e0dd28e58086f0d8acb2092a9cc2e55a6bae3b29"
+    },
+    ".zshenv": {
+      "size": 228,
+      "sha256": "25abea859e9f41d9a63efe24f9c8ce8bda2c21ab42f67747a8e72734751d0ee3"
+    }
+  },
+  "changedSinceBefore": [
+    "Library/Application Support/Fig-Verge/history.sqlite",
+    "Library/Application Support/Fig-Verge/shell/launch.zsh"
+  ],
+  "launchScriptMatchesExpected": true
+}

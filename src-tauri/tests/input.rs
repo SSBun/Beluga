@@ -1,4 +1,4 @@
-use fig_verge::input::{binding_bytes, Binding, InputAction, InputRouter};
+use beluga::input::{binding_bytes, Binding, InputAction, InputRouter};
 
 #[test]
 fn focus_reports_are_consumed_but_pasted_reports_remain_literal() {

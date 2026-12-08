@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { routeNotification, requestEnvelope } from "../src/bridge-contract";
 import { fromJson } from "@bufbuild/protobuf";
-import { ServerOriginatedMessageSchema } from "@aws/amazon-q-developer-cli-proto/fig";
+import { ServerOriginatedMessageSchema } from "@beluga/proto/bridge";
 
 describe("Tauri 与旧补全协议", () => {
   it("保留请求编号及明确的会话，不使用全局默认终端", () => {

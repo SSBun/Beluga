@@ -2,9 +2,9 @@ import React from "react";
 import {
   Suggestion,
   SuggestionType,
-} from "@aws/amazon-q-developer-cli-shared/internal";
-import { localProtocol } from "@aws/amazon-q-developer-cli-shared/utils";
-import { icons } from "../fig/icons";
+} from "@beluga/shared/internal";
+import { localProtocol } from "@beluga/shared/utils";
+import { icons } from "../beluga/icons";
 
 type SuggestionIconProps = {
   suggestion: Suggestion;
@@ -13,14 +13,9 @@ type SuggestionIconProps = {
 };
 
 const transformIconUri = (icon: URL): URL => {
-  let { host } = icon;
-
-  if (icon.protocol !== "fig:") {
+  const fromSpecService = icon.protocol === "fig:";
+  if (icon.protocol !== "beluga:" && !fromSpecService) {
     return icon;
-  }
-
-  if (host === "" && fig.constants?.newUriFormat) {
-    host = "path";
   }
 
   if (icon.hostname === "icon") {
@@ -34,23 +29,20 @@ const transformIconUri = (icon: URL): URL => {
     }
   }
 
-  if (window.fig.constants?.os === "windows") {
-    return new URL(
-      `https://fig.${host}${icon.pathname}${icon.search}${icon.hash}`,
-    );
-  }
-
-  return new URL(`fig://${host}${icon.pathname}${icon.search}${icon.hash}`);
+  // 规格服务仍提供原格式的图标地址，渲染前统一交给 Beluga。
+  return fromSpecService
+    ? new URL(`beluga://${icon.host || "path"}${icon.pathname}${icon.search}${icon.hash}`)
+    : icon;
 };
 
 function renderIcon(icon: URL, height: string | number) {
-  const isFigProtocol = icon.protocol === "fig:";
+  const isLocalProtocol = icon.protocol === "beluga:";
 
-  const isTemplate = isFigProtocol ? icon.host.endsWith("template") : false;
+  const isTemplate = isLocalProtocol ? icon.host.endsWith("template") : false;
 
-  const color = isFigProtocol ? icon.searchParams.get("color") : undefined;
-  const badge = isFigProtocol ? icon.searchParams.get("badge") : undefined;
-  const type = isFigProtocol ? icon.searchParams.get("type") : undefined;
+  const color = isLocalProtocol ? icon.searchParams.get("color") : undefined;
+  const badge = isLocalProtocol ? icon.searchParams.get("badge") : undefined;
+  const type = isLocalProtocol ? icon.searchParams.get("type") : undefined;
 
   return (
     <div
@@ -70,7 +62,7 @@ function renderIcon(icon: URL, height: string | number) {
         minHeight: height,
         fontSize: typeof height === "number" ? height * 0.6 : height,
         backgroundImage: isTemplate
-          ? `url(${transformIconUri(new URL(`fig://template?color=${color}`))})`
+          ? `url(${transformIconUri(new URL(`beluga://template?color=${color}`))})`
           : `url(${icon})`,
       }}
     >
@@ -89,7 +81,7 @@ function renderIcon(icon: URL, height: string | number) {
             className="flex h-2.5 w-2.5 place-content-center place-self-end bg-contain bg-no-repeat text-[80%] text-white"
             style={{
               backgroundImage: `url(${transformIconUri(
-                new URL(`fig://template?color=${color}`),
+                new URL(`beluga://template?color=${color}`),
               )})`,
             }}
           >
@@ -151,11 +143,11 @@ const SuggestionIcon = ({
     const srcMap: Partial<Record<SuggestionType | "other", URL>> = {
       folder: new URL(localProtocol("path", `${iconPath}${name}`)),
       file: new URL(localProtocol("path", `${iconPath}${name}`)),
-      subcommand: transformIconUri(new URL("fig://icon?type=command")),
-      option: transformIconUri(new URL("fig://icon?type=option")),
+      subcommand: transformIconUri(new URL("beluga://icon?type=command")),
+      option: transformIconUri(new URL("beluga://icon?type=option")),
       shortcut: new URL(localProtocol("template", "?color=3498db&badge=💡")),
-      "auto-execute": transformIconUri(new URL("fig://icon?type=carrot")),
-      arg: transformIconUri(new URL("fig://icon?type=box")),
+      "auto-execute": transformIconUri(new URL("beluga://icon?type=carrot")),
+      arg: transformIconUri(new URL("beluga://icon?type=box")),
       mixin: new URL(localProtocol("template", "?color=628dad&badge=➡️")),
     };
 

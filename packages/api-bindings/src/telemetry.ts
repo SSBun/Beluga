@@ -1,7 +1,7 @@
 import {
   TelemetryProperty,
   TelemetryPropertySchema,
-} from "@aws/amazon-q-developer-cli-proto/fig";
+} from "@beluga/proto/bridge";
 import {
   sendTelemetryPageRequest,
   sendTelemetryTrackRequest,

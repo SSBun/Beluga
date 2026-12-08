@@ -5,14 +5,14 @@ import {
 } from "@fig/autocomplete-shared";
 import logger from "loglevel";
 import { folders, filepaths } from "@fig/autocomplete-generators";
-import * as Internal from "@aws/amazon-q-developer-cli-shared/internal";
+import * as Internal from "@beluga/shared/internal";
 import {
   SuggestionFlag,
   SuggestionFlags,
   makeArray,
   SpecLocationSource,
-} from "@aws/amazon-q-developer-cli-shared/utils";
-import { Command, getCommand } from "@aws/amazon-q-developer-cli-shell-parser";
+} from "@beluga/shared/utils";
+import { Command, getCommand } from "@beluga/shell-parser";
 import {
   findOption,
   getCurrentArg,
@@ -50,8 +50,8 @@ const parseArguments = (
 ) => defaultParseArguments(command, context, isParsingHistory, localLogger);
 
 beforeAll(() => {
-  global.fig = {
-    ...global.fig,
+  global.beluga = {
+    ...global.beluga,
     settings: {},
   };
 });

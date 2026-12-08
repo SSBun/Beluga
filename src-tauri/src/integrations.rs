@@ -12,14 +12,16 @@ pub enum Terminal {
     Terminal,
     Iterm2,
     Ghostty,
+    Rex,
 }
 impl Terminal {
-    pub const ALL: [Self; 3] = [Self::Terminal, Self::Iterm2, Self::Ghostty];
+    pub const ALL: [Self; 4] = [Self::Terminal, Self::Iterm2, Self::Ghostty, Self::Rex];
     pub fn id(self) -> &'static str {
         match self {
             Self::Terminal => "terminal",
             Self::Iterm2 => "iterm2",
             Self::Ghostty => "ghostty",
+            Self::Rex => "rex",
         }
     }
     pub fn name(self) -> &'static str {
@@ -27,6 +29,7 @@ impl Terminal {
             Self::Terminal => "Terminal.app",
             Self::Iterm2 => "iTerm2",
             Self::Ghostty => "Ghostty",
+            Self::Rex => "Rex",
         }
     }
     pub fn bundle(self) -> &'static str {
@@ -34,6 +37,7 @@ impl Terminal {
             Self::Terminal => "com.apple.Terminal",
             Self::Iterm2 => "com.googlecode.iterm2",
             Self::Ghostty => "com.mitchellh.ghostty",
+            Self::Rex => "com.superlogical.rex",
         }
     }
     pub fn program(self) -> &'static str {
@@ -41,6 +45,7 @@ impl Terminal {
             Self::Terminal => "Apple_Terminal",
             Self::Iterm2 => "iTerm.app",
             Self::Ghostty => "ghostty",
+            Self::Rex => "rex",
         }
     }
     pub fn from_program(program: &str) -> Option<Self> {
@@ -61,15 +66,19 @@ pub struct IntegrationManager {
     binary: PathBuf,
     dir: PathBuf,
 }
-const BEGIN: &str = "# >>> Fig-Verge >>>\n";
-const END: &str = "# <<< Fig-Verge <<<\n";
+const BEGIN: &str = "# >>> Beluga >>>\n";
+const END: &str = "# <<< Beluga <<<\n";
 pub fn shell_quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
 }
 
+pub fn application_data_dir(home: &Path) -> PathBuf {
+    home.join("Library/Application Support/Beluga")
+}
+
 impl IntegrationManager {
     pub fn new(home: PathBuf, binary: PathBuf) -> Self {
-        let dir = home.join("Library/Application Support/Fig-Verge");
+        let dir = application_data_dir(&home);
         Self { home, binary, dir }
     }
     fn configuration(&self) -> Result<Configuration, String> {
@@ -87,12 +96,76 @@ impl IntegrationManager {
         let cases = config
             .enabled
             .iter()
-            .map(|t| format!("  {}) export FIG_VERGE_TERMINAL={} ;;", t.program(), t.id()))
+            .map(|t| format!("  {}) export BELUGA_TERMINAL={} ;;", t.program(), t.id()))
             .collect::<Vec<_>>()
             .join("\n");
         let binary = shell_quote(&self.binary.to_string_lossy());
         let socket = shell_quote(&self.dir.join("broker.sock").to_string_lossy());
-        format!("# Fig-Verge 管理的本地 zsh 入口，仅对所选终端生效。\n[[ -o interactive && -t 0 && -z ${{FIG_VERGE_ACTIVE-}} && -z ${{SSH_CONNECTION-}} && -z ${{TMUX-}} && -z ${{STY-}} ]] || return 0\ncase ${{TERM_PROGRAM-}} in\n{cases}\n  *) return 0 ;;\nesac\nif [[ -x {binary} && -S {socket} ]] && {binary} --probe 2>/dev/null; then\n  exec {binary}\nfi\n")
+        format!("# Beluga 管理的本地 zsh 入口，仅对所选终端生效。\n[[ -o interactive && -t 0 && -z ${{BELUGA_ACTIVE-}} && -z ${{SSH_CONNECTION-}} && -z ${{TMUX-}} && -z ${{STY-}} ]] || return 0\ncase ${{TERM_PROGRAM-}} in\n{cases}\n  *) return 0 ;;\nesac\nif [[ -x {binary} && -S {socket} ]] && {binary} --probe 2>/dev/null; then\n  exec {binary}\nfi\n")
+    }
+    pub fn refresh_application_path(&self) -> Result<(), String> {
+        let config = self.configuration()?;
+        if config.enabled.is_empty() {
+            return Ok(());
+        }
+        let path = self.dir.join("shell/launch.zsh");
+        let original = read_optional(&path)?;
+        let Some(bytes) = original.as_deref() else {
+            return Ok(());
+        };
+        let updated = self.script(&config);
+        if bytes == updated.as_bytes() {
+            return Ok(());
+        }
+        let startup_path = self.home.join(".zshenv");
+        let startup = read_optional(&startup_path)?.unwrap_or_default();
+        let block = self.block();
+        if !startup.starts_with(block.as_bytes()) {
+            return Ok(());
+        }
+        let text = std::str::from_utf8(bytes).map_err(|_| "集成启动脚本不是 UTF-8，未修改")?;
+        let quoted = text
+            .lines()
+            .find_map(|line| {
+                line.strip_prefix("if [[ -x ")?
+                    .split_once(" && -S ")
+                    .map(|(binary, _)| binary)
+            })
+            .ok_or("集成启动脚本已被编辑，未自动更新；请检查配置")?;
+        let binary = quoted
+            .strip_prefix('\'')
+            .and_then(|value| value.strip_suffix('\''))
+            .ok_or("集成启动脚本已被编辑，未自动更新；请检查配置")?
+            .replace("'\\''", "'");
+        let old = Self::new(self.home.clone(), PathBuf::from(&binary));
+        // 仅允许应用路径发生变化，脚本其余字节必须仍与本应用生成内容完全一致。
+        if !old.binary.is_absolute()
+            || shell_quote(&binary) != quoted
+            || old.script(&config).as_bytes() != bytes
+        {
+            return Err("集成启动脚本已被编辑，未自动更新；请检查配置".into());
+        }
+        if !self
+            .binary
+            .metadata()
+            .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+        {
+            return Err("终端组件缺失或不可执行，未更新启动脚本".into());
+        }
+        let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
+        if !metadata.is_file() || metadata.file_type().is_symlink() {
+            return Err("启动脚本不是普通文件，未自动更新".into());
+        }
+        if read_optional(&path)? != original
+            || read_optional(&startup_path)?.unwrap_or_default() != startup
+        {
+            return Err("集成配置在更新期间发生变化，未覆盖；请重试".into());
+        }
+        atomic_write(
+            &path,
+            updated.as_bytes(),
+            metadata.permissions().mode() & 0o777,
+        )
     }
     pub fn installed(&self, terminal: Terminal) -> Result<bool, String> {
         let config = self.configuration()?;
@@ -143,7 +216,7 @@ impl IntegrationManager {
                 || text.matches(BEGIN).count() != 1
                 || text.matches(END).count() != 1
             {
-                return Err("Fig-Verge 配置区块不完整或已被编辑，未覆盖用户配置".into());
+                return Err("Beluga 配置区块不完整或已被编辑，未覆盖用户配置".into());
             }
             &text[block.len()..]
         } else {
@@ -229,7 +302,7 @@ fn read_optional(path: &Path) -> Result<Option<Vec<u8>>, String> {
     }
 }
 fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> Result<(), String> {
-    let tmp = path.with_file_name(format!(".fig-verge-{}", uuid::Uuid::new_v4()));
+    let tmp = path.with_file_name(format!(".beluga-{}", uuid::Uuid::new_v4()));
     let result = (|| {
         let mut file = fs::OpenOptions::new()
             .write(true)

@@ -1,7 +1,7 @@
-import { fs } from "@aws/amazon-q-developer-cli-api-bindings";
+import { fs } from "@beluga/api-bindings";
 // eslint-disable-next-line unicorn/prefer-node-protocol
 import util from "util";
-import { isInDevMode } from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+import { isInDevMode } from "@beluga/api-bindings-wrappers";
 
 // Logging functions
 const DEFAULT_CONSOLE = {
@@ -10,7 +10,7 @@ const DEFAULT_CONSOLE = {
   error: console.error,
 };
 
-export const LOG_DIR = window.fig?.constants?.logsDir;
+export const LOG_DIR = window.beluga?.constants?.logsDir;
 
 const NEW_LOG_FN = (...content: unknown[]) => {
   fs.append(

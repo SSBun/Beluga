@@ -1,5 +1,5 @@
 {
-  "name": "fig-verge",
+  "name": "beluga",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,15 +7,15 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:packages": "turbo build --filter=@amzn/autocomplete...",
+    "build:packages": "turbo build --filter=@beluga/autocomplete...",
     "build": "pnpm build:packages && vite build",
     "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
     "tauri": "tauri",
     "check": "tsc --noEmit -p tsconfig.json",
-    "build:app": "cargo build -p fig-verge --bin fig-verge-term && tauri build --debug --bundles app && tsx scripts/sign-local-app.ts"
+    "build:app": "cargo build -p beluga --bin beluga-term && tauri build --debug --bundles app --config src-tauri/tauri.bundle.conf.json && tsx scripts/sign-local-app.ts"
   },
   "dependencies": {
-    "@aws/amazon-q-developer-cli-proto": "workspace:^",
+    "@beluga/proto": "workspace:^",
     "@bufbuild/protobuf": "2.2.3",
     "@tauri-apps/api": "^2.12.5",
     "autoprefixer": "^10.4.20",
@@ -25,7 +25,7 @@
     "tailwindcss": "^3.4.16"
   },
   "devDependencies": {
-    "@amzn/types": "workspace:^",
+    "@beluga/types": "workspace:^",
     "@tauri-apps/cli": "^2.11.0",
     "@types/node": "^22.10.1",
     "@types/react": "^18.3.14",

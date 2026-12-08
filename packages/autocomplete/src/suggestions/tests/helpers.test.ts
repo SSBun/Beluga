@@ -1,11 +1,11 @@
-global.fig = {
-  ...global.fig,
+global.beluga = {
+  ...global.beluga,
   settings: {},
 };
 
-const originalGlobalFig = global.fig;
+const originalGlobalBeluga = global.beluga;
 
-import { Suggestion } from "@aws/amazon-q-developer-cli-shared/internal";
+import { Suggestion } from "@beluga/shared/internal";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   getNameMatch,
@@ -27,14 +27,14 @@ const fooOrFoobar: Suggestion = {
 
 describe("getNameMatch", () => {
   beforeEach(() => {
-    global.fig = {
-      ...global.fig,
+    global.beluga = {
+      ...global.beluga,
       settings: {},
     };
   });
 
   afterEach(() => {
-    global.fig = originalGlobalFig;
+    global.beluga = originalGlobalBeluga;
   });
 
   it("should match", () => {
@@ -62,8 +62,8 @@ describe("getNameMatch", () => {
 
   describe("with fuzzy search", () => {
     beforeEach(() => {
-      global.fig = {
-        ...global.fig,
+      global.beluga = {
+        ...global.beluga,
         settings: {
           "autocomplete.fuzzySearch": true,
         },
@@ -71,7 +71,7 @@ describe("getNameMatch", () => {
     });
 
     afterEach(() => {
-      global.fig = originalGlobalFig;
+      global.beluga = originalGlobalBeluga;
     });
 
     it("should match", () => {
@@ -101,8 +101,8 @@ describe("getNameMatch", () => {
 
   describe("with verbose suggestion preferred", () => {
     beforeEach(() => {
-      global.fig = {
-        ...global.fig,
+      global.beluga = {
+        ...global.beluga,
         settings: {
           "autocomplete.preferVerboseSuggestions": true,
         },
@@ -110,7 +110,7 @@ describe("getNameMatch", () => {
     });
 
     afterEach(() => {
-      global.fig = originalGlobalFig;
+      global.beluga = originalGlobalBeluga;
     });
     it("should match with array", () => {
       expect(getNameMatch(fooOrFoobar, "fo", false, true)).toEqual("FooBar");

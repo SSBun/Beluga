@@ -1,9 +1,9 @@
-use fig_verge::geometry::{place_panel, Rect};
-use fig_verge::terminal_model::TerminalModel;
+use beluga::geometry::{place_panel, Rect};
+use beluga::terminal_model::TerminalModel;
 
 #[test]
 fn generator_timeout_uses_legacy_secs_and_nanos() {
-    let timeout = fig_verge::app::generator_timeout(
+    let timeout = beluga::app::generator_timeout(
         &serde_json::json!({"timeout":{"secs":"2","nanos":500_000_000}}),
     );
     assert_eq!(timeout, std::time::Duration::from_millis(2500));
@@ -11,10 +11,10 @@ fn generator_timeout_uses_legacy_secs_and_nanos() {
 
 #[tokio::test]
 async fn generator_executes_with_explicit_environment_and_times_out() {
-    let output = fig_verge::app::run_process(&serde_json::json!({"executable":"/usr/bin/printenv","arguments":["FIG_VERGE_TEST_VALUE"],"env":[{"key":"FIG_VERGE_TEST_VALUE","value":"fixture"}]})).await.unwrap();
+    let output = beluga::app::run_process(&serde_json::json!({"executable":"/usr/bin/printenv","arguments":["BELUGA_TEST_VALUE"],"env":[{"key":"BELUGA_TEST_VALUE","value":"fixture"}]})).await.unwrap();
     assert_eq!(output["stdout"], "fixture\n");
     let start = std::time::Instant::now();
-    let error = fig_verge::app::run_process(&serde_json::json!({"executable":"/bin/sh","arguments":["-c","sleep 20"],"timeout":{"secs":"0","nanos":100_000_000}})).await.unwrap_err();
+    let error = beluga::app::run_process(&serde_json::json!({"executable":"/bin/sh","arguments":["-c","sleep 20"],"timeout":{"secs":"0","nanos":100_000_000}})).await.unwrap_err();
     assert!(error.contains("超时"));
     assert!(start.elapsed() < std::time::Duration::from_secs(5));
 }

@@ -1,14 +1,14 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Fig-Verge", "version": "0.1.0", "identifier": "com.ssbun.fig-verge",
+  "productName": "Beluga", "version": "0.1.0", "identifier": "com.ssbun.beluga",
   "build": {"beforeDevCommand": "pnpm dev", "devUrl": "http://127.0.0.1:1420", "beforeBuildCommand": "pnpm build", "frontendDist": "../dist"},
   "app": {
     "macOSPrivateApi": true,
     "windows": [
-      {"label": "main", "title": "Fig-Verge", "width": 940, "height": 690, "minWidth": 760, "minHeight": 540, "titleBarStyle": "Overlay", "hiddenTitle": true},
-      {"label": "autocomplete", "url": "autocomplete.html", "title": "Fig-Verge 候选", "width": 400, "height": 200, "visible": false, "focus": false, "focusable": false, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "shadow": false, "resizable": false}
+      {"label": "main", "title": "Beluga", "width": 940, "height": 690, "minWidth": 760, "minHeight": 540, "titleBarStyle": "Overlay", "hiddenTitle": true},
+      {"label": "autocomplete", "url": "autocomplete.html", "title": "Beluga 候选", "width": 400, "height": 200, "visible": false, "focus": false, "focusable": false, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "shadow": false, "resizable": false}
     ],
-    "security": {"csp": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: fig:; connect-src 'self' ipc: http://ipc.localhost https://specs.q.us-east-1.amazonaws.com https://raw.githubusercontent.com"}
+    "security": {"csp": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: beluga:; connect-src 'self' ipc: http://ipc.localhost https://specs.q.us-east-1.amazonaws.com https://raw.githubusercontent.com"}
   },
-  "bundle": {"active": true, "targets": ["app"], "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns"], "macOS": {"infoPlist": "Info.plist"}, "resources": {"../target/debug/fig-verge-term": "bin/fig-verge-term", "icons/Assets.car": "Assets.car"}}
+  "bundle": {"active": true, "targets": ["app"], "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns"], "macOS": {"infoPlist": "Info.plist"}, "resources": {"icons/Assets.car": "Assets.car"}}
 }

@@ -1,0 +1,8 @@
+
+Beluga on  main [!?] is 📦 v0.1.0 via  v25.6.1 via 🦀 v1.91.0
+❯ printf "BELUGA_REX_DISABLED active=%s program=%s\n" "$FIG_VERGE_ACTIVE" "$TERM
+_PROGRAM"
+BELUGA_REX_DISABLED active= program=rex
+
+Beluga on  main [!?] is 📦 v0.1.0 via  v25.6.1 via 🦀 v1.91.0
+❯

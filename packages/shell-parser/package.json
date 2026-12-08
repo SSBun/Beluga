@@ -1,5 +1,5 @@
 {
-  "name": "@aws/amazon-q-developer-cli-shell-parser",
+  "name": "@beluga/shell-parser",
   "version": "0.1.0",
   "license": "MIT OR Apache-2.0",
   "author": "Amazon Web Services",
@@ -22,11 +22,11 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@aws/amazon-q-developer-cli-shared": "workspace:^"
+    "@beluga/shared": "workspace:^"
   },
   "devDependencies": {
-    "@amzn/eslint-config": "workspace:^",
-    "@amzn/tsconfig": "workspace:^",
+    "@beluga/eslint-config": "workspace:^",
+    "@beluga/tsconfig": "workspace:^",
     "@vitest/coverage-v8": "^2.1.8",
     "eslint": "^9.16.0",
     "prettier": "^3.4.2",

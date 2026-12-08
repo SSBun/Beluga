@@ -1,0 +1,8 @@
+
+~ via 🥟 v1.3.13
+❯ printf "BELUGA_REX active=%s terminal=%s program=%s\n" "$FIG_VERGE_ACTIVE" "$F
+IG_VERGE_TERMINAL" "$TERM_PROGRAM"
+BELUGA_REX active=1 terminal=rex program=rex
+
+~ via 🥟 v1.3.13
+❯

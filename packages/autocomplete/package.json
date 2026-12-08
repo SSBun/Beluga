@@ -1,12 +1,10 @@
 {
-  "name": "@amzn/autocomplete",
+  "name": "@beluga/autocomplete",
   "private": true,
   "version": "1.0.0",
   "repository": "https://github.com/aws/amazon-q-developer-cli",
   "type": "module",
   "scripts": {
-    "set-host": "fig settings developer.autocomplete.host http://localhost:3124",
-    "remove-host": "fig settings developer.autocomplete.host --delete",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
@@ -21,11 +19,11 @@
     "Safari >= 11"
   ],
   "dependencies": {
-    "@aws/amazon-q-developer-cli-api-bindings": "workspace:~",
-    "@aws/amazon-q-developer-cli-api-bindings-wrappers": "workspace:^",
-    "@aws/amazon-q-developer-cli-autocomplete-parser": "workspace:^",
-    "@aws/amazon-q-developer-cli-proto": "workspace:^",
-    "@aws/amazon-q-developer-cli-shell-parser": "workspace:^",
+    "@beluga/api-bindings": "workspace:~",
+    "@beluga/api-bindings-wrappers": "workspace:^",
+    "@beluga/autocomplete-parser": "workspace:^",
+    "@beluga/proto": "workspace:^",
+    "@beluga/shell-parser": "workspace:^",
     "@bufbuild/protobuf": "2.2.3",
     "@fig/autocomplete-helpers": "^1.0.7",
     "@fig/autocomplete-shared": "^1.1.2",
@@ -41,10 +39,10 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
-    "@amzn/eslint-config": "workspace:^",
-    "@amzn/types": "workspace:^",
-    "@aws/amazon-q-developer-cli-fuzzysort": "workspace:^",
-    "@aws/amazon-q-developer-cli-shared": "workspace:^",
+    "@beluga/eslint-config": "workspace:^",
+    "@beluga/types": "workspace:^",
+    "@beluga/fuzzysort": "workspace:^",
+    "@beluga/shared": "workspace:^",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.10.1",
     "@types/react": "^18.3.14",
@@ -65,7 +63,7 @@
     "vitest": "^2.1.8"
   },
   "bundledDependencies": [
-    "@aws/amazon-q-developer-cli-fuzzysort",
-    "@aws/amazon-q-developer-cli-shared"
+    "@beluga/fuzzysort",
+    "@beluga/shared"
   ]
 }

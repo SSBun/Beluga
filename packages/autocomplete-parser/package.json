@@ -1,5 +1,5 @@
 {
-  "name": "@aws/amazon-q-developer-cli-autocomplete-parser",
+  "name": "@beluga/autocomplete-parser",
   "version": "0.2.0",
   "license": "MIT OR Apache-2.0",
   "author": "Amazon Web Services",
@@ -21,9 +21,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@aws/amazon-q-developer-cli-api-bindings": "workspace:^",
-    "@aws/amazon-q-developer-cli-api-bindings-wrappers": "workspace:^",
-    "@aws/amazon-q-developer-cli-shell-parser": "workspace:^",
+    "@beluga/api-bindings": "workspace:^",
+    "@beluga/api-bindings-wrappers": "workspace:^",
+    "@beluga/shell-parser": "workspace:^",
     "@fig/autocomplete-generators": "^2.4.0",
     "@fig/autocomplete-helpers": "^1.0.7",
     "@fig/autocomplete-shared": "^1.1.2",
@@ -32,10 +32,10 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@amzn/eslint-config": "workspace:^",
-    "@aws/amazon-q-developer-cli-shared": "workspace:^",
-    "@amzn/tsconfig": "workspace:^",
-    "@amzn/types": "workspace:^",
+    "@beluga/eslint-config": "workspace:^",
+    "@beluga/shared": "workspace:^",
+    "@beluga/tsconfig": "workspace:^",
+    "@beluga/types": "workspace:^",
     "@types/semver": "^7.5.8",
     "@withfig/autocomplete-types": "^1.31.0",
     "eslint": "^9.16.0",

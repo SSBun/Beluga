@@ -1,0 +1,4 @@
+
+> fig-verge@0.1.0 check /Users/caishilin/Desktop/Beluga
+> tsc --noEmit -p tsconfig.json
+

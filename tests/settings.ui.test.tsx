@@ -7,17 +7,19 @@ vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: vi.fn().mockResolvedValue(() => {}) }));
 let root: Root;
 let container: HTMLDivElement;
-let status: { version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean; sessions: { id: string; terminal: string; cwd: string; running: boolean }[]; terminals: { id: string; name: string; appInstalled: boolean; integrated: boolean }[] };
+let status: { version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean; sessions: { id: string; terminal: string; cwd: string; running: boolean }[]; terminals: { id: string; name: string; program: string; appInstalled: boolean; integrated: boolean }[] };
 async function click(selector: string) { await act(async () => { (container.querySelector(selector) as HTMLElement).click(); }); }
 beforeEach(async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   status = { version: "0.1.0", enabled: true, terminalAvailable: true, accessibility: true, candidateReady: true, sessions: [], terminals: [
-    { id: "terminal", name: "Terminal.app", appInstalled: true, integrated: false },
-    { id: "iterm2", name: "iTerm2", appInstalled: false, integrated: false },
-    { id: "ghostty", name: "Ghostty", appInstalled: true, integrated: false },
+    { id: "terminal", name: "Terminal.app", program: "Apple_Terminal", appInstalled: true, integrated: false },
+    { id: "iterm2", name: "iTerm2", program: "iTerm.app", appInstalled: false, integrated: false },
+    { id: "ghostty", name: "Ghostty", program: "ghostty", appInstalled: true, integrated: false },
+    { id: "rex", name: "Rex", program: "rex", appInstalled: true, integrated: false },
   ] };
   vi.mocked(invoke).mockReset().mockImplementation(async (command, args) => {
     if (command === "app_status") return structuredClone(status);
+    if (command === "terminal_status") return structuredClone(status.terminals);
     if (command === "configure_terminal") {
       const input = args as { terminal: string; enabled: boolean };
       status.terminals.find((terminal) => terminal.id === input.terminal)!.integrated = input.enabled;
@@ -32,7 +34,7 @@ it("侧栏切换到真实终端管理页，并区分未安装应用", async () =
   await click('[data-page="terminals"]');
   expect(container.querySelector('[data-page="terminals"]')?.getAttribute("aria-current")).toBe("page");
   expect(container.querySelector("h1")?.textContent).toBe("终端集成");
-  expect(container.querySelectorAll("[data-terminal]")).toHaveLength(3);
+  expect(container.querySelectorAll("[data-terminal]")).toHaveLength(4);
   expect((container.querySelector('[data-terminal="iterm2"] [data-action="configure-terminal"]') as HTMLButtonElement).disabled).toBe(true);
 });
 it("安装选中终端并以原生回读结果更新状态", async () => {
@@ -43,7 +45,7 @@ it("安装选中终端并以原生回读结果更新状态", async () => {
   expect(container.querySelector('[data-terminal="terminal"]')?.textContent).toContain("尚未安装支持");
 });
 it("安装失败时显示错误且不把终端标为已安装", async () => {
-  vi.mocked(invoke).mockImplementation(async (command) => { if (command === "configure_terminal") throw new Error("配置区块不完整"); return structuredClone(status); });
+  vi.mocked(invoke).mockImplementation(async (command) => { if (command === "configure_terminal") throw new Error("配置区块不完整"); return structuredClone(command === "terminal_status" ? status.terminals : status); });
   await click('[data-page="terminals"]');
   await click('[data-terminal="ghostty"] [data-action="configure-terminal"]');
   expect(container.querySelector('[role="alert"]')?.textContent).toContain("配置区块不完整");
@@ -58,15 +60,8 @@ it("权限和关于分类保留可操作入口", async () => {
   expect(container.querySelector("h1")?.textContent).toBe("关于");
   expect(container.textContent).toContain("0.1.0");
 });
-it("现有连接不会被当作本次新建连接成功", async () => {
-  status.sessions.push({ id: "existing", terminal: "Apple_Terminal", cwd: "/tmp", running: false });
-  await act(async () => window.dispatchEvent(new Event("focus")));
-  await click('[data-action="connect"]');
-  expect(container.querySelector('[role="status"]')?.textContent).toContain("等待连接");
-  status.sessions.push({ id: "other-terminal", terminal: "ghostty", cwd: "/tmp", running: false });
-  await act(async () => window.dispatchEvent(new Event("focus")));
-  expect(container.querySelector('[role="status"]')?.textContent).toContain("等待连接");
-  status.sessions.push({ id: "new", terminal: "Apple_Terminal", cwd: "/tmp", running: false });
-  await act(async () => window.dispatchEvent(new Event("focus")));
-  expect(container.querySelector('[role="status"]')?.textContent).toContain("新终端已连接");
+it("通用页不再提供终端连接或管理区域", () => {
+  expect(container.querySelector('[data-action="connect"]')).toBeNull();
+  expect(container.textContent).not.toContain("管理终端");
+  expect(container.textContent).not.toContain("当前连接");
 });

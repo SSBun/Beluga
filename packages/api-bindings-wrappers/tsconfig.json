@@ -1,8 +1,8 @@
 {
-  "extends": ["@amzn/tsconfig/base.json", "@amzn/tsconfig/dom.json"],
+  "extends": ["@beluga/tsconfig/base.json", "@beluga/tsconfig/dom.json"],
   "compilerOptions": {
     "outDir": "./dist",
-    "types": ["@withfig/autocomplete-types", "@amzn/types"]
+    "types": ["@withfig/autocomplete-types", "@beluga/types"]
   },
   "include": ["src"]
 }

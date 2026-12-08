@@ -1,68 +1,148 @@
----
-title: Fig-Verge 开发与运行
-type: doc
-created: 2026-12-07
-updated: 2026-12-07
----
+<div align="center">
+  <img src="src/assets/app-icon.png" width="112" height="112" alt="Beluga 鲸尾图标">
+  <h1>Beluga</h1>
+  <p><strong>面向 macOS 本地 zsh 的终端上下文补全应用。</strong></p>
+  <p>在终端中输入命令，通过独立候选面板查看子命令、参数、文件和历史候选。</p>
+  <p>
+    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.1.0-blue" alt="版本 0.1.0"></a>
+    <a href="#支持范围与限制"><img src="https://img.shields.io/badge/平台-macOS-silver" alt="平台 macOS"></a>
+    <a href="LICENSE.MIT"><img src="https://img.shields.io/badge/上游许可-MIT%20%2F%20Apache--2.0-green" alt="上游许可 MIT 与 Apache-2.0"></a>
+  </p>
+  <p><a href="#快速开始">快速开始</a> · <a href="docs/终端集成.md">终端集成</a> · <a href="docs/README.md">文档导航</a> · <a href="#开发与反馈">开发与反馈</a></p>
+  <p>文档：简体中文。当前应用界面使用中文。</p>
+</div>
 
-# Fig-Verge
+![Beluga 通用设置页：自动补全开关、引擎状态和终端连接入口](docs/images/settings-general.png)
 
-独立的 macOS 终端上下文补全应用。主窗口使用 Tauri，补全引擎与 React 候选列表迁自 Amazon Q Developer CLI `v1.6.0`。
+*实际应用截图，采集于 2026-12-08。此图展示设置界面，不代表各终端的候选交互均已完成验收。*
 
-## 开发
+## 项目状态
 
-需要 Node.js 22、pnpm、Rust 1.91 或更新版本，以及 Xcode Command Line Tools。Cargo 使用兼容当前 Rust 的依赖解析策略，具体依赖以锁文件为准。
+Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前版本为 `0.1.0`，提供本地 debug 应用包构建方式。正式下载安装包和 Developer ID 公证分发仍在准备。
+
+## 核心能力
+
+- **上下文候选**：复用上游命令规格、参数解析、动态生成器、过滤排序、文件与目录候选以及历史候选。
+- **终端接入**：提供 Terminal.app、iTerm2、Ghostty、Rex 的检测、安装支持、移除支持和打开入口。新开的本地 zsh 会话可接入运行中的应用。
+- **集中设置**：通用页管理补全开关和连接；终端集成页管理终端支持；权限页集中检查辅助功能状态、打开系统设置和定位当前应用；关于页展示版本与来源。
+- **本地持久化**：设置和本应用会话的命令历史保存在本机。规格缓存未命中时会从上游 HTTPS 服务加载；这不是完全离线应用。
+
+各功能的实现与验收状态见[功能与验证](docs/功能与验证.md)和[终端集成](docs/终端集成.md)。
+
+## 快速开始
+
+### 环境
+
+| 依赖 | 要求 |
+| --- | --- |
+| 系统 | macOS；其他系统没有原生定位适配，最低系统版本尚未独立验证 |
+| 终端与 Shell | Terminal.app、iTerm2、Ghostty 或 Rex，本地交互式 zsh |
+| Node.js | 22 |
+| pnpm | `9.11.0`，与 `package.json` 的 `packageManager` 一致 |
+| Rust | `1.91` 或更新版本 |
+| Apple 工具 | Xcode Command Line Tools；常规构建使用仓库已编译的图标资源 |
+
+依赖安装和首次构建需要网络。更新原生图标另需 Xcode `actool` 等工具，见[品牌素材说明](assets/branding/README.md)。
+
+### 从源码启动
+
+在本地项目根目录 `Beluga` 中执行：
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
-pnpm test
-cargo test -p fig-verge --test core
-cargo build -p fig-verge --bins
+cargo build -p beluga --bin beluga-term
 pnpm tauri dev
 ```
 
-主窗口采用侧栏分类设置页，提供通用、终端集成、权限和关于四类：
+`pnpm build` 先构建工作区依赖，再构建前端。开发启动前需单独构建 `beluga-term`，供原生宿主连接终端使用。`pnpm tauri dev` 会启动前端开发服务和原生应用。仅执行 `pnpm dev` 只启动前端服务，不能替代原生宿主。
 
-- **通用**：保存自动补全启停状态，展示引擎和会话状态，并保留一键连接 Terminal.app 的入口。关闭补全时隐藏候选、解除按键拦截并拒绝过期写回。
-- **终端集成**：检测 Terminal.app、iTerm2、Ghostty，安装或移除所选终端的本地 zsh 自动接入支持，并提供打开与重新检测操作。安装状态以磁盘回读为准，不代表真实候选交互已经验收。
-- **权限**：打开 macOS 辅助功能设置，返回应用后检查实际授权；提供当前应用定位入口。
-- **关于**：显示实际版本、应用位置及上游许可说明。
-
-安装支持会在用户 `.zshenv` 顶部加入独立管理区块，备份原文件，并在应用数据目录写入按终端启用的启动脚本。现有会话继续运行；新开的所选终端 zsh 会话会在 Fig-Verge 正在运行时自动接入。应用关闭或组件不可用时按原配置启动。SSH、tmux、screen 和其他 Shell 不在此入口的支持范围内。详细路径、恢复方式与验证状态见 [终端集成](docs/终端集成.md)。
-
-定位需要 macOS 辅助功能权限。缺少权限时主窗口显示真实未授权状态，候选定位及写回保持禁用；实际交互证据见 [迁移覆盖](docs/迁移覆盖.md)。
-
-## 本地应用包
+### 构建本地应用包
 
 ```sh
 pnpm build:app
+open target/debug/bundle/macos/Beluga.app
 ```
 
-首版生成用于本地验证的 **debug** 应用包，路径为 `target/debug/bundle/macos/Fig-Verge.app`。终端集成程序随应用放入 `Contents/Resources/bin/`。构建末尾会先签终端组件，再签主应用，绑定 bundle 标识、Info.plist 和资源，并运行严格签名验证。
+`build:app` 会构建终端组件、生成 debug 应用包、签名并严格验证内外层组件。默认使用本地 ad-hoc 临时签名，不会自动选择钥匙串中的证书。应用包位于 `target/debug/bundle/macos/Beluga.app`；终端组件随包放入 `Contents/Resources/bin/`。
 
-默认使用本地 ad-hoc 临时签名，不会自动选择钥匙串中的证书。临时签名的代码身份可能随重新构建变化，旧辅助功能授权因此不能匹配新版。若系统开关已开但应用仍等待授权，请点击应用中的“显示当前应用”，在 macOS 辅助功能列表移除旧 Fig-Verge，再添加当前版本并授权。返回应用时会立即重新读取系统状态。
+如需稳定的个人开发签名身份，可显式设置有效证书名称：
 
-可以显式设置 `FIG_VERGE_SIGNING_IDENTITY` 使用有效的个人开发证书；没有该配置时保持临时签名，不自动使用公司证书。当前流程仍不包含 Developer ID 分发、公证或发布。
+```sh
+BELUGA_SIGNING_IDENTITY="你的个人开发证书名称" pnpm build:app
+```
 
-## 架构
+这不会自动完成 Developer ID 分发、公证或发布。临时签名随重新构建可能变化，旧辅助功能授权不保证适用于新版。
+
+### 首次使用
+
+1. 启动 Beluga，在「终端集成」页为所用终端选择「安装支持」。
+2. 在「权限」页打开 macOS 辅助功能设置，由本人为当前应用授权。若系统仍保留旧版本条目，可用「在 Finder 中显示」定位当前应用，移除旧条目后重新添加。
+3. 返回 Beluga 检查实际权限状态，在「通用」页开启自动补全。
+4. 新开所选终端的窗口或标签页，启动本地 zsh。输入命令后观察候选；已有 Shell 不会因此重新接入。
+
+**安装影响**：安装支持会在 `~/.zshenv` 顶部加入独立的 `Beluga` 管理区块，备份原文件，并写入应用数据目录中的终端启动脚本。默认 Shell 不会被更改。移除最后一个终端的支持时仅移除该管理区块，现有会话继续运行。具体路径、失败恢复和手动编辑保护见[终端集成](docs/终端集成.md#文件与恢复)。
+
+缺少辅助功能权限时，候选定位与写回保持禁用。当前仍缺少新版授权后逐终端的完整候选交互证据，不能把「已安装支持」或「已连接」视为交互验收通过。
+
+## 常用操作与配置
+
+| 目标 | 入口或位置 |
+| --- | --- |
+| 开启或关闭候选 | 「通用」→「自动补全」；关闭后隐藏候选并停止按键拦截 |
+| 管理终端支持 | 「终端集成」→ 对应终端的安装、移除、打开及重新检测操作 |
+| 检查或恢复授权 | 「权限」→「重新检测」「设置权限」「在 Finder 中显示」 |
+| 用户设置 | `~/Library/Application Support/Beluga/settings.json` |
+| 本地运行状态 | `~/Library/Application Support/Beluga/state.json` |
+| 本应用命令历史 | `~/Library/Application Support/Beluga/history.sqlite` |
+| 命令规格缓存 | `~/Library/Application Support/Beluga/specs/` |
+
+Beluga 的 macOS bundle ID 为 `com.ssbun.beluga`，终端辅助程序为 `beluga-term`。首次启动会创建独立应用数据目录。终端支持和辅助功能权限需在当前应用中设置。
+
+## 支持范围与限制
+
+- 当前实现面向 macOS、本地 zsh、Terminal.app / iTerm2 / Ghostty / Rex；Rex 仅覆盖运行 Beluga 的本机会话；SSH、tmux、screen、其他 Shell、Linux 和 Windows 不在当前原生入口支持范围内。
+- 规格能执行动态生成命令，应仅使用可信规格。缓存未命中时访问原上游规格服务；上游网络或规格变化可能影响候选。
+- AI 聊天、AWS 账号登录、遥测发送、自动更新及旧 InputMethodKit 输入法扩展没有迁入。
+- 应用重启后，既有代理不会自动重新连接；原 Shell 继续运行，需要新开终端会话。
+- 多个同类会话焦点不明、命令执行中、权限缺失或无法取得有效位置时，会限制候选显示和写回。
+- Terminal.app、iTerm2、Ghostty 的真实会话接入有历史验证记录；新版授权后的定位、选择、写回及跨窗口焦点切换仍待逐项验收。详见[当前验证](docs/终端集成.md#当前验证)。
+
+## 开发与反馈
+
+常用开发检查：
+
+```sh
+pnpm check
+pnpm build
+```
+
+前者检查 TypeScript 类型，后者构建工作区和前端；两者不等于原生应用构建或真实候选交互验证。测试命令由 `package.json` 和 Rust 项目配置定义，应按需要单独运行；本次文档与目录更名没有运行测试套件。
 
 | 组件 | 职责 |
 | --- | --- |
 | `packages/shell-parser` | Shell 语法、token、光标上下文与别名 |
 | `packages/autocomplete-parser` | 规格加载、参数解析、动态规格与缓存 |
-| `packages/autocomplete` | 动态生成器、条件候选、过滤排序、历史、插入及 React 界面 |
-| `packages/api-bindings*`、`proto` | 保留原协议类型，在 Tauri 宿主中适配请求和订阅 |
-| `crates/alacritty_terminal` | 原版虚拟终端网格与 OSC 697 命令边界 |
-| `src-tauri` | Tauri 窗口、进程执行、设置、历史数据库、平台定位和会话路由 |
-| `fig-verge-term` | 终端与子 Shell 之间的 PTY、按键交互及补全写回 |
+| `packages/autocomplete` | 生成器、候选排序、历史、插入与 React 候选界面 |
+| `packages/api-bindings*`、`proto` | 应用通信的消息类型、请求和订阅 |
+| `crates/alacritty_terminal` | 虚拟终端网格与 OSC 697 命令边界 |
+| `src-tauri` | 原生窗口、进程、持久化、定位、会话路由及终端 PTY 组件 |
 
-补全规格优先读取本地应用目录 `specs/` 缓存，未命中时通过原上游 HTTPS 规格服务加载。规格可以执行动态生成命令，使用者应仅安装可信规格。AI 聊天、AWS 账号登录、遥测发送与自动更新未迁入。
+仓库尚未配置远程反馈地址。交接问题时，请附上应用版本、macOS 与终端版本、复现步骤、预期与实际结果、使用的签名方式及授权状态；分享前移除命令历史、私人路径、账号与密钥。修改代码时保留上游版权声明，区分源码实现、构建结果和实际运行观察。
 
-原生适配提供 **macOS + zsh + Terminal.app / iTerm2 / Ghostty** 的实现路径。Shell 环境上报真实终端身份，通过焦点报告选择会话；标准辅助功能范围矩形不可用时，以实际文本视图和 PTY 网格后备定位。各终端的运行验收状态见 [终端集成](docs/终端集成.md)。其他 Shell、旧版输入法适配和远程场景仍需独立实现及证据。
+## 文档导航
+
+- [文档首页](docs/README.md)：按使用、排障和开发定位资料。
+- [终端集成](docs/终端集成.md)：接入流程、文件变更、恢复与运行边界。
+- [功能与验证](docs/功能与验证.md)：实现位置、验证记录和当前限制。
+- [品牌素材](assets/branding/README.md)：鲸尾原图、图标源资源、分享封面与维护方式。
 
 ## 来源与许可
 
-上游：[aws/amazon-q-developer-cli，提交 6d13844d6546a5c29e7e121450af1130eb189e7f](https://github.com/aws/amazon-q-developer-cli/tree/6d13844d6546a5c29e7e121450af1130eb189e7f)，核对日期：2026-12-07。保留 `LICENSE.MIT`、`LICENSE.APACHE` 及原文件版权声明。`alacritty_terminal` 按其原有 Apache-2.0 许可使用。当前产品暂名为 Fig-Verge，不沿用 AWS 产品标识。
+补全引擎来自 [Amazon Q Developer CLI `v1.6.0` 的固定提交](https://github.com/aws/amazon-q-developer-cli/tree/6d13844d6546a5c29e7e121450af1130eb189e7f)。本项目保留 [MIT 许可证](LICENSE.MIT)、[Apache-2.0 许可证](LICENSE.APACHE)及原文件版权声明，各组件按其相应条款使用。`alacritty_terminal` 保留其 Apache-2.0 许可。Beluga 不沿用 AWS 产品标识。
 
-逐项状态见 [迁移覆盖](docs/迁移覆盖.md)。任务与验证记录见 [迁移任务](tasks/tasks/migrate-core-completion.md)。
+鲸尾原图由用户提供，项目未单独声明品牌素材的再分发或商标授权；代码许可证不应被理解为额外品牌授权。品牌说明见[素材来源](assets/branding/README.md#来源)。
+
+## README 交付边界
+
+当前按项目中文文档规则维护简体中文 README。标准要求的其余九种语言版本尚未交付，未设置无目标的语言切换链接。品牌图标及真实设置页截图已接入；[媒体分享封面](assets/branding/social-preview.png)及其[可编辑源文件](assets/branding/social-preview.svg)已保存。仓库未配置远程地址，GitHub Social preview 尚未上传或配置；本地预览不能替代 GitHub 页面的实际渲染与分享元数据核验。

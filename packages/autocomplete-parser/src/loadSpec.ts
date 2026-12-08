@@ -1,22 +1,22 @@
 import logger, { Logger } from "loglevel";
-import { Settings } from "@aws/amazon-q-developer-cli-api-bindings";
+import { Settings } from "@beluga/api-bindings";
 import { convertSubcommand, initializeDefault } from "@fig/autocomplete-shared";
 import {
   withTimeout,
   SpecLocationSource,
   splitPath,
   ensureTrailingSlash,
-} from "@aws/amazon-q-developer-cli-shared/utils";
+} from "@beluga/shared/utils";
 import {
   Subcommand,
   SpecLocation,
-} from "@aws/amazon-q-developer-cli-shared/internal";
+} from "@beluga/shared/internal";
 import {
   SETTINGS,
   getSetting,
   executeCommand,
   isInDevMode,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 import {
   importFromPublicCDN,
   publicSpecExists,
@@ -30,9 +30,9 @@ import { specCache } from "./caches.js";
 import { tryResolveSpecToSubcommand } from "./tryResolveSpecToSubcommand.js";
 
 /**
- * This searches for the first directory containing a .fig/ folder in the parent directories
+ * This searches for the first directory containing a .beluga/ folder in the parent directories
  */
-const searchFigFolder = async (currentDirectory: string) => {
+const searchProjectConfig = async (currentDirectory: string) => {
   try {
     return ensureTrailingSlash(
       (
@@ -40,7 +40,7 @@ const searchFigFolder = async (currentDirectory: string) => {
           command: "bash",
           args: [
             "-c",
-            `until [[ -f .fig/autocomplete/build/_shortcuts.js ]] || [[ $PWD = $HOME ]] || [[ $PWD = "/" ]]; do cd ..; done; echo $PWD`,
+            `until [[ -f .beluga/autocomplete/build/_shortcuts.js ]] || [[ $PWD = $HOME ]] || [[ $PWD = "/" ]]; do cd ..; done; echo $PWD`,
           ],
           cwd: currentDirectory,
         })
@@ -65,7 +65,7 @@ export const getSpecPath = async (
 ): Promise<SpecLocation> => {
   if (name === "?") {
     // If the user is searching for _shortcuts.js by using "?"
-    const path = await searchFigFolder(cwd);
+    const path = await searchProjectConfig(cwd);
     return { name: "_shortcuts", type: SpecLocationSource.LOCAL, path };
   }
 
@@ -157,7 +157,7 @@ export const importSpecFromLocation = async (
 
     specFile = await importSpecFromFile(
       basename,
-      `${dirname}.fig/autocomplete/build/`,
+      `${dirname}.beluga/autocomplete/build/`,
       localLogger,
     );
   } else if (!specFile) {
@@ -180,7 +180,7 @@ export const importSpecFromLocation = async (
       try {
         specFile = await importSpecFromFile(
           name,
-          `~/.fig/autocomplete/build/`,
+          `~/.beluga/autocomplete/build/`,
           localLogger,
         );
       } catch (_err) {
@@ -196,7 +196,7 @@ export const importSpecFromLocation = async (
   return { specFile, resolvedLocation };
 };
 
-export const loadFigSubcommand = async (
+export const loadSpecSubcommand = async (
   specLocation: SpecLocation,
   _context?: Fig.ShellContext,
   localLogger: Logger = logger,
@@ -237,7 +237,7 @@ export const loadSubcommandCached = async (
 
   const subcommand = await withTimeout(
     5000,
-    loadFigSubcommand(specLocation, context, localLogger),
+    loadSpecSubcommand(specLocation, context, localLogger),
   );
   const converted = convertSubcommand(subcommand, initializeDefault);
   specCache.set(key, converted);

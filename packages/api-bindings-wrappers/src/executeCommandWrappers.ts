@@ -1,6 +1,6 @@
-import { Process } from "@aws/amazon-q-developer-cli-api-bindings";
-import { withTimeout } from "@aws/amazon-q-developer-cli-shared/utils";
-import { createErrorInstance } from "@aws/amazon-q-developer-cli-shared/errors";
+import { Process } from "@beluga/api-bindings";
+import { withTimeout } from "@beluga/shared/utils";
+import { createErrorInstance } from "@beluga/shared/errors";
 import logger from "loglevel";
 import { cleanOutput, executeCommandTimeout } from "./executeCommand.js";
 import { fread } from "./fs.js";
@@ -57,7 +57,7 @@ export const executeLoginShell = async ({
       throw new LoginShellError(`Could not find executable for ${shell}`);
     }
   }
-  const flags = window.fig.constants?.os === "linux" ? "-lc" : "-lic";
+  const flags = window.beluga.constants?.os === "linux" ? "-lc" : "-lic";
 
   const process = Process.run({
     executable: exe,
@@ -67,10 +67,7 @@ export const executeLoginShell = async ({
   });
 
   try {
-    logger.info(`About to run login shell command '${command}'`, {
-      separateProcess: Boolean(window.f.Process),
-      shell: exe,
-    });
+    logger.info(`About to run login shell command '${command}'`, { shell: exe });
     const start = performance.now();
     const result = await withTimeout(
       timeout ?? 5000,

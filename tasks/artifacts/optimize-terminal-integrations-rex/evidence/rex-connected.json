@@ -1,0 +1,19 @@
+{
+  "app_name": "Beluga",
+  "element_count": 52,
+  "elements_complete": false,
+  "invalidated_snapshot_ids": [
+    "s00000715"
+  ],
+  "pid": 42814,
+  "returned_element_count": 52,
+  "snapshot_id": "s00000718",
+  "timeout_ms": 1000,
+  "total_element_count": 52,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - [2] AXStaticText = \"Beluga\"\n    - [3] AXStaticText = \"终端上下文补全\"\n    - AXGroup \"设置分类\"\n      - [4] AXButton \"通用\" [actions=[press]]\n      - [5] AXButton \"终端集成\" [actions=[press]]\n      - [6] AXButton \"权限\" [actions=[press]]\n      - [7] AXButton \"关于\" [actions=[press]]\n    - [8] AXStaticText = \"已开启\"\n    - [9] AXStaticText = \"版本 0.1.0\"\n    - [10] AXHeading \"终端集成\"\n    - [12] AXStaticText = \"为常用终端安装支持，新建窗口或标签页后自动接入。现有会话会继续运行。\"\n    - AXGroup \"支持的终端\"\n      - [13] AXHeading \"支持的终端\"\n      - [15] AXHeading \"Terminal.app\"\n      - [17] AXStaticText = \"已安装支持 · 新的 zsh 会话自动接入\"\n      - [18] AXButton \"打开\" [actions=[press]]\n      - [19] AXButton \"移除支持\" [actions=[press]]\n      - [20] AXHeading \"iTerm2\"\n      - [22] AXStaticText = \"已安装支持 · 新的 zsh 会话自动接入\"\n      - [23] AXButton \"打开\" [actions=[press]]\n      - [24] AXButton \"移除支持\" [actions=[press]]\n      - [25] AXHeading \"Ghostty\"\n      - [27] AXStaticText = \"已安装支持 · 新的 zsh 会话自动接入\"\n      - [28] AXButton \"打开\" [actions=[press]]\n      - [29] AXButton \"移除支持\" [actions=[press]]\n      - [30] AXHeading \"Rex\"\n      - [32] AXStaticText = \"已安装支持 · 新的 zsh 会话自动接入\"\n      - [33] AXStaticText = \"已连接\"\n      - [34] AXStaticText = \"1\"\n      - [35] AXStaticText = \"个会话\"\n      - [36] AXButton \"打开\" [actions=[press]]\n      - [37] AXButton \"移除支持\" [actions=[press]]\n    - [38] AXStaticText = \"支持本地 zsh 会话。安装会添加 Beluga 管理的启动区块并备份原文件；移除支持会保留原有配置。Beluga 关闭时，新的终端会话仍按原配置启动。\"\n    - [39] AXButton \"重新检测\" [actions=[press]]\n    - [40] AXStaticText = \"Rex 支持已安装。请新建窗口或标签页，新的 zsh 会话会自动接入。\"\n  - [41] AXButton [actions=[press]]\n  - [42] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [43] AXButton [actions=[press]]\n- [44] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [45] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [48] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [49] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [50] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [51] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796713261458045,
+  "window_id": 86893,
+  "window_title": "Beluga"
+}

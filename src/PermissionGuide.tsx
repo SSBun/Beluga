@@ -51,16 +51,16 @@ export function PermissionGuide() {
     finally { if (mounted.current) setBusy(false); }
   }
   const granted = Boolean(info?.granted && !readError);
-  const image = info?.appPath ? `fig://icon${info.appPath.split("/").map(encodeURIComponent).join("/")}` : undefined;
+  const image = info?.appPath ? `beluga://icon${info.appPath.split("/").map(encodeURIComponent).join("/")}` : undefined;
   return <main className="permission-guide">
     <header className="permission-guide-header" data-tauri-drag-region="deep"><h1>开启辅助功能权限</h1></header>
     <div className="permission-guide-body">
-      <div className={`permission-app-drag ${info?.appPath ? "" : "unavailable"} ${dragging ? "dragging" : ""}`} role="img" aria-label="拖动当前 Fig-Verge 应用图标到系统设置" aria-busy={dragging}
+      <div className={`permission-app-drag ${info?.appPath ? "" : "unavailable"} ${dragging ? "dragging" : ""}`} role="img" aria-label="拖动当前 Beluga 应用图标到系统设置" aria-busy={dragging}
         onPointerDown={pointerDown} onPointerMove={(event) => void pointerMove(event)} onPointerUp={() => { origin.current = undefined; }} onPointerCancel={() => { origin.current = undefined; }} onLostPointerCapture={() => { origin.current = undefined; }}>
         {image ? <img src={image} alt="" draggable={false} /> : <img src={whaleMark} alt="" draggable={false} />}
       </div>
-      <h2>Fig-Verge.app</h2><p className="permission-guide-version">当前运行版本 · 按住图标拖动</p>
-      <ol className="permission-steps"><li>拖到系统设置的应用列表。</li><li>打开 Fig-Verge 右侧的开关。</li></ol>
+      <h2>Beluga.app</h2><p className="permission-guide-version">当前运行版本 · 按住图标拖动</p>
+      <ol className="permission-steps"><li>拖到系统设置的应用列表。</li><li>打开 Beluga 右侧的开关。</li></ol>
       <p className={`permission-state ${granted ? "granted" : ""}`} role="status"><span className={`dot ${granted ? "ready" : ""}`} />{readError || (!info ? "正在检查权限…" : granted ? "已授权，可以使用补全" : "等待系统授权…")}</p>
       <p className="permission-guide-note">列表中已有旧版时，请先移除旧条目，再拖入当前版本。</p>
       {(error || info?.error) && <p className="permission-guide-error" role="alert">{error || info?.error}</p>}

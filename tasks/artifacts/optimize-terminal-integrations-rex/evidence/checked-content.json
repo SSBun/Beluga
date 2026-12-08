@@ -1,0 +1,12 @@
+{
+  "src/App.tsx": "ccfc3096c5d589d255a5c0ed4f17582bb82378ecd2108336c96ed139a1778403",
+  "src-tauri/src/app.rs": "1924803e5f1be357105a623b317c3df8af625f1b49a9eb142dd5817c4edca92e",
+  "src-tauri/src/platform.rs": "44af0c801c1f793601a3fd9f5c142039aea1823cca8f1892aaa72459c583fdb3",
+  "src-tauri/src/integrations.rs": "8defbd6457a0db72e9da7404eff66644425303bd7863e01732aea1602ee3b210",
+  "src-tauri/src/bin/fig-verge-term.rs": "59608dd2a5ad0e496ed7a5501cef7bb465367b4318b11114351981a2144c5d5a",
+  "tests/settings.ui.test.tsx": "d88e2e92f0d7c61c8e8e02aafdbbf5525dd347db14bcb5128b315b1eafd8eafb",
+  "README.md": "208bdbb29b80d583f6b48a12f6d26545cc605ff19e4da2ea04401d1c5e655abd",
+  "docs/终端集成.md": "3c7c4a8eb0c80d5cdb4b114a19f347b25983f6939eb84c1a081a1c0f1e54b9db",
+  "target/debug/bundle/macos/Beluga.app/Contents/MacOS/fig-verge": "648d49d9a6dc6f5809c926abb9d021a2c8a64ce416d62be7d2a3e1124a38d352",
+  "target/debug/bundle/macos/Beluga.app/Contents/Resources/bin/fig-verge-term": "99927c1797f524f5b95443fe959377a7b21bb25a333ae851e35c157419644ce2"
+}

@@ -94,7 +94,7 @@ import {
   WindowFocusRequestSchema,
   WriteFileRequest,
   WriteFileRequestSchema,
-} from "@aws/amazon-q-developer-cli-proto/fig";
+} from "@beluga/proto/bridge";
 import { sendMessage } from "./core.js";
 import { create } from "@bufbuild/protobuf";
 

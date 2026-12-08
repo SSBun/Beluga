@@ -12,7 +12,7 @@ pub fn current_application() -> Result<PathBuf, String> {
     let bundle = executable
         .ancestors()
         .find(|p| p.extension().is_some_and(|s| s == "app"))
-        .ok_or("请使用打包后的 Fig-Verge.app 打开授权引导")?;
+        .ok_or("请使用打包后的 Beluga.app 打开授权引导")?;
     let bundle = bundle.canonicalize().map_err(|e| e.to_string())?;
     if !bundle.is_dir() || !bundle.join("Contents/Info.plist").is_file() {
         return Err("当前应用包不完整，无法拖动".into());
@@ -59,7 +59,7 @@ fn show(app: &tauri::AppHandle, settings: Option<Rect>) -> Result<(), String> {
             LABEL,
             tauri::WebviewUrl::App("index.html?permission-guide=1".into()),
         )
-        .title("Fig-Verge · 辅助功能权限")
+        .title("Beluga · 辅助功能权限")
         .inner_size(WIDTH, HEIGHT)
         .resizable(false)
         .minimizable(false)

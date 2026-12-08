@@ -1,3 +1,3 @@
 fn main() {
-    fig_verge::app::run();
+    beluga::app::run();
 }

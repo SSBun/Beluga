@@ -1,4 +1,5 @@
 use crate::geometry::{place_panel, Rect};
+use crate::integrations::application_data_dir;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use std::{
@@ -86,13 +87,12 @@ pub fn change_completion_setting(
 fn notify(app: &tauri::AppHandle, kind: &str, value: Value) {
     let _ = app.emit_to(
         "autocomplete",
-        "legacy-notification",
+        "autocomplete-notification",
         json!({"kind":kind,"value":value}),
     );
 }
 fn data_dir() -> PathBuf {
-    PathBuf::from(std::env::var_os("HOME").expect("HOME is required"))
-        .join("Library/Application Support/Fig-Verge")
+    application_data_dir(Path::new(&std::env::var_os("HOME").expect("HOME is required")))
 }
 fn read_json(path: PathBuf) -> Value {
     std::fs::read(path)
@@ -301,11 +301,11 @@ fn terminal_binary(app: &tauri::AppHandle) -> Result<PathBuf, String> {
         .path()
         .resource_dir()
         .ok()
-        .map(|dir| dir.join("bin/fig-verge-term"));
+        .map(|dir| dir.join("bin/beluga-term"));
     let path = resource.filter(|path| path.is_file()).unwrap_or(
         std::env::current_exe()
             .map_err(|e| e.to_string())?
-            .with_file_name("fig-verge-term"),
+            .with_file_name("beluga-term"),
     );
     if !path.is_file() {
         return Err("终端组件缺失，请重新安装完整应用。".into());
@@ -322,9 +322,9 @@ fn ensure_main(window: &tauri::WebviewWindow) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn app_status(app: tauri::AppHandle) -> Value {
+async fn app_status(app: tauri::AppHandle) -> Value {
     let state = app.state::<Store>();
-    json!({"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst),"terminals":integration_status(&app)})
+    json!({"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
 }
 
 #[tauri::command]
@@ -397,36 +397,6 @@ fn reveal_current_application(window: tauri::WebviewWindow) -> Result<(), String
     Ok(())
 }
 
-fn shell_quote(value: &str) -> String {
-    format!("'{}'", value.replace('\'', "'\\''"))
-}
-
-#[tauri::command]
-fn connect_terminal(app: tauri::AppHandle, window: tauri::WebviewWindow) -> Result<(), String> {
-    ensure_main(&window)?;
-    let binary = terminal_binary(&app)?;
-    let path = app.state::<Store>().dir.join("Connect.command");
-    std::fs::write(
-        &path,
-        format!(
-            "#!/bin/sh\nexec {}\n",
-            shell_quote(&binary.to_string_lossy())
-        ),
-    )
-    .map_err(|e| format!("无法准备终端连接：{e}"))?;
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700))
-        .map_err(|e| e.to_string())?;
-    let status = std::process::Command::new("/usr/bin/open")
-        .args(["-a", "Terminal"])
-        .arg(path)
-        .status()
-        .map_err(|e| format!("无法打开终端：{e}"))?;
-    if !status.success() {
-        return Err("Terminal 未能打开，请重试。".into());
-    }
-    Ok(())
-}
-
 fn integration_manager(
     app: &tauri::AppHandle,
 ) -> Result<crate::integrations::IntegrationManager, String> {
@@ -437,53 +407,75 @@ fn integration_manager(
     ))
 }
 
+#[tauri::command]
+async fn terminal_status(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+) -> Result<Vec<Value>, String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || integration_status(&app))
+        .await
+        .map_err(|e| e.to_string())
+}
+
 fn integration_status(app: &tauri::AppHandle) -> Vec<Value> {
     let state = app.state::<Store>();
     let _guard = state.integration_lock.lock();
-    let manager = integration_manager(app);
+    let manager = integration_manager(app).and_then(|manager| {
+        manager.refresh_application_path()?;
+        Ok(manager)
+    });
     crate::integrations::Terminal::ALL.into_iter().map(|terminal| {
         let path = crate::platform::application_path(terminal.bundle()).filter(|p| p.is_dir());
         let result = manager.as_ref().map_err(Clone::clone).and_then(|manager| manager.installed(terminal));
-        json!({"id":terminal.id(),"name":terminal.name(),"appInstalled":path.is_some(),"appPath":path,"integrated":result.as_ref().copied().unwrap_or(false),"error":result.err()})
+        json!({"id":terminal.id(),"name":terminal.name(),"program":terminal.program(),"appInstalled":path.is_some(),"appPath":path,"integrated":result.as_ref().copied().unwrap_or(false),"error":result.err()})
     }).collect()
 }
 
 #[tauri::command]
-fn configure_terminal(
+async fn configure_terminal(
     app: tauri::AppHandle,
     window: tauri::WebviewWindow,
     terminal: crate::integrations::Terminal,
     enabled: bool,
 ) -> Result<(), String> {
     ensure_main(&window)?;
-    if enabled && crate::platform::application_path(terminal.bundle()).is_none() {
-        return Err("未检测到该终端，请先安装终端应用".into());
-    }
-    let state = app.state::<Store>();
-    let _guard = state.integration_lock.lock();
-    integration_manager(&app)?.configure(terminal, enabled)?;
-    let _ = app.emit_to("main", "control-state-changed", ());
-    Ok(())
+    tauri::async_runtime::spawn_blocking(move || {
+        if enabled && crate::platform::application_path(terminal.bundle()).is_none() {
+            return Err("未检测到该终端，请先安装终端应用".into());
+        }
+        let state = app.state::<Store>();
+        let _guard = state.integration_lock.lock();
+        integration_manager(&app)?.configure(terminal, enabled)?;
+        let _ = app.emit_to("main", "control-state-changed", ());
+        Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
-fn open_terminal(
+async fn open_terminal(
     window: tauri::WebviewWindow,
     terminal: crate::integrations::Terminal,
 ) -> Result<(), String> {
     ensure_main(&window)?;
-    if crate::platform::application_path(terminal.bundle()).is_none() {
-        return Err("未检测到该终端".into());
-    }
-    let result = std::process::Command::new("/usr/bin/open")
-        .args(["-b", terminal.bundle()])
-        .status()
-        .map_err(|e| e.to_string())?;
-    if result.success() {
-        Ok(())
-    } else {
-        Err("无法打开终端".into())
-    }
+    tauri::async_runtime::spawn_blocking(move || {
+        if crate::platform::application_path(terminal.bundle()).is_none() {
+            return Err("未检测到该终端".into());
+        }
+        let result = std::process::Command::new("/usr/bin/open")
+            .args(["-b", terminal.bundle()])
+            .status()
+            .map_err(|e| e.to_string())?;
+        if result.success() {
+            Ok(())
+        } else {
+            Err("无法打开终端".into())
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 fn session_caret(state: &Store, id: &str) -> Option<Rect> {
@@ -672,7 +664,7 @@ pub async fn run_process(value: &Value) -> Result<Value, String> {
 }
 
 #[tauri::command]
-async fn legacy_request(
+async fn autocomplete_request(
     app: tauri::AppHandle,
     window: tauri::WebviewWindow,
     request: Value,
@@ -975,7 +967,7 @@ pub fn run() {
     let socket = dir.join("broker.sock");
     if socket.exists() {
         if UnixStream::connect(&socket).is_ok() {
-            eprintln!("Fig-Verge 已在运行");
+            eprintln!("Beluga 已在运行");
             return;
         }
         std::fs::remove_file(&socket).expect("无法移除失效 socket");
@@ -986,7 +978,8 @@ pub fn run() {
     let db = rusqlite::Connection::open(dir.join("history.sqlite")).expect("无法打开历史数据库");
     db.execute_batch("CREATE TABLE IF NOT EXISTS history(command TEXT NOT NULL,shell TEXT,session_id TEXT,cwd TEXT,start_time INTEGER,exit_code INTEGER);").expect("无法建立历史表");
     tauri::Builder::default()
-        .register_uri_scheme_protocol("fig", |_ctx, request| {
+        .register_asynchronous_uri_scheme_protocol("beluga", |_ctx, request, responder| {
+            tauri::async_runtime::spawn_blocking(move || {
             let url=tauri::Url::parse(&request.uri().to_string()).ok();
             let mut mime="image/png";
             let data=if url.as_ref().is_some_and(|url|url.host_str()==Some("template")) {
@@ -999,7 +992,8 @@ pub fn run() {
                     crate::platform::file_icon(&path)
                 }).unwrap_or_else(||include_bytes!("../../packages/autocomplete/src/assets/command.png").to_vec())
             };
-            tauri::http::Response::builder().header("Content-Type",mime).header("Access-Control-Allow-Origin","*").body(data).expect("合法图标响应")
+            responder.respond(tauri::http::Response::builder().header("Content-Type",mime).header("Cache-Control","private, max-age=300").header("Access-Control-Allow-Origin","*").body(data).expect("合法图标响应"));
+            });
         })
         .on_window_event(|window,event| {
             if window.label()=="main" {
@@ -1007,8 +1001,16 @@ pub fn run() {
             }
         })
         .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![app_status, candidate_ready, legacy_request, load_spec, set_completion_enabled, open_accessibility_settings, connect_terminal, reveal_current_application, configure_terminal, open_terminal, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, open_terminal, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
+            let handle = app.handle().clone();
+            tauri::async_runtime::spawn_blocking(move || {
+                let state = handle.state::<Store>();
+                let _guard = state.integration_lock.lock();
+                if let Err(error) = integration_manager(&handle).and_then(|manager| manager.refresh_application_path()) {
+                    eprintln!("Beluga 终端启动脚本未更新：{error}");
+                }
+            });
             let handle=app.handle().clone();
             std::thread::spawn(move ||broker(handle,listener));
             let handle=app.handle().clone();
@@ -1027,7 +1029,7 @@ pub fn run() {
                     let was=state.panel_visible.load(Ordering::SeqCst);
                     if available && frame.get("size").is_some() {
                         if dispatch(&handle,&panel,&json!({"positionWindowRequest":frame})).await.is_err() { continue; }
-                    } else { let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst); }
+                    } else if was { let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst); }
                     let now=state.panel_visible.load(Ordering::SeqCst);
                     if now!=was {
                         if let Some(session)=session { let mut effective=intercept; effective["interceptBoundKeystrokes"]=json!(now); if !state.enabled() || !has_focus {effective=disabled_intercepts(&effective);} let _=send(&session,json!({"kind":"intercept","value":effective})); }
@@ -1036,7 +1038,7 @@ pub fn run() {
             });
             Ok(())
         })
-        .build(tauri::generate_context!()).expect("Fig-Verge 启动失败")
+        .build(tauri::generate_context!()).expect("Beluga 启动失败")
         .run(|app,event| {
             if let tauri::RunEvent::Reopen {..}=event { if let Some(main)=app.get_webview_window("main") { let _=main.show(); let _=main.set_focus(); } }
         });

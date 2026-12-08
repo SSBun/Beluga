@@ -1,0 +1,4 @@
+terminal: cold_us=61740 cached_us=2 bytes=5249
+iterm2: cold_us=1816 cached_us=1 bytes=5252
+ghostty: cold_us=1989 cached_us=3 bytes=6644
+rex: cold_us=33429 cached_us=1 bytes=6098

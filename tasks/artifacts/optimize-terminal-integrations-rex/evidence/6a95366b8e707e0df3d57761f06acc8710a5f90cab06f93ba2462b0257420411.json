@@ -1,0 +1,484 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "optimize-terminal-integrations-rex",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "208bdbb29b80d583f6b48a12f6d26545cc605ff19e4da2ea04401d1c5e655abd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "27c785d28d15928ca8e1d82b455cd0743445017f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "27c785d28d15928ca8e1d82b455cd0743445017f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/终端集成.md",
+      "sha256": "3c7c4a8eb0c80d5cdb4b114a19f347b25983f6939eb84c1a081a1c0f1e54b9db",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "11a4700f8e9b2e44845a7114fd13af68fc020fe4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "11a4700f8e9b2e44845a7114fd13af68fc020fe4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "11ed170926386e5d32ad7d293d84a465849b52dc3ecddc34fb1fa6dc81e7cf78",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b46d2581fb1e3d9508a79f8d5007756e27792cf7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b46d2581fb1e3d9508a79f8d5007756e27792cf7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "87a780f2083e33052010df5e73391ab8e66f816984f1173e58d5fc30508f00ee",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d10e3118e42376f86cd449bd03560f24c8796f0f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d10e3118e42376f86cd449bd03560f24c8796f0f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "1924803e5f1be357105a623b317c3df8af625f1b49a9eb142dd5817c4edca92e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/fig-verge-term.rs",
+      "sha256": "59608dd2a5ad0e496ed7a5501cef7bb465367b4318b11114351981a2144c5d5a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "26c3c72acba85fa671050ae65f2551eb5d587173"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "26c3c72acba85fa671050ae65f2551eb5d587173",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/geometry.rs",
+      "sha256": "a453df4e7de083c07bff1cb9df215740e36ba52e99e9869cbcf93ed583ed92c7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8701d59b37564d770478b0756da8f22b063065f8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8701d59b37564d770478b0756da8f22b063065f8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/integrations.rs",
+      "sha256": "8defbd6457a0db72e9da7404eff66644425303bd7863e01732aea1602ee3b210",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9ace73cd1d74c6e77d514e1344937919573e7ed1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "44af0c801c1f793601a3fd9f5c142039aea1823cca8f1892aaa72459c583fdb3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aff013a3b5699c1e25e442f901915e810f9d515a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aff013a3b5699c1e25e442f901915e810f9d515a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/terminal_model.rs",
+      "sha256": "0576bb94de91710cbe362b2a475ef9b965518eff66c639d17cc25969b2b85a9a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3c09d0c70f5e4ad723bb88d899a3e2ac1d2d582c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3c09d0c70f5e4ad723bb88d899a3e2ac1d2d582c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "a5106678afbe676864931a7fe9356087e9030c6183af4296a4481c05709468ea",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdad618a4cdb38b7bf6856969d0a2e485d907d74",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "ccfc3096c5d589d255a5c0ed4f17582bb82378ecd2108336c96ed139a1778403",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "7046bf54bbf5cee4b2e91a8c9bf9eae3e40105583c6c4a8af79f209f7bc3d46b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2e93fc068338d49c788cf5bf3fb1581deab07957"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2e93fc068338d49c788cf5bf3fb1581deab07957",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/after-switch.json",
+      "sha256": "40c400b88a02ce43c155e74e4141df0e313cf841a37f0d17961f89422fe87a21",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/after-visible.sample.txt",
+      "sha256": "f4477965da70d66037027fe2b0c217ec170594b6c0cb59039342f01d1ab203cb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/beluga-before-switch.json",
+      "sha256": "e20495034b94670de9e9fb3758dfd5d5f092b39ff9f8d194c2ff0fc726ff59f9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/beluga-rex-before.sample.txt",
+      "sha256": "a0151cf79e61edd36c3bfaeccf0a506cc2dd4e33646cd28eb9d9ab55e42c7245",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/build.log",
+      "sha256": "7a09cb0d3b643ec05e0f8896d092ff3101bb293cf82a11c4a507e8e6d080eaf7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/checked-content.json",
+      "sha256": "48bf417c27e3886c6035b1b3b7e5b5ced2cfc101a61b20176716da3919c18974",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/general-resized.png",
+      "sha256": "3ec62d7c4f35bc2a4911824fdf7258cef05baa656d5b1f5823ca629018283747",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/general-visible.png",
+      "sha256": "583d05b9b4b97da71d58b8156dc375bd82069e207722868e654b42f70e5acc42",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/general.png",
+      "sha256": "3ec62d7c4f35bc2a4911824fdf7258cef05baa656d5b1f5823ca629018283747",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/ghostty.png",
+      "sha256": "92b288a609a5ebca78613ebe2cf7d21da069e1158bed1b3f32dc0230389b04e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/icon-benchmark.log",
+      "sha256": "b5b72e2d4fa5dd9f9d66b58835e1c6a4248ac3138af68eced3d744c4a3fc96c9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/icon-benchmark.rs",
+      "sha256": "1fa8fe187b4b3f8581fc42b5a9f4f458c64a6fa3ab29596f5552efc6517c7ec1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/iterm2.png",
+      "sha256": "851412c08beaf30842d593377d5bcb696bd9180b8d9a92c040e4b0d030e24ca2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/permissions.json",
+      "sha256": "e533c2c104a9c5ee8fc7f0d52bc17a6d833bb432e601d7d37ad38add278d96ce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-connected.json",
+      "sha256": "390b37b0e641851e4adc860b07a8e1a80ae8c4bf15484bc78f2e7a29a86fd1c5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-disabled-shell.txt",
+      "sha256": "1304a38d5fe0a71abb6784ee42768edb89c76c28edecaf9f9a12936fb7927218",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-installed.json",
+      "sha256": "b1b3bfb4bf0dcdf9876f073d25ce519461805165da9749e4fb655deffaf7f102",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-opened.json",
+      "sha256": "86a670471623460707e5c13fdab5fce408d8dee9961797560d9ae6718baca7d3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-reinstalled.json",
+      "sha256": "6333d0f3e4692512d15f8bed29242a2a24a50c5945938e29076dcdffdf35c8b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-removed.json",
+      "sha256": "1405f8cdf9c48b1bc4d392cff8236a46c9238e824f7ef31d28309f0c51f12716",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex-shell.txt",
+      "sha256": "b45563649b8f3ab37162a326f7f76cfe797f9baf7a9f38404beeda470d116807",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/rex.png",
+      "sha256": "007b95af9306cf319e7fca45a7d5664866c19835995b6df7244078f0c6b5af2f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/terminal.png",
+      "sha256": "0a7e446789a8f89ea59f89a6124df51a120b8b4303144bd3a000dff5917b7d4d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/terminals.json",
+      "sha256": "404cc1a74b386ac0d2b7753602f1bba19f03045682c9bff69501830e741e45f5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/terminals.png",
+      "sha256": "b136a82aa4756049d482d25ece270c15f1f63ef65b8dbb11f0dbda35be05a9e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/typecheck.log",
+      "sha256": "e700e0d1c02f0b688f37eb4cc285e7cb1b46027b5b7b2cab114476f32da18891",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/user-config-after-remove.json",
+      "sha256": "fd295b7f21694cfb2f92fc4c80243fd8e6a1d2f3569cb11bb62c0a4e55bcefc2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/user-config-before.json",
+      "sha256": "8da5cb217f9b60220bf75e8d355a2f6f928309ab27e37117032ea30ddca39aea",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/user-config-final.json",
+      "sha256": "8ac96210e9726725e30f92ef59935fff79cecc74820789113941a031cfd7dd53",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/optimize-terminal-integrations-rex/evidence/验证记录.md",
+      "sha256": "e1ba2d9964b5ad4b731a7936407fb339d55fdc92df5a28fce02407ab9fc08485",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/settings.ui.test.tsx",
+      "sha256": "d88e2e92f0d7c61c8e8e02aafdbbf5525dd347db14bcb5128b315b1eafd8eafb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0e46146fc7be3babd6c9aa1c8feca0dab2ae1b55"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0e46146fc7be3babd6c9aa1c8feca0dab2ae1b55",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

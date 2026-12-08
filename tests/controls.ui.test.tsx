@@ -26,6 +26,7 @@ afterEach(async () => { await act(async () => root.unmount()); container.remove(
 describe("主窗口可操作入口", () => {
   it("提供权限设置按钮，不用命令标签代替入口", async () => {
     expect(container.querySelector("code")).toBeNull();
+    await click('[data-page="permissions"]');
     await click('[data-action="permissions"]');
     expect(invoke).toHaveBeenCalledWith("open_accessibility_settings");
     expect(container.textContent).toContain("系统设置");
@@ -46,19 +47,18 @@ describe("主窗口可操作入口", () => {
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("保存失败");
   });
   it("从系统设置返回时立即重读实际权限，不将旧状态留在标签上", async () => {
-    expect(container.textContent).toContain("等待授权");
+    await click('[data-page="permissions"]');
+    expect(container.textContent).toContain("未授权");
     status.accessibility = true;
     await act(async () => { window.dispatchEvent(new Event("focus")); });
     expect(container.textContent).toContain("已授权");
-    expect(container.textContent).toContain("等待连接");
   });
   it("能够定位当前应用，方便重新添加正确版本", async () => {
+    await click('[data-page="permissions"]');
     await click('[data-action="reveal-app"]');
     expect(invoke).toHaveBeenCalledWith("reveal_current_application");
   });
-  it("连接终端通过原生操作打开会话", async () => {
-    await click('[data-action="connect"]');
-    expect(invoke).toHaveBeenCalledWith("connect_terminal");
-    expect(container.textContent).toContain("等待连接");
+  it("通用页移除终端连接入口", () => {
+    expect(container.querySelector('[data-action="connect"]')).toBeNull();
   });
 });

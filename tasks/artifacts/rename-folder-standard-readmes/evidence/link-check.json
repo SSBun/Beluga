@@ -1,0 +1,24 @@
+{
+  "root": "/Users/caishilin/Desktop/Beluga",
+  "documents": [
+    "README.md",
+    "docs/README.md",
+    "assets/branding/README.md",
+    "docs/终端集成.md",
+    "docs/迁移覆盖.md"
+  ],
+  "localLinksChecked": 55,
+  "errors": [],
+  "externalUrlsNotRequested": [
+    "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+    "https://developer.apple.com/design/resources/",
+    "https://github.com/aws/amazon-q-developer-cli/tree/6d13844d6546a5c29e7e121450af1130eb189e7f",
+    "https://github.com/ghostty-org/ghostty/blob/main/macos/Sources/Ghostty/Surface%20View/SurfaceView_AppKit.swift",
+    "https://github.com/ghostty-org/ghostty/issues/9932",
+    "https://img.shields.io/badge/上游许可-MIT%20%2F%20Apache--2.0-green",
+    "https://img.shields.io/badge/平台-macOS-silver",
+    "https://img.shields.io/badge/版本-0.1.0-blue",
+    "https://terminfo.dev/modes/decset-1004-focus-tracking",
+    "https://www.stylekit.top/r/macos-vibrancy.json"
+  ]
+}

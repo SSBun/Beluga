@@ -1,8 +1,8 @@
 import {
   WindowPosition,
   Settings,
-} from "@aws/amazon-q-developer-cli-api-bindings";
-import { SETTINGS } from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings";
+import { SETTINGS } from "@beluga/api-bindings-wrappers";
 import React, {
   useState,
   useEffect,
@@ -13,9 +13,9 @@ import React, {
 } from "react";
 
 import logger from "loglevel";
-import { getCWDForFilesAndFolders } from "@aws/amazon-q-developer-cli-shared/utils";
+import { getCWDForFilesAndFolders } from "@beluga/shared/utils";
 import * as jsxRuntime from "react/jsx-runtime";
-import * as figApiBindings from "@aws/amazon-q-developer-cli-api-bindings";
+import * as belugaApiBindings from "@beluga/api-bindings";
 import { getMaxHeight, getMaxWidth, POPOUT_WIDTH } from "./window";
 import { useParseArgumentsEffect } from "./parser/hooks";
 import { loadHistory } from "./history";
@@ -23,11 +23,11 @@ import "./index.css";
 import AutoSizedList, { AutoSizedHandleRef } from "./components/AutoSizedList";
 
 import {
-  useFigKeypress,
-  useFigAutocomplete,
-  useFigSettings,
-  useFigClearCache,
-} from "./fig/hooks";
+  useBelugaKeypress,
+  useBelugaAutocomplete,
+  useBelugaSettings,
+  useBelugaClearCache,
+} from "./beluga/hooks";
 
 import { getCommonSuggestionPrefix } from "./suggestions/helpers";
 
@@ -46,7 +46,7 @@ import {
 
 import Suggestion from "./components/Suggestion";
 import Description, { DescriptionPosition } from "./components/Description";
-import { setFontFamily, setFontSize, setTheme } from "./fig/themes";
+import { setFontFamily, setFontSize, setTheme } from "./beluga/themes";
 import LoadingIcon from "./components/LoadingIcon";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -55,10 +55,10 @@ window.jsxRuntime = jsxRuntime;
 window.React = React;
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-window.figApiBindings = figApiBindings;
+window.belugaApiBindings = belugaApiBindings;
 
 const getIconPath = (cwd: string): string => {
-  const { home } = fig.constants ?? {};
+  const { home } = beluga.constants ?? {};
   const path = home && cwd.startsWith("~") ? home + cwd.slice(1) : cwd;
   return path.startsWith("//") ? path.slice(1) : path;
 };
@@ -69,7 +69,7 @@ function App() {
     suggestions,
     selectedIndex,
     visibleState,
-    figState: { buffer, cwd, shellContext },
+    terminalState: { buffer, cwd, shellContext },
     parserResult: { searchTerm, currentArg },
     settings,
     setSettings,
@@ -77,7 +77,7 @@ function App() {
 
     fuzzySearchEnabled,
     setUserFuzzySearchEnabled,
-    setFigState,
+    setTerminalState,
   } = useAutocompleteStore();
 
   const [systemTheme] = useSystemTheme();
@@ -158,7 +158,7 @@ function App() {
     }));
   }, [alwaysShowDescription]);
 
-  // Effect hooks into fig autocomplete events, parser, async generator results, and keypresses.
+  // Effect hooks into Beluga autocomplete events, parser, async generator results, and keypresses.
   const toggleDescriptionPopout = () => {
     setWindowState((state) => ({
       // if we are bringing the description back to the suggestion list, set isAboveCursor to false.
@@ -199,11 +199,11 @@ function App() {
     window.globalSSHString = "";
   }, []);
 
-  useFigAutocomplete(setFigState);
+  useBelugaAutocomplete(setTerminalState);
   useParseArgumentsEffect(setIsLoadingSuggestions);
-  useFigSettings(setSettings);
-  useFigKeypress(keypressCallback);
-  useFigClearCache();
+  useBelugaSettings(setSettings);
+  useBelugaKeypress(keypressCallback);
+  useBelugaClearCache();
 
   useEffect(() => {
     Settings.get(SETTINGS.DISABLE_HISTORY_LOADING)
@@ -231,7 +231,7 @@ function App() {
     };
   }, [generatorStates]);
 
-  // Make sure fig dimensions align with our desired dimensions.
+  // Make sure panel dimensions align with our desired dimensions.
   const isHidden = visibleState !== Visibility.VISIBLE;
   const interceptKeystrokes = Boolean(!isHidden && suggestions.length > 0);
 

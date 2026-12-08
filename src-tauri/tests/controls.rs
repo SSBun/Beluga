@@ -1,4 +1,4 @@
-use fig_verge::app::{change_completion_setting, completion_enabled, disabled_intercepts};
+use beluga::app::{change_completion_setting, completion_enabled, disabled_intercepts};
 use serde_json::json;
 
 #[test]
@@ -23,7 +23,7 @@ fn turning_off_releases_both_intercept_modes() {
 
 #[test]
 fn enabled_setting_is_persisted_and_failed_save_keeps_previous_state() {
-    let dir = std::env::temp_dir().join(format!("fig-verge-control-{}", uuid::Uuid::new_v4()));
+    let dir = std::env::temp_dir().join(format!("beluga-control-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir(&dir).unwrap();
     let path = dir.join("settings.json");
     let mut settings = json!({"theme":"dark"});

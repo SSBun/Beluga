@@ -1,19 +1,19 @@
-import { makeArray } from "@aws/amazon-q-developer-cli-shared/utils";
-import { Suggestion } from "@aws/amazon-q-developer-cli-shared/internal";
+import { makeArray } from "@beluga/shared/utils";
+import { Suggestion } from "@beluga/shared/internal";
 import {
   SETTINGS,
   getSetting,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 
 // { command: { commandParam: count/lastUsedDate } }
 // e.g. git: { add: 2, push: 4 }
 type Index = Record<string, Record<string, number>>;
 
 const frequencyIndex: Index = JSON.parse(
-  localStorage.getItem("term_frequency_index_fig_only") || "{}",
+  localStorage.getItem("term_frequency_index_beluga") || "{}",
 );
 const recencyIndex: Index = JSON.parse(
-  localStorage.getItem("term_frequency_index_fig_only_recency") || "{}",
+  localStorage.getItem("term_frequency_index_beluga_recency") || "{}",
 );
 
 // This function is called every time a user does an autocomplete command
@@ -38,13 +38,13 @@ export const updateAutocompleteIndexFromUserInsert = (
 
   // Update frequency index
   localStorage.setItem(
-    "term_frequency_index_fig_only",
+    "term_frequency_index_beluga",
     JSON.stringify(frequencyIndex),
   );
 
   // Update recency index
   localStorage.setItem(
-    "term_frequency_index_fig_only_recency",
+    "term_frequency_index_beluga_recency",
     JSON.stringify(recencyIndex),
   );
 };

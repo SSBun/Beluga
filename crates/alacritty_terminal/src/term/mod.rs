@@ -29,7 +29,7 @@ use tracing::{
 };
 use unicode_width::UnicodeWidthChar;
 
-use self::cell::FigFlags;
+use self::cell::ShellCellFlags;
 use crate::ansi::{
     self,
     Attr,
@@ -207,16 +207,16 @@ pub struct ShellState {
     pub fish_suggestion_color: Option<shell_color::SuggestionColor>,
     /// Zsh autosuggestion color
     pub zsh_autosuggestion_color: Option<shell_color::SuggestionColor>,
-    /// Fig autosuggestion color
-    pub fig_autosuggestion_color: Option<shell_color::SuggestionColor>,
+    /// Beluga autosuggestion color
+    pub beluga_autosuggestion_color: Option<shell_color::SuggestionColor>,
     /// Nu hint color
     pub nu_hint_color: Option<shell_color::SuggestionColor>,
     /// Color support
     pub color_support: Option<shell_color::ColorSupport>,
     /// Command info
     pub command_info: Option<CommandInfo>,
-    /// Fig Log Level
-    pub fig_log_level: Option<String>,
+    /// Beluga Log Level
+    pub shell_log_level: Option<String>,
     /// OSC Lock
     pub osc_lock: bool,
 }
@@ -285,7 +285,7 @@ pub struct Term<T> {
     /// term is set.
     title_stack: Vec<Option<String>>,
 
-    /// State tracked by figterm to determine the current state of the shell
+    /// State tracked by the terminal helper to determine the current state of the shell
     shell_state: ShellState,
 
     /// Delay and manually trigger end_prompt/new_cmd on windows.
@@ -632,8 +632,8 @@ impl<T> Term<T> {
         let c = self.grid.cursor.charsets[self.active_charset].map(c);
         let fg = self.grid.cursor.template.fg;
         let bg = self.grid.cursor.template.bg;
-        let shell_flags = self.grid.cursor.template.flags;
-        let fig_flags = self.grid.cursor.template.fig_flags;
+        let flags = self.grid.cursor.template.flags;
+        let shell_flags = self.grid.cursor.template.shell_flags;
 
         let mut cursor_cell = self.grid.cursor_cell();
 
@@ -669,8 +669,8 @@ impl<T> Term<T> {
         cursor_cell.c = c;
         cursor_cell.fg = fg;
         cursor_cell.bg = bg;
-        cursor_cell.flags = shell_flags;
-        cursor_cell.fig_flags = fig_flags;
+        cursor_cell.flags = flags;
+        cursor_cell.shell_flags = shell_flags;
     }
 
     /// Get the current [`ShellState`]
@@ -709,8 +709,8 @@ impl<T> Term<T> {
             }
 
             if cell.c == '\0'
-                || cell.fig_flags.contains(FigFlags::IN_PROMPT)
-                || cell.fig_flags.contains(FigFlags::IN_SUGGESTION)
+                || cell.shell_flags.contains(ShellCellFlags::IN_PROMPT)
+                || cell.shell_flags.contains(ShellCellFlags::IN_SUGGESTION)
             {
                 padding = padding.saturating_add(1);
             } else if cell.c as u32 != u32::MAX {
@@ -799,8 +799,8 @@ impl<T> Term<T> {
             return;
         }
 
-        trace!("Fig end prompt");
-        self.grid.cursor.template.fig_flags.remove(FigFlags::IN_PROMPT);
+        trace!("Beluga end prompt");
+        self.grid.cursor.template.shell_flags.remove(ShellCellFlags::IN_PROMPT);
     }
 
     fn new_cmd_internal(&mut self, force: bool, session_id: Option<&str>)
@@ -827,7 +827,7 @@ impl<T> Term<T> {
             return;
         }
 
-        trace!("Fig new command");
+        trace!("Beluga new command");
 
         self.shell_state.cmd_cursor = Some(self.grid().cursor.point);
         trace!("New command cursor: {:?}", self.shell_state.cmd_cursor);
@@ -1460,7 +1460,7 @@ impl<T: EventListener> Handler for Term<T> {
 
                 if let Some(suggestion_color) = match self.shell_state.get_context().shell.as_deref() {
                     Some("fish") => Some(self.shell_state().fish_suggestion_color.as_ref()),
-                    Some("zsh") => Some(match self.shell_state().fig_autosuggestion_color {
+                    Some("zsh") => Some(match self.shell_state().beluga_autosuggestion_color {
                         Some(ref color) => Some(color),
                         None => self.shell_state().zsh_autosuggestion_color.as_ref(),
                     }),
@@ -1487,8 +1487,8 @@ impl<T: EventListener> Handler for Term<T> {
                 self.grid
                     .cursor
                     .template
-                    .fig_flags
-                    .set(FigFlags::IN_SUGGESTION, in_suggestion);
+                    .shell_flags
+                    .set(ShellCellFlags::IN_SUGGESTION, in_suggestion);
             };
         }
 
@@ -1731,10 +1731,10 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig start prompt");
+        trace!("Beluga start prompt");
         self.shell_state.has_seen_prompt = true;
 
-        self.grid.cursor.template.fig_flags.insert(FigFlags::IN_PROMPT);
+        self.grid.cursor.template.shell_flags.insert(ShellCellFlags::IN_PROMPT);
     }
 
     #[inline]
@@ -1750,7 +1750,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.preexec {
             return;
         }
-        trace!("Fig PreExec");
+        trace!("Beluga PreExec");
         self.shell_state.preexec = true;
         self.event_proxy.send_event(Event::PreExec, &self.shell_state);
         trace!("PreExec event sent");
@@ -1776,7 +1776,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig dir: {:?}", directory.display());
+        trace!("Beluga dir: {:?}", directory.display());
         self.shell_state.get_mut_context().current_working_directory = Some(directory.to_path_buf());
         match env::set_current_dir(directory) {
             Ok(_) => {},
@@ -1805,7 +1805,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig exit code: {exit_code}");
+        trace!("Beluga exit code: {exit_code}");
         if let Some(command) = &mut self.shell_state.command_info {
             command.exit_code = Some(exit_code);
             command.end_time = Some(std::time::SystemTime::now());
@@ -1818,7 +1818,7 @@ impl<T: EventListener> Handler for Term<T> {
             return;
         }
         let shell = shell.trim().to_owned();
-        trace!("Fig shell: {shell:?}");
+        trace!("Beluga shell: {shell:?}");
         let shell_changed = match &self.shell_state.get_context().shell {
             Some(old_shell) => old_shell.ne(&shell),
             None => true,
@@ -1834,7 +1834,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig fish suggestion color: {color:?}");
+        trace!("Beluga fish suggestion color: {color:?}");
 
         if let Some(color_support) = self.shell_state().color_support {
             self.shell_state.fish_suggestion_color = shell_color::parse_suggestion_color_fish(color, color_support);
@@ -1846,7 +1846,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig zsh suggestion color: {color:?}");
+        trace!("Beluga zsh suggestion color: {color:?}");
 
         if let Some(color_support) = self.shell_state().color_support {
             self.shell_state.zsh_autosuggestion_color = Some(shell_color::parse_suggestion_color_zsh_autosuggest(
@@ -1857,14 +1857,14 @@ impl<T: EventListener> Handler for Term<T> {
     }
 
     #[inline]
-    fn fig_suggestion_color(&mut self, color: &str) {
+    fn beluga_suggestion_color(&mut self, color: &str) {
         if self.shell_state.osc_lock || color.is_empty() {
             return;
         }
-        trace!("Fig suggestion color: {color:?}");
+        trace!("Beluga suggestion color: {color:?}");
 
         if let Some(color_support) = self.shell_state().color_support {
-            self.shell_state.fig_autosuggestion_color = Some(shell_color::parse_suggestion_color_zsh_autosuggest(
+            self.shell_state.beluga_autosuggestion_color = Some(shell_color::parse_suggestion_color_zsh_autosuggest(
                 color,
                 color_support,
             ));
@@ -1876,7 +1876,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock || color.is_empty() {
             return;
         }
-        trace!("Fig nu hint color: {color:?}");
+        trace!("Beluga nu hint color: {color:?}");
         self.shell_state.nu_hint_color = Some(shell_color::parse_hint_color_nu(color));
     }
 
@@ -1886,7 +1886,7 @@ impl<T: EventListener> Handler for Term<T> {
             return;
         }
         let tty = tty.trim().to_owned();
-        trace!("Fig tty: {tty:?}");
+        trace!("Beluga tty: {tty:?}");
         self.shell_state.get_mut_context().tty = Some(tty);
     }
 
@@ -1895,7 +1895,7 @@ impl<T: EventListener> Handler for Term<T> {
         if self.shell_state.osc_lock {
             return;
         }
-        trace!("Fig pid: {pid}");
+        trace!("Beluga pid: {pid}");
         self.shell_state.get_mut_context().pid = Some(pid);
     }
 
@@ -1907,15 +1907,15 @@ impl<T: EventListener> Handler for Term<T> {
     }
 
     #[inline]
-    fn log(&mut self, fig_log_level: &str) {
+    fn log(&mut self, shell_log_level: &str) {
         if self.shell_state.osc_lock {
             return;
         }
-        let fig_log_level = fig_log_level.trim().to_owned();
-        trace!("Fig log: {fig_log_level:?}");
+        let shell_log_level = shell_log_level.trim().to_owned();
+        trace!("Beluga log: {shell_log_level:?}");
 
-        self.shell_state.fig_log_level = Some(fig_log_level.clone());
-        self.event_proxy.log_level_event(Some(fig_log_level));
+        self.shell_state.shell_log_level = Some(shell_log_level.clone());
+        self.event_proxy.log_level_event(Some(shell_log_level));
     }
 
     #[inline]

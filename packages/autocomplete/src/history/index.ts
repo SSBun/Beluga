@@ -9,21 +9,21 @@ import {
   getSpecPath,
   loadSubcommandCached,
   serializeSpecLocation,
-} from "@aws/amazon-q-developer-cli-autocomplete-parser";
+} from "@beluga/autocomplete-parser";
 import {
   getAllCommandsWithAlias,
   AliasMap,
   Command,
-} from "@aws/amazon-q-developer-cli-shell-parser";
-import { SpecLocationSource } from "@aws/amazon-q-developer-cli-shared/utils";
-import { Suggestion } from "@aws/amazon-q-developer-cli-shared/internal";
+} from "@beluga/shell-parser";
+import { SpecLocationSource } from "@beluga/shared/utils";
+import { Suggestion } from "@beluga/shared/internal";
 import {
   executeCommand,
   executeLoginShell,
   SETTINGS,
   getSetting,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
-import { History } from "@aws/amazon-q-developer-cli-api-bindings";
+} from "@beluga/api-bindings-wrappers";
+import { History } from "@beluga/api-bindings";
 import {
   AnnotatedCommand,
   HistoryEntry,
@@ -55,7 +55,7 @@ type HistorySource = {
 
 const historySources: Record<string, HistorySource> = {
   zsh: { entries: [] },
-  fig: { entries: [] },
+  beluga: { entries: [] },
   bash: { entries: [] },
   fish: { entries: [] },
   customCommand: { entries: [] },
@@ -142,7 +142,7 @@ export const loadHistorySource = async (
   const entryMap: Record<string, HistoryEntry> = {};
   const allLocations: string[] = [];
 
-  const fakeCWD = "_fig/fake_cwd";
+  const fakeCWD = "_beluga/fake_cwd";
   const getCommandLocation = async (
     command: AnnotatedCommand,
     context?: Partial<HistoryContext>,
@@ -228,7 +228,7 @@ export const loadHistorySource = async (
   return { entries, historyValueIndex };
 };
 
-const loadFigHistory = async (): Promise<HistoryEntry[]> =>
+const loadAppHistory = async (): Promise<HistoryEntry[]> =>
   History.query(
     "SELECT command, shell, session_id, cwd, start_time, exit_code FROM history",
     [],
@@ -286,11 +286,11 @@ export const loadHistory = async (aliases: AliasMap) => {
     return result;
   };
 
-  const entries = await loadFigHistory();
+  const entries = await loadAppHistory();
   const start = performance.now();
-  historySources.fig = await loadHistorySource(entries, aliases);
-  historyLogger.info("Got fig history", {
-    ...historySources.fig,
+  historySources.beluga = await loadHistorySource(entries, aliases);
+  historyLogger.info("Loaded Beluga history", {
+    ...historySources.beluga,
     time: performance.now() - start,
   });
 
@@ -394,7 +394,7 @@ export const getHistoryArgSuggestions = (
   }
 
   if (allValues.length === 0) {
-    allValues.push(...getValuesFromSource(historySources.fig));
+    allValues.push(...getValuesFromSource(historySources.beluga));
   }
 
   return allValues;

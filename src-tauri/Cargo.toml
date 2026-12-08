@@ -1,21 +1,21 @@
 [package]
-name = "fig-verge"
+name = "beluga"
 version.workspace = true
 edition.workspace = true
 rust-version = "1.91"
 license.workspace = true
-default-run = "fig-verge"
+default-run = "Beluga"
 
 [lib]
-name = "fig_verge"
+name = "beluga"
 
 [[bin]]
-name = "fig-verge"
+name = "Beluga"
 path = "src/main.rs"
 
 [[bin]]
-name = "fig-verge-term"
-path = "src/bin/fig-verge-term.rs"
+name = "beluga-term"
+path = "src/bin/beluga-term.rs"
 
 [build-dependencies]
 tauri-build = { version = "~2.7.6", features = [] }

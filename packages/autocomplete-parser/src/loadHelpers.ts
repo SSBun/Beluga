@@ -4,12 +4,12 @@ import {
   ensureTrailingSlash,
   withTimeout,
   exponentialBackoff,
-} from "@aws/amazon-q-developer-cli-shared/utils";
+} from "@beluga/shared/utils";
 import {
   executeCommand,
   fread,
   isInDevMode,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 import z from "zod";
 import { MOST_USED_SPECS } from "./constants.js";
 import { LoadLocalSpecError, SpecCDNError } from "./errors.js";
@@ -86,8 +86,8 @@ export const canLoadSpecProtocol = () => window.location.protocol !== "https:";
 export async function importFromPublicCDN<T = SpecFileImport>(
   name: string,
 ): Promise<T> {
-  const verge = (window as unknown as { figVergeLoadSpec?: (path: string) => Promise<string> }).figVergeLoadSpec;
-  if (verge) return importString(await verge(`${name}.js`)) as Promise<T>;
+  const loadSpec = window.belugaLoadSpec;
+  if (loadSpec) return importString(await loadSpec(`${name}.js`)) as Promise<T>;
   if (canLoadSpecProtocol()) {
     return withTimeout(
       20000,
@@ -119,8 +119,8 @@ export async function importFromPublicCDN<T = SpecFileImport>(
 }
 
 async function jsonFromPublicCDN(path: string): Promise<unknown> {
-  const verge = (window as unknown as { figVergeLoadSpec?: (path: string) => Promise<string> }).figVergeLoadSpec;
-  if (verge) return JSON.parse(await verge(`${path}.json`));
+  const loadSpec = window.belugaLoadSpec;
+  if (loadSpec) return JSON.parse(await loadSpec(`${path}.json`));
   if (canLoadSpecProtocol()) {
     return fetch(`spec://localhost/${path}.json`).then((res) => res.json());
   }

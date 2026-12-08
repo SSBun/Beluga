@@ -2,11 +2,11 @@ import logger from "loglevel";
 import {
   SETTINGS,
   updateSettings,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
-import { SpecLocationSource } from "@aws/amazon-q-developer-cli-shared/utils";
+} from "@beluga/api-bindings-wrappers";
+import { SpecLocationSource } from "@beluga/shared/utils";
 import {
   getSpecPath,
-  loadFigSubcommand,
+  loadSpecSubcommand,
   loadSubcommandCached,
 } from "../src/loadSpec";
 import * as loadHelpers from "../src/loadHelpers";
@@ -30,15 +30,15 @@ vi.mock("../src/loadHelpers", () => ({
   isDiffVersionedSpec: vi.fn(),
 }));
 
-vi.mock("@aws/amazon-q-developer-cli-api-bindings-wrappers", async () => ({
+vi.mock("@beluga/api-bindings-wrappers", async () => ({
   ...(await vi.importActual(
-    "@aws/amazon-q-developer-cli-api-bindings-wrappers",
+    "@beluga/api-bindings-wrappers",
   )),
   executeCommand: vi.fn(),
 }));
 
-// TODO: remove this statement and move fig dir to shared
-const FIG_DIR = "~/.fig";
+// TODO: remove this statement and move the Beluga config directory to shared
+const BELUGA_DIR = "~/.beluga";
 
 beforeAll(() => {
   updateSettings({});
@@ -121,7 +121,7 @@ describe("getSpecPath", () => {
   });
 });
 
-describe("loadFigSubcommand", () => {
+describe("loadSpecSubcommand", () => {
   window.URL.createObjectURL = vi.fn();
 
   beforeEach(() => {
@@ -134,7 +134,7 @@ describe("loadFigSubcommand", () => {
   });
 
   it("works with expected input", async () => {
-    const result = await loadFigSubcommand({
+    const result = await loadSpecSubcommand({
       name: "path",
       type: SpecLocationSource.LOCAL,
     });
@@ -154,10 +154,10 @@ describe("loadFigSubcommand", () => {
       [SETTINGS.DEV_MODE_NPM]: false,
       [SETTINGS.DEV_MODE]: false,
     });
-    await loadFigSubcommand(specLocation);
+    await loadSpecSubcommand(specLocation);
     expect(importSpecFromFile).toHaveBeenLastCalledWith(
       "git",
-      `${FIG_DIR}/autocomplete/build/`,
+      `${BELUGA_DIR}/autocomplete/build/`,
       logger,
     );
 
@@ -166,7 +166,7 @@ describe("loadFigSubcommand", () => {
       [SETTINGS.DEV_MODE_NPM]: true,
       [SETTINGS.DEV_MODE]: false,
     });
-    await loadFigSubcommand(specLocation);
+    await loadSpecSubcommand(specLocation);
     expect(importSpecFromFile).toHaveBeenLastCalledWith("git", devPath, logger);
 
     updateSettings({
@@ -174,7 +174,7 @@ describe("loadFigSubcommand", () => {
       [SETTINGS.DEV_MODE_NPM]: false,
       [SETTINGS.DEV_MODE]: true,
     });
-    await loadFigSubcommand(specLocation);
+    await loadSpecSubcommand(specLocation);
     expect(importSpecFromFile).toHaveBeenLastCalledWith("git", devPath, logger);
 
     updateSettings({
@@ -182,7 +182,7 @@ describe("loadFigSubcommand", () => {
       [SETTINGS.DEV_MODE_NPM]: false,
       [SETTINGS.DEV_MODE]: true,
     });
-    await loadFigSubcommand(specLocation);
+    await loadSpecSubcommand(specLocation);
     expect(importSpecFromFile).toHaveBeenLastCalledWith("git", devPath, logger);
 
     expect(loadHelpers.isDiffVersionedSpec).toHaveBeenCalledTimes(4);

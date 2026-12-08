@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "diagnose-terminal-tab-freeze",
+  "files": [
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "134a689b5110210b9b13649674914f34f7ce376ddd46723e25f5e114f3a02946",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "abfa1e7f4bb4b285b9a290a31945b88cebb22e21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "641503b5116ca4136e4a6d79c778dff96698b9e42f0f02fa2c47ca7ab0160285",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aff013a3b5699c1e25e442f901915e810f9d515a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aff013a3b5699c1e25e442f901915e810f9d515a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "07f592345043278c2c4fac5ae8e8adda101f6c8d2f8c195c82b57918d3944e1c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "95e2ed9561531eee35a33d9e15f1969ea28040d4",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

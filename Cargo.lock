@@ -156,6 +156,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
+name = "beluga"
+version = "0.1.0"
+dependencies = [
+ "alacritty_terminal",
+ "crossterm",
+ "drag",
+ "libc",
+ "objc2",
+ "objc2-foundation",
+ "parking_lot",
+ "percent-encoding",
+ "portable-pty",
+ "reqwest 0.12.28",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "bindgen"
 version = "0.72.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1140,29 +1163,6 @@ checksum = "38e2275cc4e4fc009b0669731a1e5ab7ebf11f469eaede2bab9309a5b4d6057f"
 dependencies = [
  "memoffset",
  "rustc_version",
-]
-
-[[package]]
-name = "fig-verge"
-version = "0.1.0"
-dependencies = [
- "alacritty_terminal",
- "crossterm",
- "drag",
- "libc",
- "objc2",
- "objc2-foundation",
- "parking_lot",
- "percent-encoding",
- "portable-pty",
- "reqwest 0.12.28",
- "rusqlite",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tokio",
- "uuid",
 ]
 
 [[package]]

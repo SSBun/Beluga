@@ -1,0 +1,12 @@
+{
+  "integrity": "ok",
+  "historyRows": 25,
+  "columns": [
+    "command",
+    "shell",
+    "session_id",
+    "cwd",
+    "start_time",
+    "exit_code"
+  ]
+}

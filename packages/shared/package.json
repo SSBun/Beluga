@@ -1,5 +1,5 @@
 {
-  "name": "@aws/amazon-q-developer-cli-shared",
+  "name": "@beluga/shared",
   "version": "0.1.0",
   "license": "MIT OR Apache-2.0",
   "author": "Amazon Web Services",
@@ -25,10 +25,10 @@
     "@fig/autocomplete-shared": "^1.1.2"
   },
   "devDependencies": {
-    "@amzn/eslint-config": "workspace:^",
-    "@aws/amazon-q-developer-cli-fuzzysort": "workspace:^",
-    "@amzn/tsconfig": "workspace:^",
-    "@amzn/types": "workspace:^",
+    "@beluga/eslint-config": "workspace:^",
+    "@beluga/fuzzysort": "workspace:^",
+    "@beluga/tsconfig": "workspace:^",
+    "@beluga/types": "workspace:^",
     "@withfig/autocomplete-types": "^1.31.0",
     "eslint": "^9.16.0",
     "typescript": "^5.7.2",

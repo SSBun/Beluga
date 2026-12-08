@@ -1,8 +1,8 @@
 syntax = "proto3";
-package figterm;
+package beluga.terminal;
 
-import "fig.proto";
-import "figterm.proto";
+import "bridge.proto";
+import "terminal.proto";
 import "local.proto";
 
 message Hostbound {
@@ -15,7 +15,7 @@ message Hostbound {
     local.PostExecHook post_exec = 108;
     local.InterceptedKeyHook intercepted_key = 104;
 
-    fig.RunProcessResponse run_process_response = 105;
+    beluga.bridge.RunProcessResponse run_process_response = 105;
   }
 }
 
@@ -23,12 +23,12 @@ message Clientbound {
   string session_id = 1;
 
   oneof submessage {
-    figterm.InterceptRequest intercept = 100;
-    figterm.InsertTextRequest insert_text = 101;
-    figterm.SetBufferRequest set_buffer = 102;
-    figterm.DiagnosticsRequest diagnostics = 103;
-    figterm.InsertOnNewCmdRequest insert_on_new_cmd = 107;
+    beluga.terminal.InterceptRequest intercept = 100;
+    beluga.terminal.InsertTextRequest insert_text = 101;
+    beluga.terminal.SetBufferRequest set_buffer = 102;
+    beluga.terminal.DiagnosticsRequest diagnostics = 103;
+    beluga.terminal.InsertOnNewCmdRequest insert_on_new_cmd = 107;
 
-    fig.ReadFileRequest read_file = 105;
+    beluga.bridge.ReadFileRequest read_file = 105;
   }
 }

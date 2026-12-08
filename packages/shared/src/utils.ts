@@ -201,17 +201,8 @@ export const getCWDForFilesAndFolders = (
 };
 
 export function localProtocol(domain: string, path: string) {
-  let modifiedDomain;
-  if (domain === "path" && !window.fig?.constants?.newUriFormat) {
-    modifiedDomain = "";
-  } else {
-    modifiedDomain = domain;
-  }
-
-  if (window.fig?.constants?.os === "windows") {
-    return `https://fig.${modifiedDomain}/${path}`;
-  }
-  return `fig://${modifiedDomain}/${path}`;
+  const resourcePath = path.startsWith("/") ? path : `/${path}`;
+  return `beluga://${domain}${resourcePath}`;
 }
 
 type ExponentialBackoffOptions = {

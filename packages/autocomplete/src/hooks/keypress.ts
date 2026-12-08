@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 import logger from "loglevel";
-import { Keybindings, Shell } from "@aws/amazon-q-developer-cli-api-bindings";
+import { Keybindings, Shell } from "@beluga/api-bindings";
 import {
   SETTINGS,
   getSetting,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 import { ACTIONS, AutocompleteAction } from "../actions";
 import { useAutocompleteStore } from "../state";
 import { Visibility } from "../state/types";
@@ -49,8 +49,8 @@ export const useAutocompleteKeypressCallback = (
     scroll: scrollToIndex,
     setVisibleState,
 
-    figState,
-    setFigState,
+    terminalState,
+    setTerminalState,
   } = useAutocompleteStore();
 
   const selectedItem = suggestions[selectedIndex];
@@ -85,7 +85,7 @@ export const useAutocompleteKeypressCallback = (
       const { action, keypress, context: shellContext } = notification;
       logger.debug("Handling keypress", { notification, keypress, action });
 
-      setFigState({ ...figState, shellContext });
+      setTerminalState({ ...terminalState, shellContext });
 
       if (
         getSetting<boolean>(SETTINGS.ONLY_SHOW_ON_TAB) &&
@@ -137,7 +137,7 @@ export const useAutocompleteKeypressCallback = (
           insertTextForItem(selectedItem, true);
           break;
         case AutocompleteAction.EXECUTE:
-          Shell.insert("\n", undefined, figState.shellContext?.sessionId);
+          Shell.insert("\n", undefined, terminalState.shellContext?.sessionId);
           break;
         case AutocompleteAction.HIDE_AUTOCOMPLETE:
           setVisibleState(Visibility.HIDDEN_UNTIL_SHOWN);
@@ -205,8 +205,8 @@ export const useAutocompleteKeypressCallback = (
       visibleState,
       setVisibleState,
       changeSize,
-      figState,
-      setFigState,
+      terminalState,
+      setTerminalState,
     ],
   );
 };

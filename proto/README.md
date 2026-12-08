@@ -1,52 +1,5 @@
-# Proto
+# Beluga 消息协议
 
-We use [protocol buffers](https://developers.google.com/protocol-buffers/) as a
-message format for inter process communication.
+`bridge.proto` 定义候选界面和 Tauri 宿主之间的请求、响应和通知。候选界面使用 protobuf 生成的类型和 JSON 编码，通过 Tauri 调用宿主。`common.proto` 定义共享的消息类型。其余 schema 随源码保留，当前本地 zsh 集成使用 Unix socket 上的 JSON 消息。
 
-This folder defines three main protocols:
-
-1. `local.proto` - Protocol for communication from local processes like
-   `figterm` and the `fig` CLI to the desktop app
-2. `fig.proto` - Protocol for communication between client Fig.js apps like
-   autocomplete and the desktop app
-3. `figterm.proto` - Protocol for sending commands from the CLI to `figterm`
-4. `remote.proto` - Protocol for sending between `figterm` and the desktop app,
-   intended to be secure for remote machines
-
-## Setup
-
-For any client, you must install the protobuf compiler:
-
-```shell
-brew install protobuf
-```
-
-**Client Installations**
-
-| Client     | Command        |
-| ---------- | -------------- |
-| typescript | `pnpm install` |
-| rust       | N/A\*          |
-
-\* The rust build process handles the installation of the proto toolchain.
-
-## Installation/Usage
-
-To compile protos, run:
-
-```shell
-./build-ts.sh
-```
-
-## Deprecating an Amazon Q API
-
-1. Edit `fig.proto` and add the `[deprecated=true]` annotation to the relevant
-   fields
-2. Add an inline comment specifying the version when this was changed applies
-   using the following format: `//deprecated: 1.2.3`
-
-## Contributing
-
-**Adding to protos**
-
-Just edit the appropriate proto file.
+更新 schema 后，在仓库根目录运行 `pnpm --filter @beluga/proto build` 生成 TypeScript 类型。消息编号保持稳定。

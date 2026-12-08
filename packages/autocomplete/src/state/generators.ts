@@ -1,11 +1,11 @@
 import logger from "loglevel";
 import { StoreApi } from "zustand";
-import { sleep } from "@aws/amazon-q-developer-cli-shared/utils";
-import { ArgumentParserResult } from "@aws/amazon-q-developer-cli-autocomplete-parser";
+import { sleep } from "@beluga/shared/utils";
+import { ArgumentParserResult } from "@beluga/autocomplete-parser";
 import {
   SETTINGS,
   getSetting,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 import { runPipingConsoleMethods } from "../utils";
 import { getTemplateSuggestions } from "../generators/templateSuggestionsGenerator";
 import { getScriptSuggestions } from "../generators/scriptSuggestionsGenerator";
@@ -15,11 +15,11 @@ import { GeneratorState, GeneratorContext } from "../generators/helpers";
 import { isTemplateSuggestion } from "../suggestions";
 
 export const shellContextSelector = ({
-  figState,
+  terminalState,
 }: AutocompleteState): Fig.ShellContext => ({
-  currentWorkingDirectory: figState.cwd || "",
-  currentProcess: figState.processUserIsIn || "",
-  environmentVariables: figState.environmentVariables,
+  currentWorkingDirectory: terminalState.cwd || "",
+  currentProcess: terminalState.processUserIsIn || "",
+  environmentVariables: terminalState.environmentVariables,
   sshPrefix: "",
 });
 

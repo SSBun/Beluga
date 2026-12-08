@@ -1,8 +1,5 @@
 declare global {
-  namespace fig {
-    /**
-     * [Rust Definition](../../crates/fig_desktop_api/src/init_script.rs)
-     */
+  namespace beluga {
     const constants:
       | {
           codewhisperer: boolean;
@@ -11,8 +8,8 @@ declare global {
           bundlePath?: string;
           remote?: string;
           home?: string;
-          figDotDir?: string;
-          figDataDir?: string;
+          appConfigDir?: string;
+          appDataDir?: string;
           backupsDir?: string;
           logsDir?: string;
           user?: string;
@@ -22,7 +19,6 @@ declare global {
           os?: string;
           arch?: string;
           env?: Record<string, string>;
-          newUriFormat?: boolean;
           macosVersion?: string;
           // TODO: add actual types
           linux?: unknown;
@@ -50,8 +46,7 @@ declare global {
     ): void;
   }
   interface Window {
-    // TODO: remove this from window when refactoring
-    webkit?: { messageHandlers?: Record<string, unknown> };
+    belugaLoadSpec?: (path: string) => Promise<string>;
     globalTerminalSessionId: string | undefined;
     globalCWD: string;
     globalSSHString: string | undefined;

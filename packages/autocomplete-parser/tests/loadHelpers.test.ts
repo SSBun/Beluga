@@ -1,4 +1,4 @@
-import * as wrappers from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+import * as wrappers from "@beluga/api-bindings-wrappers";
 import * as loadHelpers from "../src/loadHelpers";
 import { vi, describe, beforeEach, afterEach, it, expect } from "vitest";
 
@@ -25,7 +25,7 @@ describe("test `getVersionFromFullFile`", () => {
       }),
     );
     const newSpecData = { ...specData, getVersionCommand: undefined };
-    const version = await getVersionFromFullFile(newSpecData, "fig");
+    const version = await getVersionFromFullFile(newSpecData, "beluga");
     expect(version).toEqual("2.0.0");
   });
 

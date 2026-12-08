@@ -1,5 +1,5 @@
 {
-  "name": "@aws/amazon-q-developer-cli-proto",
+  "name": "@beluga/proto",
   "version": "0.2.0",
   "license": "MIT OR Apache-2.0",
   "author": "Amazon Web Services",
@@ -25,7 +25,7 @@
     "@bufbuild/protobuf": "2.2.3"
   },
   "devDependencies": {
-    "@amzn/tsconfig": "workspace:^",
+    "@beluga/tsconfig": "workspace:^",
     "@bufbuild/buf": "^1.47.2",
     "@bufbuild/protoc-gen-es": "^2.2.3",
     "typescript": "^5.7.2"

@@ -2,8 +2,8 @@ import logger from "loglevel";
 import {
   Annotation,
   TokenType,
-} from "@aws/amazon-q-developer-cli-autocomplete-parser";
-import { makeArray, findLast } from "@aws/amazon-q-developer-cli-shared/utils";
+} from "@beluga/autocomplete-parser";
+import { makeArray, findLast } from "@beluga/shared/utils";
 import { GeneratorContext } from "./helpers";
 import { getHistoryArgSuggestions } from "../history";
 

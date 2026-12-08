@@ -38,7 +38,7 @@ bitflags! {
 
 bitflags! {
     #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Default)]
-    pub struct FigFlags: u8 {
+    pub struct ShellCellFlags: u8 {
         const IN_PROMPT = 0b0000_0001;
         const IN_SUGGESTION = 0b0000_0010;
     }
@@ -80,7 +80,7 @@ pub struct Cell {
     pub bg: Color,
     pub flags: ShellFlags,
     #[serde(default)]
-    pub fig_flags: FigFlags,
+    pub shell_flags: ShellCellFlags,
     #[serde(default)]
     extra: Option<Box<CellExtra>>,
 }
@@ -93,7 +93,7 @@ impl Default for Cell {
             bg: Color::Named(NamedColor::Background),
             fg: Color::Named(NamedColor::Foreground),
             flags: ShellFlags::empty(),
-            fig_flags: FigFlags::empty(),
+            shell_flags: ShellCellFlags::empty(),
             extra: None,
         }
     }

@@ -1,11 +1,13 @@
 ---
-title: 鲸尾品牌素材与命名建议
+title: Beluga 鲸尾品牌素材
 type: doc
 created: 2026-12-08
 updated: 2026-12-08
 ---
 
-# 鲸尾品牌素材与命名建议
+# Beluga 鲸尾品牌素材
+
+Beluga 已采用既有鲸尾图标。README、设置界面与分享封面沿用同一品牌，不重新生成图标。项目入口见[项目 README](../../README.md)。
 
 两张原始 PNG 均为用户提供的 1254 × 1254 素材，按字节保留。当前方案按 Apple 图标 SOP 区分传统位图与 Icon Composer 输入。原图中的鲸尾、浪线和玻璃面板作为完整画面保留，不重新生成图案。
 
@@ -62,8 +64,20 @@ python3 scripts/prepare-apple-icons.py
 - [Apple Design Resources](https://developer.apple.com/design/resources/)，访问日期：2026-12-08。
 - 本机 Apple 图标 SOP：`/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md` 及其 macOS recipes。
 
-## 命名建议
+## 分享封面与 README 展示
 
-**首选 Beluga（白鲸）**。银白鲸尾与冷蓝海面适合这个名字，英文简短，也延续海洋动物系列的命名方式。
+| 文件 | 用途 |
+| --- | --- |
+| [分享封面 PNG](social-preview.png) | 1280 × 640 像素，包含既有鲸尾图标、Beluga 名称和中文定位 |
+| [可编辑 SVG](social-preview.svg) | 封面排版源文件，内嵌既有图标，避免外部图片依赖 |
+| [设置页截图](../../docs/images/settings-general.png) | 2026-12-08 采集的实际 Beluga 通用页，原样复用，不作候选交互验收证明 |
 
-备选为 **Humpback（座头鲸）** 和 **Balaena（弓头鲸属）**。这些不是名称占用或商标核查结果。用户选定前，项目名称、应用标识、运行目录和终端标记继续使用 Fig-Verge。
+封面仅组合已有图标、背景、文字与装饰线条，不使用 AI 重新生成品牌图形。SVG 内嵌图标，可在支持 SVG 的浏览器或设计工具中编辑与导出。当前 PNG 使用 Chromium 的 1280 × 640 Canvas 从 SVG 栅格化；中文采用本机字体。ImageMagick 的默认 SVG 渲染器在本机出现文字重叠和渐变丢失，不应用其未经检查的输出替换当前 PNG。
+
+导出后核对尺寸、中文字体、鲸尾图案及缩略可读性。仓库尚未配置远程地址；GitHub Settings → General → Social preview 待上传 PNG，并核对 `og:image` 指向及实际图片。文件存在不代表远程配置已完成。
+
+项目中文文档规则优先于默认十语言 README 规范，因此本次仅维护简体中文；其余语言版本仍是已知缺项。
+
+## 名称与兼容性
+
+正式名称为 **Beluga（白鲸）**。应用包、应用标识、数据目录和终端集成统一使用 Beluga 命名。

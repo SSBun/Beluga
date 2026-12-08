@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/Users/caishilin/.zshenv",
+    "sha256": "25abea859e9f41d9a63efe24f9c8ce8bda2c21ab42f67747a8e72734751d0ee3",
+    "mode": "0o644"
+  },
+  {
+    "path": "/Users/caishilin/Library/Application Support/Fig-Verge/integrations.json",
+    "sha256": "9bae7e925cfb69796b7b86a72d0ab883307abfc9ab9426afaa5a8c4719026df1",
+    "mode": "0o600"
+  },
+  {
+    "path": "/Users/caishilin/Library/Application Support/Fig-Verge/shell/launch.zsh",
+    "sha256": "fc9cd582f296c633f41d441ab55a24fb94c564af9f15c5a1907ac270c8150896",
+    "mode": "0o600"
+  }
+]

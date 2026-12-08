@@ -1,0 +1,10 @@
+{
+  "startup_sha256": "25abea859e9f41d9a63efe24f9c8ce8bda2c21ab42f67747a8e72734751d0ee3",
+  "mode": "0o644",
+  "enabled": [
+    "ghostty",
+    "iterm2",
+    "rex",
+    "terminal"
+  ]
+}

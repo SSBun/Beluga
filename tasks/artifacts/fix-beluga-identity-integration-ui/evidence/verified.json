@@ -1,0 +1,15 @@
+{
+  "dock": "Beluga",
+  "bundleExecutable": "Beluga",
+  "sourceAndBundle": {
+    "src-tauri/Cargo.toml": "b5991eb74ba6b6954bdb9d63bdf2dff007d329e9d5483c93dbbf99ff846a3b5b",
+    "src-tauri/src/app.rs": "dd23931dc0bf9afb44b01c67245fd7a02f07ff2a8305d4d43037f4ea92aaab79",
+    "src-tauri/src/integrations.rs": "0f6a20b6064bdaaa8382e76c06b12fb5585d2a03b9a3d591f90bc353d9ef3da5",
+    "src/App.tsx": "8136012c41a1996bbb87bdc98151ac34b75fc7dce309abd09238e7b7851005cd",
+    "tests/settings.ui.test.tsx": "dcfc4caf9fd2493b02b83230483e89f111ad895378be8fc64858a208f8e6675e",
+    "tests/controls.ui.test.tsx": "80b2489f85fa5116569e816bc8e8f1f2bd0406ea0518b69f42fb5a1202036925",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "a5d5b2af74df715454aff0f68617dfeddba439582e06dd14c6d3d4dfedc30ee8"
+  },
+  "startupAndEnabledPreserved": true,
+  "pageChecksPassed": true
+}

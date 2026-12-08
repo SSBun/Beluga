@@ -1,7 +1,7 @@
 import logger from "loglevel";
 import { convertSubcommand, initializeDefault } from "@fig/autocomplete-shared";
 import { filepaths, folders } from "@fig/autocomplete-generators";
-import * as Internal from "@aws/amazon-q-developer-cli-shared/internal";
+import * as Internal from "@beluga/shared/internal";
 import {
   firstMatchingToken,
   makeArray,
@@ -9,18 +9,18 @@ import {
   SuggestionFlag,
   SuggestionFlags,
   withTimeout,
-} from "@aws/amazon-q-developer-cli-shared/utils";
+} from "@beluga/shared/utils";
 import {
   executeCommand,
   executeLoginShell,
   getSetting,
   isInDevMode,
   SETTINGS,
-} from "@aws/amazon-q-developer-cli-api-bindings-wrappers";
+} from "@beluga/api-bindings-wrappers";
 import {
   Command,
   substituteAlias,
-} from "@aws/amazon-q-developer-cli-shell-parser";
+} from "@beluga/shell-parser";
 import {
   getSpecPath,
   loadSubcommandCached,
@@ -756,13 +756,6 @@ export const initialParserState = getResultFromState(
 
 const parseArgumentsCache = createCache<ArgumentParserState>();
 const parseArgumentsGenerateSpecCache = createCache<ArgumentParserState>();
-const figCaches = new Set<string>();
-export const clearFigCaches = () => {
-  for (const cache of figCaches) {
-    parseArgumentsGenerateSpecCache.delete(cache);
-  }
-  return { unsubscribe: false };
-};
 
 const getCacheKey = (
   tokenArray: string[],
@@ -1014,7 +1007,6 @@ const parseArgumentsCached = async (
   }
 
   if (generatedSpec) {
-    if (tokenText[0] === "fig") figCaches.add(cacheKey);
     parseArgumentsGenerateSpecCache.set(cacheKey, state);
   } else {
     parseArgumentsCache.set(cacheKey, state);

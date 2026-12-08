@@ -470,61 +470,61 @@ pub trait Handler {
     /// Pop the last title from the stack.
     fn pop_title(&mut self) {}
 
-    /// Fig NewCmd Osc
+    /// Beluga NewCmd Osc
     fn new_cmd(&mut self, _: &str) {}
 
-    /// Fig StartPrompt Osc
+    /// Beluga StartPrompt Osc
     fn start_prompt(&mut self) {}
 
-    /// Fig EndPrompt Osc
+    /// Beluga EndPrompt Osc
     fn end_prompt(&mut self) {}
 
-    /// Fig PreExec Osc
+    /// Beluga PreExec Osc
     fn pre_exec(&mut self) {}
 
-    /// Fig Dir Osc
+    /// Beluga Dir Osc
     fn dir(&mut self, _: &Path) {}
 
-    /// Fig ShellPath Osc
+    /// Beluga ShellPath Osc
     fn shell_path(&mut self, _: &Path) {}
 
-    /// Fig WSL Distro Osc
+    /// Beluga WSL Distro Osc
     fn wsl_distro(&mut self, _: &str) {}
 
-    /// Fig ExitCode Osc
+    /// Beluga ExitCode Osc
     fn exit_code(&mut self, _: i32) {}
 
-    /// Fig Shell Osc
+    /// Beluga Shell Osc
     fn shell(&mut self, _: &str) {}
 
-    /// Fig FishSuggestionColor Osc
+    /// Beluga FishSuggestionColor Osc
     fn fish_suggestion_color(&mut self, _: &str) {}
 
-    /// Fig ZshSuggestionColor Osc
+    /// Beluga ZshSuggestionColor Osc
     fn zsh_suggestion_color(&mut self, _: &str) {}
 
-    /// FigSuggestionColor Osc
-    fn fig_suggestion_color(&mut self, _: &str) {}
+    /// BelugaSuggestionColor Osc
+    fn beluga_suggestion_color(&mut self, _: &str) {}
 
-    /// Fig NuSuggestionColor Osc
+    /// Beluga NuSuggestionColor Osc
     fn nu_hint_color(&mut self, _: &str) {}
 
-    /// Fig tty Osc
+    /// Beluga tty Osc
     fn tty(&mut self, _: &str) {}
 
-    /// Fig PID Osc
+    /// Beluga PID Osc
     fn pid(&mut self, _: i32) {}
 
-    /// Fig Username Osc
+    /// Beluga Username Osc
     fn username(&mut self, _: &str) {}
 
-    /// Fig Log Osc
+    /// Beluga Log Osc
     fn log(&mut self, _: &str) {}
 
-    /// Fig OSCLock Osc
+    /// Beluga OSCLock Osc
     fn osc_lock(&mut self, _: &str) {}
 
-    /// Fig OSCUnlock OSC
+    /// Beluga OSCUnlock OSC
     fn osc_unlock(&mut self, _: &str) {}
 
     /// Unhandled `execute` fallthrough
@@ -1176,8 +1176,8 @@ where
 
             // feeg
             b"697" => {
-                if let Some(fig_osc) = params.get(1) {
-                    match *fig_osc {
+                if let Some(shell_osc) = params.get(1) {
+                    match *shell_osc {
                         b"NewCmd" => self.handler.new_cmd(""),
                         b"StartPrompt" => self.handler.start_prompt(),
                         b"EndPrompt" => self.handler.end_prompt(),
@@ -1223,9 +1223,9 @@ where
                                         Ok(s) => self.handler.zsh_suggestion_color(s),
                                         Err(err) => error!("Error decoding ZshAutosuggestionColor: {err}"),
                                     },
-                                    b"FigAutosuggestionColor" => match str::from_utf8(&val[1..]) {
-                                        Ok(s) => self.handler.fig_suggestion_color(s),
-                                        Err(err) => error!("Error decoding FigAutosuggestionColor: {err}"),
+                                    b"BelugaAutosuggestionColor" => match str::from_utf8(&val[1..]) {
+                                        Ok(s) => self.handler.beluga_suggestion_color(s),
+                                        Err(err) => error!("Error decoding BelugaAutosuggestionColor: {err}"),
                                     },
                                     b"NuHintColor" => match str::from_utf8(&val[1..]) {
                                         Ok(s) => self.handler.nu_hint_color(s),
