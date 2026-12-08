@@ -1,0 +1,121 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-settings-window-drag",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "fb56ef2a0ccf13e9eabf934bc8ae470031364dd284c5c9280b8730e02a061c5d",
+      "git": null
+    },
+    {
+      "path": "package.json",
+      "sha256": "4321bd869c9bc81c9ee0de49a859a1a7adc0a8c7e394a31f00c4dcbd24f2405a",
+      "git": null
+    },
+    {
+      "path": "scripts/sign-local-app.ts",
+      "sha256": "34de8ceedf8261ad4a89657e562826648be51e6f81a0acc7dfae581e6e1a7d7e",
+      "git": null
+    },
+    {
+      "path": "src-tauri/capabilities/local.json",
+      "sha256": "f300f0ec706faf5b54c0884a5acd6b28efa934c12b62582ebe3f387f4ae7fc1a",
+      "git": null
+    },
+    {
+      "path": "src-tauri/capabilities/main-window-drag.json",
+      "sha256": "079702782795fdbcc3e370bfafba5e0c915baf9090014e95aa3d2ef832a73ab1",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "675fa86a0bc7fd6c006bbebcdc17611236c6255da4b488f1c9304e5226c5f030",
+      "git": null
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "cab8a8a96505e0fbdc3d9aeb7f8b8f1236c8106219a5a31f87d3236dbb5999a2",
+      "git": null
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "ecaa07ab247548a49dd649a4a75700ae116e8b2e5fcbd7d7e7c14dbf8268a053",
+      "git": null
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "881f23aae8a86d2fcf02e0c03bfe5c6917c40a7e02f24d1ef5816dd9a17d721c",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Info.plist",
+      "sha256": "4ab3bf3a070424fa43480d55ef2c0775115105fe9f9317a20af30eaa4dcbd57e",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge",
+      "sha256": "2df59bdc38357831293423d894c095e7b0cc779b522e4f4a8f83093b22f1d804",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "sha256": "ee8b4caf6dde486d1b5c9d2e06183aaf3d3d7019615b1b98cba7485b691b8d21",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "ee8b4caf6dde486d1b5c9d2e06183aaf3d3d7019615b1b98cba7485b691b8d21",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "be82d65bcedc1423de26bb4773e737419a0a188c20973b909b82bb96b979c7a8",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/修复前.png",
+      "sha256": "a61850c8157f710cd33f5baac625496eafb42d7bbcbb99670f052e1df27d8481",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/右侧顶部.png",
+      "sha256": "a61850c8157f710cd33f5baac625496eafb42d7bbcbb99670f052e1df27d8481",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/品牌文字.png",
+      "sha256": "a61850c8157f710cd33f5baac625496eafb42d7bbcbb99670f052e1df27d8481",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/左侧顶部.png",
+      "sha256": "9e6c288e8a8f74af3126a9935ded06eee292debf05007b4d3d1d22f90ecea88d",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/拖动坐标核验.json",
+      "sha256": "03e4d97eda5a3c98288de162265a3138da99b78009ed46fdb703ae04acd6c6a4",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/控件回归.png",
+      "sha256": "a61850c8157f710cd33f5baac625496eafb42d7bbcbb99670f052e1df27d8481",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/新版-拖动前.png",
+      "sha256": "de32084ac2e9a3ec00c7cdbfdb0eda40e1d6d8ca3fc0a6e379dfdfcab2c9fea9",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/标题文字.png",
+      "sha256": "a61850c8157f710cd33f5baac625496eafb42d7bbcbb99670f052e1df27d8481",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/fix-settings-window-drag/evidence/验证记录.md",
+      "sha256": "2f1fc53965bf579f1f8e90464c0fa7baf0000401eb77554e245baae4b3735b1b",
+      "git": null
+    }
+  ]
+}

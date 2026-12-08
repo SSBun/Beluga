@@ -1,0 +1,118 @@
+[
+  {
+    "region": "右侧顶部",
+    "from": [
+      500,
+      20
+    ],
+    "to": [
+      580,
+      65
+    ],
+    "before": {
+      "x": 1034.0,
+      "y": 273.0,
+      "width": 940.0,
+      "height": 690.0
+    },
+    "after": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1114.0,
+      "y": 318.0
+    },
+    "delta": {
+      "x": 80.0,
+      "y": 45.0
+    },
+    "passed": true,
+    "receipt": "Sent, effect not verified: Posted drag to pid 38613 window 78812 from window-pixel (1000, 40) → (1160, 130), screen (1534, 293) → (1614, 338) in 650ms / 20 steps (delivery_mode:foreground; window fronted, hardware pointer moved, HID event tap; not driver-verified — confirm via screenshot)."
+  },
+  {
+    "region": "左侧顶部",
+    "from": [
+      170,
+      20
+    ],
+    "to": [
+      110,
+      55
+    ],
+    "before": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1114.0,
+      "y": 318.0
+    },
+    "after": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1057.0,
+      "y": 351.0
+    },
+    "delta": {
+      "x": -57.0,
+      "y": 33.0
+    },
+    "passed": true,
+    "receipt": "Sent, effect not verified: Posted drag to pid 38613 window 78812 from window-pixel (340, 40) → (220, 110), screen (1284, 338) → (1224, 373) in 650ms / 20 steps (delivery_mode:foreground; window fronted, hardware pointer moved, HID event tap; not driver-verified — confirm via screenshot)."
+  },
+  {
+    "region": "标题文字",
+    "from": [
+      264,
+      44
+    ],
+    "to": [
+      324,
+      74
+    ],
+    "before": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1057.0,
+      "y": 351.0
+    },
+    "after": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1117.0,
+      "y": 381.0
+    },
+    "delta": {
+      "x": 60.0,
+      "y": 30.0
+    },
+    "passed": true,
+    "receipt": "Sent, effect not verified: Posted drag to pid 38613 window 78812 from window-pixel (528, 88) → (648, 148), screen (1321, 395) → (1381, 425) in 650ms / 20 steps (delivery_mode:foreground; window fronted, hardware pointer moved, HID event tap; not driver-verified — confirm via screenshot)."
+  },
+  {
+    "region": "品牌文字",
+    "from": [
+      100,
+      74
+    ],
+    "to": [
+      160,
+      104
+    ],
+    "before": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1117.0,
+      "y": 381.0
+    },
+    "after": {
+      "height": 690.0,
+      "width": 940.0,
+      "x": 1177.0,
+      "y": 411.0
+    },
+    "delta": {
+      "x": 60.0,
+      "y": 30.0
+    },
+    "passed": true,
+    "receipt": "Sent, effect not verified: Posted drag to pid 38613 window 78812 from window-pixel (200, 148) → (320, 208), screen (1217, 455) → (1277, 485) in 650ms / 20 steps (delivery_mode:foreground; window fronted, hardware pointer moved, HID event tap; not driver-verified — confirm via screenshot)."
+  }
+]

@@ -1,0 +1,72 @@
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+
+type GuideInfo = { granted: boolean; appPath?: string | null; error?: string | null };
+
+export function PermissionGuide() {
+  const [info, setInfo] = useState<GuideInfo>();
+  const [error, setError] = useState("");
+  const [readError, setReadError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const origin = useRef<{ x: number; y: number; pointer: number }>();
+  const mounted = useRef(true);
+  const revision = useRef(0);
+  const refresh = useCallback(async () => {
+    const current = ++revision.current;
+    const next = await invoke<GuideInfo>("permission_guide_info");
+    if (mounted.current && current === revision.current) { setInfo(next); setReadError(""); }
+  }, []);
+  useEffect(() => {
+    mounted.current = true;
+    const update = () => { void refresh().catch(() => { if (mounted.current) setReadError("暂时无法检查权限"); }); };
+    update();
+    const timer = setInterval(update, 1000);
+    window.addEventListener("focus", update);
+    return () => { mounted.current = false; clearInterval(timer); window.removeEventListener("focus", update); };
+  }, [refresh]);
+
+  function pointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || !info?.appPath || dragging) return;
+    event.preventDefault(); setError("");
+    origin.current = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  async function pointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const start = origin.current;
+    if (!start || !(event.buttons & 1) || Math.hypot(event.clientX - start.x, event.clientY - start.y) < 5) return;
+    origin.current = undefined;
+    if (event.currentTarget.hasPointerCapture(start.pointer)) event.currentTarget.releasePointerCapture(start.pointer);
+    setDragging(true);
+    try { await invoke("drag_current_application"); }
+    catch (e) { console.error(e); if (mounted.current) setError("拖动未能启动，请重试，或在 Finder 中显示当前应用。"); }
+    finally { if (mounted.current) { setDragging(false); void refresh().catch(() => setReadError("暂时无法检查权限")); } }
+  }
+  async function action(command: string) {
+    if (busy) return;
+    setBusy(true); setError("");
+    try { await invoke(command); if (command !== "close_permission_guide") await refresh(); }
+    catch { if (mounted.current) setError("暂时无法打开，请稍后重试。"); }
+    finally { if (mounted.current) setBusy(false); }
+  }
+  const granted = Boolean(info?.granted && !readError);
+  const image = info?.appPath ? `fig://icon${info.appPath.split("/").map(encodeURIComponent).join("/")}` : undefined;
+  return <main className="permission-guide">
+    <header className="permission-guide-header" data-tauri-drag-region="deep"><h1>开启辅助功能权限</h1></header>
+    <div className="permission-guide-body">
+      <div className={`permission-app-drag ${info?.appPath ? "" : "unavailable"} ${dragging ? "dragging" : ""}`} role="img" aria-label="拖动当前 Fig-Verge 应用图标到系统设置" aria-busy={dragging}
+        onPointerDown={pointerDown} onPointerMove={(event) => void pointerMove(event)} onPointerUp={() => { origin.current = undefined; }} onPointerCancel={() => { origin.current = undefined; }} onLostPointerCapture={() => { origin.current = undefined; }}>
+        {image ? <img src={image} alt="" draggable={false} /> : <span className="brand-mark large" aria-hidden="true">›_</span>}
+      </div>
+      <h2>Fig-Verge.app</h2><p className="permission-guide-version">当前运行版本 · 按住图标拖动</p>
+      <ol className="permission-steps"><li>拖到系统设置的应用列表。</li><li>打开 Fig-Verge 右侧的开关。</li></ol>
+      <p className={`permission-state ${granted ? "granted" : ""}`} role="status"><span className={`dot ${granted ? "ready" : ""}`} />{readError || (!info ? "正在检查权限…" : granted ? "已授权，可以使用补全" : "等待系统授权…")}</p>
+      <p className="permission-guide-note">列表中已有旧版时，请先移除旧条目，再拖入当前版本。</p>
+      {(error || info?.error) && <p className="permission-guide-error" role="alert">{error || info?.error}</p>}
+      <div className="permission-guide-actions">
+        {granted ? <button className="button accent" disabled={busy} onClick={() => void action("close_permission_guide")}>完成</button> : <button className="button" disabled={busy} onClick={() => void action("open_accessibility_settings")}>打开系统设置</button>}
+        <button className="text-button" disabled={busy} onClick={() => void action("reveal_current_application")}>在 Finder 中显示</button>
+      </div>
+    </div>
+  </main>;
+}

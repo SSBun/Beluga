@@ -1,0 +1,14 @@
+{
+  "before_sha256": "787ab203279ada7ab10fd7c252f9b414ef4185d632ca2a9d2d38307cd8cca606",
+  "before_bytes": 21,
+  "before_mode": "0o644",
+  "installed_original_sha256": "787ab203279ada7ab10fd7c252f9b414ef4185d632ca2a9d2d38307cd8cca606",
+  "original_preserved_after_install": true,
+  "managed_block_count": 1,
+  "after_remove_sha256": "787ab203279ada7ab10fd7c252f9b414ef4185d632ca2a9d2d38307cd8cca606",
+  "after_remove_mode": "0o644",
+  "restored_exactly": true,
+  "final_original_preserved": true,
+  "final_managed_sha256": "25abea859e9f41d9a63efe24f9c8ce8bda2c21ab42f67747a8e72734751d0ee3",
+  "final_mode": "0o644"
+}

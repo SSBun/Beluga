@@ -1,0 +1,22 @@
+[workspace]
+members = ["src-tauri", "crates/alacritty_terminal", "crates/shell-color"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Fig-Verge contributors"]
+homepage = "https://github.com/aws/amazon-q-developer-cli"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+bitflags = { version = "2.6", features = ["serde"] }
+camino = { version = "1.1", features = ["serde1"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+tracing = "0.1"
+shell-color = { path = "crates/shell-color" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"

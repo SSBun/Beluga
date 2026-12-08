@@ -1,0 +1,17 @@
+[
+  {
+    "terminal_program": "Apple_Terminal",
+    "exit_code": 0,
+    "summary": "PASS: OSC 命令边界、真实 zsh 执行和退出，未修改用户配置"
+  },
+  {
+    "terminal_program": "iTerm.app",
+    "exit_code": 0,
+    "summary": "PASS: OSC 命令边界、真实 zsh 执行和退出，未修改用户配置"
+  },
+  {
+    "terminal_program": "ghostty",
+    "exit_code": 0,
+    "summary": "PASS: OSC 命令边界、真实 zsh 执行和退出，未修改用户配置"
+  }
+]

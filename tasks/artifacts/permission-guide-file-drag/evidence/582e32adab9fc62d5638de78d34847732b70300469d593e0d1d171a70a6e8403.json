@@ -1,0 +1,106 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "permission-guide-file-drag",
+  "files": [
+    {
+      "path": ".pi/agents/permission-guide-reviewer.md",
+      "sha256": "8b0bebace0a601c822978e4ee1c1de610af0676c7e52523d91cd17b7cdcff040",
+      "git": null
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "49d0a529c6a043b7b0a6f9e4874bf2570c0986baf40c7ccefa283e4bd2db101d",
+      "git": null
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "11ed170926386e5d32ad7d293d84a465849b52dc3ecddc34fb1fa6dc81e7cf78",
+      "git": null
+    },
+    {
+      "path": "src-tauri/capabilities/permission-guide.json",
+      "sha256": "e3c11b90791c1b1769402ed254675c2527e2e9b5c162a0785e29bc2c860d585b",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "84f5038f833db5cd4b6598165b2f780ac14475a600b3303b8162fe31d812ab30",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "sha256": "01c81f64a8997e2962d16b489509b40384dc58e0a8bd7b529758c02a5a7b2f74",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/permission_guide.rs",
+      "sha256": "d9e9caf0c1df44c15f9baff17c9ac2487e1389145339dcbace937486676c38a8",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "641503b5116ca4136e4a6d79c778dff96698b9e42f0f02fa2c47ca7ab0160285",
+      "git": null
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "cb07cb02ad3e13734239201fc43faf0dd37c08275bc0bda15c56aae8daf94eeb",
+      "git": null
+    },
+    {
+      "path": "src/PermissionGuide.tsx",
+      "sha256": "0a0d41ae3f706e3f0eeecb1f98815c97108fbfaa38a3b01228f8d5e70a1ea031",
+      "git": null
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "7046bf54bbf5cee4b2e91a8c9bf9eae3e40105583c6c4a8af79f209f7bc3d46b",
+      "git": null
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "87b2ac9a9867e9e865a1e99fdf951a99b7a13469871a3892e023c5c6969a071e",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Info.plist",
+      "sha256": "4ab3bf3a070424fa43480d55ef2c0775115105fe9f9317a20af30eaa4dcbd57e",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge",
+      "sha256": "2cca09ae72587003d26a998c3de626da71ac3d2235035069b7281be05198b0c8",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "sha256": "3fda618dcc1a96bb6dd5548821297fd6216fbaf2759b1ff12abf2974451d3661",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "3fda618dcc1a96bb6dd5548821297fd6216fbaf2759b1ff12abf2974451d3661",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "e4e653fe6455bce24a7e7258217abf0afd481d3ea8334aafe66eb9628c213906",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/permission-guide-file-drag/evidence/原生文件拖动核验.json",
+      "sha256": "e44a10c8f48fc117abf097c593b2d988c6dd068c5cee90f52f4b71e032378e46",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/permission-guide-file-drag/evidence/授权引导初次打开.png",
+      "sha256": "b4fcc3e5d12358c1179fd33c551a1fb133ff468d220c57c886e20a537a2bd174",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/permission-guide-file-drag/evidence/验证记录.md",
+      "sha256": "b04c00ebec623ea2406e067479fcc4729e61892d75d1711f3c5244e33d04062b",
+      "git": null
+    }
+  ]
+}

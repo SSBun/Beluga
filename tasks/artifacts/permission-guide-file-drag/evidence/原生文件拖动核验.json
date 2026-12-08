@@ -1,0 +1,118 @@
+{
+  "baselineChangeCount": 157,
+  "probes": [
+    {
+      "changeCount": 157,
+      "changed": false
+    },
+    {
+      "changeCount": 157,
+      "changed": false
+    },
+    {
+      "changeCount": 157,
+      "changed": false
+    },
+    {
+      "changeCount": 157,
+      "changed": false
+    },
+    {
+      "changeCount": 158,
+      "changed": true,
+      "matchesExpected": false,
+      "fileURL": "非目标数据，不记录",
+      "types": []
+    }
+  ],
+  "driver": {
+    "executed": 1,
+    "failed_step": null,
+    "observation": {
+      "ok": true,
+      "state": {
+        "app_name": "Fig-Verge",
+        "ax_enumeration": {
+          "ax_window_count": 0,
+          "children_count": 0,
+          "mapped_window_count": 0,
+          "union_count": 0,
+          "windows_count": 0
+        },
+        "background_input": {
+          "exact_window": {
+            "pid": 3585,
+            "status": "ax_unresolved",
+            "window_id": 80637
+          },
+          "observation": {
+            "frame_freshness": "unknown",
+            "one_shot_capture": "unavailable"
+          },
+          "routes": [
+            {
+              "reason": "off_space_or_ax_unresolved",
+              "route": "accessibility",
+              "status": "refused"
+            },
+            {
+              "reason": "off_space_or_ax_unresolved",
+              "route": "window_pointer",
+              "status": "refused"
+            },
+            {
+              "reason": "off_space_or_ax_unresolved",
+              "route": "pid_keyboard",
+              "status": "refused"
+            }
+          ]
+        },
+        "degraded": true,
+        "degraded_reason": "ax_window_unresolved: window_id 80637 exists and is owned by pid 3585, but reading that pid's AXWindows failed with AXError -25204 (kAXErrorCannotComplete). The tree is returned EMPTY on purpose: the accessibility elements reachable under this pid belong to other surfaces (the menu bar, other windows), not to the requested window, so presenting them would misground the next action.",
+        "element_count": 0,
+        "elements_complete": false,
+        "escalation": {
+          "reason": "observation-only: the screenshot in this response IS the requested window, but background input (including px) is refused while its AX surface is unresolved — events could reach a same-process sibling window. Re-snapshot after the app settles, or act with delivery_mode:\"foreground\".",
+          "recommended": "foreground"
+        },
+        "invalidated_snapshot_ids": [
+          "s00000531"
+        ],
+        "pid": 3585,
+        "returned_element_count": 0,
+        "since": "s00000531",
+        "since_status": "no_snapshot",
+        "timeout_ms": 1000,
+        "total_element_count": 0,
+        "tree_format": "markdown",
+        "tree_markdown": "",
+        "truncated": false,
+        "ui_tree_revision": 1796647819738598,
+        "window_id": 80637,
+        "window_title": "Fig-Verge · 辅助功能权限"
+      },
+      "summary": "full read (no usable earlier read of this window to diff against)",
+      "tool": "get_window_state"
+    },
+    "ok": true,
+    "steps": [
+      {
+        "index": 0,
+        "message": "Sent, effect not verified: Posted drag to pid 3585 window 80637 from window-pixel (340, 240) → (500, 570), screen (1161, 536) → (1241, 701) in 3000ms / 60 steps (delivery_mode:foreground; window fronted, hardware pointer moved, HID event tap; not driver-verified — confirm via screenshot).",
+        "ok": true,
+        "target": {
+          "window": {
+            "app": null,
+            "pid": 3585,
+            "title": null,
+            "window_id": 80637
+          }
+        },
+        "tool": "drag"
+      }
+    ],
+    "total": 1
+  },
+  "stderr": "",
+  "sourceBundleStillExists": true
+}

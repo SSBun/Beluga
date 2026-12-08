@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-07T19:20:54.414757+08:00",
+  "main_sha256": "993ca843fe8917b2dbc3eff2c145d83ee5ec1177afb9f861feebaf6c2257865a",
+  "helper_sha256": "f74e29962cf54ff7dc51072a50fb2de394a07c652b3f88e94378bb9793b1b305",
+  "signatures": [
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app",
+      "strict_verify": 0
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "strict_verify": 0
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "strict_verify": 0
+    }
+  ],
+  "enabled_terminals": [
+    "ghostty",
+    "iterm2",
+    "terminal"
+  ],
+  "completion_enabled": true,
+  "main_pid": 68266,
+  "main_window_id": 78083,
+  "accessibility_observation": "最终包界面显示未授权；尚未完成候选交互验收"
+}

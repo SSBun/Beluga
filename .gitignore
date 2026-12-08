@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+.turbo/
+.DS_Store
+packages/*/dist/
+proto/dist/
+*.tsbuildinfo

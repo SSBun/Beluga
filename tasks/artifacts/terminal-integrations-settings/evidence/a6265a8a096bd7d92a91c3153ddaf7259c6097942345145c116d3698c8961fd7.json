@@ -1,0 +1,311 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "terminal-integrations-settings",
+  "files": [
+    {
+      "path": ".cargo/config.toml",
+      "sha256": "aabd2af12e26033cb8de9b63841b54574718406e4479b47e41bc0d92fc6f14e0",
+      "git": null
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "fb56ef2a0ccf13e9eabf934bc8ae470031364dd284c5c9280b8730e02a061c5d",
+      "git": null
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "f4c5c28c3d1f244257de1a9103408e6b4b0fd4d879fae93223d26fabb5f13d8a",
+      "git": null
+    },
+    {
+      "path": "README.md",
+      "sha256": "5d7430768367d7c69c6e3c063bbb990b3d7290c3eb24e02876cf4c8c7f2d047f",
+      "git": null
+    },
+    {
+      "path": "docs/终端集成.md",
+      "sha256": "3bb3696dab85a9843e9223d8e2b7bf6e62c03626e2db3e447616ffe2cc01261a",
+      "git": null
+    },
+    {
+      "path": "docs/迁移覆盖.md",
+      "sha256": "d2e551307fd5a72f3d93a0be828599999178a9e545249037e6b6bf2c31481305",
+      "git": null
+    },
+    {
+      "path": "package.json",
+      "sha256": "4321bd869c9bc81c9ee0de49a859a1a7adc0a8c7e394a31f00c4dcbd24f2405a",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/core.ts",
+      "sha256": "ff8148033d13a76f744b4f2267c67a41c375a13fda7c322b76cf61248216d761",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/hooks.ts",
+      "sha256": "e105d1a50264b1afc189d169d441013aa7777c2468745c258ea32cf192af2e48",
+      "git": null
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "f1e5d258a68e914bd23eed696c078e9e2d8b1f9654402255babd6670ba1ba888",
+      "git": null
+    },
+    {
+      "path": "proto/dist/fig_common_pb.js",
+      "sha256": "aefa7e22bd7b8e8980172d4a6d5ddc4c05be71e9e5b1408d9ae8d9af1d555049",
+      "git": null
+    },
+    {
+      "path": "proto/dist/fig_pb.js",
+      "sha256": "3b8a3e3c1b9982a13d8f32ef903980bbb22d0507509415360e1a51e80a45be7b",
+      "git": null
+    },
+    {
+      "path": "proto/fig.proto",
+      "sha256": "fd884e4fd5a9a468a3fa93a81f8ce62168088e008874506bd4945b4a38de7f73",
+      "git": null
+    },
+    {
+      "path": "proto/fig_common.proto",
+      "sha256": "0f4025b1f3387bca411703d39391eec9da089eedc9040be78f6ab17591e08757",
+      "git": null
+    },
+    {
+      "path": "scripts/sign-local-app.ts",
+      "sha256": "34de8ceedf8261ad4a89657e562826648be51e6f81a0acc7dfae581e6e1a7d7e",
+      "git": null
+    },
+    {
+      "path": "scripts/test-pty.py",
+      "sha256": "b31fe44c3a3134e63b14b6845025e09180ab6a85f5b5903aef5549cffdb4fa5c",
+      "git": null
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "d934b298431bc843aaaf03d1f5f8c847683b79e1536220212eabf1cfb223fca7",
+      "git": null
+    },
+    {
+      "path": "src-tauri/capabilities/local.json",
+      "sha256": "f300f0ec706faf5b54c0884a5acd6b28efa934c12b62582ebe3f387f4ae7fc1a",
+      "git": null
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "87a780f2083e33052010df5e73391ab8e66f816984f1173e58d5fc30508f00ee",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "61b5467381b009caa8ef72c6f8b9dde43614a1d1796884b3178bb0eea0857b68",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/bin/fig-verge-term.rs",
+      "sha256": "d90b2282dded3ba1592271018db76f87ad959b2ad3ac949be8bb828608aece64",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/geometry.rs",
+      "sha256": "a453df4e7de083c07bff1cb9df215740e36ba52e99e9869cbcf93ed583ed92c7",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/input.rs",
+      "sha256": "4d0ca0cc69878c6cb6feb86ce350cc8cc2b844e7f202bf06ec8942486fbcb133",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/integrations.rs",
+      "sha256": "30d75e003e9ecd8ff50867ed112086ecd933476f482ce8cc34ce207c59c847a3",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "sha256": "d10c4b717eb767107047120dbbc83a5e6de7cf2b6f58fb833443a7e1227eab13",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha256": "352a18275b15c3799c9ee2b530094ce1ef5a0b578be4b6c680f2d07f8b7ce992",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "50a34a2db8fb15761409167febbdda291a63d0d2b3e8adc02114fed417d3f0e7",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/terminal_model.rs",
+      "sha256": "0576bb94de91710cbe362b2a475ef9b965518eff66c639d17cc25969b2b85a9a",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "675fa86a0bc7fd6c006bbebcdc17611236c6255da4b488f1c9304e5226c5f030",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/controls.rs",
+      "sha256": "792754ce594cbfa0d9223c91aa9b5d87ba1b2f42378b7173c645dea2d5ad5c09",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/core.rs",
+      "sha256": "abe205236f6a990ddaf640a2a694ceef7501f6e99e15cf8bc94f5be15751c425",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/input.rs",
+      "sha256": "5b3d02086b66d5c39e45073e07128f8d2a6803696cb1c0871bf9d2ac6dfe7de3",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/integrations.rs",
+      "sha256": "394d73b5ef68490a6d774ce6ba54c262bed1d446225e7b62d3673e4b370f828c",
+      "git": null
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "0bc7a41e29ec18761e06d42f6c65e786b51c8454156c9acae05a211ecb2a0aa5",
+      "git": null
+    },
+    {
+      "path": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e",
+      "git": null
+    },
+    {
+      "path": "src/legacy-host.ts",
+      "sha256": "de626b195176690743be3d9004e6d0bdf7b322699b8666ee94b5202c4c1967c3",
+      "git": null
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c1b93c8f22584a4ef7b91b5c6e05b88f97eb3b2ec0b5b999a53d8eab70efbcf8",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Info.plist",
+      "sha256": "4ab3bf3a070424fa43480d55ef2c0775115105fe9f9317a20af30eaa4dcbd57e",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge",
+      "sha256": "993ca843fe8917b2dbc3eff2c145d83ee5ec1177afb9f861feebaf6c2257865a",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "sha256": "f74e29962cf54ff7dc51072a50fb2de394a07c652b3f88e94378bb9793b1b305",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "f74e29962cf54ff7dc51072a50fb2de394a07c652b3f88e94378bb9793b1b305",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "723453d870b4053a39a3d0f64fc3e56c71e0b5b3e1f5af10ea64787c0f8c1468",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/Ghostty-自动接入执行.png",
+      "sha256": "9aff89c061a0b2035d9cc662868fdc8835a85b33c9103db1bc0e594f7f9996f2",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/Terminal-自动接入执行.png",
+      "sha256": "fdffb25565a60262bb498d8987dca5c3cd776e71850a2df414443f9498e64665",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/iTerm2-自动接入执行.png",
+      "sha256": "c6695a7445b9a13366c25602b79927bcc409cc47f355e174b0f1f3e5452e1016",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/三终端输入跟踪.json",
+      "sha256": "7ce1d2005849030b97303268b9917fb569b537be0bb253416869dbc5ad3cd16d",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/最终包-PTY核验.json",
+      "sha256": "9f6c46794eb28672391f4d01fd6e1467c12cea7825d2dd065dcebabca2022a73",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/最终包核验.json",
+      "sha256": "517d1de2f12d43325f03164f1e2249224b18ce4d58345d665cfc20471c21bf0f",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/终端集成-实际连接.png",
+      "sha256": "fd90550c16e111dfbd07b21c615bc3444f136b474fee01794a7f29ce4891b48a",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/终端集成-最终包.png",
+      "sha256": "584a856f8126e6cef06084e53200d346dd27202b0ce539cd38e0c5a0798049ba",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/设置页-终端集成.png",
+      "sha256": "bbee44530cb324f9cc9b09b88128c25675b03b3f8b83eaea031b193e7ca5ee56",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/设置页-通用.png",
+      "sha256": "bbee44530cb324f9cc9b09b88128c25675b03b3f8b83eaea031b193e7ca5ee56",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/配置原文核验.json",
+      "sha256": "a733dba8cdd32431e4df169138dccabad71165a25540424aabbe04d716c893d4",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/terminal-integrations-settings/evidence/验证记录.md",
+      "sha256": "25f9536a500b36006e50b8fcc8ceed0501fc4adf95e7773dae17ce1c67b292db",
+      "git": null
+    },
+    {
+      "path": "tests/controls.ui.test.tsx",
+      "sha256": "54fff95419fc1b887b21e6172bf5e8cae84502481c0326a93d01f45bcc8448e2",
+      "git": null
+    },
+    {
+      "path": "tests/settings.ui.test.tsx",
+      "sha256": "03e8c227f8253734ccec7d8214a04d61f685515de7be8b3fab14b0bd3838fdca",
+      "git": null
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "f7849a043a409082b5beecec81081a692f081921bd26f2e91aaf8205416e23d6",
+      "git": null
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "73b4802a232948669abef838122ed62d7a88e0f312fd86e384f65ce5fbd9b425",
+      "git": null
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "0494f1805213bae98976e70cb63ee0cae380eedfd08561f5316c4f3c66b594e2",
+      "git": null
+    },
+    {
+      "path": "vitest.ui.config.ts",
+      "sha256": "301445160d57bc15750f86be9c8909e6181c161b1895e72fa991e73a3d3b1773",
+      "git": null
+    },
+    {
+      "path": "vitest.workspace.ts",
+      "sha256": "0aca451d07fcf9446cfcfba1db8eaf7527dbbd97081edc9f17325a393ed692d2",
+      "git": null
+    }
+  ]
+}

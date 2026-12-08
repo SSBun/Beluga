@@ -1,0 +1,2226 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "migrate-core-completion",
+  "files": [
+    {
+      "path": ".cargo/config.toml",
+      "sha256": "aabd2af12e26033cb8de9b63841b54574718406e4479b47e41bc0d92fc6f14e0",
+      "git": null
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "efb2631d11483b6103c1f324c208e405a48ffca61a22c3c7609a7f13d9962bc7",
+      "git": null
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "fb56ef2a0ccf13e9eabf934bc8ae470031364dd284c5c9280b8730e02a061c5d",
+      "git": null
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "f4c5c28c3d1f244257de1a9103408e6b4b0fd4d879fae93223d26fabb5f13d8a",
+      "git": null
+    },
+    {
+      "path": "LICENSE.APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "git": null
+    },
+    {
+      "path": "LICENSE.MIT",
+      "sha256": "2b96c4c28ee2d49ba1b87f0bf8b2a92b098ef2b1ff8fe69e5f5426a9c14daaaa",
+      "git": null
+    },
+    {
+      "path": "README.md",
+      "sha256": "ce2cacbf756cf9f526d34dfee140c668ecbc121333b837b9949f2cfc218ad564",
+      "git": null
+    },
+    {
+      "path": "autocomplete.html",
+      "sha256": "ae743c06a4da87223caca64f6b3f74855a7b0a0f42ee5d1f17dfc181af9300d1",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/Cargo.toml",
+      "sha256": "5982eb58f07f8281552fde95d1d9db75475ec9a3b235c1bb597b659dc3404923",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/ansi.rs",
+      "sha256": "0ba0657dbc28ff0a01c8866dec992facde18649ea5ba8a6005a1a4fff0680175",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/event.rs",
+      "sha256": "c89c8dd3e601a5a94c4276c06d9073ca93ea63b90a0689f8fb2e1fde33d46fbe",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/grid/mod.rs",
+      "sha256": "af5aced9938f27982326922df8bd085f33f321aa4ef33c5934d625572096ef51",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/grid/resize.rs",
+      "sha256": "f67595fa5a409a6fe2b2660daa0fd89f987ebcda01a4e7b356c8460e0962316a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/grid/row.rs",
+      "sha256": "65e864adc4e5e778aa713eabda4c50b8ead17be1ac0a9b03f8f52f7000cc9952",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/grid/storage.rs",
+      "sha256": "48aee18cdefe6370e7e3a072120469302f8e85c413cc1d28251157ebc32561e9",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/grid/tests.rs",
+      "sha256": "86d3bdbc65a07b36f44e4034425e4c144a98d62ecc916dfca233871e094477bd",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/index.rs",
+      "sha256": "d6884fa8cbc36701c8d82e220e9b494e1122ff8c5582cdff5b4cfdae1d41f08d",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/lib.rs",
+      "sha256": "c9a01d8c293499996a4a66f25b12ce0d4f9f5ecc25b0d0e190e1b98a7ea06521",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/term/cell.rs",
+      "sha256": "ed770febdac3f67ab1e13c3bd0b7cc71d24c1282b5d04af93a09cea9594515fa",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/term/color.rs",
+      "sha256": "ef37877418f4ee9aed48c705cbed9d37e36c49324ad440cde8828828efd21126",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/src/term/mod.rs",
+      "sha256": "987eab155f70e8480c7c33c30a20f265712cfbe5035bdd3eea66b751ac101976",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/.ignore",
+      "sha256": "3ff6c05723bb069d19953340320fa9512f0be584742703e60226ded28bb43861",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref.rs",
+      "sha256": "72eaa97e9b67c5d9414b6e2efcedfa2aa203b725bde565621ed889e2d005ab79",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/alt_reset/alacritty.recording",
+      "sha256": "ebd6cce7283817296986298b5ded99d0543db21ced0d2675c3feaf2c8f475090",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/alt_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/alt_reset/grid.json",
+      "sha256": "3bdf7716d24882658a1b00b3c09665fa72d5ecf6579e46f51a856d737a020fbc",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/alt_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/clear_underline/alacritty.recording",
+      "sha256": "6d1f6ce3efdf4c1b22beaa40eba31fe340ee1d94c7ab8576e47f548cd51523f7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/clear_underline/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/clear_underline/grid.json",
+      "sha256": "78ceb6f06dddf3a5f98d5d988b1f376e8d3db2d9072b30a4652f40c12c06546b",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/clear_underline/size.json",
+      "sha256": "4ef597c743eff62f5ff37fa4d6ec1562e1a9c1ce87e938fddc090854549c5684",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_reset/alacritty.recording",
+      "sha256": "f83c72d4d55d28b903c8dd85080482f0417818b182bfee6fc6d3633f29146107",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_reset/grid.json",
+      "sha256": "b8262419c7ec21e303ed7914d1fd09fcd4caa25e2c87cf19464c0cf6cb673e40",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_reset/size.json",
+      "sha256": "f5c11e3c1022b53a13635db49216b41274b68d318460f8b4a14b2817a8650074",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_underline/alacritty.recording",
+      "sha256": "b7179258f8c4f456b257f462c45f3d53bc7b0b80829cccca15bd5090a1e3ac81",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_underline/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_underline/grid.json",
+      "sha256": "f47c852f45229eac9abc3d69259ff156d555d725aeae5dd17f462f90911f6133",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/colored_underline/size.json",
+      "sha256": "dff91a21bb554f266e26b2a927fc27323feb483b1a1f0d5dee9144323ae4a855",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/csi_rep/alacritty.recording",
+      "sha256": "2cf940d066013895328b0e184bc62008446c4c48aff00d94bf584ac052747faa",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/csi_rep/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/csi_rep/grid.json",
+      "sha256": "22d779c6188b02311d0f5e21c3f239a4bec5451756debaedae2076be4f451050",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/csi_rep/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/decaln_reset/alacritty.recording",
+      "sha256": "b807deb690bbee7151c7fac10426c094bb0491e902f1d3a6b4f326878c2d6a23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/decaln_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/decaln_reset/grid.json",
+      "sha256": "605452d29a61a06c32e529a8a6e9b6acd1db5de6f187d05c122f74589d1c9111",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/decaln_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/deccolm_reset/alacritty.recording",
+      "sha256": "37e3f163063d7a75317473b4ab51655b5f2f9fb4fb7422245a73bc65962daf05",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/deccolm_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/deccolm_reset/grid.json",
+      "sha256": "b5ee5c17735566877eac4053304b1945ea2abd59877617d0e6a94e0f78c600d5",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/deccolm_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_chars_reset/alacritty.recording",
+      "sha256": "b06717d4c8a8125a05977accb55c6282a17cb788346badd0ccb3aa2c9e8b2d7a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_chars_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_chars_reset/grid.json",
+      "sha256": "a3f47a8c28027ab30fba19ee09a48b72686c332238d168c89ec4a7ed01f82de1",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_chars_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_lines/alacritty.recording",
+      "sha256": "97b64aa3d6abce94851fb86edcde9dd9e70870d2bb8719bf9d1a168f609af2c3",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_lines/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_lines/grid.json",
+      "sha256": "f39acb1861f7c6bd05dd3ed98e2c124f6afe1c6399cff3ebbecadabf3d007185",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/delete_lines/size.json",
+      "sha256": "d6362bc12effdbe34c56590ed3f812d9174082bd2018148b0ff512e658d7c744",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_chars_reset/alacritty.recording",
+      "sha256": "54ab3dd5162101decb11f864a0640358f53e7879958a66d6ba2c8fae50c891a7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_chars_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_chars_reset/grid.json",
+      "sha256": "d996172be6773425954ca272bc150bd7a2bc83b3adf5a51c1720b0a69fe8e4bb",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_chars_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_in_line/alacritty.recording",
+      "sha256": "384088ac6b4e6717337e96836a6d0b2498a532b9cbbf653a5d5074f77c826e73",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_in_line/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_in_line/grid.json",
+      "sha256": "3caf69984b01f951c7fab7cf5aa3304a8b4b823e701aeec091fe248983dba552",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/erase_in_line/size.json",
+      "sha256": "3ed0edaa7c2aef1ddf7d32c3a2a258a1892b7bac6f35dea12af4cd608c4b6cf7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/fish_cc/alacritty.recording",
+      "sha256": "c386b6e20fec74bbf79552736a45ac1b7f771236d91e21968cb05680e8fd126c",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/fish_cc/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/fish_cc/grid.json",
+      "sha256": "95797f21287a12f60b47ef373e0e7a80454a325f685469a587f73f4328c1d58e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/fish_cc/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/grid_reset/alacritty.recording",
+      "sha256": "0eec90ab91d466145a9e20742464610f0be23e449f47a43e77d66a22010498fd",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/grid_reset/config.json",
+      "sha256": "688ba33bd9eb6cced51ec61a7ed3d0f3f4be540879d73a83a263e1426a64807a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/grid_reset/grid.json",
+      "sha256": "08b0d45039518306f0a2f6e2874b70b0330927fe5ef616be21ce896d84b3d388",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/grid_reset/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/history/alacritty.recording",
+      "sha256": "630f4b640ac5071cd019e0b81375cdfb86d4db1ac2c1e96f5b1448a56b9ccd5b",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/history/config.json",
+      "sha256": "96a11f5fc0616c118c66b2a200988222f793c927d855f87431e4a47e8bb0b7f4",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/history/grid.json",
+      "sha256": "795cb54bd67d19db650c03a2d7d99a43b06da8a14afc3c5a3e6318520f24ace7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/history/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/hyperlinks/alacritty.recording",
+      "sha256": "b8d647eeb522835f432720ebfa27f2368705d605a863fa5687fc8f8ebe8da900",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/hyperlinks/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/hyperlinks/grid.json",
+      "sha256": "06c611d988bc376b05af48bbe4a83244ef62202a6ae71676b75a9759e8e90214",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/hyperlinks/size.json",
+      "sha256": "5802bd383d49d4200d396b4585d53ffef43396db2f1925d4e7406106af834784",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/indexed_256_colors/alacritty.recording",
+      "sha256": "76447803bf5d9d3fc86b3a5c3600c6b0b4a43f4d537e94fd6277962e43832856",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/indexed_256_colors/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/indexed_256_colors/grid.json",
+      "sha256": "3d7c3e54ffc7a27205949ba2e76f97f83f3ff606b496d5a0254bbca04df77746",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/indexed_256_colors/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/insert_blank_reset/alacritty.recording",
+      "sha256": "9a801c9d87030b3cde506d8c7d232e49ce05713dff6132709cc7a858d1dba8e0",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/insert_blank_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/insert_blank_reset/grid.json",
+      "sha256": "b2841d72603deac6d4d6c7b277aa0b277371c6f91b49079a733209c9ab4e9d20",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/insert_blank_reset/size.json",
+      "sha256": "7992387a4dcb6e1b347cb775e65c3c34c1c2e2be2499886fc54c10a07ecf3986",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/issue_855/alacritty.recording",
+      "sha256": "bb6060d8b823ca5183e40f038f80f7f57680662c50021196095b4170118180af",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/issue_855/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/issue_855/grid.json",
+      "sha256": "996b2900619dccc935775c34bea5022738e5c078368e26370b1092d913dd131f",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/issue_855/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/ll/alacritty.recording",
+      "sha256": "5e7e1a8683014e732ae47d50d2463e2058c0268ad583f69af3e4b65aae0e6a59",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/ll/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/ll/grid.json",
+      "sha256": "b10ece386c9cbe28f9ff1bc8f2c60b809f523c02b323cd61b6a55d781547693e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/ll/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/newline_with_cursor_beyond_scroll_region/alacritty.recording",
+      "sha256": "90f28499b79d9aecb5f7b4aefc3b81c6caed3055630ceb1792f07cf61417e133",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/newline_with_cursor_beyond_scroll_region/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/newline_with_cursor_beyond_scroll_region/grid.json",
+      "sha256": "4e68cac330e21bbb4776a966224d638a3a08ed84d02a0f9314dade3e01e3a276",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/newline_with_cursor_beyond_scroll_region/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/region_scroll_down/alacritty.recording",
+      "sha256": "d14387b8bb7fb6dd3b759e12518e6552630a546a459ff97ed52522083466c1aa",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/region_scroll_down/config.json",
+      "sha256": "279400a855b39e3cdafaaa8546f6a50b356573d701f2b117eff4d9f14ab26138",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/region_scroll_down/grid.json",
+      "sha256": "ba79dcb56d5cc00a16919f00d833d8cd2ce7dd1f88e25b1e72e7281931f70c0e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/region_scroll_down/size.json",
+      "sha256": "d6362bc12effdbe34c56590ed3f812d9174082bd2018148b0ff512e658d7c744",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/row_reset/alacritty.recording",
+      "sha256": "71a0a42067d83414e7cb991560a7496763d040b2e20aa24bc0813218611915e7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/row_reset/config.json",
+      "sha256": "9287f0ff086dd86e3587eb22834cc7ebe80736b5c4d5536d9731732db72b4b1f",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/row_reset/grid.json",
+      "sha256": "e681e8a40d9bdf001d58a042b744a29f95ca42ee3434f65cd3df543fd4d79585",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/row_reset/size.json",
+      "sha256": "bc355b00a505a6b8bcc176596bc2c22c01065b782da72c073d3a6ae65e54a534",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor/alacritty.recording",
+      "sha256": "d6787cd1f020e8f3b350993eb868a4e5711e95912eafcfa62ff61fe925a9bba8",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor/grid.json",
+      "sha256": "d517887b0bba0f4eaf75ba8603ca669d4cc927aff0b3c22d6d95831d61e34548",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor/size.json",
+      "sha256": "dcc4e4a5f48f8c17bfe5d78b7523fa95b28b57037ce1c5ecee342093fb54a884",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor_alt/alacritty.recording",
+      "sha256": "3b77a1a5843d85156fc2f1e2288b3f3c3ca0efbb96c9a05ba09351f8bd3b842b",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor_alt/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor_alt/grid.json",
+      "sha256": "56cd2e98472debbc565ac6e03b555b7fd43815c0775830b4ff8fb4681b6a6758",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/saved_cursor_alt/size.json",
+      "sha256": "dcc4e4a5f48f8c17bfe5d78b7523fa95b28b57037ce1c5ecee342093fb54a884",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_in_region_up_preserves_history/alacritty.recording",
+      "sha256": "bb1c00affdea62add49da2b21c38e48c1c131251b0b71f9fab05fb7596dbb277",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_in_region_up_preserves_history/config.json",
+      "sha256": "279400a855b39e3cdafaaa8546f6a50b356573d701f2b117eff4d9f14ab26138",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_in_region_up_preserves_history/grid.json",
+      "sha256": "10dac87cc0a70858c4d9912e36cb7ddebc49dcee6e4b7be472ed431ec0f6a31d",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_in_region_up_preserves_history/size.json",
+      "sha256": "7924bd6d496b2c52a68126677c4c610e4aa005461cc3a589382e4928f27947c3",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_up_reset/alacritty.recording",
+      "sha256": "67c74c215042f05388191c21f84870ce42485ec1dcf1ae31d13049c7a8698de0",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_up_reset/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_up_reset/grid.json",
+      "sha256": "de5f987db02da572df118264fc8eb7670cd9d068babb8afdceb9768416c479d1",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/scroll_up_reset/size.json",
+      "sha256": "fba17c021ffeabb8e364f68e0cb20945327cd9b69a6667f91c8e83abaf5b036b",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/selective_erasure/alacritty.recording",
+      "sha256": "4c46a2fd8303c33496a093560c4643d060af2500ee7c4360fb837f132570b67d",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/selective_erasure/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/selective_erasure/grid.json",
+      "sha256": "ea389574ee2b6c90719369c5a2988c814be3f7c363f9511a4b822beee9a7e6a9",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/selective_erasure/size.json",
+      "sha256": "87235d0fcb16eb3319fc6f03bdb8381922e030d6e90d66e6a9dc1dbd32f302db",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/sgr/alacritty.recording",
+      "sha256": "ebbd3059e0bc9f305db91b900a5b76c102210b8b57324f69160586a597f61490",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/sgr/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/sgr/grid.json",
+      "sha256": "de9b3f051448f0d82104b997220d8f115142cb7778998ddd955535e43a11ac1e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/sgr/size.json",
+      "sha256": "dcc4e4a5f48f8c17bfe5d78b7523fa95b28b57037ce1c5ecee342093fb54a884",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tab_rendering/alacritty.recording",
+      "sha256": "faf631d249a693465f761fb3d66224ca54ead01bf5a65189b4e46c6e224bda0a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tab_rendering/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tab_rendering/grid.json",
+      "sha256": "0815fc953b8ddba22f2894efde1db107825b7972ff1e70be104266a75f610705",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tab_rendering/size.json",
+      "sha256": "f5c11e3c1022b53a13635db49216b41274b68d318460f8b4a14b2817a8650074",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_git_log/alacritty.recording",
+      "sha256": "088731489a0130027d9af8f1c32ab97fb0f712ba3b4817e188deaf7ae33cbce4",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_git_log/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_git_log/grid.json",
+      "sha256": "eb769193e868591af700f00b2a66c2788427d5870757d998287b1df6d1621809",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_git_log/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_htop/alacritty.recording",
+      "sha256": "ebf85521e68cd8133ac20282a89e86f02277f87a84cfb00fccc054834347d4ab",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_htop/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_htop/grid.json",
+      "sha256": "a6815dd0b7456da96de734438561c6af1f93d3c11d51caf5114fd42927cfef08",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/tmux_htop/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/underline/alacritty.recording",
+      "sha256": "53f0bedebf72eefff01efb9bb8d7b2962c4e26cd5ac15270b20a89190aba8db9",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/underline/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/underline/grid.json",
+      "sha256": "6d35bcbc8be9d69641ae1afd51f4f1b1bb5105eee6465db19ee93c2f2d309b92",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/underline/size.json",
+      "sha256": "6b2bcd3330585b3665b290a8fa381f82ff054ec5526846e3e6624e30985ade6d",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_24bitcolors_bce/alacritty.recording",
+      "sha256": "1bea3eb169cb672625a627aed12f6ce58db1d4a35aa2e7fd2bf706218d6b607a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_24bitcolors_bce/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_24bitcolors_bce/grid.json",
+      "sha256": "8cde6fcc6cdcf33dd215086a84ab682009a9810ff6853f3a9d2a8b0c200198db",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_24bitcolors_bce/size.json",
+      "sha256": "15d6d82a4972e1284267b161cbfb1cae46a7f8fb66f1161cf6e00c8359f5999b",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_large_window_scroll/alacritty.recording",
+      "sha256": "6f1b0d240cab8f32ed9aeb635132b614a6bc433810c27d3f0382779d5ba3ffe2",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_large_window_scroll/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_large_window_scroll/grid.json",
+      "sha256": "92bafdb069b5c37f917d4d701f51cf26a7e58a33ef888159d01c21a8eaa12dfd",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_large_window_scroll/size.json",
+      "sha256": "bc355b00a505a6b8bcc176596bc2c22c01065b782da72c073d3a6ae65e54a534",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_simple_edit/alacritty.recording",
+      "sha256": "041f7871a9227e7765f826dc0aaff953e5b6ec4a90304a6704b7f5af246fe6f1",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_simple_edit/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_simple_edit/grid.json",
+      "sha256": "600cf3560b3538f99f455b82882464af895be6367807768d587cb1c287253e2f",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vim_simple_edit/size.json",
+      "sha256": "8aaa5d39381af1ae9333599201039da67992efaae9751a83e08b2f47c43285be",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_cursor_movement_1/alacritty.recording",
+      "sha256": "1c4332bb01170937d769a986a610c82dd3f460e50e69b672e9405492616af331",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_cursor_movement_1/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_cursor_movement_1/grid.json",
+      "sha256": "d9d9114b069c0d917f8c2e1f4d5be33c443e638f88b0f7d8c381f6644329a43c",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_cursor_movement_1/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_insert/alacritty.recording",
+      "sha256": "567b53ff0b94715248d0ec7621b96c0fb4ac0079224ada0d0d5bab38aa730ea1",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_insert/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_insert/grid.json",
+      "sha256": "11788d21283ad16d0f546a0eee9dfaa90aca1e054d5b64981ae55795c8720df7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_insert/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_1/alacritty.recording",
+      "sha256": "f334aa6b6cc9e17efa38fd093313bc00bb4b44d19e97e4069b47717f5f675df6",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_1/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_1/grid.json",
+      "sha256": "124e0df958b0b5a9009cc8dca9dcc5e33ad0e975c393b2250493cbe3605fac01",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_1/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_2/alacritty.recording",
+      "sha256": "e057c2c3f618aec835304dfe75b54e07c5c879cd18ba3cdb7b1ed07c7ddb1b0a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_2/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_2/grid.json",
+      "sha256": "425e2f2cc15efbfc1d6f67de306651f6f071b1506389db16d6ae04e35a6990ee",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_origin_mode_2/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_scroll/alacritty.recording",
+      "sha256": "3eece38ddd0334d76b09dd98c051aad28b077a028bf5fec260e090ceeb8ce73e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_scroll/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_scroll/grid.json",
+      "sha256": "3a233880835406711569753e88e3102fcafb9144ff37b9d8fe31a311f32b3a43",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_scroll/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_tab_clear_set/alacritty.recording",
+      "sha256": "3142179d47599340e3c6c82c0faa972d24465059000cf29dc48fa2ca29cff24a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_tab_clear_set/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_tab_clear_set/grid.json",
+      "sha256": "d9ef6212ee21f91b795701bc0d0332a31fa97bcd18a54632e3e3b6880570ff15",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/vttest_tab_clear_set/size.json",
+      "sha256": "d6362bc12effdbe34c56590ed3f812d9174082bd2018148b0ff512e658d7c744",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/wrapline_alt_toggle/alacritty.recording",
+      "sha256": "c3530391168f7415224ac4ed1738751e18634cfe79f6daddcfc8d70d5150f2f6",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/wrapline_alt_toggle/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/wrapline_alt_toggle/grid.json",
+      "sha256": "3592e1c7c2c89606df1bf3ba7ae561134045ae9c0a560053ac1b47e00b90c9a6",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/wrapline_alt_toggle/size.json",
+      "sha256": "dcc4e4a5f48f8c17bfe5d78b7523fa95b28b57037ce1c5ecee342093fb54a884",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zerowidth/alacritty.recording",
+      "sha256": "2ed855636564d242b9d956371becabc9a125b4ccf25385d57c9ba2e791331916",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zerowidth/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zerowidth/grid.json",
+      "sha256": "08f32b63001d027f8d6009aff88ac13bdce263bff75964df8f67dc4e979e2ecb",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zerowidth/size.json",
+      "sha256": "c23fda41221a04cd82c3b48cbab035829a2615f4536c9e7044a1e267ca0fe27e",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zsh_tab_completion/alacritty.recording",
+      "sha256": "f559b6e162fbd0ced9dacfc9986a3bd7101382319af6d57005534911f4c669d7",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zsh_tab_completion/config.json",
+      "sha256": "9e0c0e2a1b0ca54e727aed33d7246577441da734cf0f60ec0faf0be2dd081d6a",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zsh_tab_completion/grid.json",
+      "sha256": "b186211108f3d5da50a09c21c8ad4a5c3ff65904a47801281b0fc710192d69ef",
+      "git": null
+    },
+    {
+      "path": "crates/alacritty_terminal/tests/ref/zsh_tab_completion/size.json",
+      "sha256": "ec72a9441cc802f45fa55890a0d5846e445f1a2bb489ba826a62f2a38462fb23",
+      "git": null
+    },
+    {
+      "path": "crates/shell-color/Cargo.toml",
+      "sha256": "a5c6e5b2c048b8f21db6a731da3d349c9de283baf1ebe447d4df1fc37aa6f772",
+      "git": null
+    },
+    {
+      "path": "crates/shell-color/src/lib.rs",
+      "sha256": "1422672407c0bc1a2e1e154dc607188edad5fab2ae002529a71f76c4089b2ca3",
+      "git": null
+    },
+    {
+      "path": "docs/迁移覆盖.md",
+      "sha256": "dc96844372d5d4b8ac4bd90d04d009d04d37cf8f408d159dce07975795999c7e",
+      "git": null
+    },
+    {
+      "path": "index.html",
+      "sha256": "ec65597c8578ff05efa1c899a48f8440355e5a53d16b7f2c464e79360b4a9a27",
+      "git": null
+    },
+    {
+      "path": "package.json",
+      "sha256": "bba6d4f5683bd2e8ec534639cfc0919c32120ff7ba2efeece21e139f31ad34ff",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/.gitignore",
+      "sha256": "ed19d3c9c8a5e34d0179e0b1a9c2907d2e657738733e4a432a8cf81c76ce56f1",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/README.md",
+      "sha256": "a17b16a2ea316ade42117a743c14447b2a8cd8d1fc81322e9ea10ff752b81fd0",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/eslint.config.js",
+      "sha256": "ead879b6b8327798d6072e5e451e076070fb0357ea27c44501fe4e9d526a852f",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/package.json",
+      "sha256": "33770c9da48852f181481012335676dfa40c4a81cce10eb9eea08eec8754d535",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/executeCommand.ts",
+      "sha256": "0349e0ba6bd80cee61f0ec289e639752c397144ebeba4f8bede6c7e01b7ffc95",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/executeCommandWrappers.ts",
+      "sha256": "16c74c67b49c5576fa848d6e88715ab31590fb48e2e3c003871e328317d88b77",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/fs.ts",
+      "sha256": "e4a5b3d05362b74e0c210075bb700348aaf707c28ead49005a9d8165a69f8999",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/index.ts",
+      "sha256": "4fabfb41e486f93cbb6626fb268c7956465182e67f5c0b3d75b61256eac28f22",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/settings.ts",
+      "sha256": "5dc6a4f2e05bcb15d6a9f499c2356947b6aa310a83541e74927fa185cd5bb7dc",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/src/state.ts",
+      "sha256": "946d26bc4afcb42ecf4ddd236f2a4a3f0f9e87144242e1ef56c4cc77857555f9",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings-wrappers/tsconfig.json",
+      "sha256": "139b3776e719bfea42609ccf750b2abe0663dcae07f323ca1361f3e15e4f4a5b",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/.gitignore",
+      "sha256": "da461e696b8cd97880c6666fd40daa7e10bfecedb887aa5af14925921774725c",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/README.md",
+      "sha256": "63da9178b3fd5bdeabe2e9e1e66c61139ce0c49c31f28cc0dc097e49b83ff525",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/codegen/generate-requests.ts",
+      "sha256": "8e35010e6d2af133d506718ff1235449288e70749512cdb1f3dc5a42d9435de7",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/eslint.config.js",
+      "sha256": "ead879b6b8327798d6072e5e451e076070fb0357ea27c44501fe4e9d526a852f",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/package.json",
+      "sha256": "959257ecd8f35d68cb8a540e321d5d914ac79abbf23a7ab8d9bf2862aac83d63",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/auth.ts",
+      "sha256": "1b936b510f996e88bb53772009a3ba332b2f6786915ed4787c1571c5a18addbc",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/codewhisperer.ts",
+      "sha256": "2667dd4d22afcb11e91ddc3ccfa215526c11320da3c6da13dcb32476b22e3c51",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/core.ts",
+      "sha256": "ff8148033d13a76f744b4f2267c67a41c375a13fda7c322b76cf61248216d761",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/editbuffer.ts",
+      "sha256": "ad93b9e83c3dc22eff235f7664c8462c4ceead0c8d70d61d6e6ec824ac98dac0",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/event.ts",
+      "sha256": "a27763e86d2be7f2f1c84d04f631a1ba86ee86be1baaa10139e9300be09ea306",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/filesystem.ts",
+      "sha256": "29d43813692f3325fa12ff389f28fcc7d154a1dd0c5a274b5fe610466f9ace25",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/global.d.ts",
+      "sha256": "2ecc86fe8b1daac30246a0a28cb2990940f7288b6af527b76395923a88fe094c",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/history.ts",
+      "sha256": "3aab928aa0c95438692246ffb410477bd88886355a9ef92d6ba80c8371229a18",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/index.ts",
+      "sha256": "101f46e16ee3cd22f4291100bf9d9932c7faaf33f82e881464d7f83863f1da95",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/install.ts",
+      "sha256": "bf48528b7f1f2dc128f10265f4467822592fbff03fde5197a0a42cc187b65f35",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/keybindings.ts",
+      "sha256": "dcffcc0b86213b387031e837033449572cae07ca60b546159e63c00d3cb9d1d1",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/native.ts",
+      "sha256": "7b02cf0a5a49db521de5110c372e9a4255c273ef57f4e3cc1bed52516f78fa89",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/notifications.ts",
+      "sha256": "7f6647a0ef2c75167ad9aa4d416f1a18c4faad85b7480872f7e854138e94bbfc",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/platform.ts",
+      "sha256": "f40b7a0b9e67684c5e545fb7cef04b0d996ff5167114cb5dfb12a7dc118aa59e",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/position.ts",
+      "sha256": "72b204394e3975e59f91f46adb980b2b955c0b0b3e7e6d728c8ee45b792e31b0",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/process.test.ts",
+      "sha256": "8ad3b4ec4f0894fa1ac255be52f052de67a3af69c3e2ebd68d0f711dafdeba2a",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/process.ts",
+      "sha256": "fc16bb7caf0c7a49706cc6dfc96785e58611c9e725d664c1c4bef8670a9d3e80",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/requests.ts",
+      "sha256": "881fbdf934083d911a33c0e8b809e6c4db6d605c4126a16f191e39a0aa930ab4",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/settings.ts",
+      "sha256": "725878d26cf40bb7c5c28033d7d282e16e7e5327ccb2be68f400e2fc762550d7",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/shell.ts",
+      "sha256": "d4833298948819efe348d6c281d4ed878e1f562c51639900cab347134d79ea85",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/state.ts",
+      "sha256": "556db3a2ad4b4ae086e08ab833cb142d9852395a878964754fd8ebd8bb604ecd",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/telemetry.ts",
+      "sha256": "7533bb20122556f424cad46e4686cf9acd47a615abb7fd719a8135b8c0af7f23",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/types.ts",
+      "sha256": "dbd39a1c359b9c13e24df9da3e2ea3013333f5d321fa97bf5e7e3084be3e1754",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/user.ts",
+      "sha256": "e35df1880bbfc40d16d31ae28f9413dc56698bc71679d38c4d13871b68eba41a",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/src/utils.ts",
+      "sha256": "e1e9494c4f354fea3438031dc6f7f029e63b410043734c208ea9db4321914d2c",
+      "git": null
+    },
+    {
+      "path": "packages/api-bindings/tsconfig.json",
+      "sha256": "85580e9ff7b21519bed66b6f85435bd2a18ef280476787faa7e962b3254ab07d",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/.gitignore",
+      "sha256": "887f42eeae4276a8ba8ed3e14ec6567107ed2760d18ea7303cc715a38670fbea",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/README.md",
+      "sha256": "a17b16a2ea316ade42117a743c14447b2a8cd8d1fc81322e9ea10ff752b81fd0",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/eslint.config.js",
+      "sha256": "66dc7e859562c487889194babf375071d970e3963a281a1eb316e8b005811ce1",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/package.json",
+      "sha256": "1238dfedfb8b4dc7528492960d69cda039096886e759daa3b90642d874a2d24e",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/caches.ts",
+      "sha256": "6b1574a39227dff4b8b2c150be1508bec142ea9ff8c732fed9a3bb6600613bd2",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/constants.ts",
+      "sha256": "0ff2c9788be3e3569cf4a27837765d57e9d811aba63dab8b450bf518e9a38af5",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/errors.ts",
+      "sha256": "0e622b9916c374462f6ab5f5c0401b183cc0110ceb593cc14d54281dbdcea65a",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/index.ts",
+      "sha256": "e80059542451481b0eaf04cbf55a3afdbf2e5f601b5699afefc5575f9c430fff",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/loadHelpers.ts",
+      "sha256": "41a349ef642619d21da0f6e54c82128fb93bfc85a55254b111526439501f4d4c",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/loadSpec.ts",
+      "sha256": "0217792739c7fc85a53b04eb909c25831b79fac4ecc1bf6c068e82b901e4d76c",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/parseArguments.ts",
+      "sha256": "633550288f8922e513dec113d27c274aeaa60206a286ee47bc1c1100529b41cd",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/src/tryResolveSpecToSubcommand.ts",
+      "sha256": "0227c71d8e8a20f80a6de30aa14496a35232c8823c1e88d27d0b2a894651c0d5",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tests/loadHelpers.test.ts",
+      "sha256": "d41c0b764f83a0f2adeb2edc8069389213af3e2dd6eb88adccc1579e9afc88b9",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tests/loadSpec.test.ts",
+      "sha256": "753100189a1721709fdec818eb678c240496e3fccbb74ac4d3c130a392392b44",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tests/mocks/spec.ts",
+      "sha256": "1d4b7c3f88068ba9b20882766d10e39bac225cfe85676b816367fb50ac436cff",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tests/parseArguments.test.ts",
+      "sha256": "d22cc1872656bacd5dcd98d1c1a2992699ce996a32c8bd829262d6330beffc4a",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tsconfig.eslint.json",
+      "sha256": "ac43429cf1c38959cc319e347d070f3edca37374952fda3ce68ff77a9aff7d30",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/tsconfig.json",
+      "sha256": "d2af7dc55dd3d41989b625dcf9dcaeb217c1bd742476a09fef897f5c129a03d9",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete-parser/vitest.config.ts",
+      "sha256": "0a14425b633036d289441bd102de98c5ad088c781f0110bb825594b1b5dcba87",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/.gitignore",
+      "sha256": "723950a10136823070c3d0ea40034a785db9063c6d0e2b9c05ce87230d9587a7",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/README.md",
+      "sha256": "e0cdcc7532761e1cdbfc35496165ff215bc9aad68fd2e64f8679192ed6db7df0",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/dev.sh",
+      "sha256": "2557dff19b97777e2ff6acba6baca32211e9da508004f4c5641f30da0793649a",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/eslint.config.js",
+      "sha256": "cb95ac9edffe9401d1c04dd598ce4d9ef006f7e671f138d02da8020050e99ff2",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/index.html",
+      "sha256": "84de87d840e1d272f8a91cea11532a8d4248aa4db1bd4f1dcc2746ded01c141a",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/package.json",
+      "sha256": "4384206c71856ffff629cfab156241b4c62c819906e973b345f7668160685753",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/postcss.config.js",
+      "sha256": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/App.tsx",
+      "sha256": "c9725bdf5e5c5a62972516c8416f9f5ee3c0620de2ee192f798e5d07805abebe",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/actions.ts",
+      "sha256": "fd5e6e9ad625117ee7b367635a42ed9570e9adb053c597d4309a9ab89865bf23",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/asterisk.png",
+      "sha256": "f38e4e365a9ea7a1287aee1326067932ad0306457cb7f67ca437ad05e4492d34",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/carrot.png",
+      "sha256": "c6b75ca579d636304426c8e4d491927f51c1d82917ed767ed2c32330cb2025d1",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/command.png",
+      "sha256": "a649e74b2c09cf4828835783bacd6fdebb78a4f25d859985dbc030230f76fb24",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/flag.png",
+      "sha256": "626fb29b6aee333754b9784a541f04c6c729317cc2556144fcd353cae4e6d5f0",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/option.png",
+      "sha256": "1b5100d562a9b806c9301e2e631214eb0343e9796aa75163864c18a3565bfc79",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/assets/string.png",
+      "sha256": "501a6d23547697daa3fe44c43b982fc7dfb0e69acd93df5e1a7414c8c86f6ccd",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/AutoSizedList.tsx",
+      "sha256": "568db17f58337b15c40621c1ac33a4425bd246d3293c422057f2a44c6eaa3de8",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/Description.tsx",
+      "sha256": "7f4019c8905f6e913937f01a5892d18c9aef7c0b7cab738ee7e0a46f14f40929",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/ErrorBoundary.tsx",
+      "sha256": "d973be01c0fb27a038e0cfbd31b0f25411ef47cee6a5f6028d18230ddd5f62f5",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/LoadingIcon.tsx",
+      "sha256": "7c63d2a39a19bd6f5c62e4b3e73b16314ac439e9b88b20a2c6e78f751f5a379b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/Suggestion.tsx",
+      "sha256": "6c83354e1eff447b93ba63097c3bb33e836866572d4febe85007b9425470323c",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/components/SuggestionIcon.tsx",
+      "sha256": "35a59ef36e6325a8f3875f71d23398c062243cc8702fcd2f33c69a6fcd3dd49b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/consts.ts",
+      "sha256": "65f11e2b985bf95ba11ed61c94514bde99f65a9a6668dd9f1c9d3c9e33dcaf5d",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/favicon.svg",
+      "sha256": "17e50649ce0babbf448e8a728d4475192b60b4d096a7d9414df727128435519e",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig.json",
+      "sha256": "8187a780cceb477a6f343f785ea7221378bff270eb58f859e2d621f9bfef066b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/errors.ts",
+      "sha256": "8b5972ab077227697d0ff625163b27315a274d425acc07cb4cee68a63fa59229",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/hooks.ts",
+      "sha256": "e105d1a50264b1afc189d169d441013aa7777c2468745c258ea32cf192af2e48",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/icons.ts",
+      "sha256": "4f1076980deefe918a47965a6d14e0439c311ad11e9122b6cf4f800a0203ec15",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/tests/theme.test.ts",
+      "sha256": "4af7016b0d7364090b1c6f924a028ddd28afc447666c383444e1041aaa1b6a2f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/fig/themes.ts",
+      "sha256": "eb67ecfd7264ac0ca6e07357b9aee89715c5d5629a2f5af999e32f108689882f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/cache.ts",
+      "sha256": "1819fdfa487e02eea832ac20fc72a9136eebcaa06c5e3dac6bc282067ed85b5d",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/customSuggestionsGenerator.ts",
+      "sha256": "de84e203c34c5a9c3ceaba19ae5ab755acbdf3a5672321f6cb6a65b213db0622",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/helpers.ts",
+      "sha256": "08fff17e7d3d9b8dd648d82ce9b8db96151f895b1c1f89dd9cee18f79f72c28b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/scriptSuggestionsGenerator.ts",
+      "sha256": "384f1c51a42636052d5ca03064016bec47f20d906dc481476a008e44d664eb43",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/templateSuggestionsGenerator.ts",
+      "sha256": "97e6673cf7d25a34fc69045e7b9dcfe96ca1d778dba300ce1ae055ba2ae6d01f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/tests/customSuggestionsGenerator.test.ts",
+      "sha256": "82ca9e7c2fe7cf1256ff43396c7ca3fe25e48bf135a02a7f5f12e8aae46e4067",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/tests/helpers.test.ts",
+      "sha256": "92032829c30d2049822b8c17e20dc50324c041f4f6f25c018c9a235b5603423f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/tests/scriptSuggestionsGenerator.test.ts",
+      "sha256": "fc022411b933ff765e6fad7272d4c404966892ace6a512d70e95bcace7982e3f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/generators/tests/templateSuggestionsGenerator.test.ts",
+      "sha256": "d4b6abfaf83a4bc92940f64b46555f505986ebe7fcd1fd6f2ec9b59cc38858b6",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/history/errors.ts",
+      "sha256": "08dfc627e99e3ae337a88995f937a024e18c71a40a13625630c1e3feca5ae2d8",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/history/helpers.ts",
+      "sha256": "7c47aef4abdab73ca8096e1e2706ddf1f75396cb51d521bd6dd39d10b6f99856",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/history/index.ts",
+      "sha256": "2c2f639f41011d56e22e8ec760541d787b63d2483e069ddbf1f2f9d19d1c01b5",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/hooks/helpers.ts",
+      "sha256": "0a9c3ef2dddd73a532a12d231a2813e6bedd72f01281fba7fa152a60cb2a69cd",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/hooks/keypress.ts",
+      "sha256": "593b847a30386737cae75936fc7fad52faa61f4169393d6b6105fb14e4857523",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/index.css",
+      "sha256": "f6525355d498f24efba281533c30275f6f4d4518c78169228a2432f71a9fbfb1",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/logo.svg",
+      "sha256": "ecc203fbd1d0b912e7653108ff7d6e4f98da8a17b94d9f7045d06eccfad93a85",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/main.tsx",
+      "sha256": "11c936e2ccbc83612a5604f05361cce0a9fb0f88b8ba487d95e586752be0ac6c",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "32693a4ba906b3b3469fd29825a980a3cfb9d3a910c5a5af12c0381213b03ef7",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/state/errors.ts",
+      "sha256": "e92028f552aa1eac9d8854d8401abcbfb1288d464bfa0034aa2787c17609547d",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/state/generators.ts",
+      "sha256": "2f759a69c57bb328ef18edf51ef028f9cdacdd56bde1ff5ed38e902f4c493cdd",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/state/index.ts",
+      "sha256": "1db9c11b225acb74b6f387942ec9ada920b54f619bf76966cbbc1fb06377d0c7",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/state/insertion.ts",
+      "sha256": "3b12cc82bf0ee52c24782c10fc22ac7470e167442f10fb58b4578c6e2e924325",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/state/types.ts",
+      "sha256": "c739cdc4dbbec2bba6d5b306cff5813c30bff1ee3d889a21f62cb09cbf30933b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/helpers.ts",
+      "sha256": "2377a3943d8b5880e135cca5bfe79d4b74f2ec1ed7e9cbe5f2a5fcbebf1a1d02",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/index.ts",
+      "sha256": "ab2b139bee0825dcd617400bad212fa3b073e7befdb8b52a241c2f0057ab6ce4",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/sorting.ts",
+      "sha256": "5b954d06aaac2df476d2d4b16a0c6a913bb6c4a66e648b6e1bf793e4bc81a957",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/tests/conditions.test.ts",
+      "sha256": "1b84f453a5aa592b9a2349d02c9f9c3fa3cf36910de39a40ace96a9eed223c15",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/tests/helpers.test.ts",
+      "sha256": "7c9eaa982db77c3fd0f914cf295e856dcc92148d60d4601580060584d6b4bf19",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/tests/index.test.ts",
+      "sha256": "c1a7cae8ad2caeca4eadfe2b75a5b25312eb82b7a8cb44d47f13b84e5bf61280",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/telemetry.ts",
+      "sha256": "a972c47b30a0523a7620c401d608d44a98614803a9fecbe545c37f5a80cb3c4f",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/tests/window.test.ts",
+      "sha256": "6995c73bd28d3214ce43f615997ba16d5a6afa4b5d9cbd73a78560f3e319c1d9",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/utils.ts",
+      "sha256": "14de087687923746bbe2015e2da0f347e667738b71be46c167df7d63583ab79b",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/src/window.ts",
+      "sha256": "ebf8fdc3068b3c63317f07cca8fb640905cdba5f20ed16ff3f4f2cb0458d1be1",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/tailwind.config.js",
+      "sha256": "e223b32b5f15b7895f126e5a8b43fea69b130ac27f3377a7518cb8c430510a95",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/tsconfig.json",
+      "sha256": "c6dcb635ff001e5dc089b3401185dd600990becb1644fa128049bed7690cd4dc",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/tsconfig.node.json",
+      "sha256": "9e2abb169ea87b7190613a1d4da57ca608463a453bd4231fa3aeee5e308370dd",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/vite.config.ts",
+      "sha256": "b88be6151f88576f8f7028286e81eb93fcede0e68831d391a5b3ede71d43f01d",
+      "git": null
+    },
+    {
+      "path": "packages/autocomplete/vitest.config.ts",
+      "sha256": "0a14425b633036d289441bd102de98c5ad088c781f0110bb825594b1b5dcba87",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/.gitignore",
+      "sha256": "ed19d3c9c8a5e34d0179e0b1a9c2907d2e657738733e4a432a8cf81c76ce56f1",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/README.md",
+      "sha256": "50087fd17ff05033f6458727b5d0bb31be08e66a6d1dcce848f21932c7748ea7",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/package.json",
+      "sha256": "e3ac277dc8b0aab213b8217a40dba5c6197dab79a1ba0bdab9ca274d715bc7c0",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/src/base.config.ts",
+      "sha256": "84a02c30b04ed4cfd2bf53ce0294a8efb560df7d20b53fbf812fb84b28f39026",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/src/common.ts",
+      "sha256": "90a2c4afd18facb300256bf75728bb5dc7ecc9c305ffee1dc3b9a299db529da8",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/src/react.config.ts",
+      "sha256": "05b5398b1771e66970f05a5d9806017e0dcf4c7e5864773cbc865abbb27e5745",
+      "git": null
+    },
+    {
+      "path": "packages/eslint-config/tsconfig.json",
+      "sha256": "86dfa72ad97d635647f368165ec4abd5571f46e069e4cb1a11eaf125f3dcd7a7",
+      "git": null
+    },
+    {
+      "path": "packages/fuzzysort/LICENSE",
+      "sha256": "ed3bc60795674fad410067b6d0f4f7412ddecd79f353333b4cfa0902ad144688",
+      "git": null
+    },
+    {
+      "path": "packages/fuzzysort/README.md",
+      "sha256": "473263fce232d8887172b524e73cc5f71f836daf0267db8ae77e4ce1115f0a94",
+      "git": null
+    },
+    {
+      "path": "packages/fuzzysort/fuzzysort.d.ts",
+      "sha256": "ddf2155c75dd821296bec55f2f0cb1120790d666fbfbd4d8a4e987e97edc3690",
+      "git": null
+    },
+    {
+      "path": "packages/fuzzysort/fuzzysort.js",
+      "sha256": "bc1c839ecacdc95c565f0dc5d37f104a50428e0112ec57d110c953f8348355c9",
+      "git": null
+    },
+    {
+      "path": "packages/fuzzysort/package.json",
+      "sha256": "1930f9515a35986d796820ff193ba10985f0fe80a9687ca0d7190c4f557a8849",
+      "git": null
+    },
+    {
+      "path": "packages/shared/.gitignore",
+      "sha256": "1ca0a364d4f7fc683881ac7910bb997647e7a6f46087c7fd01dedd8e9db4597b",
+      "git": null
+    },
+    {
+      "path": "packages/shared/README.md",
+      "sha256": "92af16ee342bf178ae80650f07524e5ccbd9f4d9b0ca271d9b7ad6e3e7ba5d85",
+      "git": null
+    },
+    {
+      "path": "packages/shared/eslint.config.js",
+      "sha256": "66dc7e859562c487889194babf375071d970e3963a281a1eb316e8b005811ce1",
+      "git": null
+    },
+    {
+      "path": "packages/shared/package.json",
+      "sha256": "1f72379ec7af9d200b49e64e76cb530a120ca87bc77da407bc718c1e03f25896",
+      "git": null
+    },
+    {
+      "path": "packages/shared/src/errors.ts",
+      "sha256": "99c419e2a0fa02336c644941cac30c3df4b0f0193657d6ee5f59dfa21bfc07d3",
+      "git": null
+    },
+    {
+      "path": "packages/shared/src/index.ts",
+      "sha256": "88b8356ed70a169810d44a8ad86b31d8cfd76eecb6ae3fc171b83bd8a2a10327",
+      "git": null
+    },
+    {
+      "path": "packages/shared/src/internal.ts",
+      "sha256": "2babf34495252880b5db4c99dbd2f31a2ebff982877e461acb46865a64aae5c6",
+      "git": null
+    },
+    {
+      "path": "packages/shared/src/utils.ts",
+      "sha256": "e4ff0bf94df33215a7a5979cae7af4d3c1b7186581b6de08294a6ff3e368af58",
+      "git": null
+    },
+    {
+      "path": "packages/shared/tests/utils.test.ts",
+      "sha256": "4684c0514a4ae23bb29edcae480d81d132ae34f4017335e348d8eb5dfa1a460e",
+      "git": null
+    },
+    {
+      "path": "packages/shared/tsconfig.eslint.json",
+      "sha256": "ac43429cf1c38959cc319e347d070f3edca37374952fda3ce68ff77a9aff7d30",
+      "git": null
+    },
+    {
+      "path": "packages/shared/tsconfig.json",
+      "sha256": "1dd79d2b15a3eb139098b9179cb63969420e478553ba781af8154bd7036b6a97",
+      "git": null
+    },
+    {
+      "path": "packages/shared/vitest.config.ts",
+      "sha256": "f91421e728f1bc07b0b07d69e9b4bb5cc7c3a900d5aeb7642f45f1f6d4a6fd6b",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/.gitignore",
+      "sha256": "887f42eeae4276a8ba8ed3e14ec6567107ed2760d18ea7303cc715a38670fbea",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/README.md",
+      "sha256": "a17b16a2ea316ade42117a743c14447b2a8cd8d1fc81322e9ea10ff752b81fd0",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/eslint.config.js",
+      "sha256": "66dc7e859562c487889194babf375071d970e3963a281a1eb316e8b005811ce1",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/package.json",
+      "sha256": "570c5a197f7be0c40c63bb00141741e3de234b10ee57f896a00b212dac0c30dd",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/src/command.ts",
+      "sha256": "1f076bc92d16492475d0c90e01a75b20e649a68be88d6a0734057981d9f3be7a",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/src/errors.ts",
+      "sha256": "12a88ee2dda4582e35a6661350dd2aeedf66b46ec001a5bfb83e6335500f9836",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/src/index.ts",
+      "sha256": "47c6c736257fbda3680b582507e8532c5f25979ba7c9328ba4ee66492af6277f",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/src/parser.ts",
+      "sha256": "bc595b3d465aa42e0f9c9cf5cef148082d0fa17e3b3801bb5ad6bfd39a6d206c",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/command.test.ts",
+      "sha256": "b31eded00f4a2d466af4fdbd3a8585ad5bdcd3769284726431cd77cd8caa31c3",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/basic/input.sh",
+      "sha256": "0b50fd2841508d41d2becbd9218840a90143a0b273dd25f182b86845f6c7c78e",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/basic/output.txt",
+      "sha256": "0764865e6e06a4861b0cf7807e7fb09be25eb55e732917336aa9a706272323fb",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/multipleStatements/input.sh",
+      "sha256": "84bfdae8f5a9143b31c2be41d08a491adf269fefadda04c0f852274f3a261705",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/multipleStatements/output.txt",
+      "sha256": "e9ba262858ccdc68d4b3f3e05b247443426cbffc7662ed5858b747eed0b672f6",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/primaryExpressions/input.sh",
+      "sha256": "acbeaea57c8634fdc6a40076923f5e76903ce7713cdbd5eaa9a4aec0cc2a8d14",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/primaryExpressions/output.txt",
+      "sha256": "a166e3104dabe1b41e145279d8ee8fc1e504c9b8fa22ef604e5148932f609e43",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/variables/input.sh",
+      "sha256": "2b213b7807da10a4fcf8d63cd2098a3b00a37234714698dfbb1af352f0513f42",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/fixtures/variables/output.txt",
+      "sha256": "370e8e1db1a241e991cd64ef2583da0f5d15beafdaeeea2c63c1d9c0b95e0911",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tests/parser.test.ts",
+      "sha256": "b1085fa29a5b98d085e982dbfd92163dd01e737b35d4bcf96514f9a55b5611f0",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tsconfig.eslint.json",
+      "sha256": "ac43429cf1c38959cc319e347d070f3edca37374952fda3ce68ff77a9aff7d30",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/tsconfig.json",
+      "sha256": "c2b1ffbd8c425b7b73875a889d839c63904e4158ff21553c9308b1fe688d06a6",
+      "git": null
+    },
+    {
+      "path": "packages/shell-parser/vitest.config.ts",
+      "sha256": "f91421e728f1bc07b0b07d69e9b4bb5cc7c3a900d5aeb7642f45f1f6d4a6fd6b",
+      "git": null
+    },
+    {
+      "path": "packages/tsconfig/base.json",
+      "sha256": "6721407882235296bcd294bae0fc587769e7bc2a7eda56ca1a0532efed893b13",
+      "git": null
+    },
+    {
+      "path": "packages/tsconfig/dom.json",
+      "sha256": "3a118bf5955aafbc0871a5a175c07ef2baa418f7a5e557b3c0067650f8db9e89",
+      "git": null
+    },
+    {
+      "path": "packages/tsconfig/package.json",
+      "sha256": "ec276eebf70734ac1812c72e63bbe3725641f17b24f905685bbd36dc07df4d70",
+      "git": null
+    },
+    {
+      "path": "packages/types/global.d.ts",
+      "sha256": "10f7b74d6690b473cdcf63df70c9caba89f8039ebf27ac9c02984668896baa52",
+      "git": null
+    },
+    {
+      "path": "packages/types/package.json",
+      "sha256": "31377682bfcc045ccd1ee52e0f34b66be22877f8352cb31800303d65e4a459ce",
+      "git": null
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "f1e5d258a68e914bd23eed696c078e9e2d8b1f9654402255babd6670ba1ba888",
+      "git": null
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "6c1de9c3304d5bb5f89c311285109fb5fe3efa34fa3b9a9c2cb35ecc251a8124",
+      "git": null
+    },
+    {
+      "path": "postcss.config.js",
+      "sha256": "08910ce1d5cd87d2167e9c78b77262bf985b3f07dc5037ff745ecd6a759fd0c0",
+      "git": null
+    },
+    {
+      "path": "proto/.gitignore",
+      "sha256": "e033fb6ca986e7b57245c4400933b04ccdb92e3cf78a8e6d28c760cf47d07d76",
+      "git": null
+    },
+    {
+      "path": "proto/README.md",
+      "sha256": "f40a3728b1971497033ed9b035c72ae53f41a5c56d04fb1a399b38c251c7c0fd",
+      "git": null
+    },
+    {
+      "path": "proto/buf.gen.yaml",
+      "sha256": "4005c8140d727a859b6e48f970ed5423f11b866933670b2fcfeee5efe68dae65",
+      "git": null
+    },
+    {
+      "path": "proto/buf.yaml",
+      "sha256": "602111e4b893d94ee249f4b86460707ed27ce49fca9c465b66dfb78a4c44f0c9",
+      "git": null
+    },
+    {
+      "path": "proto/fig.proto",
+      "sha256": "fd884e4fd5a9a468a3fa93a81f8ce62168088e008874506bd4945b4a38de7f73",
+      "git": null
+    },
+    {
+      "path": "proto/fig_common.proto",
+      "sha256": "0f4025b1f3387bca411703d39391eec9da089eedc9040be78f6ab17591e08757",
+      "git": null
+    },
+    {
+      "path": "proto/figterm.proto",
+      "sha256": "44f3dd9e0bcded6758251e8741caf2f0650f2ce3e81b6406cd59f4f036e814cb",
+      "git": null
+    },
+    {
+      "path": "proto/local.proto",
+      "sha256": "61524351a425ecf019a855f9c1910e52e18427dc93fde8c1745875794ce409ee",
+      "git": null
+    },
+    {
+      "path": "proto/mux.proto",
+      "sha256": "b7141c3602901a7d50e50bcadcf7d9e69c8288a7f4730f5fff6dfe20a7c50d58",
+      "git": null
+    },
+    {
+      "path": "proto/package.json",
+      "sha256": "4d37642ae12af2da239f586f79b0e8a1adf0f899d8cc4f4521716da96095625b",
+      "git": null
+    },
+    {
+      "path": "proto/remote.proto",
+      "sha256": "f4ef0b51331717997ec54fa12db0fa7bb95c6dbef4f5e216efb8d83c3c83abfa",
+      "git": null
+    },
+    {
+      "path": "proto/stress.proto",
+      "sha256": "16a0e3c987b654e93f7646008434662ce8df17b8ad70a2461c04690431d3f6c2",
+      "git": null
+    },
+    {
+      "path": "proto/tsconfig.json",
+      "sha256": "63f5a3f57a40d07d6f796baf0c9bc38662e89e64bc5993c37b4fddcc6c20964d",
+      "git": null
+    },
+    {
+      "path": "scripts/test-pty.py",
+      "sha256": "b31fe44c3a3134e63b14b6845025e09180ab6a85f5b5903aef5549cffdb4fa5c",
+      "git": null
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "d934b298431bc843aaaf03d1f5f8c847683b79e1536220212eabf1cfb223fca7",
+      "git": null
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "sha256": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f",
+      "git": null
+    },
+    {
+      "path": "src-tauri/capabilities/local.json",
+      "sha256": "f300f0ec706faf5b54c0884a5acd6b28efa934c12b62582ebe3f387f4ae7fc1a",
+      "git": null
+    },
+    {
+      "path": "src-tauri/gen/schemas/acl-manifests.json",
+      "sha256": "bdc3ced2ae416f11b23bc9c9b62341a3a59aa7bb5322f04f197bb08cb610409f",
+      "git": null
+    },
+    {
+      "path": "src-tauri/gen/schemas/capabilities.json",
+      "sha256": "59769dacf0370fff479e29cdaab3819675f57a4f7eed700088529ce059f806da",
+      "git": null
+    },
+    {
+      "path": "src-tauri/gen/schemas/desktop-schema.json",
+      "sha256": "4a946fe48fbb0c7c535ea53e6070bd8276f3f3d74f96efbaa6d85bd7b53b0f05",
+      "git": null
+    },
+    {
+      "path": "src-tauri/gen/schemas/macOS-schema.json",
+      "sha256": "4a946fe48fbb0c7c535ea53e6070bd8276f3f3d74f96efbaa6d85bd7b53b0f05",
+      "git": null
+    },
+    {
+      "path": "src-tauri/icons/icon.png",
+      "sha256": "9d312e138f484d523e912b3b606896b05777d0f03ddff18f94c0a1533a85b0b4",
+      "git": null
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "b69e3e14a37105467642f5ddcb5da35daddb503fb4ac0974d5e1c63c5ca483b8",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "7364c960acba584475382c9e6126f5c866f7a8ce01b7048eb1dfe4101a59518d",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/bin/fig-verge-term.rs",
+      "sha256": "d3755f0efd174904f413b606a9badb4fddd73c77b17e9b026d22bd06adf391d2",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/geometry.rs",
+      "sha256": "a7f0a7a5b8a1cb218aaa8ca8eeb5392d7bac2d59b6c812a122a5175d2996a9a0",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/input.rs",
+      "sha256": "4596e098778d42a4e3c0732d4f88339a394905c6b2733b4afdf01342e8adf2ec",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "sha256": "17f1d408ece7949f3d9f690ce8403a0536851203ce9cfbb36c5b2ed9899f9396",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha256": "352a18275b15c3799c9ee2b530094ce1ef5a0b578be4b6c680f2d07f8b7ce992",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "d9f1980db85e5ff925e018e7d07bb3d1ce5f77fb386298d01b420d4f923c4def",
+      "git": null
+    },
+    {
+      "path": "src-tauri/src/terminal_model.rs",
+      "sha256": "12413538d3bf20d71168a504573582a3f688c1770ca928727a3f853eabde20c7",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "48a0fc1a8fff2d3be6e04cef59410ded8ad42479da512d48d328c9ad9b48798f",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/controls.rs",
+      "sha256": "792754ce594cbfa0d9223c91aa9b5d87ba1b2f42378b7173c645dea2d5ad5c09",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/core.rs",
+      "sha256": "abe205236f6a990ddaf640a2a694ceef7501f6e99e15cf8bc94f5be15751c425",
+      "git": null
+    },
+    {
+      "path": "src-tauri/tests/input.rs",
+      "sha256": "b65dc4df4fef143a4d2f28810c269bd685c44cb47cdb52745557596f1bf97c07",
+      "git": null
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "48073f9de4c578d093ac252d6e290672b311f1543aec5cfc4a4e7bbac1eeb255",
+      "git": null
+    },
+    {
+      "path": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e",
+      "git": null
+    },
+    {
+      "path": "src/legacy-host.ts",
+      "sha256": "de626b195176690743be3d9004e6d0bdf7b322699b8666ee94b5202c4c1967c3",
+      "git": null
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "ecaa07ab247548a49dd649a4a75700ae116e8b2e5fcbd7d7e7c14dbf8268a053",
+      "git": null
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "2ea4022f7bbbbcbe9bf8b6ee71de31ae54a8291591daec5359fdbc2819925940",
+      "git": null
+    },
+    {
+      "path": "tailwind.config.js",
+      "sha256": "c3306767707bcc375527e08067bd0fbc90c3e7a549d45cb857caa7cfabc39714",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Info.plist",
+      "sha256": "4ab3bf3a070424fa43480d55ef2c0775115105fe9f9317a20af30eaa4dcbd57e",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge",
+      "sha256": "17a678260daae31f3e1a53b76befd19aef5d5d6de26e4c321fd5de0158e48ac1",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/MacOS/fig-verge-term",
+      "sha256": "43b40cb21d91f0ebefe9ecbd2ed390b86afefe84cfce1b008b018fa5a491c2a3",
+      "git": null
+    },
+    {
+      "path": "target/debug/bundle/macos/Fig-Verge.app/Contents/Resources/bin/fig-verge-term",
+      "sha256": "43b40cb21d91f0ebefe9ecbd2ed390b86afefe84cfce1b008b018fa5a491c2a3",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/migrate-core-completion/evidence/主窗口操作.png",
+      "sha256": "6a516d678708eb11b787bd0f084e3f6fe4451f7b527c00aaeb8e2c0341cb1755",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/migrate-core-completion/evidence/主窗口操作验证.md",
+      "sha256": "864bf42b5314135a8f4bc3bb0e0ad463a5c6e98fe815e42f5fd25f4e997b64d1",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/migrate-core-completion/evidence/独立启动.png",
+      "sha256": "737b17a9a983e4b29b7c69c4909bfaaa7d546f4decf7bad5b9269b15168f68b0",
+      "git": null
+    },
+    {
+      "path": "tasks/artifacts/migrate-core-completion/evidence/验证记录.md",
+      "sha256": "f607a674738dc39cbc05d375657924d495e30604e3c12a7be8368b715879a8b4",
+      "git": null
+    },
+    {
+      "path": "tests/bridge.test.ts",
+      "sha256": "fba62c9b0d7be7ac2bca336bfa51dab448afab7c2f1279513a924727373680ad",
+      "git": null
+    },
+    {
+      "path": "tests/controls.ui.test.tsx",
+      "sha256": "eb50d118a73f7f48a99185702124666c7c891f4543bcc8983b3dfe8db9b0c6b4",
+      "git": null
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "f7849a043a409082b5beecec81081a692f081921bd26f2e91aaf8205416e23d6",
+      "git": null
+    },
+    {
+      "path": "turbo.json",
+      "sha256": "5c170f94308a153a192d73792594dc4919b26eb4b691f1e34a05e44fc7692697",
+      "git": null
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "73b4802a232948669abef838122ed62d7a88e0f312fd86e384f65ce5fbd9b425",
+      "git": null
+    },
+    {
+      "path": "vitest.bridge.config.ts",
+      "sha256": "e3ece7e94c7bc4668f0bac5a14a7ec67fdc36b6ce886e18a38f82ec2312903bd",
+      "git": null
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "0494f1805213bae98976e70cb63ee0cae380eedfd08561f5316c4f3c66b594e2",
+      "git": null
+    },
+    {
+      "path": "vitest.ui.config.ts",
+      "sha256": "301445160d57bc15750f86be9c8909e6181c161b1895e72fa991e73a3d3b1773",
+      "git": null
+    },
+    {
+      "path": "vitest.workspace.ts",
+      "sha256": "0aca451d07fcf9446cfcfba1db8eaf7527dbbd97081edc9f17325a393ed692d2",
+      "git": null
+    }
+  ]
+}

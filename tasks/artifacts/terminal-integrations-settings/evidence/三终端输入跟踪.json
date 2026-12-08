@@ -1,0 +1,20 @@
+{
+  "GHOSTTY": {
+    "tracked_commands": 1,
+    "exit_codes": [
+      0
+    ]
+  },
+  "ITERM": {
+    "tracked_commands": 1,
+    "exit_codes": [
+      0
+    ]
+  },
+  "TERMINAL": {
+    "tracked_commands": 1,
+    "exit_codes": [
+      0
+    ]
+  }
+}
