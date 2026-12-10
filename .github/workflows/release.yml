@@ -82,6 +82,7 @@ jobs:
       - name: Validate source
         run: |
           node scripts/release.mjs check
+          pnpm build:packages
           pnpm check
       - name: Import release signing identity
         env:

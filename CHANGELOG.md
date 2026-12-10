@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-10
+
+### 修复
+
+- CI 和正式构建在类型检查前先编译工作区依赖，避免全新 runner 因缺少 proto、解析器和 API 绑定输出而失败。
+
+### 发布说明
+
+- macOS 构建号为 4，本版本用于重新验证全新 GitHub runner 的构建及标签发行前置检查。
+- 仍需配置 Apple Developer ID 和公证凭据；缺失时不创建未签名的正式 Release。
+
 ## [0.2.1] - 2026-12-10
 
 ### 新增
@@ -43,6 +54,7 @@
 - 自动更新相关的先前复核义务保持 Required，本次源码发布不把它改为通过。
 - 检查采用类型检查和构建；未运行单元测试或项目测试套件。
 
-[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/SSBun/Beluga/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/SSBun/Beluga/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/SSBun/Beluga/tree/v0.2.0

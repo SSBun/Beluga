@@ -50,6 +50,7 @@ jobs:
           node scripts/release.mjs check
           node --check scripts/release.mjs
           node --check scripts/prepare-signing.mjs
+          pnpm build:packages
           pnpm check
           pnpm exec tsc --noEmit --module NodeNext --moduleResolution NodeNext --target ES2022 --types node --skipLibCheck scripts/build-update.ts
           cargo check --locked -p beluga-update-verifier
