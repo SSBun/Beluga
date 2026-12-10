@@ -2,7 +2,7 @@
 title: Beluga 鲸尾品牌素材
 type: doc
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 # Beluga 鲸尾品牌素材
@@ -62,21 +62,21 @@ python3 scripts/prepare-apple-icons.py
 - 用户原始 PNG 与本地实测，2026-12-08。
 - [Apple App icons HIG](https://developer.apple.com/design/human-interface-guidelines/app-icons)，访问日期：2026-12-08；通过官方文档 JSON 核对正文。
 - [Apple Design Resources](https://developer.apple.com/design/resources/)，访问日期：2026-12-08。
-- 本机 Apple 图标 SOP：`/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md` 及其 macOS recipes。
+- 本机 Apple 图标操作规范；该用户级规范不随仓库分发。
 
 ## 分享封面与 README 展示
 
 | 文件 | 用途 |
 | --- | --- |
-| [分享封面 PNG](social-preview.png) | 1280 × 640 像素，包含既有鲸尾图标、Beluga 名称和中文定位 |
+| [分享封面 PNG](social-preview.png) | 1280 × 640 像素，既有鲸尾图标、Beluga 名称与英文定位；无固定版本号，列出四种终端和 ad-hoc／未公证限制 |
 | [可编辑 SVG](social-preview.svg) | 封面排版源文件，内嵌既有图标，避免外部图片依赖 |
-| [设置页截图](../../docs/images/settings-general.png) | 2026-12-08 采集的实际 Beluga 通用页，原样复用，不作候选交互验收证明 |
+| [设置页截图](../../docs/images/settings-general.png) | 2026-12-10 从实际运行的发行版 0.2.5 采集，含十语言选择和精简通用页；不作完整候选交互或 A → B 验收证明 |
 
 封面仅组合已有图标、背景、文字与装饰线条，不使用 AI 重新生成品牌图形。SVG 内嵌图标，可在支持 SVG 的浏览器或设计工具中编辑与导出。当前 PNG 使用 Chromium 的 1280 × 640 Canvas 从 SVG 栅格化；中文采用本机字体。ImageMagick 的默认 SVG 渲染器在本机出现文字重叠和渐变丢失，不应用其未经检查的输出替换当前 PNG。
 
-导出后核对尺寸、中文字体、鲸尾图案及缩略可读性。源码仓库为 [SSBun/Beluga](https://github.com/SSBun/Beluga)；GitHub Settings → General → Social preview 待上传 PNG，并核对 `og:image` 指向及实际图片。文件存在不代表远程配置已完成。
+导出后已核对 1280 × 640 尺寸、字体、鲸尾图案、边距和缩略可读性。2026-12-10 已上传到 [SSBun/Beluga 的 Social preview](https://github.com/SSBun/Beluga/settings)，公开页面的 `og:image` 和 `twitter:image` 均指向 [GitHub 托管封面](https://repository-images.githubusercontent.com/1490833640/2dff40ee-78a6-4bde-9bf8-5b005ca6c59a)。已实际下载并查看返回图像：尺寸相同，SHA-256 与仓库 PNG 一致，为 `ccd7b1ed1500e7c9e0ae6df1be3b7a374f99fcc8ff8e870ca1fc7029c2dc4fd7`。第三方平台的预览缓存不在该配置验证范围内。
 
-项目中文文档规则优先于默认十语言 README 规范，因此本次仅维护简体中文；其余语言版本仍是已知缺项。
+本轮用户明确要求完整 README SOP，十语言作为该交付范围的明确例外执行：根 README 为英语，其余九版在 docs/i18n，导航与正文事实同步。专题文档保持简体中文。
 
 ## 菜单栏模板图标
 
