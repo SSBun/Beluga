@@ -1,0 +1,17 @@
+{
+  "app_name": "Beluga",
+  "element_count": 151,
+  "elements_complete": false,
+  "filtered_element_count": 14,
+  "pid": 29004,
+  "returned_element_count": 14,
+  "snapshot_id": "s00000014",
+  "timeout_ms": 5000,
+  "total_element_count": 151,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n- [4] AXMenuBar [actions=[cancel]]\n  - [5] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n    - [6] AXMenu \"Apple\" [actions=[cancel]]\n      - [49] AXMenuItem \"Force Quit Beluga\" [id=_forceQuitRequested: actions=[cancel,press,pick]]\n  - [61] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n    - [62] AXMenu \"Beluga\" [actions=[cancel]]\n      - [63] AXMenuItem \"About Beluga\" [id=customShowAboutPanel: actions=[cancel,press,pick]]\n      - [77] AXMenuItem \"Hide Beluga\" [id=hide: actions=[cancel,press,pick]]\n      - [80] AXMenuItem \"Quit Beluga\" [id=terminate: actions=[cancel,press,pick]]\n  - [106] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n    - [107] AXMenu \"Window\" [actions=[cancel]]\n      - [147] AXMenuItem \"Beluga\" [id=makeKeyAndOrderFront: actions=[cancel,press,pick]]\n  - [150] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796730340428316,
+  "window_id": 3332,
+  "window_title": "Beluga"
+}

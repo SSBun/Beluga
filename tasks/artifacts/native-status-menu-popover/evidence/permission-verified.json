@@ -1,0 +1,17 @@
+{
+  "pid": 501,
+  "accessibility": false,
+  "rowHeight": 26,
+  "size": [
+    280,
+    186
+  ],
+  "hashes": {
+    "src/StatusMenu.tsx": "b0ae5f1dcbc3b32e57a385cb9584f2c71affad249d857529aa1eb9cd8f89475f",
+    "src/style.css": "38c6447cf49c0f3ca914629862afcd9df2c4155aad293ebba4c4e38fc1a37ac7",
+    "src-tauri/src/status_menu.rs": "8ce638941c190b5bae7f6abb260ce55e59ba221941f8e427e92a1b810552b0e4",
+    "src-tauri/src/status_menu/macos.rs": "813374ea392e9929cbe7c78a90c7519371e794f38ebe95ca73d0c640b223aad2",
+    "src-tauri/src/app.rs": "d865c42c99cebbb8a04a015894f9e01b9bf29d7709b279127dbca587d0660a09",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "7bc25304f1f842b1e18e95a8af4f1f22110c9ff6e302d17cf2431d3f1d34f4c3"
+  }
+}

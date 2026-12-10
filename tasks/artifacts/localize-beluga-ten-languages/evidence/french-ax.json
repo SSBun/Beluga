@@ -1,0 +1,16 @@
+{
+  "app_name": "Beluga",
+  "element_count": 43,
+  "elements_complete": false,
+  "pid": 35955,
+  "returned_element_count": 43,
+  "snapshot_id": "s000001a5",
+  "timeout_ms": 1000,
+  "total_element_count": 43,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - [2] AXStaticText = \"Beluga\"\n    - [3] AXStaticText = \"Complétion contextuelle du terminal\"\n    - AXGroup \"Catégories des réglages\"\n      - [4] AXButton \"Général\" [actions=[press]]\n      - [5] AXButton \"Intégration des terminaux\" [actions=[press]]\n      - [6] AXButton \"Autorisations\" [actions=[press]]\n      - [7] AXButton \"À propos\" [actions=[press]]\n    - [8] AXStaticText = \"Activée\"\n    - [9] AXStaticText = \"Version 0.1.0\"\n    - [10] AXHeading \"Général\"\n    - [12] AXHeading \"Beluga\"\n    - [14] AXStaticText = \"Obtenez des suggestions contextuelles pendant la saisie des commandes.\"\n    - [15] AXStaticText = \"Activée\"\n    - AXGroup \"Langue\"\n      - [16] AXHeading \"Langue\"\n      - [18] AXHeading \"Langue\"\n      - [20] AXStaticText = \"S’applique immédiatement à toutes les fenêtres, sans redémarrage.\"\n      - [21] AXPopUpButton \"Langue\" = \"Français\" [actions=[press]]\n    - AXGroup \"Complétion\"\n      - [22] AXHeading \"Complétion\"\n      - [24] AXHeading \"Complétion automatique\"\n      - [26] AXStaticText = \"Désactiver masque les suggestions et arrête l’interception des touches.\"\n      - [27] AXCheckBox \"Complétion automatique\" [actions=[press]]\n      - [28] AXHeading \"Moteur de complétion\"\n      - [30] AXStaticText = \"Prêt\"\n  - [31] AXButton [actions=[press]]\n  - [32] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [33] AXButton [actions=[press]]\n- [34] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [35] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"Fichier\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"Édition\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem \"Présentation\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Fenêtre\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"Aide\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796743373869089,
+  "window_id": 6276,
+  "window_title": "Beluga"
+}

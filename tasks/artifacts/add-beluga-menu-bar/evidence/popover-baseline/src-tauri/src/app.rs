@@ -1,0 +1,1050 @@
+use crate::geometry::{place_panel, Rect};
+use crate::integrations::application_data_dir;
+use parking_lot::Mutex;
+use serde_json::{json, Value};
+use std::{
+    collections::HashMap,
+    io::{BufRead, BufReader, Write},
+    os::unix::{
+        fs::PermissionsExt,
+        net::{UnixListener, UnixStream},
+    },
+    path::{Path, PathBuf},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc,
+    },
+    time::Duration,
+};
+use tauri::{Emitter, Manager};
+
+#[derive(Clone)]
+struct Session {
+    writer: Arc<Mutex<UnixStream>>,
+    context: Value,
+    buffer: String,
+    cursor: u64,
+    running: bool,
+    grid: Option<crate::terminal_model::CursorGrid>,
+}
+struct Store {
+    dir: PathBuf,
+    sessions: Mutex<HashMap<String, Session>>,
+    active: Mutex<Option<String>>,
+    settings: Mutex<Value>,
+    local: Mutex<Value>,
+    candidate_ready: AtomicBool,
+    panel_request: Mutex<Value>,
+    intercept_request: Mutex<Value>,
+    panel_visible: AtomicBool,
+    contexts: Mutex<HashMap<String, Value>>,
+    integration_lock: Mutex<()>,
+    focused: Mutex<HashMap<String, bool>>,
+}
+
+impl Store {
+    fn enabled(&self) -> bool {
+        completion_enabled(&self.settings.lock())
+    }
+}
+
+pub fn completion_enabled(settings: &Value) -> bool {
+    if !settings.is_object() {
+        return false;
+    }
+    match settings.get("completion.enabled") {
+        None => true,
+        Some(value) => value.as_bool().unwrap_or(false),
+    }
+}
+
+pub fn disabled_intercepts(request: &Value) -> Value {
+    let mut value = request
+        .as_object()
+        .cloned()
+        .map(Value::Object)
+        .unwrap_or(json!({}));
+    value["interceptBoundKeystrokes"] = json!(false);
+    value["interceptGlobalKeystrokes"] = json!(false);
+    value
+}
+
+pub fn change_completion_setting(
+    settings: &mut Value,
+    path: &Path,
+    enabled: bool,
+) -> Result<(), String> {
+    if !settings.is_object() {
+        return Err("设置文件格式无效，无法保存补全开关".into());
+    }
+    let mut next = settings.clone();
+    next["completion.enabled"] = json!(enabled);
+    write_json(path.to_path_buf(), &next)?;
+    *settings = next;
+    Ok(())
+}
+
+fn notify(app: &tauri::AppHandle, kind: &str, value: Value) {
+    let _ = app.emit_to(
+        "autocomplete",
+        "autocomplete-notification",
+        json!({"kind":kind,"value":value}),
+    );
+}
+fn data_dir() -> PathBuf {
+    application_data_dir(Path::new(&std::env::var_os("HOME").expect("HOME is required")))
+}
+fn read_json(path: PathBuf) -> Value {
+    std::fs::read(path)
+        .ok()
+        .and_then(|s| serde_json::from_slice(&s).ok())
+        .unwrap_or(json!({}))
+}
+fn write_json(path: PathBuf, value: &Value) -> Result<(), String> {
+    let tmp = path.with_extension("tmp");
+    std::fs::write(
+        &tmp,
+        serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
+    std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))
+        .map_err(|e| e.to_string())?;
+    std::fs::rename(tmp, path).map_err(|e| e.to_string())
+}
+fn send(session: &Session, value: Value) -> Result<(), String> {
+    let mut writer = session.writer.lock();
+    writeln!(writer, "{value}").map_err(|e| e.to_string())
+}
+
+fn broker(app: tauri::AppHandle, listener: UnixListener) {
+    for incoming in listener.incoming() {
+        let Ok(stream) = incoming else { break };
+        let app = app.clone();
+        std::thread::spawn(move || {
+            let Ok(writer) = stream.try_clone() else {
+                return;
+            };
+            let writer = Arc::new(Mutex::new(writer));
+            let mut session_id: Option<String> = None;
+            let mut registered = false;
+            for line in BufReader::new(stream).lines() {
+                let Ok(line) = line else { break };
+                if line.len() > 1024 * 1024 {
+                    break;
+                }
+                let Ok(value) = serde_json::from_str::<Value>(&line) else {
+                    break;
+                };
+                let Some(id) = value["sessionId"].as_str() else {
+                    break;
+                };
+                if session_id.as_deref().is_some_and(|old| old != id) {
+                    break;
+                }
+                session_id = Some(id.into());
+                let state = app.state::<Store>();
+                match value["kind"].as_str() {
+                    Some("buffer") => {
+                        registered = true;
+                        let mut context = value["context"].clone();
+                        if let Some(extra) = state.contexts.lock().get(id) {
+                            if let (Some(base), Some(extra)) =
+                                (context.as_object_mut(), extra.as_object())
+                            {
+                                base.extend(extra.clone());
+                            }
+                        }
+                        let buffer = value["buffer"].as_str().unwrap_or("").to_owned();
+                        let changed = state.sessions.lock().get(id).is_none_or(|old| {
+                            old.context["currentWorkingDirectory"]
+                                != context["currentWorkingDirectory"]
+                        });
+                        state.sessions.lock().insert(
+                            id.into(),
+                            Session {
+                                writer: writer.clone(),
+                                context: context.clone(),
+                                buffer: buffer.clone(),
+                                cursor: value["cursor"].as_u64().unwrap_or(0),
+                                running: false,
+                                grid: serde_json::from_value(value["grid"].clone()).ok(),
+                            },
+                        );
+                        let same_terminal = state
+                            .sessions
+                            .lock()
+                            .values()
+                            .filter(|s| s.context["terminal"] == context["terminal"])
+                            .count();
+                        let focus_report = state.focused.lock().get(id).copied();
+                        let is_active = focus_report != Some(false)
+                            && (state.active.lock().as_deref() == Some(id)
+                                || (focus_report.is_none()
+                                    && same_terminal == 1
+                                    && crate::platform::focused_terminal_program()
+                                        == context["terminal"].as_str()));
+                        if is_active {
+                            *state.active.lock() = Some(id.into());
+                        }
+                        if changed && state.enabled() && is_active {
+                            notify(
+                                &app,
+                                "processChangeNotification",
+                                json!({"sessionId":id,"newProcess":{"executable":"/bin/zsh","directory":context["currentWorkingDirectory"]}}),
+                            );
+                            notify(
+                                &app,
+                                "shellPromptReturnedNotification",
+                                json!({"sessionId":id,"shell":{"executable":"/bin/zsh","directory":context["currentWorkingDirectory"]}}),
+                            );
+                        }
+                        if state.enabled() && is_active {
+                            notify(
+                                &app,
+                                "editBufferNotification",
+                                json!({"sessionId":id,"buffer":buffer,"cursor":value["cursor"],"context":context}),
+                            );
+                        }
+                        let _ = app.emit_to("main", "sessions-changed", ());
+                    }
+                    Some("focus") => {
+                        registered = true;
+                        let focused = value["focused"].as_bool() == Some(true);
+                        state.focused.lock().insert(id.into(), focused);
+                        if focused {
+                            *state.active.lock() = Some(id.into());
+                            replay_current_buffer(&app);
+                        } else if state.active.lock().as_deref() == Some(id) {
+                            *state.active.lock() = None;
+                            state.panel_visible.store(false, Ordering::SeqCst);
+                            if let Some(panel) = app.get_webview_window("autocomplete") {
+                                let _ = panel.hide();
+                            }
+                        }
+                    }
+                    Some("context") => {
+                        state
+                            .contexts
+                            .lock()
+                            .insert(id.into(), value["context"].clone());
+                        if let Some(code) = value["exitCode"].as_i64() {
+                            if let Ok(db) =
+                                rusqlite::Connection::open(state.dir.join("history.sqlite"))
+                            {
+                                let _=db.execute("UPDATE history SET exit_code=?1 WHERE rowid=(SELECT max(rowid) FROM history WHERE session_id=?2 AND exit_code IS NULL)",rusqlite::params![code,id]);
+                            }
+                        }
+                        if let Some(session) = state.sessions.lock().get_mut(id) {
+                            if let (Some(base), Some(extra)) = (
+                                session.context.as_object_mut(),
+                                value["context"].as_object(),
+                            ) {
+                                base.extend(extra.clone());
+                            }
+                        }
+                    }
+                    Some("running") => {
+                        if let Some(session) = state.sessions.lock().get_mut(id) {
+                            session.running = true;
+                        }
+                        if state.active.lock().as_deref() != Some(id) {
+                            continue;
+                        }
+                        state.panel_visible.store(false, Ordering::SeqCst);
+                        *state.intercept_request.lock() = json!({});
+                        if let Some(panel) = app.get_webview_window("autocomplete") {
+                            let _ = panel.hide();
+                        }
+                    }
+                    Some("key") => {
+                        if state.enabled() && session_caret(&state, id).is_some() {
+                            notify(
+                                &app,
+                                "keybindingPressedNotification",
+                                json!({"action":value["action"],"keypress":value["keypress"],"context":value["context"]}),
+                            );
+                        } else if let Some(session) = state.sessions.lock().get(id) {
+                            let _ = send(
+                                session,
+                                json!({"kind":"passthrough","bytes":value["bytes"]}),
+                            );
+                        }
+                    }
+                    Some("history") => {
+                        if let Ok(db) = rusqlite::Connection::open(state.dir.join("history.sqlite"))
+                        {
+                            let _ = db.execute("INSERT INTO history(command,shell,session_id,cwd,start_time,exit_code) VALUES (?1,'zsh',?2,?3,strftime('%s','now'),NULL)", rusqlite::params![value["command"].as_str().unwrap_or(""),id,value["cwd"].as_str().unwrap_or("")]);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if let Some(id) = session_id.filter(|_| registered) {
+                let state = app.state::<Store>();
+                state.focused.lock().remove(&id);
+                state.contexts.lock().remove(&id);
+                state.sessions.lock().remove(&id);
+                if state.active.lock().as_deref() == Some(&id) {
+                    *state.active.lock() = None;
+                    if let Some(panel) = app.get_webview_window("autocomplete") {
+                        let _ = panel.hide();
+                    }
+                }
+                let _ = app.emit_to("main", "sessions-changed", ());
+            }
+        });
+    }
+}
+
+fn terminal_binary(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let resource = app
+        .path()
+        .resource_dir()
+        .ok()
+        .map(|dir| dir.join("bin/beluga-term"));
+    let path = resource.filter(|path| path.is_file()).unwrap_or(
+        std::env::current_exe()
+            .map_err(|e| e.to_string())?
+            .with_file_name("beluga-term"),
+    );
+    if !path.is_file() {
+        return Err("终端组件缺失，请重新安装完整应用。".into());
+    }
+    Ok(path)
+}
+
+fn ensure_main(window: &tauri::WebviewWindow) -> Result<(), String> {
+    if window.label() == "main" {
+        Ok(())
+    } else {
+        Err("该操作仅允许从主窗口调用".into())
+    }
+}
+
+#[tauri::command]
+async fn app_status(app: tauri::AppHandle) -> Value {
+    let state = app.state::<Store>();
+    json!({"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
+}
+
+#[tauri::command]
+fn set_completion_enabled(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    enabled: bool,
+) -> Result<bool, String> {
+    ensure_main(&window)?;
+    let state = app.state::<Store>();
+    {
+        let mut settings = state.settings.lock();
+        change_completion_setting(&mut settings, &state.dir.join("settings.json"), enabled)?;
+        notify(
+            &app,
+            "settingsChangedNotification",
+            json!({"jsonBlob":settings.to_string()}),
+        );
+    }
+    if !enabled {
+        *state.intercept_request.lock() = json!({});
+        state.panel_visible.store(false, Ordering::SeqCst);
+        if let Some(panel) = app.get_webview_window("autocomplete") {
+            let _ = panel.hide();
+        }
+        let sessions = state.sessions.lock().values().cloned().collect::<Vec<_>>();
+        for session in sessions {
+            let _ = send(
+                &session,
+                json!({"kind":"intercept","value":disabled_intercepts(&json!({}))}),
+            );
+        }
+        notify(
+            &app,
+            "editBufferNotification",
+            json!({"buffer":"","cursor":0}),
+        );
+    } else {
+        replay_current_buffer(&app);
+    }
+    let _ = app.emit_to("main", "control-state-changed", ());
+    Ok(enabled)
+}
+
+#[tauri::command]
+async fn open_accessibility_settings(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+) -> Result<bool, String> {
+    if window.label() != "main" && window.label() != crate::permission_guide::LABEL {
+        return Err("该操作仅允许从设置页或授权引导调用".into());
+    }
+    crate::permission_guide::open(app).await
+}
+
+#[tauri::command]
+fn reveal_current_application(window: tauri::WebviewWindow) -> Result<(), String> {
+    if window.label() != "main" && window.label() != crate::permission_guide::LABEL {
+        return Err("该操作仅允许从设置页或授权引导调用".into());
+    }
+    let bundle = crate::permission_guide::current_application()?;
+    let status = std::process::Command::new("/usr/bin/open")
+        .arg("-R")
+        .arg(bundle)
+        .status()
+        .map_err(|e| format!("无法定位应用：{e}"))?;
+    if !status.success() {
+        return Err("Finder 未能定位当前应用".into());
+    }
+    Ok(())
+}
+
+fn integration_manager(
+    app: &tauri::AppHandle,
+) -> Result<crate::integrations::IntegrationManager, String> {
+    let home = PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?);
+    Ok(crate::integrations::IntegrationManager::new(
+        home,
+        terminal_binary(app)?,
+    ))
+}
+
+#[tauri::command]
+async fn terminal_status(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+) -> Result<Vec<Value>, String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || integration_status(&app))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+fn integration_status(app: &tauri::AppHandle) -> Vec<Value> {
+    let state = app.state::<Store>();
+    let _guard = state.integration_lock.lock();
+    let manager = integration_manager(app).and_then(|manager| {
+        manager.refresh_application_path()?;
+        Ok(manager)
+    });
+    crate::integrations::Terminal::ALL.into_iter().map(|terminal| {
+        let path = crate::platform::application_path(terminal.bundle()).filter(|p| p.is_dir());
+        let result = manager.as_ref().map_err(Clone::clone).and_then(|manager| manager.installed(terminal));
+        json!({"id":terminal.id(),"name":terminal.name(),"program":terminal.program(),"appInstalled":path.is_some(),"appPath":path,"integrated":result.as_ref().copied().unwrap_or(false),"error":result.err()})
+    }).collect()
+}
+
+#[tauri::command]
+async fn configure_terminal(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    terminal: crate::integrations::Terminal,
+    enabled: bool,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        if enabled && crate::platform::application_path(terminal.bundle()).is_none() {
+            return Err("未检测到该终端，请先安装终端应用".into());
+        }
+        let state = app.state::<Store>();
+        let _guard = state.integration_lock.lock();
+        integration_manager(&app)?.configure(terminal, enabled)?;
+        let _ = app.emit_to("main", "control-state-changed", ());
+        Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn open_terminal(
+    window: tauri::WebviewWindow,
+    terminal: crate::integrations::Terminal,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        if crate::platform::application_path(terminal.bundle()).is_none() {
+            return Err("未检测到该终端".into());
+        }
+        let result = std::process::Command::new("/usr/bin/open")
+            .args(["-b", terminal.bundle()])
+            .status()
+            .map_err(|e| e.to_string())?;
+        if result.success() {
+            Ok(())
+        } else {
+            Err("无法打开终端".into())
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+fn session_caret(state: &Store, id: &str) -> Option<Rect> {
+    if state.active.lock().as_deref() != Some(id) {
+        return None;
+    }
+    let session = state.sessions.lock().get(id).cloned()?;
+    let same_terminal = state
+        .sessions
+        .lock()
+        .values()
+        .filter(|s| s.context["terminal"] == session.context["terminal"])
+        .count();
+    if same_terminal > 1 && state.focused.lock().get(id) != Some(&true) {
+        return None;
+    }
+    if session.running || state.focused.lock().get(id) == Some(&false) {
+        return None;
+    }
+    crate::platform::caret_for(session.context["terminal"].as_str()?, session.grid)
+}
+
+fn replay_current_buffer(app: &tauri::AppHandle) {
+    let state = app.state::<Store>();
+    if !state.enabled() {
+        return;
+    }
+    let id = state.active.lock().clone();
+    if let Some(id) = id {
+        if let Some(session) = state
+            .sessions
+            .lock()
+            .get(&id)
+            .filter(|session| !session.running)
+        {
+            notify(
+                app,
+                "editBufferNotification",
+                json!({"sessionId":id,"buffer":session.buffer,"cursor":session.cursor,"context":session.context}),
+            );
+        }
+    }
+}
+
+#[tauri::command]
+fn candidate_ready(app: tauri::AppHandle) {
+    app.state::<Store>()
+        .candidate_ready
+        .store(true, Ordering::SeqCst);
+    replay_current_buffer(&app);
+}
+
+#[tauri::command]
+async fn load_spec(app: tauri::AppHandle, path: String) -> Result<String, String> {
+    if path.contains("..")
+        || path.starts_with('/')
+        || !path
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "-_./@".contains(c))
+        || !(path.ends_with(".js") || path.ends_with(".json"))
+    {
+        return Err("无效的补全规格路径".into());
+    }
+    let base = app.state::<Store>().dir.join("specs");
+    let local = base.join(&path);
+    if let Ok(text) = std::fs::read_to_string(&local) {
+        return Ok(text);
+    }
+    let response = reqwest::Client::builder()
+        .timeout(Duration::from_secs(20))
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .map_err(|e| e.to_string())?
+        .get(format!("https://specs.q.us-east-1.amazonaws.com/{path}"))
+        .send()
+        .await
+        .map_err(|e| e.to_string())?
+        .error_for_status()
+        .map_err(|e| e.to_string())?;
+    if response
+        .content_length()
+        .is_some_and(|size| size > 8_000_000)
+    {
+        return Err("补全规格过大".into());
+    }
+    let text = response.text().await.map_err(|e| e.to_string())?;
+    if text.len() > 8_000_000 {
+        return Err("补全规格过大".into());
+    }
+    if let Some(parent) = local.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    std::fs::write(local, &text).map_err(|e| e.to_string())?;
+    Ok(text)
+}
+
+fn file_path(value: &Value) -> Result<PathBuf, String> {
+    let raw = value["path"].as_str().ok_or("缺少路径")?;
+    let path = if let Some(rest) = raw.strip_prefix("~/") {
+        PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?).join(rest)
+    } else {
+        PathBuf::from(raw)
+    };
+    if path.is_absolute() {
+        Ok(path)
+    } else if let Some(base) = value["relativeTo"].as_str() {
+        Ok(PathBuf::from(base).join(path))
+    } else {
+        Err("相对路径必须指定基准目录".into())
+    }
+}
+fn selected_session(state: &Store, request: &Value) -> Result<Session, String> {
+    let id = request["terminalSessionId"]
+        .as_str()
+        .ok_or("缺少终端会话编号")?;
+    state
+        .sessions
+        .lock()
+        .get(id)
+        .cloned()
+        .ok_or("终端会话已关闭".into())
+}
+
+pub fn generator_timeout(value: &Value) -> Duration {
+    let secs = value["timeout"]["secs"]
+        .as_str()
+        .and_then(|value| value.parse::<u64>().ok())
+        .or_else(|| value["timeout"]["secs"].as_u64())
+        .unwrap_or(10);
+    let nanos = value["timeout"]["nanos"]
+        .as_u64()
+        .unwrap_or(0)
+        .min(999_999_999);
+    Duration::from_secs(secs.min(120))
+        .saturating_add(Duration::from_nanos(nanos))
+        .clamp(Duration::from_millis(1), Duration::from_secs(120))
+}
+
+pub async fn run_process(value: &Value) -> Result<Value, String> {
+    use std::os::unix::process::CommandExt;
+    let executable = value["executable"].as_str().ok_or("缺少可执行文件")?;
+    let mut command = tokio::process::Command::new(executable);
+    command.args(
+        value["arguments"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str),
+    );
+    if let Some(cwd) = value["workingDirectory"].as_str() {
+        command.current_dir(cwd);
+    }
+    for entry in value["env"].as_array().into_iter().flatten() {
+        if let Some(key) = entry["key"].as_str() {
+            if let Some(val) = entry["value"].as_str() {
+                command.env(key, val);
+            } else {
+                command.env_remove(key);
+            }
+        }
+    }
+    command
+        .kill_on_drop(true)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped());
+    command.as_std_mut().process_group(0);
+    let child = command.spawn().map_err(|e| e.to_string())?;
+    let pid = child.id();
+    match tokio::time::timeout(generator_timeout(value), child.wait_with_output()).await {
+        Ok(result) => {
+            let output = result.map_err(|e| e.to_string())?;
+            Ok(
+                json!({"stdout":String::from_utf8_lossy(&output.stdout),"stderr":String::from_utf8_lossy(&output.stderr),"exitCode":output.status.code().unwrap_or(-1)}),
+            )
+        }
+        Err(_) => {
+            if let Some(pid) = pid {
+                unsafe {
+                    libc::kill(-(pid as i32), libc::SIGKILL);
+                }
+            }
+            Err("候选生成命令超时".into())
+        }
+    }
+}
+
+#[tauri::command]
+async fn autocomplete_request(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    request: Value,
+) -> Value {
+    let id = request["id"].clone();
+    if window.label() != "autocomplete" {
+        return json!({"id":id,"error":"该接口仅允许本地候选面板调用"});
+    }
+    let result = dispatch(&app, &window, &request).await;
+    match result {
+        Ok(mut value) => {
+            value["id"] = id;
+            value
+        }
+        Err(error) => json!({"id":id,"error":error}),
+    }
+}
+
+async fn dispatch(
+    app: &tauri::AppHandle,
+    panel: &tauri::WebviewWindow,
+    request: &Value,
+) -> Result<Value, String> {
+    let state = app.state::<Store>();
+    let (kind, value) = request
+        .as_object()
+        .ok_or("无效请求")?
+        .iter()
+        .find(|(key, _)| key.as_str() != "id")
+        .ok_or("缺少请求类型")?;
+    match kind.as_str() {
+        "getSettingsPropertyRequest" | "getLocalStateRequest" => {
+            let is_settings = kind == "getSettingsPropertyRequest";
+            let data = if is_settings {
+                state.settings.lock()
+            } else {
+                state.local.lock()
+            };
+            let selected = if let Some(key) = value["key"].as_str() {
+                data.get(key).cloned().unwrap_or(Value::Null)
+            } else {
+                data.clone()
+            };
+            Ok(
+                json!({if is_settings {"getSettingsPropertyResponse"} else {"getLocalStateResponse"}: {"jsonBlob":selected.to_string()}}),
+            )
+        }
+        "updateSettingsPropertyRequest" | "updateLocalStateRequest" => {
+            let key = value["key"].as_str().ok_or("缺少设置键")?;
+            let is_settings = kind == "updateSettingsPropertyRequest";
+            let mut data = if is_settings {
+                state.settings.lock()
+            } else {
+                state.local.lock()
+            };
+            let mut next = data.clone();
+            if let Some(raw) = value["value"].as_str() {
+                next[key] = serde_json::from_str(raw).map_err(|e| e.to_string())?;
+            } else {
+                next.as_object_mut().ok_or("设置格式错误")?.remove(key);
+            }
+            write_json(
+                state.dir.join(if is_settings {
+                    "settings.json"
+                } else {
+                    "state.json"
+                }),
+                &next,
+            )?;
+            *data = next;
+            notify(
+                app,
+                if is_settings {
+                    "settingsChangedNotification"
+                } else {
+                    "localStateChangedNotification"
+                },
+                json!({"jsonBlob":data.to_string()}),
+            );
+            Ok(json!({"success":true}))
+        }
+        "runProcessRequest" => {
+            if !state.enabled() {
+                return Err("自动补全已暂停".into());
+            }
+            let mut execution = value.clone();
+            if value["terminalSessionId"]
+                .as_str()
+                .is_some_and(|id| !id.is_empty())
+            {
+                let session = selected_session(&state, value)?;
+                let mut env = session.context["environmentVariables"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
+                env.extend(value["env"].as_array().into_iter().flatten().cloned());
+                execution["env"] = json!(env);
+                if execution["workingDirectory"].as_str().is_none() {
+                    execution["workingDirectory"] =
+                        session.context["currentWorkingDirectory"].clone();
+                }
+            }
+            Ok(json!({"runProcessResponse":run_process(&execution).await?}))
+        }
+        "readFileRequest" => Ok(
+            json!({"readFileResponse":{"text":std::fs::read_to_string(file_path(&value["path"])?).map_err(|e|e.to_string())?}}),
+        ),
+        "contentsOfDirectoryRequest" => {
+            let mut names = Vec::new();
+            for entry in
+                std::fs::read_dir(file_path(&value["directory"])?).map_err(|e| e.to_string())?
+            {
+                let entry = entry.map_err(|e| e.to_string())?;
+                let mut name = entry.file_name().to_string_lossy().into_owned();
+                if entry.path().is_dir() {
+                    name.push('/');
+                }
+                names.push(name);
+            }
+            Ok(json!({"contentsOfDirectoryResponse":{"fileNames":names}}))
+        }
+        "destinationOfSymbolicLinkRequest" => Ok(
+            json!({"destinationOfSymbolicLinkResponse":{"destination":{"path":std::fs::canonicalize(file_path(&value["path"])?).map_err(|e|e.to_string())?.to_string_lossy()}}}),
+        ),
+        "insertTextRequest" => {
+            if !state.enabled() {
+                return Err("自动补全已暂停，已拒绝过期的补全插入".into());
+            }
+            let session = selected_session(&state, value)?;
+            if session_caret(
+                &state,
+                value["terminalSessionId"]
+                    .as_str()
+                    .ok_or("缺少终端会话编号")?,
+            )
+            .is_none()
+            {
+                return Err("终端未聚焦，拒绝过期的补全写回".into());
+            }
+            if session.running {
+                return Err("命令执行期间拒绝补全插入".into());
+            }
+            send(
+                &session,
+                json!({"kind":"insert","text":value["text"].as_str().or(value["update"]["insertion"].as_str()).unwrap_or(""),"expectedBuffer":value["update"]["insertionBuffer"]}),
+            )?;
+            Ok(json!({"success":true}))
+        }
+        "updateApplicationPropertiesRequest" => {
+            let id = value["currentTerminalSessionId"].as_str();
+            if let Some(id) = id {
+                let session = state
+                    .sessions
+                    .lock()
+                    .get(id)
+                    .cloned()
+                    .ok_or("终端会话已关闭")?;
+                let mut configured = value.clone();
+                let settings = state.settings.lock();
+                configured["keybindingOverrides"] = Value::Object(
+                    settings
+                        .as_object()
+                        .into_iter()
+                        .flatten()
+                        .filter(|(key, _)| key.starts_with("autocomplete.keybindings."))
+                        .map(|(key, value)| (key.clone(), value.clone()))
+                        .collect(),
+                );
+                configured["onlyShowOnTab"] = settings["autocomplete.onlyShowOnTab"].clone();
+                drop(settings);
+                *state.intercept_request.lock() = configured.clone();
+                let mut effective = configured;
+                if !state.enabled() {
+                    effective = disabled_intercepts(&effective);
+                }
+                if session_caret(&state, id).is_none() {
+                    effective = disabled_intercepts(&effective);
+                }
+
+                if !state.panel_visible.load(Ordering::SeqCst) {
+                    effective["interceptBoundKeystrokes"] = json!(false);
+                }
+                send(&session, json!({"kind":"intercept","value":effective}))?;
+                if value["interceptBoundKeystrokes"].as_bool() == Some(false) {
+                    panel.hide().map_err(|e| e.to_string())?;
+                    state.panel_visible.store(false, Ordering::SeqCst);
+                }
+            }
+            Ok(json!({"success":true}))
+        }
+        "positionWindowRequest" => {
+            if !state.enabled() {
+                let _ = panel.hide();
+                state.panel_visible.store(false, Ordering::SeqCst);
+                return Ok(json!({"positionWindowResponse":{"isAbove":false,"isClipped":false}}));
+            }
+            if value["dryrun"].as_bool() != Some(true) {
+                *state.panel_request.lock() = value.clone();
+            }
+            let active_id = state.active.lock().clone();
+            let Some(caret) = active_id
+                .as_deref()
+                .and_then(|id| session_caret(&state, id))
+            else {
+                let _ = panel.hide();
+                return Err("无法取得终端光标位置；请核对辅助功能权限".into());
+            };
+            let monitor = panel
+                .available_monitors()
+                .map_err(|e| e.to_string())?
+                .into_iter()
+                .find(|m| {
+                    let p = m.position().to_logical::<f64>(m.scale_factor());
+                    let s = m.size().to_logical::<f64>(m.scale_factor());
+                    caret.x >= p.x
+                        && caret.x < p.x + s.width
+                        && caret.y >= p.y
+                        && caret.y < p.y + s.height
+                })
+                .ok_or("找不到光标所在显示器")?;
+            let p = monitor.position().to_logical::<f64>(monitor.scale_factor());
+            let s = monitor.size().to_logical::<f64>(monitor.scale_factor());
+            let (rect, above, clipped) = place_panel(
+                caret,
+                Rect {
+                    x: p.x,
+                    y: p.y,
+                    width: s.width,
+                    height: s.height,
+                },
+                value["size"]["width"].as_f64().unwrap_or(320.),
+                value["size"]["height"].as_f64().unwrap_or(140.),
+                value["anchor"]["x"].as_f64().unwrap_or(0.),
+                value["anchor"]["y"].as_f64().unwrap_or(0.),
+            );
+            if value["dryrun"].as_bool() != Some(true) {
+                panel
+                    .set_size(tauri::LogicalSize::new(rect.width, rect.height))
+                    .map_err(|e| e.to_string())?;
+                panel
+                    .set_position(tauri::LogicalPosition::new(rect.x, rect.y))
+                    .map_err(|e| e.to_string())?;
+                if rect.width > 1. && rect.height > 1. {
+                    panel.show().map_err(|e| e.to_string())?;
+                    state.panel_visible.store(true, Ordering::SeqCst);
+                }
+            }
+            Ok(json!({"positionWindowResponse":{"isAbove":above,"isClipped":clipped}}))
+        }
+        "historyQueryRequest" => {
+            let db = rusqlite::Connection::open(state.dir.join("history.sqlite"))
+                .map_err(|e| e.to_string())?;
+            let mut statement = db
+                .prepare(value["query"].as_str().ok_or("缺少查询")?)
+                .map_err(|e| e.to_string())?;
+            if !statement.readonly() {
+                return Err("历史接口只允许读取".into());
+            }
+            let columns = statement
+                .column_names()
+                .iter()
+                .map(|v| v.to_string())
+                .collect::<Vec<_>>();
+            let rows = statement
+                .query_map([], |row| {
+                    let mut result = serde_json::Map::new();
+                    for (index, key) in columns.iter().enumerate() {
+                        use rusqlite::types::ValueRef;
+                        let value = match row.get_ref(index)? {
+                            ValueRef::Null => Value::Null,
+                            ValueRef::Integer(v) => json!(v),
+                            ValueRef::Real(v) => json!(v),
+                            ValueRef::Text(v) => json!(String::from_utf8_lossy(v)),
+                            ValueRef::Blob(_) => Value::Null,
+                        };
+                        result.insert(key.clone(), value);
+                    }
+                    Ok(Value::Object(result))
+                })
+                .map_err(|e| e.to_string())?
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| e.to_string())?;
+            Ok(
+                json!({"historyQueryResponse":{"jsonArray":serde_json::to_string(&rows).map_err(|e|e.to_string())?}}),
+            )
+        }
+        "telemetryTrackRequest"
+        | "telemetryPageRequest"
+        | "aggregateSessionMetricActionRequest" => Ok(json!({"success":true})),
+        "pingRequest" => Ok(json!({"pingResponse":{}})),
+        _ => Err(format!("未支持的补全宿主请求：{kind}")),
+    }
+}
+
+pub fn run() {
+    let dir = data_dir();
+    std::fs::create_dir_all(&dir).expect("无法创建应用目录");
+    std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700))
+        .expect("无法设置应用目录权限");
+    let socket = dir.join("broker.sock");
+    if socket.exists() {
+        if UnixStream::connect(&socket).is_ok() {
+            eprintln!("Beluga 已在运行");
+            return;
+        }
+        std::fs::remove_file(&socket).expect("无法移除失效 socket");
+    }
+    let listener = UnixListener::bind(&socket).expect("无法启动终端会话服务");
+    std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600))
+        .expect("无法设置 socket 权限");
+    let db = rusqlite::Connection::open(dir.join("history.sqlite")).expect("无法打开历史数据库");
+    db.execute_batch("CREATE TABLE IF NOT EXISTS history(command TEXT NOT NULL,shell TEXT,session_id TEXT,cwd TEXT,start_time INTEGER,exit_code INTEGER);").expect("无法建立历史表");
+    tauri::Builder::default()
+        .register_asynchronous_uri_scheme_protocol("beluga", |_ctx, request, responder| {
+            tauri::async_runtime::spawn_blocking(move || {
+            let url=tauri::Url::parse(&request.uri().to_string()).ok();
+            let mut mime="image/png";
+            let data=if url.as_ref().is_some_and(|url|url.host_str()==Some("template")) {
+                mime="image/svg+xml";
+                let color=url.as_ref().and_then(|url|url.query_pairs().find(|(key,_)|key=="color").map(|(_,value)|value.into_owned())).filter(|value|value.len()==6 && value.chars().all(|c|c.is_ascii_hexdigit())).unwrap_or_else(||"628dad".into());
+                format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' rx='12' fill='#{color}'/></svg>").into_bytes()
+            } else {
+                url.and_then(|url| {
+                    let path=percent_encoding::percent_decode_str(url.path()).decode_utf8().ok()?;
+                    crate::platform::file_icon(&path)
+                }).unwrap_or_else(||include_bytes!("../../packages/autocomplete/src/assets/command.png").to_vec())
+            };
+            responder.respond(tauri::http::Response::builder().header("Content-Type",mime).header("Cache-Control","private, max-age=300").header("Access-Control-Allow-Origin","*").body(data).expect("合法图标响应"));
+            });
+        })
+        .on_window_event(|window,event| {
+            if window.label()=="main" {
+                if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
+            }
+        })
+        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
+        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, open_terminal, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .setup(move |app| {
+            crate::status_menu::install(app.handle())?;
+            let handle = app.handle().clone();
+            tauri::async_runtime::spawn_blocking(move || {
+                let state = handle.state::<Store>();
+                let _guard = state.integration_lock.lock();
+                if let Err(error) = integration_manager(&handle).and_then(|manager| manager.refresh_application_path()) {
+                    eprintln!("Beluga 终端启动脚本未更新：{error}");
+                }
+            });
+            let handle=app.handle().clone();
+            std::thread::spawn(move ||broker(handle,listener));
+            let handle=app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                loop {
+                    tokio::time::sleep(Duration::from_millis(80)).await;
+                    let state=handle.state::<Store>();
+                    let intercept=state.intercept_request.lock().clone();
+                    let wants=intercept["interceptBoundKeystrokes"].as_bool()==Some(true);
+                    let frame=state.panel_request.lock().clone();
+                    let id=intercept["currentTerminalSessionId"].as_str();
+                    let session=id.and_then(|id|state.sessions.lock().get(id).cloned()).filter(|s|!s.running);
+                    let has_focus=id.is_some_and(|id| session_caret(&state, id).is_some());
+                    let available=state.enabled() && wants && session.is_some() && has_focus;
+                    let Some(panel)=handle.get_webview_window("autocomplete") else {break};
+                    let was=state.panel_visible.load(Ordering::SeqCst);
+                    if available && frame.get("size").is_some() {
+                        if dispatch(&handle,&panel,&json!({"positionWindowRequest":frame})).await.is_err() { continue; }
+                    } else if was { let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst); }
+                    let now=state.panel_visible.load(Ordering::SeqCst);
+                    if now!=was {
+                        if let Some(session)=session { let mut effective=intercept; effective["interceptBoundKeystrokes"]=json!(now); if !state.enabled() || !has_focus {effective=disabled_intercepts(&effective);} let _=send(&session,json!({"kind":"intercept","value":effective})); }
+                    }
+                }
+            });
+            Ok(())
+        })
+        .build(tauri::generate_context!()).expect("Beluga 启动失败")
+        .run(move |app, event| match event {
+            tauri::RunEvent::Reopen { .. } => crate::status_menu::show_main(app),
+            tauri::RunEvent::Exit => {
+                let _ = std::fs::remove_file(&socket);
+            }
+            _ => {}
+        });
+}

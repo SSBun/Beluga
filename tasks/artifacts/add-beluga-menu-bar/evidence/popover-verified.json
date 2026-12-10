@@ -1,0 +1,30 @@
+{
+  "pid": 26045,
+  "windowId": 4452,
+  "trigger": "mouse-down",
+  "nativeLeftOpens": true,
+  "escapeHides": true,
+  "completionOriginal": true,
+  "completionRestored": true,
+  "probeExitCode": 0,
+  "behaviorCheckPids": {
+    "switch_update_settings_quit": 83254,
+    "window_guards_native_blur": 61753,
+    "current_left_escape": 26045
+  },
+  "hashes": {
+    "src/StatusMenu.tsx": "314bc14d2f96d62e4c6e4c7b41d290069639978fc84d5d216dca24e306c287a8",
+    "src/main.tsx": "214405de55a5f802944287715df76a2c0c74a551c3375b9e1bb6fee8831b854f",
+    "src/style.css": "998e41fed7e0f3952e46068f8d51b1506126d4072470c123a494aef1b04d8aa8",
+    "src-tauri/src/status_menu.rs": "f1eef2c3eb1b33a7ca140b33bd65ebf434393777f94177b27ed013efa645fa3a",
+    "src-tauri/src/app.rs": "6bdc4e29f9477d27743b956118d47ceddf2102506088a5654d982c81a1f687d7",
+    "src-tauri/src/lib.rs": "90cb4cb12a123f412aa0de48e1f3f30e478fa67a3e38a7621dbe37df77fa5880",
+    "src-tauri/Cargo.toml": "5caf8a627e499a9bc50f7e317edac4cc13d2a71de5b31ec1bcd549a64031b2d1",
+    "Cargo.lock": "1831736290b31f3f86912a9a62dc77b6433c8acaf60a6779e28fd8d1fb0bf0dd",
+    "src-tauri/capabilities/status-menu.json": "c9ee56a593c78979d75d0aa59bf95fa1fc2929ab9c1dceb3b0cdebbc7a4fe00b",
+    "src-tauri/gen/schemas/capabilities.json": "546a5e2e1d21b9f0a538ae0f940c008b6085e9b16f85c44ac0445ea2566652e3",
+    "README.md": "dd784882340e2e8e20d67472fadcc04ab72e8da5581200978003e63e989b645d",
+    "assets/branding/README.md": "3a5360c32f5420fae89a1f7235493bcd50d691ae8526d0162f51697ab9dd5289",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "c02801e1eff01ff2c865f0bdf1f8a4e00b0874e557e62d4ebde31c9ad3e62e7a"
+  }
+}

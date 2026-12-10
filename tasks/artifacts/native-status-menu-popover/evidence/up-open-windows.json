@@ -1,0 +1,104 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (3036,28) → screen-point (1518,14) (desktop scope…",
+      "line": 1,
+      "ms": 257,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 2,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 24,
+      "ok": true,
+      "op": "list_windows"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 2,
+  "elapsed_ms": 786,
+  "max_calls": 100,
+  "ok": true,
+  "value": [
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 267,
+        "width": 348,
+        "x": 1344,
+        "y": 26
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 25,
+      "on_current_space": true,
+      "pid": 90575,
+      "space_ids": [
+        3
+      ],
+      "title": "Beluga 状态菜单",
+      "window_id": 5517,
+      "z_index": 1
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 690,
+        "width": 940,
+        "x": 810,
+        "y": 210
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 90575,
+      "space_ids": [
+        3
+      ],
+      "title": "Beluga",
+      "window_id": 5491,
+      "z_index": 0
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 240,
+        "width": 320,
+        "x": 1120,
+        "y": 323
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 0,
+      "on_current_space": null,
+      "pid": 90575,
+      "space_ids": null,
+      "title": "Beluga 状态菜单",
+      "window_id": 5493,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 200,
+        "width": 400,
+        "x": 1080,
+        "y": 333
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": null,
+      "pid": 90575,
+      "space_ids": null,
+      "title": "Beluga 候选",
+      "window_id": 5492,
+      "z_index": null
+    }
+  ]
+}

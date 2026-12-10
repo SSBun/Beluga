@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
+import { UpdateSettings } from "./UpdatePanel";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
@@ -10,11 +12,11 @@ type Status = {
   version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
   sessions: { id: string; cwd: string; running: boolean; terminal?: string }[];
 };
-const pages: { id: Page; name: string; icon: string; color: string }[] = [
-  { id: "general", name: "通用", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m-2-5h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3l-2-2 2-4 3 1 3-1z", color: "gray" },
-  { id: "terminals", name: "终端集成", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
-  { id: "permissions", name: "权限", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
-  { id: "about", name: "关于", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
+const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
+  { id: "general", name: "general", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m-2-5h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3l-2-2 2-4 3 1 3-1z", color: "gray" },
+  { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
+  { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
+  { id: "about", name: "about", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
 ];
 function Row({ title, description, children }: { title: string; description?: string; children?: React.ReactNode }) {
   return <div className="setting-row"><div className="setting-copy"><h3>{title}</h3>{description && <p>{description}</p>}</div><div className="row-actions">{children}</div></div>;
@@ -23,18 +25,32 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   return <section className="setting-section" aria-label={title}><h2>{title}</h2><div className="setting-group">{children}</div></section>;
 }
 export function App() {
+  const { language, ready: languageReady, saving: languageSaving, error: languageError, changeLanguage, t } = useLanguage();
   const [status, setStatus] = useState<Status>();
   const [terminals, setTerminals] = useState<Terminal[]>([]);
+  const [cliInstalled, setCliInstalled] = useState<boolean>();
   const terminalRevision = useRef(0);
+  const cliRevision = useRef(0);
   const refreshTerminals = useCallback(async () => {
     const current = ++terminalRevision.current;
     const next = await invoke<Terminal[]>("terminal_status");
     if (current === terminalRevision.current) setTerminals(next);
   }, []);
+  const refreshTerminalSettings = useCallback(async () => {
+    const current = ++cliRevision.current;
+    const refreshCli = invoke<boolean>("cli_install_status").then((installed) => {
+      if (current === cliRevision.current) setCliInstalled(installed === true);
+    }).catch((cause) => {
+      if (current !== cliRevision.current) return;
+      setCliInstalled(false);
+      throw cause;
+    });
+    await Promise.all([refreshTerminals(), refreshCli]);
+  }, [refreshTerminals]);
   const [page, setPage] = useState<Page>("general");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<Message | null>(null);
   const [noticePage, setNoticePage] = useState<Page>("general");
   const revision = useRef(0);
   const refresh = useCallback(async () => {
@@ -58,72 +74,86 @@ export function App() {
   useEffect(() => {
     if (page !== "terminals") return;
     let active = true;
-    const update = () => { if (active) void refreshTerminals().catch((e) => { if (active) setError(String(e)); }); };
+    const update = () => { if (active) void refreshTerminalSettings().catch((e) => { if (active) setError(String(e)); }); };
     const subscription = listen("control-state-changed", update);
     update();
     window.addEventListener("focus", update);
     const visible = () => { if (!document.hidden) update(); };
     document.addEventListener("visibilitychange", visible);
     return () => {
-      active = false; ++terminalRevision.current;
+      active = false; ++terminalRevision.current; ++cliRevision.current;
       window.removeEventListener("focus", update);
       document.removeEventListener("visibilitychange", visible);
       void subscription.then((off) => off()).catch(() => {});
     };
-  }, [page, refreshTerminals]);
-  async function action(name: string, operation: () => Promise<unknown>, message?: string) {
+  }, [page, refreshTerminalSettings]);
+  async function action(name: string, operation: () => Promise<unknown>, message?: Message) {
     if (busy) return;
-    setBusy(name); setError(""); setNotice(""); setNoticePage(page);
+    setBusy(name); setError(""); setNotice(null); setNoticePage(page);
     try { await operation(); if (message) setNotice(message); await refresh(); }
     catch (e) { setError(String(e)); }
     finally { setBusy(null); }
   }
-  const permissions = () => action("permissions", () => invoke("open_accessibility_settings"), "已打开系统设置和授权引导。请把浮窗中的应用图标拖入列表，再开启权限。");
-  const reveal = () => action("reveal", () => invoke("reveal_current_application"), "已在 Finder 中定位当前应用。");
+  const permissions = () => action("permissions", () => invoke("open_accessibility_settings"), { key: "permissionsOpened" });
+  const reveal = () => action("reveal", () => invoke("reveal_current_application"), { key: "appRevealed" });
   const toggle = () => status && action("toggle", () => invoke("set_completion_enabled", { enabled: !status.enabled }));
-  const configure = (terminal: Terminal) => action(`configure:${terminal.id}`, () => invoke("configure_terminal", { terminal: terminal.id, enabled: !terminal.integrated }).then(() => refreshTerminals()), terminal.integrated ? `${terminal.name} 的自动接入已移除，现有会话继续运行。` : `${terminal.name} 支持已安装。请新建窗口或标签页，新的 zsh 会话会自动接入。`);
-  const open = (terminal: Terminal) => action(`open:${terminal.id}`, () => invoke("open_terminal", { terminal: terminal.id }), `已打开 ${terminal.name}。请新建窗口或标签页以加载已安装的支持。`);
-  const phase = !status ? "正在读取状态" : status.enabled ? "已开启" : "已暂停";
-  const permissionRow = <Row title="辅助功能权限" description={status?.accessibility ? "已授权，可用于将候选面板放在终端光标旁。" : "允许 Beluga 读取终端光标位置。返回应用后会自动检查授权状态。"}>
-    <span className={`status-label ${status?.accessibility ? "positive" : ""}`}>{status?.accessibility ? "已授权" : "未授权"}</span>
-    <button className="button" data-action="permissions" disabled={busy !== null} onClick={() => void permissions()}>{busy === "permissions" ? "正在打开…" : status?.accessibility ? "权限设置" : "设置权限"}</button>
+  const configure = (terminal: Terminal) => action(`configure:${terminal.id}`, () => invoke("configure_terminal", { terminal: terminal.id, enabled: !terminal.integrated }).then(() => refreshTerminals()), { key: terminal.integrated ? "supportRemoved" : "supportInstalled", values: { terminal: terminal.name } });
+  const open = (terminal: Terminal) => action(`open:${terminal.id}`, () => invoke("open_terminal", { terminal: terminal.id }), { key: "terminalOpened", values: { terminal: terminal.name } });
+  const installCli = () => action("install-cli", async () => {
+    await invoke("install_cli");
+    ++cliRevision.current;
+    setCliInstalled(true);
+  }, { key: "cliInstalled" });
+  const cliLabel = busy === "install-cli" ? "installingCli" : cliInstalled === undefined ? "checking" : cliInstalled ? "cliInstalledLabel" : "installCli";
+  const phase = t(!status ? "readingStatus" : status.enabled ? "enabled" : "paused");
+  const permissionRow = <Row title={t("accessibility")} description={t(status?.accessibility ? "accessibilityGrantedDescription" : "accessibilityDescription")}>
+    <span className={`status-label ${status?.accessibility ? "positive" : ""}`}>{t(status?.accessibility ? "granted" : "notGranted")}</span>
+    <button className="button" data-action="permissions" disabled={busy !== null} onClick={() => void permissions()}>{t(busy === "permissions" ? "opening" : status?.accessibility ? "permissionSettings" : "setPermissions")}</button>
   </Row>;
   return <div className="settings-shell">
     <aside className="sidebar">
       <div className="sidebar-titlebar" data-tauri-drag-region aria-hidden="true" />
-      <div className="sidebar-brand" data-tauri-drag-region="deep"><img className="brand-mark" src={appIcon} alt="" draggable={false} /><div>Beluga<small>终端上下文补全</small></div></div>
-      <nav aria-label="设置分类">{pages.map((item) => <button key={item.id} data-page={item.id} aria-current={page === item.id ? "page" : undefined} onClick={() => setPage(item.id)} className={`navigation-item ${page === item.id ? "selected" : ""}`}>
-        <span className={`navigation-icon ${item.color}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg></span>{item.name}
+      <div className="sidebar-brand" data-tauri-drag-region="deep"><img className="brand-mark" src={appIcon} alt="" draggable={false} /><div>Beluga<small>{t("tagline")}</small></div></div>
+      <nav aria-label={t("categories")}>{pages.map((item) => <button key={item.id} data-page={item.id} aria-current={page === item.id ? "page" : undefined} onClick={() => {
+        if (item.id === "terminals" && page !== "terminals") setCliInstalled(undefined);
+        setPage(item.id);
+      }} className={`navigation-item ${page === item.id ? "selected" : ""}`}>
+        <span className={`navigation-icon ${item.color}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg></span>{t(item.name)}
       </button>)}</nav>
-      <div className="sidebar-status"><span className={`dot ${status?.enabled ? "ready" : ""}`} /><span>{phase}</span><small>{status?.version ? `版本 ${status.version}` : "正在连接应用"}</small></div>
+      <div className="sidebar-status"><span className={`dot ${status?.enabled ? "ready" : ""}`} /><span>{phase}</span><small>{status?.version ? t("version", { version: status.version }) : t("connecting")}</small></div>
     </aside>
     <main className="settings-main">
-      <header className="page-header" data-tauri-drag-region="deep"><h1>{pages.find((item) => item.id === page)?.name}</h1></header>
+      <header className="page-header" data-tauri-drag-region="deep"><h1>{t(pages.find((item) => item.id === page)!.name)}</h1></header>
       <div className="settings-content" id="settings-content">
         {page === "general" && <>
-          <div className="application-summary"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><div><h2>Beluga</h2><p>在命令输入时获取上下文候选。</p></div><span className="phase">{phase}</span></div>
-          <Group title="补全"><Row title="自动补全" description="关闭后隐藏候选面板并停止按键拦截。"><button className={`switch ${status?.enabled ? "is-on" : ""}`} role="switch" aria-label="自动补全" aria-checked={Boolean(status?.enabled)} disabled={!status || busy !== null} onClick={() => void toggle()}><span /></button></Row>
-            <Row title="补全引擎"><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{status?.candidateReady ? "已就绪" : "正在加载"}</span></Row>
+          <div className="application-summary"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><div><h2>Beluga</h2><p>{t("summary")}</p></div><span className="phase">{phase}</span></div>
+          <Group title={t("language")}><Row title={t("language")} description={t("languageDescription")}><select className="language-select" aria-label={t("language")} value={language} disabled={!languageReady || languageSaving} onChange={(event) => void changeLanguage(event.target.value as Language)}>{languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}</select></Row></Group>
+          <Group title={t("completion")}><Row title={t("autocomplete")} description={t("completionDescription")}><button className={`switch ${status?.enabled ? "is-on" : ""}`} role="switch" aria-label={t("autocomplete")} aria-checked={Boolean(status?.enabled)} disabled={!status || busy !== null} onClick={() => void toggle()}><span /></button></Row>
+            <Row title={t("engine")}><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{t(status?.candidateReady ? "ready" : "loading")}</span></Row>
           </Group>
         </>}
         {page === "terminals" && <>
-          <p className="page-description">为常用终端安装支持，新建窗口或标签页后自动接入。现有会话会继续运行。</p>
-          <Group title="支持的终端">{terminals.map((terminal) => {
+          <p className="page-description">{t("terminalsDescription")}</p>
+          <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {
             const program = terminal.program;
             const count = status?.sessions.filter((s) => s.terminal === program).length ?? 0;
             return <div className="terminal-row" key={terminal.id} data-terminal={terminal.id}>
               {terminal.appPath ? <img className="terminal-icon" alt="" src={`beluga://icon${terminal.appPath.split("/").map(encodeURIComponent).join("/")}`} /> : <span className="terminal-icon placeholder" aria-hidden="true">›_</span>}
-              <div className="setting-copy"><h3>{terminal.name}</h3><p>{!terminal.appInstalled ? "未检测到终端应用" : terminal.integrated ? "已安装支持 · 新的 zsh 会话自动接入" : "已检测到应用 · 尚未安装支持"}</p>{count > 0 && <span className="connected-label">已连接 {count} 个会话</span>}{terminal.error && <p className="inline-error">{terminal.error}</p>}</div>
-              <div className="row-actions"><button className="button" data-action="open-terminal" disabled={!terminal.appInstalled || busy !== null} onClick={() => void open(terminal)}>打开</button><button className={`button ${terminal.integrated ? "" : "accent"}`} data-action="configure-terminal" disabled={busy !== null || !terminal.appInstalled || !status?.terminalAvailable} onClick={() => void configure(terminal)}>{busy === `configure:${terminal.id}` ? "正在处理…" : terminal.integrated ? "移除支持" : "安装支持"}</button></div>
+              <div className="setting-copy"><h3>{terminal.name}</h3><p>{t(!terminal.appInstalled ? "terminalMissing" : terminal.integrated ? "terminalIntegrated" : "terminalDetected")}</p>{count > 0 && <span className="connected-label">{t("connectedSessions", { count })}</span>}{terminal.error && <div className="inline-error">{t("terminalReadFailed")}<details><summary>{t("diagnostics")}</summary>{terminal.error}</details></div>}</div>
+              <div className="row-actions"><button className="button" data-action="open-terminal" disabled={!terminal.appInstalled || busy !== null} onClick={() => void open(terminal)}>{t("open")}</button><button className={`button ${terminal.integrated ? "" : "accent"}`} data-action="configure-terminal" disabled={busy !== null || !terminal.appInstalled || !status?.terminalAvailable} onClick={() => void configure(terminal)}>{t(busy === `configure:${terminal.id}` ? "processing" : terminal.integrated ? "removeSupport" : "installSupport")}</button></div>
             </div>;
-          })}{!terminals.length && <Row title="正在检测终端" description="读取本机终端和集成配置状态。" />}</Group>
-          <p className="section-note">支持本地 zsh 会话。安装会添加 Beluga 管理的启动区块并备份原文件；移除支持会保留原有配置。Beluga 关闭时，新的终端会话仍按原配置启动。</p>
-          <button className="text-button" disabled={busy !== null} onClick={() => void action("refresh-terminals", refreshTerminals)}>重新检测</button>
+          })}{!terminals.length && <Row title={t("detectingTerminals")} description={t("detectingDescription")} />}</Group>
+          <p className="section-note">{t("terminalNote")}</p>
+          <Group title={t("commandLine")}><Row title={t("commandLine")} description={t("commandLineDescription")}>
+            <button className="button" data-action="install-cli" disabled={busy !== null || !status?.terminalAvailable || cliInstalled !== false} onClick={() => void installCli()}>{t(cliLabel)}</button>
+          </Row></Group>
+          <button className="text-button" disabled={busy !== null} onClick={() => void action("refresh-terminals", refreshTerminalSettings)}>{t("detectAgain")}</button>
         </>}
-        {page === "permissions" && <><p className="page-description">权限由 macOS 管理。Beluga 会在返回应用时检查实际授权状态。</p><Group title="系统权限">{permissionRow}<Row title="检查权限" description="重新读取 macOS 当前的实际授权状态。"><button className="button" disabled={busy !== null} onClick={() => void action("check-permissions", refresh, "已重新检查权限状态。")}>{busy === "check-permissions" ? "正在检查…" : "重新检测权限"}</button></Row></Group><Group title="授权恢复"><Row title="显示当前应用" description="如果系统开关已开启，但应用仍未获授权，请移除旧条目，再添加当前版本。"><button className="button" data-action="reveal-app" disabled={busy !== null} onClick={() => void reveal()}>在 Finder 中显示</button></Row></Group><p className="section-note">本地开发版本重新构建后，macOS 可能要求重新授权。</p></>}
-        {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Beluga</h2><p>终端上下文补全</p><span className="status-label">版本 {status?.version ?? "—"}</span></div><Group title="应用信息"><Row title="应用位置"><button className="button" onClick={() => void reveal()}>在 Finder 中显示</button></Row></Group></>}
-        {notice && noticePage === page && <p className="feedback" role="status">{notice}</p>}
-        {error && <p className="feedback error" role="alert">{error}</p>}
+        {page === "permissions" && <><p className="page-description">{t("permissionsDescription")}</p><Group title={t("systemPermissions")}>{permissionRow}<Row title={t("checkPermissions")} description={t("checkPermissionsDescription")}><button className="button" disabled={busy !== null} onClick={() => void action("check-permissions", refresh, { key: "permissionsChecked" })}>{t(busy === "check-permissions" ? "checking" : "checkAgain")}</button></Row></Group><Group title={t("permissionRecovery")}><Row title={t("showApp")} description={t("showAppDescription")}><button className="button" data-action="reveal-app" disabled={busy !== null} onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group><p className="section-note">{t("permissionNote")}</p></>}
+        {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Beluga</h2><p>{t("tagline")}</p><span className="status-label">{t("version", { version: status?.version ?? "—" })}</span></div><Group title={t("appInformation")}><UpdateSettings /><Row title={t("appLocation")}><button className="button" onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group></>}
+        {notice && noticePage === page && <p className="feedback" role="status">{t(notice.key, notice.values)}</p>}
+        {languageError && <p className="feedback error" role="alert">{t(languageError)}</p>}
+        {error && <ErrorFeedback error={error} />}
       </div>
     </main>
   </div>;

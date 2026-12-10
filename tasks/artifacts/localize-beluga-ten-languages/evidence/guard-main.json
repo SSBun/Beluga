@@ -1,0 +1,1 @@
+{"status":"done","results":[{"command":"set_app_language","rejected":true,"reason":"Unsupported application language"},{"command":"sync_app_menu","rejected":true,"reason":"Unsupported application language"}],"saved":"fr"}

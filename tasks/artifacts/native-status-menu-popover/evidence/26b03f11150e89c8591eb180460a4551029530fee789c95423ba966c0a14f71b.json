@@ -1,0 +1,308 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "native-status-menu-popover",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "8d1ebb6542d1908bb103bf30763b029f2f3067e8d09682de67a6a3264c321fac",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31cd46a09a5abdc8c65e61b31ddb34370d3f1816"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31cd46a09a5abdc8c65e61b31ddb34370d3f1816",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "5d46fb59d2f8985313d678cecece6e35250007d8c1eb47721b6c2d1cbe64fc4c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2b686bf052121f7d3335d060099b763ea5fcd695"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2b686bf052121f7d3335d060099b763ea5fcd695",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "5e1d4c70abd020e729895208fa69d9efc5906b3bbf30d1c7c92b69b8104d80de",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7a6dfea8d4cf29f9894945ed450b79b5a390d08e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7a6dfea8d4cf29f9894945ed450b79b5a390d08e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/capabilities/status-menu.json",
+      "sha256": "c9ee56a593c78979d75d0aa59bf95fa1fc2929ab9c1dceb3b0cdebbc7a4fe00b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "d865c42c99cebbb8a04a015894f9e01b9bf29d7709b279127dbca587d0660a09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu.rs",
+      "sha256": "b6047530405ad3aceac5c102e5be8756611b1953a0af4ece0c49eaca4741eeaa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu/macos.rs",
+      "sha256": "813374ea392e9929cbe7c78a90c7519371e794f38ebe95ca73d0c640b223aad2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/StatusMenu.tsx",
+      "sha256": "e38cd2a2978258ee626c1bf4ca267d1732dc8a3671d2ce907308fb01fff436cf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/i18n.tsx",
+      "sha256": "cd688a547a055cc570b1aa134450f967ce6562adbcf7dd7157e46a12ae85df59",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "3c8d8c1f3c503ae2b66cb522d159411d9d5c59554f00dace19357a22887b4fe9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2e93fc068338d49c788cf5bf3fb1581deab07957"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2e93fc068338d49c788cf5bf3fb1581deab07957",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "71e2009f1e6c0f71303cba1e89632fa88bc392c8d5a504cfd68fc8e2c88ff070",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/ClearGlass修订验证.md",
+      "sha256": "ab7869e111c98e7c08a5fd4b3f1c1b7d9dde952c4deb8c67841469ad76626ba3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-build.log",
+      "sha256": "d7465a2a40d6740c48b3798564e3ee51d0e147598a1a010d7e4fd51a9db1ad93",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-capture-source.json",
+      "sha256": "733ca4b1405d130e028d0a130544d7b72900e3ba8583a207aba4037d09d451b5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-capture.json",
+      "sha256": "6ec96ed9d9a7e8cec20c53342b6e26858c2bd82c75e16a5ea806c52606c434e2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-cleanup.json",
+      "sha256": "7f59626da2b7cbf2bd4357db7d64ba4a663f873f0495082fe469a5d509238281",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-fixture-action.json",
+      "sha256": "d58dc9140b874cfc512812b77144f8bd235afc7ebf033a372ed1d7e253f09b15",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-fixture-layout.json",
+      "sha256": "1c1fe708b70bc6313144e8729fca04a05f51b2c121a3feb21a4773510e3003ae",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-language-layout.json",
+      "sha256": "b3e2e29602953873881af8709622c2ca8b62c775b57b1221e47544364644011a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-native.json",
+      "sha256": "32e909ff1baf53d0fdf40f8af34a70306f7583a5d2551348c798c546f9177587",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-real-layout.json",
+      "sha256": "14a37e85493afa5151f0ceaa0f13a1e1462bc7622e31cc36ea11da0b6bd0f275",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-final-windows.json",
+      "sha256": "16b34e882568f6231eb69280aff956ea2509cddeb7dcc8bd4815d0831b21603c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-glass-preview.png",
+      "sha256": "27585e6f662bada44cbc24f24916aad3baebe3634fdacb6a95805bb96332b814",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-glass-transparency.png",
+      "sha256": "6bf2d1f1d1f5742cc7b0eb846e9dd1876ab208d451a0dc50e7a32cef5af9a233",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-layout.js",
+      "sha256": "2d318007fdf692fab29bb3cfde02203e290913f1f8897c7923e796419f9806a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-rust-check.log",
+      "sha256": "6c927c77775de2f2c988945a852402c3fff1368ee6bdfc1b6557d2897a4dc70c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-typecheck.log",
+      "sha256": "304648af0107479c3a347cf21732f3dcd884e59e27fec03deb8acc642aa9ed16",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-user-reference.png",
+      "sha256": "4b9edf55f9422b723150cf1d35430610951306ecc3e38441b574f5b5357b9c7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-verified.json",
+      "sha256": "53e8b71e24a98558d0fe87f68a3882d663e447154560fa0bbf0de30cb67ea663",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/clear-version-fixture.js",
+      "sha256": "4af03d677a3f70fcbfaf126b0fbcab739014d4aaca6cd6dff04fcd956e479924",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/glass-backdrop-fixture.png",
+      "sha256": "a5d5ea7617654d530bbee64962082a8cc2c164fd1d8c9decd716a925ad5767ef",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

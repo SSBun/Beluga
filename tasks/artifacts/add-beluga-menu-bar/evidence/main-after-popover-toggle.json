@@ -1,0 +1,17 @@
+{
+  "app_name": "Beluga",
+  "element_count": 177,
+  "elements_complete": false,
+  "filtered_element_count": 6,
+  "pid": 83254,
+  "returned_element_count": 6,
+  "snapshot_id": "s00000017",
+  "timeout_ms": 5000,
+  "total_element_count": 177,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - [8] AXStaticText = \"已暂停\"\n    - [15] AXStaticText = \"已暂停\"\n    - AXGroup \"补全\"\n      - [18] AXHeading \"自动补全\"\n      - [21] AXCheckBox \"自动补全\" [actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796735047410938,
+  "window_id": 4023,
+  "window_title": "Beluga"
+}

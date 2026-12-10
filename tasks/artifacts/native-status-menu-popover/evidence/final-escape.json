@@ -1,0 +1,50 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 8,
+      "ok": true,
+      "op": "list_windows"
+    },
+    {
+      "call": 2,
+      "detail": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (1518,15) → screen-point (1518,15) (desktop scope…",
+      "line": 1,
+      "ms": 249,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 3,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 7,
+      "ok": true,
+      "op": "list_windows"
+    },
+    {
+      "call": 4,
+      "detail": "Background input refused (window_not_key): window 6497 could not be confirmed as the app's key window (the app's focused window is Some(6494), its focused element is in window None), so no keys were sent: they could have gone to another window of the same app. Close the other window, or use delivery_mode:\"foreground\". Focus is held by the window \"Beluga\" (window_id 6494), most likely an open dialog or panel: get_window_state it, answer it (click its OK, Yes or Close button, or press_key escape o…",
+      "line": 1,
+      "ms": 1612,
+      "ok": false,
+      "op": "press_key"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 4,
+  "elapsed_ms": 2079,
+  "error": {
+    "call": 4,
+    "code": "window_not_key",
+    "kind": "exception",
+    "line": 1,
+    "message": "press_key failed: Background input refused (window_not_key): window 6497 could not be confirmed as the app's key window (the app's focused window is Some(6494), its focused element is in window None), so no keys were sent: they could have gone to another window of the same app. Close the other window, or use delivery_mode:\"foreground\". Focus is held by the window \"Beluga\" (window_id 6494), most likely an open dialog or panel: get_window_state it, answer it (click its OK, Yes or Close button, or press_key escape o…",
+    "op": "press_key"
+  },
+  "max_calls": 100,
+  "ok": false
+}

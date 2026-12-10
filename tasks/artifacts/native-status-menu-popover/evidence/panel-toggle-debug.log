@@ -1,0 +1,48 @@
+-- LLDB integration loaded --
+(lldb) process attach --pid 57256
+Process 57256 stopped
+* thread #1, name = 'main', queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x0000000188e65c34 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x188e65c34 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x188e65c38 <+0>: mov    x16, #-0x30               ; =-48 
+    0x188e65c3c <+4>: svc    #0x80
+    0x188e65c40 <+8>: ret    
+Target 0: (Beluga) stopped.
+Executable binary set to "/Users/caishilin/Desktop/Beluga/target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga".
+Architecture set to: arm64-apple-macosx-.
+(lldb) breakpoint set --file macos.rs --line 62
+Breakpoint 2: 4 locations.
+(lldb) continue
+Process 57256 resuming
+Process 57256 stopped
+* thread #1, name = 'main', queue = 'com.apple.main-thread', stop reason = breakpoint 2.1
+    frame #0: 0x0000000101089118 Beluga`beluga::status_menu::macos::MenuTarget::toggle::h45f7ee6738b9f63b(self=0x00000009664f2380, (null)=Sel @ 0x000000016eec1730, _sender=Option<&objc2::runtime::AnyObject> @ 0x000000016eec1738) at macos.rs:62:23
+   59  	    impl MenuTarget {
+   60  	        #[unsafe(method(toggle:))]
+   61  	        fn toggle(&self, _sender: Option<&AnyObject>) {
+-> 62  	            let mtm = MainThreadMarker::from(self);
+    	                      ^
+   63  	            MENU.with_borrow(|menu| {
+   64  	                let Some(menu) = menu else { return };
+   65  	                if menu.panel.isVisible() {
+Target 0: (Beluga) stopped.
+(lldb) bt 10
+* thread #1, name = 'main', queue = 'com.apple.main-thread', stop reason = breakpoint 2.1
+  * frame #0: 0x0000000101089118 Beluga`beluga::status_menu::macos::MenuTarget::toggle::h45f7ee6738b9f63b(self=0x00000009664f2380, (null)=Sel @ 0x000000016eec1730, _sender=Option<&objc2::runtime::AnyObject> @ 0x000000016eec1738) at macos.rs:62:23
+    frame #1: 0x000000018d52e6c0 AppKit`-[NSApplication(NSResponder) sendAction:to:from:] + 560
+    frame #2: 0x000000018d52e460 AppKit`-[NSControl sendAction:to:] + 72
+    frame #3: 0x000000018df18148 AppKit`-[NSStatusBarButtonCell _sendActionFrom:] + 156
+    frame #4: 0x000000018d52b7b0 AppKit`NSControlTrackMouse + 1492
+    frame #5: 0x000000018d52b1b0 AppKit`-[NSCell trackMouse:inRect:ofView:untilMouseUp:] + 144
+    frame #6: 0x000000018d52b07c AppKit`-[NSButtonCell trackMouse:inRect:ofView:untilMouseUp:] + 228
+    frame #7: 0x000000018df1783c AppKit`-[NSStatusBarButtonCell trackMouse:inRect:ofView:untilMouseUp:] + 408
+    frame #8: 0x000000018da7aa74 AppKit`-[NSControl(_NSTracking) _mouseDown:] + 608
+    frame #9: 0x000000018da7a7e8 AppKit`-[NSControl(_NSTracking) mouseDown:] + 104
+(lldb) expr -l objc++ -O -- (id)[[(id)NSClassFromString(@"NSApplication") sharedApplication] currentEvent]
+NSEvent: type=LMouseUp loc=(12,16) time=26412.2 flags=0 win=0x967b34c80 winNum=4294967296 ctxt=0x0 evNum=0 click=1 buttonNumber=0 pressure=0 deviceID:0x0 subtype=0
+
+(lldb) detach
+Process 57256 detached

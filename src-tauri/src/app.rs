@@ -135,6 +135,16 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                 let Ok(value) = serde_json::from_str::<Value>(&line) else {
                     break;
                 };
+                if session_id.is_none() && value["kind"].as_str() == Some(crate::service_status::STATUS_REQUEST) {
+                    let response = crate::service_status::BrokerReply::ServiceStatus {
+                        terminal_helper: terminal_binary(&app).ok(),
+                        accessibility: crate::platform::trusted(),
+                    };
+                    if let Ok(message) = serde_json::to_string(&response) {
+                        let _ = writeln!(writer.lock(), "{message}");
+                    }
+                    break;
+                }
                 let Some(id) = value["sessionId"].as_str() else {
                     break;
                 };
@@ -327,13 +337,83 @@ async fn app_status(app: tauri::AppHandle) -> Value {
     json!({"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
 }
 
+pub(crate) fn update_auto_check(app: &tauri::AppHandle) -> bool {
+    let state = app.state::<Store>();
+    let settings = state.settings.lock();
+    settings.get("updates.autoCheck").map_or(true, |value| value.as_bool() == Some(true))
+}
+
+pub(crate) fn save_update_auto_check(app: &tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    let state = app.state::<Store>();
+    let mut settings = state.settings.lock();
+    if !settings.is_object() {
+        return Err("Invalid settings file; update preference was not saved".into());
+    }
+    let mut next = settings.clone();
+    next["updates.autoCheck"] = json!(enabled);
+    write_json(state.dir.join("settings.json"), &next)?;
+    *settings = next;
+    Ok(())
+}
+
+#[tauri::command]
+fn get_app_language(app: tauri::AppHandle) -> Option<String> {
+    app.state::<Store>().settings.lock()["ui.language"]
+        .as_str()
+        .map(str::to_owned)
+}
+
+#[tauri::command]
+async fn sync_app_menu(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    language: String,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    let handle = app.clone();
+    app.run_on_main_thread(move || {
+        let _ = tx.send(crate::language::sync_menu(&handle, &language));
+    })
+    .map_err(|e| e.to_string())?;
+    rx.await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn set_app_language(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    language: String,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    if !crate::language::supported(&language) {
+        return Err("Unsupported application language".into());
+    }
+    let state = app.state::<Store>();
+    {
+        let mut settings = state.settings.lock();
+        if !settings.is_object() {
+            return Err("Invalid settings file; language was not saved".into());
+        }
+        let mut next = settings.clone();
+        next["ui.language"] = json!(language);
+        write_json(state.dir.join("settings.json"), &next)?;
+        *settings = next;
+    }
+    // Persist before notifying: every window reads the same committed value.
+    let _ = app.emit("app-language-changed", ());
+    Ok(())
+}
+
 #[tauri::command]
 fn set_completion_enabled(
     app: tauri::AppHandle,
     window: tauri::WebviewWindow,
     enabled: bool,
 ) -> Result<bool, String> {
-    ensure_main(&window)?;
+    if window.label() != "main" && window.label() != crate::status_menu::LABEL {
+        return Err("该操作仅允许从设置页或状态菜单调用".into());
+    }
     let state = app.state::<Store>();
     {
         let mut settings = state.settings.lock();
@@ -365,7 +445,9 @@ fn set_completion_enabled(
     } else {
         replay_current_buffer(&app);
     }
-    let _ = app.emit_to("main", "control-state-changed", ());
+    for label in ["main", crate::status_menu::LABEL] {
+        let _ = app.emit_to(label, "control-state-changed", ());
+    }
     Ok(enabled)
 }
 
@@ -449,6 +531,32 @@ async fn configure_terminal(
         integration_manager(&app)?.configure(terminal, enabled)?;
         let _ = app.emit_to("main", "control-state-changed", ());
         Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn cli_install_status(app: tauri::AppHandle, window: tauri::WebviewWindow) -> Result<bool, String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let home = PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?);
+        let state = app.state::<Store>();
+        let _guard = state.integration_lock.lock();
+        Ok(terminal_binary(&app).is_ok_and(|helper| crate::cli_install::is_installed(&home, &helper)))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn install_cli(app: tauri::AppHandle, window: tauri::WebviewWindow) -> Result<(), String> {
+    ensure_main(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let home = PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?);
+        let state = app.state::<Store>();
+        let _guard = state.integration_lock.lock();
+        crate::cli_install::install(&home, &terminal_binary(&app)?)
     })
     .await
     .map_err(|e| e.to_string())?
@@ -978,6 +1086,7 @@ pub fn run() {
     let db = rusqlite::Connection::open(dir.join("history.sqlite")).expect("无法打开历史数据库");
     db.execute_batch("CREATE TABLE IF NOT EXISTS history(command TEXT NOT NULL,shell TEXT,session_id TEXT,cwd TEXT,start_time INTEGER,exit_code INTEGER);").expect("无法建立历史表");
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("beluga", |_ctx, request, responder| {
             tauri::async_runtime::spawn_blocking(move || {
             let url=tauri::Url::parse(&request.uri().to_string()).ok();
@@ -996,13 +1105,15 @@ pub fn run() {
             });
         })
         .on_window_event(|window,event| {
-            if window.label()=="main" {
+            if window.label()=="main" || window.label()==crate::updater::LABEL {
                 if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
             }
         })
         .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, open_terminal, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
+            crate::status_menu::install(app.handle())?;
+            crate::updater::setup(app.handle())?;
             let handle = app.handle().clone();
             tauri::async_runtime::spawn_blocking(move || {
                 let state = handle.state::<Store>();
@@ -1039,8 +1150,12 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!()).expect("Beluga 启动失败")
-        .run(|app,event| {
-            if let tauri::RunEvent::Reopen {..}=event { if let Some(main)=app.get_webview_window("main") { let _=main.show(); let _=main.set_focus(); } }
+        .run(move |app, event| match event {
+            tauri::RunEvent::Reopen { .. } => crate::status_menu::show_main(app),
+            tauri::RunEvent::Exit => {
+                crate::status_menu::shutdown();
+                let _ = std::fs::remove_file(&socket);
+            }
+            _ => {}
         });
-    let _ = std::fs::remove_file(socket);
 }

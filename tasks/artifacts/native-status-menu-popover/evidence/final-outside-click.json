@@ -1,0 +1,173 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 12,
+      "ok": true,
+      "op": "list_windows"
+    },
+    {
+      "call": 2,
+      "detail": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (1540,15) → screen-point (1540,15) (desktop scope…",
+      "line": 1,
+      "ms": 246,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 3,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 11,
+      "ok": true,
+      "op": "list_windows"
+    },
+    {
+      "call": 4,
+      "detail": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (2560,460) → screen-point (1280,230) (desktop sco…",
+      "line": 1,
+      "ms": 242,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 5,
+      "detail": "Found 4 window(s).",
+      "line": 1,
+      "ms": 9,
+      "ok": true,
+      "op": "list_windows"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 5,
+  "elapsed_ms": 927,
+  "max_calls": 100,
+  "ok": true,
+  "value": {
+    "after": [
+      {
+        "app_name": "Beluga",
+        "bounds": {
+          "height": 200,
+          "width": 400,
+          "x": 1080,
+          "y": 333
+        },
+        "current_space_id": null,
+        "is_on_screen": false,
+        "layer": 5,
+        "on_current_space": null,
+        "pid": 81799,
+        "space_ids": null,
+        "title": "Beluga",
+        "window_id": 6495,
+        "z_index": null
+      },
+      {
+        "app_name": "Beluga",
+        "bounds": {
+          "height": 690,
+          "width": 940,
+          "x": 810,
+          "y": 210
+        },
+        "current_space_id": 3,
+        "is_on_screen": true,
+        "layer": 0,
+        "on_current_space": true,
+        "pid": 81799,
+        "space_ids": [
+          3
+        ],
+        "title": "Beluga",
+        "window_id": 6494,
+        "z_index": 0
+      },
+      {
+        "app_name": "Beluga",
+        "bounds": {
+          "height": 208,
+          "width": 280,
+          "x": 1400,
+          "y": 30
+        },
+        "current_space_id": 3,
+        "is_on_screen": false,
+        "layer": 101,
+        "on_current_space": true,
+        "pid": 81799,
+        "space_ids": [
+          4,
+          3
+        ],
+        "title": "Beluga",
+        "window_id": 6497,
+        "z_index": null
+      },
+      {
+        "app_name": "Beluga",
+        "bounds": {
+          "height": 208,
+          "width": 280,
+          "x": 1140,
+          "y": 331
+        },
+        "current_space_id": null,
+        "is_on_screen": false,
+        "layer": 0,
+        "on_current_space": null,
+        "pid": 81799,
+        "space_ids": null,
+        "title": "Beluga",
+        "window_id": 6496,
+        "z_index": null
+      }
+    ],
+    "before": {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 208,
+        "width": 280,
+        "x": 1400,
+        "y": 30
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 101,
+      "on_current_space": true,
+      "pid": 81799,
+      "space_ids": [
+        4,
+        3
+      ],
+      "title": "Beluga",
+      "window_id": 6497,
+      "z_index": 1
+    },
+    "click": {
+      "delivery": {
+        "mode": "not_applicable"
+      },
+      "effect": "unverifiable",
+      "hint": "The click was sent but nothing confirmed it. Read what changed before clicking again; a repeat can toggle or double-fire.",
+      "route": "global_input",
+      "summary": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (2560,460) → screen-point (1280,230) (desktop scope; not driver-verified).",
+      "text": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (2560,460) → screen-point (1280,230) (desktop scope; not driver-verified)."
+    },
+    "open": {
+      "delivery": {
+        "mode": "not_applicable"
+      },
+      "effect": "unverifiable",
+      "hint": "The click was sent but nothing confirmed it. Read what changed before clicking again; a repeat can toggle or double-fire.",
+      "route": "global_input",
+      "summary": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (1540,15) → screen-point (1540,15) (desktop scope; not driver-verified).",
+      "text": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (1540,15) → screen-point (1540,15) (desktop scope; not driver-verified)."
+    },
+    "pid": 81799
+  }
+}

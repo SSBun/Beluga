@@ -1,0 +1,19 @@
+{
+  "base": "2ae45e694115e50f92b2f4ace59606b7e94024cc",
+  "sameWindowId": 3237,
+  "closeRestoreRounds": 2,
+  "quitAndSocketCleanup": true,
+  "originalArtworkUnchanged": true,
+  "packagedPid": 29004,
+  "hashes": {
+    "src-tauri/Cargo.toml": "fe38a3b7910675d2494ddbe268d5c98073d2d9a52b9afc492e19acc501eea59e",
+    "src-tauri/src/app.rs": "1f5e7f5eb32dd585cd13563ce3971e823b06459f838a50b87e7ba4d052b6bc7d",
+    "src-tauri/src/lib.rs": "90cb4cb12a123f412aa0de48e1f3f30e478fa67a3e38a7621dbe37df77fa5880",
+    "src-tauri/src/status_menu.rs": "fb666917277f5078616a7518b487a2aed7c44ce43a6142ae7bf6984bf3423aea",
+    "src-tauri/icons/menu-bar.png": "8083416f034452843204bc1bc0da9a609593458d24903924c7374cf568c8d981",
+    "README.md": "0f103166670cae3edc99e0ae6ce378d2802633f9b424de0f1d5115aa81ef2f12",
+    "assets/branding/README.md": "bf9b3c3db935ee25a53dd3c9e03c0b48cc341a05d324904bc32a84537192a861",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "59736fd873543bc26e6e42bb54a49018b3606c3d5f288704e0b06b19c1c2e6ea"
+  },
+  "packagedBrokerProbeExitCode": 0
+}

@@ -1,0 +1,48 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Beluga",
+      "element_count": 44,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s000001a5"
+      ],
+      "pid": 35955,
+      "returned_element_count": 44,
+      "since": "s000001a5",
+      "since_status": "too_much_changed",
+      "snapshot_id": "s000001bf",
+      "timeout_ms": 1000,
+      "total_element_count": 44,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - [2] AXStaticText = \"Beluga\"\n    - [3] AXStaticText = \"Complétion contextuelle du terminal\"\n    - AXGroup \"Catégories des réglages\"\n      - [4] AXButton \"Général\" [actions=[press]]\n      - [5] AXButton \"Intégration des terminaux\" [actions=[press]]\n      - [6] AXButton \"Autorisations\" [actions=[press]]\n      - [7] AXButton \"À propos\" [actions=[press]]\n    - [8] AXStaticText = \"Activée\"\n    - [9] AXStaticText = \"Version 0.1.0\"\n    - [10] AXHeading \"Autorisations\"\n    - [12] AXStaticText = \"macOS gère les autorisations. Beluga vérifie l’autorisation effective à votre retour dans l’application.\"\n    - AXGroup \"Autorisations système\"\n      - [13] AXHeading \"Autorisations système\"\n      - [15] AXHeading \"Autorisation d’accessibilité\"\n      - [17] AXStaticText = \"Autorisez Beluga à lire la position du curseur. L’autorisation est vérifiée à votre retour.\"\n      - [18] AXStaticText = \"Non accordée\"\n      - [19] AXButton \"Configurer l’autorisation\" [actions=[press]]\n      - [20] AXHeading \"Vérifier les autorisations\"\n      - [22] AXStaticText = \"Lire à nouveau l’état réel des autorisations de macOS.\"\n      - [23] AXButton \"Vérifier à nouveau\" [actions=[press]]\n    - AXGroup \"Rétablir l’autorisation\"\n      - [24] AXHeading \"Rétablir l’autorisation\"\n      - [26] AXHeading \"Afficher l’application actuelle\"\n      - [28] AXStaticText = \"Si le réglage système est activé sans autorisation effective, retirez l’ancienne entrée et ajoutez la version actuelle.\"\n      - [29] AXButton \"Afficher dans le Finder\" [actions=[press]]\n    - [30] AXStaticText = \"macOS peut demander une nouvelle autorisation après une compilation locale.\"\n    - [31] AXStaticText = \"Les Réglages Système et le guide sont ouverts. Faites glisser l’icône du guide dans la liste, puis activez l’autorisation.\"\n  - [32] AXButton [actions=[press]]\n  - [33] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [34] AXButton [actions=[press]]\n- [35] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [36] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"Fichier\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem \"Édition\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Présentation\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"Fenêtre\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Aide\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796743464473694,
+      "window_id": 6276,
+      "window_title": "Beluga"
+    },
+    "summary": "full read (no usable earlier read of this window to diff against)",
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [6] AXButton \"Autorisations\".",
+      "ok": true,
+      "target": {
+        "window": {
+          "app": null,
+          "pid": 35955,
+          "title": null,
+          "window_id": 6276
+        }
+      },
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

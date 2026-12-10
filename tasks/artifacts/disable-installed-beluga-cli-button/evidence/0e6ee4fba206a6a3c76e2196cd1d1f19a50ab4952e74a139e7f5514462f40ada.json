@@ -1,0 +1,144 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "disable-installed-beluga-cli-button",
+  "files": [
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "d865c42c99cebbb8a04a015894f9e01b9bf29d7709b279127dbca587d0660a09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/cli_install.rs",
+      "sha256": "3fe50e5f1c8d150971b0ba7665aaf3188f5a97c7abad9eff5237ee3adfdcbe47",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "578539c979f4d1cd28b6f5023a65bade3271c1140a088622fded322a5c526199",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e72f2b42ffb8029218cf72475cce534150655f1d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e72f2b42ffb8029218cf72475cce534150655f1d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/de.json",
+      "sha256": "f2a41cfc54f51175dbbd0ede4561ff3e0d1c7c092449d719b366e0f284803df9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/en.json",
+      "sha256": "b1515c4895d2189d590e3a76e2f42819e86ccc6ececb73b0a83864f016607a3f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/es.json",
+      "sha256": "1d040f32dbdc48638330cd3d66aa50cf504f3175bd74f7a532e52c466088f100",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/fr.json",
+      "sha256": "c8349b216dde31320ccca579cb85aa8945c7cae3de1fc955e7b729b5a94e57d2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/ja.json",
+      "sha256": "e8654829b5f8a8755346aecfe7baf1a7e8511b8ac60f91526e6d134f292590df",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/ko.json",
+      "sha256": "2f22c86c3262019a6f2d0308433e817b3befdc4efaf746dda7ff87d67fc91386",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/pt.json",
+      "sha256": "e5dc67e325db85dbad461b2b8d76081ed97835255f400a261edd82a7f1b51279",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/ru.json",
+      "sha256": "19b11576ca3d51cd00444b85d6ac5e1f8f3f531f3d18590e601da2b12089b056",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/zh-CN.json",
+      "sha256": "e3eb0dfcd2a9b2524d22cacd14f493d43b6e2e41a60291468f4780af11420485",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/zh-TW.json",
+      "sha256": "208f8339f17a00f2cc009ffb8bb4a75b04dc521f95e95acc4b2d76095abca910",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga",
+      "sha256": "7e087a51cfea296ef887cf18ca8aceefad7faeb4e56f37eeedae47576f0b7b19",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "target/debug/bundle/macos/Beluga.app/Contents/Resources/bin/beluga-term",
+      "sha256": "e80aee8b0b601147e933a8fb7e6876335c5493e65c7120d964643be27d2fe254",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

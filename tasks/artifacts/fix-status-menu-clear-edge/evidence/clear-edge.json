@@ -1,0 +1,29 @@
+{
+  "app_name": "Beluga",
+  "capture_id": "capture_88dafcd472064a619d6e96835fdf8fa6_0000000000000016",
+  "element_count": 18,
+  "elements_complete": false,
+  "pid": 34158,
+  "returned_element_count": 18,
+  "screenshot_file_path": "/Users/caishilin/Desktop/Beluga/tasks/artifacts/fix-status-menu-clear-edge/evidence/clear-edge.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 480,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 640,
+  "snapshot_id": "s0000001e",
+  "timeout_ms": 1000,
+  "total_element_count": 18,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga 状态菜单\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - AXGroup \"Beluga 状态菜单\"\n      - [2] AXHeading \"Beluga\"\n      - [4] AXStaticText = \"自动补全已开启\"\n      - [5] AXCheckBox \"自动补全\" [actions=[press]]\n      - AXGroup \"应用操作\"\n        - [6] AXButton \"检查更新…\" [actions=[press]]\n        - [7] AXButton \"设置…\" [actions=[press]]\n        - [8] AXButton \"退出 Beluga\" [actions=[press]]\n- [9] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [10] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [11] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [12] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [13] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796738533419716,
+  "window_bounds": {
+    "height": 240.0,
+    "width": 320.0,
+    "x": 1358.0,
+    "y": 34.0
+  },
+  "window_id": 4949,
+  "window_title": "Beluga 状态菜单"
+}

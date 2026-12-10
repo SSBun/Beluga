@@ -1,0 +1,14 @@
+{
+  "code": "delivery_failed",
+  "hint": "The input may have partly landed. Read the window before repeating anything.",
+  "message": "press_key delivery failed: exact target window did not become focused for foreground HID delivery: the target is not a visible window and cannot take keyboard focus; the app's focused window is window_id 6494 \"Beluga\", act on that instead",
+  "next_call": {
+    "arguments": {
+      "pid": 81799,
+      "session": "beluga-native-panel-final",
+      "since": "latest",
+      "window_id": 6497
+    },
+    "tool": "get_window_state"
+  }
+}

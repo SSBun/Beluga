@@ -1,0 +1,22 @@
+-- LLDB integration loaded --
+(lldb) process attach --pid 34158
+Process 34158 stopped
+* thread #1, name = 'main', queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x0000000188e65c34 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x188e65c34 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x188e65c38 <+0>: mov    x16, #-0x30               ; =-48 
+    0x188e65c3c <+4>: svc    #0x80
+    0x188e65c40 <+8>: ret    
+Target 0: (Beluga) stopped.
+Executable binary set to "/Users/caishilin/Desktop/Beluga/target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga".
+Architecture set to: arm64-apple-macosx-.
+(lldb) expr -l objc++ -O -- (id)[(id)[[[(id)NSClassFromString(@"NSApplication") sharedApplication] windows] objectAtIndex:2] title]
+Beluga 状态菜单
+
+(lldb) expr -l objc++ -- (bool)[(id)[[[(id)NSClassFromString(@"NSApplication") sharedApplication] windows] objectAtIndex:2] hasShadow]
+(bool) $0 = false
+(lldb) detach
+Process 34158 detached

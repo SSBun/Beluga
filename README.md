@@ -4,12 +4,12 @@
   <p><strong>面向 macOS 本地 zsh 的终端上下文补全应用。</strong></p>
   <p>在终端中输入命令，通过独立候选面板查看子命令、参数、文件和历史候选。</p>
   <p>
-    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.1.0-blue" alt="版本 0.1.0"></a>
+    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.2.0-blue" alt="版本 0.2.0"></a>
     <a href="#支持范围与限制"><img src="https://img.shields.io/badge/平台-macOS-silver" alt="平台 macOS"></a>
     <a href="LICENSE.MIT"><img src="https://img.shields.io/badge/上游许可-MIT%20%2F%20Apache--2.0-green" alt="上游许可 MIT 与 Apache-2.0"></a>
   </p>
   <p><a href="#快速开始">快速开始</a> · <a href="docs/终端集成.md">终端集成</a> · <a href="docs/README.md">文档导航</a> · <a href="#开发与反馈">开发与反馈</a></p>
-  <p>文档：简体中文。当前应用界面使用中文。</p>
+  <p>文档：简体中文。应用界面支持十种语言。</p>
 </div>
 
 ![Beluga 通用设置页：自动补全开关、引擎状态和终端连接入口](docs/images/settings-general.png)
@@ -18,7 +18,7 @@
 
 ## 项目状态
 
-Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前版本为 `0.1.0`，提供本地 debug 应用包构建方式。正式下载安装包和 Developer ID 公证分发仍在准备。
+Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前源码版本为 `0.2.0`（macOS 构建号 `2`），提供本地 debug 应用包构建方式。正式下载安装包和 Developer ID 公证分发仍在准备；本次源码版本不代表生产自动更新已验收。版本变化见 [CHANGELOG](CHANGELOG.md)。
 
 ## 核心能力
 
@@ -87,6 +87,10 @@ BELUGA_SIGNING_IDENTITY="你的个人开发证书名称" pnpm build:app
 
 ## 常用操作与配置
 
+关闭主窗口只会隐藏窗口，Beluga 和终端服务会继续运行。点击菜单栏鲸尾图标可打开 macOS 原生浮动菜单：状态区开关可直接启停自动补全，「设置…」恢复主窗口，「退出 Beluga」结束应用；点击菜单外部或按 Esc 收起菜单。快捷开关与主窗口使用同一份设置。弹出容器和玻璃材质由 AppKit 提供，菜单内容继续使用 React。
+
+「检查更新…」和「关于」页现在打开 Tauri Updater 更新窗口，支持纯文本更新说明、下载进度、取消和重试。下载验签通过后，由用户选择「重启并更新」。后台检查默认在启动约 30 秒后及每 24 小时执行，可关闭；无更新或后台检查失败时不弹窗。普通开发包未配置更新源时会明确提示，不会假报「已是最新」。正式签名、更新清单和真实升级要求见[自动更新](docs/自动更新.md)。
+
 | 目标 | 入口或位置 |
 | --- | --- |
 | 开启或关闭候选 | 「通用」→「自动补全」；关闭后隐藏候选并停止按键拦截 |
@@ -99,11 +103,25 @@ BELUGA_SIGNING_IDENTITY="你的个人开发证书名称" pnpm build:app
 
 Beluga 的 macOS bundle ID 为 `com.ssbun.beluga`，终端辅助程序为 `beluga-term`。首次启动会创建独立应用数据目录。终端支持和辅助功能权限需在当前应用中设置。
 
+### 命令行诊断
+
+在 Beluga 的「终端集成」页点击「安装 beluga 命令」，然后新开一个本地 zsh 会话。
+
+```sh
+beluga status
+beluga doctor
+beluga doctor --fix
+```
+
+`status` 检查本机服务是否响应。`doctor` 检查终端辅助程序、Shell 启动入口和应用的辅助功能权限。`doctor --fix` 会备份可确认由 Beluga 生成的启动脚本，再修复其中的旧应用路径。需要手动处理的项会给出位置和说明。
+
+命令安装在 `~/.local/bin/beluga`，安装程序会在 zsh 启动文件中将该目录追加到 `PATH`。终端输出使用英文，在交互终端显示颜色。重定向输出或设置 `NO_COLOR` 时使用纯文本。服务可用或检查通过时返回 `0`，有问题时返回 `1`。
+
 ## 支持范围与限制
 
 - 当前实现面向 macOS、本地 zsh、Terminal.app / iTerm2 / Ghostty / Rex；Rex 仅覆盖运行 Beluga 的本机会话；SSH、tmux、screen、其他 Shell、Linux 和 Windows 不在当前原生入口支持范围内。
 - 规格能执行动态生成命令，应仅使用可信规格。缓存未命中时访问原上游规格服务；上游网络或规格变化可能影响候选。
-- AI 聊天、AWS 账号登录、遥测发送、自动更新及旧 InputMethodKit 输入法扩展没有迁入。
+- AI 聊天、AWS 账号登录、遥测发送及旧 InputMethodKit 输入法扩展没有迁入。自动更新已增加独立接入，正式发布源和真实 A → B 升级仍需按[自动更新](docs/自动更新.md)完成配置与验收。
 - 应用重启后，既有代理不会自动重新连接；原 Shell 继续运行，需要新开终端会话。
 - 多个同类会话焦点不明、命令执行中、权限缺失或无法取得有效位置时，会限制候选显示和写回。
 - Terminal.app、iTerm2、Ghostty 的真实会话接入有历史验证记录；新版授权后的定位、选择、写回及跨窗口焦点切换仍待逐项验收。详见[当前验证](docs/终端集成.md#当前验证)。
@@ -128,7 +146,7 @@ pnpm build
 | `crates/alacritty_terminal` | 虚拟终端网格与 OSC 697 命令边界 |
 | `src-tauri` | 原生窗口、进程、持久化、定位、会话路由及终端 PTY 组件 |
 
-仓库尚未配置远程反馈地址。交接问题时，请附上应用版本、macOS 与终端版本、复现步骤、预期与实际结果、使用的签名方式及授权状态；分享前移除命令历史、私人路径、账号与密钥。修改代码时保留上游版权声明，区分源码实现、构建结果和实际运行观察。
+问题反馈：[GitHub Issues](https://github.com/SSBun/Beluga/issues)。交接问题时，请附上应用版本、macOS 与终端版本、复现步骤、预期与实际结果、使用的签名方式及授权状态；分享前移除命令历史、私人路径、账号与密钥。修改代码时保留上游版权声明，区分源码实现、构建结果和实际运行观察。
 
 ## 文档导航
 
@@ -145,4 +163,4 @@ pnpm build
 
 ## README 交付边界
 
-当前按项目中文文档规则维护简体中文 README。标准要求的其余九种语言版本尚未交付，未设置无目标的语言切换链接。品牌图标及真实设置页截图已接入；[媒体分享封面](assets/branding/social-preview.png)及其[可编辑源文件](assets/branding/social-preview.svg)已保存。仓库未配置远程地址，GitHub Social preview 尚未上传或配置；本地预览不能替代 GitHub 页面的实际渲染与分享元数据核验。
+当前按项目中文文档规则维护简体中文 README。标准要求的其余九种语言版本尚未交付，未设置无目标的语言切换链接。品牌图标及真实设置页截图已接入；[媒体分享封面](assets/branding/social-preview.png)及其[可编辑源文件](assets/branding/social-preview.svg)已保存。源码仓库为 [SSBun/Beluga](https://github.com/SSBun/Beluga)，GitHub Social preview 尚未上传或配置；本地预览不能替代 GitHub 页面的实际渲染与分享元数据核验。

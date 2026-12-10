@@ -2,7 +2,10 @@ use serde::{Deserialize, Serialize};
 use std::{
     fs,
     io::Write,
-    os::unix::fs::{OpenOptionsExt, PermissionsExt},
+    os::{
+        fd::AsRawFd,
+        unix::fs::{OpenOptionsExt, PermissionsExt},
+    },
     path::{Path, PathBuf},
 };
 
@@ -66,6 +69,18 @@ pub struct IntegrationManager {
     binary: PathBuf,
     dir: PathBuf,
 }
+pub(crate) enum LaunchScriptStatus {
+    Disabled,
+    Ready,
+    Missing,
+    Edited,
+    Moved {
+        startup: Vec<u8>,
+        script: Vec<u8>,
+        mode: u32,
+    },
+}
+
 const BEGIN: &str = "# >>> Beluga >>>\n";
 const END: &str = "# <<< Beluga <<<\n";
 pub fn shell_quote(value: &str) -> String {
@@ -103,69 +118,104 @@ impl IntegrationManager {
         let socket = shell_quote(&self.dir.join("broker.sock").to_string_lossy());
         format!("# Beluga 管理的本地 zsh 入口，仅对所选终端生效。\n[[ -o interactive && -t 0 && -z ${{BELUGA_ACTIVE-}} && -z ${{SSH_CONNECTION-}} && -z ${{TMUX-}} && -z ${{STY-}} ]] || return 0\ncase ${{TERM_PROGRAM-}} in\n{cases}\n  *) return 0 ;;\nesac\nif [[ -x {binary} && -S {socket} ]] && {binary} --probe 2>/dev/null; then\n  exec {binary}\nfi\n")
     }
-    pub fn refresh_application_path(&self) -> Result<(), String> {
+    pub(crate) fn launch_script_path(&self) -> PathBuf {
+        self.dir.join("shell/launch.zsh")
+    }
+
+    pub(crate) fn launch_script_status(&self) -> Result<LaunchScriptStatus, String> {
         let config = self.configuration()?;
         if config.enabled.is_empty() {
-            return Ok(());
+            return Ok(LaunchScriptStatus::Disabled);
         }
-        let path = self.dir.join("shell/launch.zsh");
-        let original = read_optional(&path)?;
-        let Some(bytes) = original.as_deref() else {
-            return Ok(());
-        };
-        let updated = self.script(&config);
-        if bytes == updated.as_bytes() {
-            return Ok(());
-        }
-        let startup_path = self.home.join(".zshenv");
-        let startup = read_optional(&startup_path)?.unwrap_or_default();
+        let startup = read_optional(&self.home.join(".zshenv"))?.unwrap_or_default();
         let block = self.block();
-        if !startup.starts_with(block.as_bytes()) {
-            return Ok(());
+        let text = std::str::from_utf8(&startup).map_err(|e| e.to_string())?;
+        if !text.contains(BEGIN) && !text.contains(END) {
+            return Ok(LaunchScriptStatus::Missing);
         }
-        let text = std::str::from_utf8(bytes).map_err(|_| "集成启动脚本不是 UTF-8，未修改")?;
-        let quoted = text
-            .lines()
-            .find_map(|line| {
-                line.strip_prefix("if [[ -x ")?
-                    .split_once(" && -S ")
-                    .map(|(binary, _)| binary)
-            })
-            .ok_or("集成启动脚本已被编辑，未自动更新；请检查配置")?;
-        let binary = quoted
-            .strip_prefix('\'')
-            .and_then(|value| value.strip_suffix('\''))
-            .ok_or("集成启动脚本已被编辑，未自动更新；请检查配置")?
-            .replace("'\\''", "'");
-        let old = Self::new(self.home.clone(), PathBuf::from(&binary));
-        // 仅允许应用路径发生变化，脚本其余字节必须仍与本应用生成内容完全一致。
-        if !old.binary.is_absolute()
-            || shell_quote(&binary) != quoted
-            || old.script(&config).as_bytes() != bytes
+        if !text.starts_with(&block)
+            || text.matches(BEGIN).count() != 1
+            || text.matches(END).count() != 1
         {
-            return Err("集成启动脚本已被编辑，未自动更新；请检查配置".into());
+            return Ok(LaunchScriptStatus::Edited);
         }
-        if !self
-            .binary
-            .metadata()
-            .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-        {
+        let path = self.launch_script_path();
+        let Some(script) = read_optional(&path)? else {
+            return Ok(LaunchScriptStatus::Missing);
+        };
+        if script == self.script(&config).as_bytes() {
+            return Ok(LaunchScriptStatus::Ready);
+        }
+        let Some((binary, _)) = startup_probe(&script) else {
+            return Ok(LaunchScriptStatus::Edited);
+        };
+        let previous = Self::new(self.home.clone(), binary);
+        let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
+        if !metadata.is_file() || previous.script(&config).as_bytes() != script {
+            return Ok(LaunchScriptStatus::Edited);
+        }
+        Ok(LaunchScriptStatus::Moved {
+            startup,
+            script,
+            mode: metadata.permissions().mode() & 0o777,
+        })
+    }
+
+    pub(crate) fn repair_launch_script(&self) -> Result<Option<PathBuf>, String> {
+        // 未安装集成时无需创建锁文件。
+        match self.launch_script_status()? {
+            LaunchScriptStatus::Moved { .. } => {}
+            LaunchScriptStatus::Edited => {
+                return Err("集成启动脚本已被编辑，未自动更新；请检查配置".into());
+            }
+            _ => return Ok(None),
+        }
+        let _lock = self.lock_configuration()?;
+        let LaunchScriptStatus::Moved {
+            startup,
+            script,
+            mode,
+        } = self.launch_script_status()?
+        else {
+            return Ok(None);
+        };
+        if !is_executable(&self.binary) {
             return Err("终端组件缺失或不可执行，未更新启动脚本".into());
         }
-        let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
-        if !metadata.is_file() || metadata.file_type().is_symlink() {
-            return Err("启动脚本不是普通文件，未自动更新".into());
-        }
-        if read_optional(&path)? != original
-            || read_optional(&startup_path)?.unwrap_or_default() != startup
+        let path = self.launch_script_path();
+        let updated = self.script(&self.configuration()?);
+        let backups = self.dir.join("backups");
+        fs::create_dir_all(&backups).map_err(|e| e.to_string())?;
+        let backup = backups.join(format!("launch.zsh-{}", uuid::Uuid::new_v4()));
+        atomic_write(&backup, &script, 0o600)?;
+        if read_optional(&path)?.as_deref() != Some(script.as_slice())
+            || read_optional(&self.home.join(".zshenv"))?.unwrap_or_default() != startup
         {
             return Err("集成配置在更新期间发生变化，未覆盖；请重试".into());
         }
-        atomic_write(
-            &path,
-            updated.as_bytes(),
-            metadata.permissions().mode() & 0o777,
-        )
+        atomic_write(&path, updated.as_bytes(), mode)?;
+        Ok(Some(backup))
+    }
+
+    pub fn refresh_application_path(&self) -> Result<(), String> {
+        self.repair_launch_script().map(|_| ())
+    }
+
+    fn lock_configuration(&self) -> Result<fs::File, String> {
+        fs::create_dir_all(&self.dir).map_err(|e| e.to_string())?;
+        let lock = fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+            .open(self.dir.join(".integrations.lock"))
+            .map_err(|e| e.to_string())?;
+        if !lock.metadata().is_ok_and(|metadata| metadata.is_file())
+            || unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0
+        {
+            return Err("终端集成配置正在更新，请重试".into());
+        }
+        Ok(lock)
     }
     pub fn installed(&self, terminal: Terminal) -> Result<bool, String> {
         let config = self.configuration()?;
@@ -176,20 +226,13 @@ impl IntegrationManager {
         let script = read_optional(&self.dir.join("shell/launch.zsh"))?.unwrap_or_default();
         Ok(startup.starts_with(self.block().as_bytes())
             && script == self.script(&config).as_bytes()
-            && self
-                .binary
-                .metadata()
-                .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0))
+            && is_executable(&self.binary))
     }
     pub fn configure(&self, terminal: Terminal, enabled: bool) -> Result<(), String> {
-        if enabled
-            && !self
-                .binary
-                .metadata()
-                .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-        {
+        if enabled && !is_executable(&self.binary) {
             return Err("终端组件缺失或不可执行，请重新安装应用".into());
         }
+        let _lock = self.lock_configuration()?;
         let mut config = self.configuration()?;
         config.enabled.retain(|item| *item != terminal);
         if enabled {
@@ -286,7 +329,33 @@ impl IntegrationManager {
         Ok(())
     }
 }
-fn read_optional(path: &Path) -> Result<Option<Vec<u8>>, String> {
+pub(crate) fn is_executable(path: &Path) -> bool {
+    path.metadata()
+        .is_ok_and(|metadata| metadata.is_file() && metadata.permissions().mode() & 0o111 != 0)
+}
+
+pub(crate) fn literal_path(quoted: &str) -> Option<PathBuf> {
+    let value = quoted
+        .strip_prefix('\'')?
+        .strip_suffix('\'')?
+        .replace("'\\''", "'");
+    let path = PathBuf::from(&value);
+    (path.is_absolute() && shell_quote(&value) == quoted).then_some(path)
+}
+
+pub(crate) fn startup_probe(script: &[u8]) -> Option<(PathBuf, PathBuf)> {
+    let text = std::str::from_utf8(script).ok()?;
+    text.lines().find_map(|line| {
+        let (binary, tail) = line.strip_prefix("if [[ -x ")?.split_once(" && -S ")?;
+        let (socket, command) = tail.split_once(" ]] && ")?;
+        if command != format!("{binary} --probe 2>/dev/null; then") {
+            return None;
+        }
+        Some((literal_path(binary)?, literal_path(socket)?))
+    })
+}
+
+pub(crate) fn read_optional(path: &Path) -> Result<Option<Vec<u8>>, String> {
     match fs::metadata(path) {
         Ok(metadata) if !metadata.is_file() => {
             return Err(format!("{} 不是普通配置文件，未修改", path.display()))
@@ -301,7 +370,7 @@ fn read_optional(path: &Path) -> Result<Option<Vec<u8>>, String> {
         Err(e) => Err(e.to_string()),
     }
 }
-fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> Result<(), String> {
+pub(crate) fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> Result<(), String> {
     let tmp = path.with_file_name(format!(".beluga-{}", uuid::Uuid::new_v4()));
     let result = (|| {
         let mut file = fs::OpenOptions::new()

@@ -1,0 +1,1 @@
+[{"command":"status_menu_action","allowed":false,"error":"该操作仅允许从状态菜单调用"},{"command":"check_app_update","allowed":false,"error":"该操作仅允许从状态菜单调用"}]

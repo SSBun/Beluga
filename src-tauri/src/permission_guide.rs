@@ -59,7 +59,7 @@ fn show(app: &tauri::AppHandle, settings: Option<Rect>) -> Result<(), String> {
             LABEL,
             tauri::WebviewUrl::App("index.html?permission-guide=1".into()),
         )
-        .title("Beluga · 辅助功能权限")
+        .title("Beluga")
         .inner_size(WIDTH, HEIGHT)
         .resizable(false)
         .minimizable(false)

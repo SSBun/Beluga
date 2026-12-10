@@ -1,0 +1,84 @@
+{
+  "current_space_id": 37,
+  "windows": [
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 18.0,
+        "width": 48.0,
+        "x": 1518.0,
+        "y": 33.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": false,
+      "layer": 103,
+      "on_current_space": true,
+      "pid": 61753,
+      "space_ids": [
+        3
+      ],
+      "title": "",
+      "window_id": 4290,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 240.0,
+        "width": 320.0,
+        "x": 1358.0,
+        "y": 34.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": true,
+      "pid": 61753,
+      "space_ids": [
+        4,
+        3
+      ],
+      "title": "Beluga 状态菜单",
+      "window_id": 4258,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 200.0,
+        "width": 400.0,
+        "x": 1099.0,
+        "y": 1712.0
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": null,
+      "pid": 61753,
+      "space_ids": null,
+      "title": "Beluga 候选",
+      "window_id": 4257,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 690.0,
+        "width": 940.0,
+        "x": 829.0,
+        "y": 1589.0
+      },
+      "current_space_id": 37,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 61753,
+      "space_ids": [
+        37
+      ],
+      "title": "Beluga",
+      "window_id": 4256,
+      "z_index": 0
+    }
+  ]
+}

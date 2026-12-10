@@ -1,0 +1,128 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "native-status-menu-popover",
+  "files": [
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "d865c42c99cebbb8a04a015894f9e01b9bf29d7709b279127dbca587d0660a09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu.rs",
+      "sha256": "8ce638941c190b5bae7f6abb260ce55e59ba221941f8e427e92a1b810552b0e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu/macos.rs",
+      "sha256": "813374ea392e9929cbe7c78a90c7519371e794f38ebe95ca73d0c640b223aad2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/StatusMenu.tsx",
+      "sha256": "b0ae5f1dcbc3b32e57a385cb9584f2c71affad249d857529aa1eb9cd8f89475f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "38c6447cf49c0f3ca914629862afcd9df2c4155aad293ebba4c4e38fc1a37ac7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-build.log",
+      "sha256": "8ec59a0e9d85955c0b8146f0f1ace57cb288697fcd8289a3da4595f3f5a47c02",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-capture.json",
+      "sha256": "e96ae3a1932e5bef8c93359e9f4342a3a542ff5540276ada1b66cc39f88ce12f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-check.log",
+      "sha256": "304648af0107479c3a347cf21732f3dcd884e59e27fec03deb8acc642aa9ed16",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-cleanup.json",
+      "sha256": "7f59626da2b7cbf2bd4357db7d64ba4a663f873f0495082fe469a5d509238281",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-status-preview.png",
+      "sha256": "608bd71396ce2d53f31102e7dca6ce4d268d44726ed7f33e6137647636fd0030",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-status.json",
+      "sha256": "1751c8e8b847562b6baef02bdf44c2979590ad96a50f216aae527b479534529c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/permission-verified.json",
+      "sha256": "d4d1b31783c716ce06afe15297e030593401830a9c52af1795e99040c5a6a600",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/系统权限状态验证.md",
+      "sha256": "bcfe897325a5ae63bb04d1ce549e4eb072db54fc41a003e88b2a35b329843698",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

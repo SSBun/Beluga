@@ -1,0 +1,84 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "Sent, effect not verified: Sent screen-absolute click at desktop-pixel (3036,28) → screen-point (1518,14) (desktop scope…",
+      "line": 1,
+      "ms": 422,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 2,
+      "detail": "Found 3 window(s).",
+      "line": 1,
+      "ms": 8,
+      "ok": true,
+      "op": "list_windows"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 2,
+  "elapsed_ms": 982,
+  "max_calls": 100,
+  "ok": true,
+  "value": [
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 240,
+        "width": 320,
+        "x": 1139,
+        "y": 1702
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": null,
+      "pid": 61753,
+      "space_ids": null,
+      "title": "Beluga 状态菜单",
+      "window_id": 4258,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 200,
+        "width": 400,
+        "x": 1099,
+        "y": 1712
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": null,
+      "pid": 61753,
+      "space_ids": null,
+      "title": "Beluga 候选",
+      "window_id": 4257,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 690,
+        "width": 940,
+        "x": 829,
+        "y": 1589
+      },
+      "current_space_id": 37,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 61753,
+      "space_ids": [
+        37
+      ],
+      "title": "Beluga",
+      "window_id": 4256,
+      "z_index": 0
+    }
+  ]
+}

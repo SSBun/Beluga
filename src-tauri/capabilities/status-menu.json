@@ -1,0 +1,5 @@
+{
+  "identifier": "status-menu",
+  "windows": ["status-menu"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

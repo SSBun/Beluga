@@ -1,0 +1,39 @@
+[package]
+name = "beluga"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.91"
+license.workspace = true
+default-run = "Beluga"
+
+[lib]
+name = "beluga"
+
+[[bin]]
+name = "Beluga"
+path = "src/main.rs"
+
+[[bin]]
+name = "beluga-term"
+path = "src/bin/beluga-term.rs"
+
+[build-dependencies]
+tauri-build = { version = "~2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "~2.12.7", features = ["macos-private-api", "tray-icon"] }
+serde.workspace = true
+serde_json.workspace = true
+alacritty_terminal = { path = "../crates/alacritty_terminal" }
+portable-pty = "0.9"
+libc = "0.2"
+crossterm = "0.28"
+parking_lot = "0.12"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+percent-encoding = "2.3"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+drag = "=2.1.1"

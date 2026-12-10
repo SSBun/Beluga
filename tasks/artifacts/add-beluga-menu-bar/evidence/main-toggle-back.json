@@ -1,0 +1,54 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Beluga",
+      "diff_counts": {
+        "added": 0,
+        "changed": 2,
+        "removed": 0
+      },
+      "element_count": 177,
+      "elements_complete": false,
+      "filtered_element_count": 6,
+      "invalidated_snapshot_ids": [
+        "s00000017"
+      ],
+      "pid": 83254,
+      "returned_element_count": 6,
+      "since": "s00000017",
+      "since_status": "diff",
+      "snapshot_id": "s00000018",
+      "timeout_ms": 5000,
+      "total_element_count": 177,
+      "tree_diff": "since s00000017: 0 added, 2 changed, 0 removed. Use element_tokens s00000018:N for + and ~ rows and unchanged rows; - ids are from s00000017.\n~ [8] AXStaticText = \"已开启\"\n~ [15] AXStaticText = \"已开启\"",
+      "tree_format": "markdown",
+      "truncated": false,
+      "ui_tree_revision": 1796735140000803,
+      "window_id": 4023,
+      "window_title": "Beluga"
+    },
+    "summary": "changed since s00000017: 0 added, 2 changed, 0 removed",
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [21] AXCheckBox \"自动补全\".",
+      "ok": true,
+      "target": {
+        "window": {
+          "app": null,
+          "pid": 83254,
+          "title": null,
+          "window_id": 4023
+        }
+      },
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

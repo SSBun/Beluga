@@ -1,0 +1,29 @@
+{
+  "runtimeEvidencePids": [
+    57256,
+    64504,
+    35955,
+    81799
+  ],
+  "fontEvidencePid": 35955,
+  "outsideClickPid": 81799,
+  "currentCompletionEnabled": true,
+  "probeExitCode": 0,
+  "escapeRuntimeVerified": false,
+  "independentReviewPerformed": false,
+  "hashes": {
+    "src-tauri/src/status_menu.rs": "97afc7443cdc2f4372f3f0f19d69bd71e169b357d861a1ff01c3542f70564cc0",
+    "src-tauri/src/status_menu/macos.rs": "339db91fbd72381adf0a6be73d2a85f039d92e45d383169ad4bc8c24734c4717",
+    "src-tauri/src/app.rs": "d865c42c99cebbb8a04a015894f9e01b9bf29d7709b279127dbca587d0660a09",
+    "src-tauri/Cargo.toml": "5e1d4c70abd020e729895208fa69d9efc5906b3bbf30d1c7c92b69b8104d80de",
+    "Cargo.lock": "8d1ebb6542d1908bb103bf30763b029f2f3067e8d09682de67a6a3264c321fac",
+    "src/style.css": "203723fccfda5b3eaa5a461b6ee8a7b60c2540d45756821559ba379441228518",
+    "src/StatusMenu.tsx": "485393565166fdfaee35c2686b9e79e6757ef1e8a79cefbb73c61366794ad04c",
+    "src/main.tsx": "3c8d8c1f3c503ae2b66cb522d159411d9d5c59554f00dace19357a22887b4fe9",
+    "src/i18n.tsx": "cd688a547a055cc570b1aa134450f967ce6562adbcf7dd7157e46a12ae85df59",
+    "src-tauri/capabilities/status-menu.json": "c9ee56a593c78979d75d0aa59bf95fa1fc2929ab9c1dceb3b0cdebbc7a4fe00b",
+    "README.md": "5e4217f937f7e84812ac7472b9d25907cef0b439cff9a8bd8efd134d59e93b78",
+    "assets/branding/README.md": "ff0fc6929a9fcf5664690462cd6ea71874ce7013b84e350bd7a8592f49ea2925",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "7e087a51cfea296ef887cf18ca8aceefad7faeb4e56f37eeedae47576f0b7b19"
+  }
+}

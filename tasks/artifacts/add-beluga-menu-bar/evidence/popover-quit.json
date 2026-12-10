@@ -1,0 +1,7 @@
+{
+  "pid": 83254,
+  "processAlive": false,
+  "socketExists": false,
+  "probeExitCode": 1,
+  "method": "由调试器触发实际StatusMenu退出按钮DOM点击，沿React处理器与IPC执行"
+}

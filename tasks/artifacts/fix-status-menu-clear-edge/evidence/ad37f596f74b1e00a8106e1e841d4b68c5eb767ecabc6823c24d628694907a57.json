@@ -1,0 +1,95 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-status-menu-clear-edge",
+  "files": [
+    {
+      "path": "src-tauri/src/status_menu.rs",
+      "sha256": "193480d683cf9e90216a1cca5836990f58b58a2b39c0b8c18b07fd3887a2384d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "70b6c14952cb93d310c0615f13106deef09d9cf2068b4755b5ce02e47b602934",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/app-build.log",
+      "sha256": "49f1711271e475d432903e07f620eede61b62f3688cfb61c8a817aa9076265d5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/before-reference.png",
+      "sha256": "6d1e4e1008d7cb10bae037ba617977b6f8b878a7c302991013ad9ae8f63649e6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/clear-edge.json",
+      "sha256": "ae14070108d5fe5ca4d00a0512116b9533f6a5f557f34e96127dfb16b485bd5f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/clear-edge.png",
+      "sha256": "ce80210d7a6c10832e8b16ecc34fa96675d3dfba8f93df35cc245b0a61cb5a1b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/computed-style.json",
+      "sha256": "e825322de1a8f78c83016eb5cbba51c8b0772cd79285aa6b6169e99df399cb2e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/delta.json",
+      "sha256": "d1317b9a21a2ffb4011d3f6c3c29d8d1c711f48b3ce4d50c69d23c7e99063e67",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/native-shadow.log",
+      "sha256": "d3b85b65d2e3c8065e8976dd24010b6b552120ac8e26a81fb66aba7c244aa2e8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-status-menu-clear-edge/evidence/verified.json",
+      "sha256": "9c7c1358ef9cca21ae9aa71735c4a135dc681e32551e642df6c5418aaec9c6e2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "pid": 4485,
+  "os": "26.5.1",
+  "glassStyle": "clear",
+  "size": [
+    280,
+    160
+  ],
+  "footerNodes": 0,
+  "bottomPadding": 9,
+  "simulatedVersion": "9.9.9",
+  "simulationRestored": true,
+  "diagnosticWindowRemoved": true,
+  "probeExitCode": 0,
+  "hashes": {
+    "src-tauri/src/status_menu.rs": "b6047530405ad3aceac5c102e5be8756611b1953a0af4ece0c49eaca4741eeaa",
+    "src-tauri/src/status_menu/macos.rs": "813374ea392e9929cbe7c78a90c7519371e794f38ebe95ca73d0c640b223aad2",
+    "src/style.css": "71e2009f1e6c0f71303cba1e89632fa88bc392c8d5a504cfd68fc8e2c88ff070",
+    "src/StatusMenu.tsx": "e38cd2a2978258ee626c1bf4ca267d1732dc8a3671d2ce907308fb01fff436cf",
+    "assets/branding/README.md": "5d46fb59d2f8985313d678cecece6e35250007d8c1eb47721b6c2d1cbe64fc4c",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "a4098e0930139fb3632fb65480229d3571affaf0ec9b8b12bea68d2f8c957e5e"
+  }
+}

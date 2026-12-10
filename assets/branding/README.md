@@ -74,9 +74,22 @@ python3 scripts/prepare-apple-icons.py
 
 封面仅组合已有图标、背景、文字与装饰线条，不使用 AI 重新生成品牌图形。SVG 内嵌图标，可在支持 SVG 的浏览器或设计工具中编辑与导出。当前 PNG 使用 Chromium 的 1280 × 640 Canvas 从 SVG 栅格化；中文采用本机字体。ImageMagick 的默认 SVG 渲染器在本机出现文字重叠和渐变丢失，不应用其未经检查的输出替换当前 PNG。
 
-导出后核对尺寸、中文字体、鲸尾图案及缩略可读性。仓库尚未配置远程地址；GitHub Settings → General → Social preview 待上传 PNG，并核对 `og:image` 指向及实际图片。文件存在不代表远程配置已完成。
+导出后核对尺寸、中文字体、鲸尾图案及缩略可读性。源码仓库为 [SSBun/Beluga](https://github.com/SSBun/Beluga)；GitHub Settings → General → Social preview 待上传 PNG，并核对 `og:image` 指向及实际图片。文件存在不代表远程配置已完成。
 
 项目中文文档规则优先于默认十语言 README 规范，因此本次仅维护简体中文；其余语言版本仍是已知缺项。
+
+## 菜单栏模板图标
+
+[菜单栏鲸尾](../../src-tauri/icons/menu-bar.png) 来自既有独立鲸尾的 alpha，不包含玻璃面板。导出为黑色前景、透明背景的 36×36 PNG，在当前 tray-icon 实现中显示为 18pt；32px 内容区居中保留 2px 外沿。Tauri 通过 `icon_as_template(true)` 交给 macOS 适配明暗着色。
+
+可用现有 ImageMagick 重建：
+
+```sh
+magick src/assets/whale-mark.png -alpha extract -threshold 65% -morphology Open Disk:1 -morphology Close Disk:2 -trim +repage -resize 32x32 -gravity center -background black -extent 36x36 /tmp/beluga-menu-alpha.png
+magick -size 36x36 xc:black /tmp/beluga-menu-alpha.png -alpha off -compose CopyOpacity -composite PNG32:src-tauri/icons/menu-bar.png
+```
+
+左键或右键点击图标均打开同一个无箭头 AppKit `NSPanel`；macOS 26 使用 `NSGlassEffectView` 的 Clear Glass 样式，旧系统回退到 `NSVisualEffectView` 模糊材质，React 层保持背景透明。面板左边缘对齐图标点击区域，顶部紧接菜单栏下方。菜单文字为13pt，图标和间距使用紧凑尺寸；新版本号显示在检查更新行的右侧，结果说明放在提示与无障碍公告中，不占用底部空间。应用图标与原始鲸尾文件不因模板导出而改变。
 
 ## 名称与兼容性
 

@@ -1,0 +1,102 @@
+{
+  "current_space_id": 3,
+  "windows": [
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 18.0,
+        "width": 48.0,
+        "x": 1518.0,
+        "y": 34.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": false,
+      "layer": 103,
+      "on_current_space": true,
+      "pid": 4485,
+      "space_ids": [
+        3
+      ],
+      "title": "",
+      "window_id": 7400,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 160.0,
+        "width": 280.0,
+        "x": 1506.0,
+        "y": 30.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": false,
+      "layer": 101,
+      "on_current_space": true,
+      "pid": 4485,
+      "space_ids": [
+        4,
+        3
+      ],
+      "title": "Beluga",
+      "window_id": 7396,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 160.0,
+        "width": 280.0,
+        "x": 1140.0,
+        "y": 343.0
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 0,
+      "on_current_space": null,
+      "pid": 4485,
+      "space_ids": null,
+      "title": "Beluga",
+      "window_id": 7395,
+      "z_index": null
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 690.0,
+        "width": 940.0,
+        "x": 810.0,
+        "y": 210.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 4485,
+      "space_ids": [
+        3
+      ],
+      "title": "Beluga",
+      "window_id": 7393,
+      "z_index": 0
+    },
+    {
+      "app_name": "Beluga",
+      "bounds": {
+        "height": 200.0,
+        "width": 400.0,
+        "x": 1080.0,
+        "y": 333.0
+      },
+      "current_space_id": null,
+      "is_on_screen": false,
+      "layer": 5,
+      "on_current_space": null,
+      "pid": 4485,
+      "space_ids": null,
+      "title": "Beluga",
+      "window_id": 7394,
+      "z_index": null
+    }
+  ]
+}

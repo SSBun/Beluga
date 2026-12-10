@@ -1,7 +1,13 @@
 pub mod app;
+pub mod cli;
+mod cli_install;
 pub mod geometry;
 pub mod input;
 pub mod integrations;
+mod language;
 pub mod permission_guide;
 pub mod platform;
+mod service_status;
+mod status_menu;
+mod updater;
 pub mod terminal_model;

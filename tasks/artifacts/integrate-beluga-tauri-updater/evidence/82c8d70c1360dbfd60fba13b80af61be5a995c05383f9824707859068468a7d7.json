@@ -1,0 +1,331 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-beluga-tauri-updater",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "31a343d10aebec620dcf649ba534f5d95b1828aa4b98c9ee1cc5bb2489d4914d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31cd46a09a5abdc8c65e61b31ddb34370d3f1816"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31cd46a09a5abdc8c65e61b31ddb34370d3f1816",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "153367aed33ba7a8c2b2b37c4f663a3c5f8cc2c6543fd3a1c24112ddae140421",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e29e71b5eeed0ea288be861296b5809eca2807c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9e29e71b5eeed0ea288be861296b5809eca2807c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/自动更新.md",
+      "sha256": "25f6e2b005b3db14acd6dd92ee1f6e689b00d59a308b9e8f09bd81232b355407",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "59f202d65ce2c743abb63e4f8e110df4df9c15fbeb8df70bf13b4dbf032b8059",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "da67b0c60ea24c6ed7a0bef8627a2df05f797027"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "da67b0c60ea24c6ed7a0bef8627a2df05f797027",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-update.ts",
+      "sha256": "c9bec3f112c8331718ca8c4cc2483aa89f66a1c176013a6a4ea932dd39a43d05",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "40f7eb50883331031e82889e6c016c40071505e295fa2fe1c89d09f554a7bca5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7a6dfea8d4cf29f9894945ed450b79b5a390d08e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7a6dfea8d4cf29f9894945ed450b79b5a390d08e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/capabilities/updater.json",
+      "sha256": "3dad7ffc06aea6ad2ca9a4772e880819dd5d3bec922ec17c4a30056a6116216d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/gen/schemas/acl-manifests.json",
+      "sha256": "461887e8f37b13735d6c001101b6b5d502bd00dccba7246aca12d0d18af526fb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2ebbc8dec9fd4f08ffeff73690129a883774031e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2ebbc8dec9fd4f08ffeff73690129a883774031e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/gen/schemas/capabilities.json",
+      "sha256": "0391ad95cc99ce0f847f4b61fa2e89535d2c4d87abb7509762553f700f82a019",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "534e144b68052d97f67fa83cc230798786a7c32d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "534e144b68052d97f67fa83cc230798786a7c32d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/gen/schemas/desktop-schema.json",
+      "sha256": "ebc5cc886a21ecb4189dc57e215a5db3ef87dfae5bae7a5ac59c2659d0775cfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1ef1225188a58d000b28227fdbad9359093a8a5d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1ef1225188a58d000b28227fdbad9359093a8a5d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/gen/schemas/macOS-schema.json",
+      "sha256": "ebc5cc886a21ecb4189dc57e215a5db3ef87dfae5bae7a5ac59c2659d0775cfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1ef1225188a58d000b28227fdbad9359093a8a5d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1ef1225188a58d000b28227fdbad9359093a8a5d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "7fe3e94feb44a90400da7c93dad086cb81ebaa40c9b8739576aeaa1a391e11c4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "31e5f5bb4c2f06c572361610a55934e3ccbcb4ae",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "sha256": "371e96d80f4dfedf80626c82d5f83ee9da7f6936d7d8aefe216e376dff1f8f0d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9004e7577ec4b064d41b7ee1a6dc681dcc08a6fa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9004e7577ec4b064d41b7ee1a6dc681dcc08a6fa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu.rs",
+      "sha256": "8ad8f271049037bb12f3ef5a1bba5d6cdd39e1dff0d04988f4b368744cf46a5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/updater.rs",
+      "sha256": "d82be4d21126e4076bcb885f01f69a17e25d3a128d4c1239f83568a516011c9a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "25eeeb7c1c5e8fa95190bdd0ddd331e80e291561a587c1e613c974385943342a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "65788d50423d77fe600d018d0fd866518fac885d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "65788d50423d77fe600d018d0fd866518fac885d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "e1235ab7bf6d1813583fc836ca74c5fa6463de0a7480ac4f0af47c110bcf3040",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e72f2b42ffb8029218cf72475cce534150655f1d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e72f2b42ffb8029218cf72475cce534150655f1d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/StatusMenu.tsx",
+      "sha256": "0ba575ada757d5ae0d2e56b2cdcc80513c233f14985efc6fea07e8daead8d03c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/UpdatePanel.tsx",
+      "sha256": "bbef22acf427d96a8095de751baffba595c81a8a263e72a1987a5ff0add53f4c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "e24171a074293bbd97fab179f0305a2f7cb04431bcb19979ebae02a95208f8d1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2e93fc068338d49c788cf5bf3fb1581deab07957"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2e93fc068338d49c788cf5bf3fb1581deab07957",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/update.css",
+      "sha256": "e99393090b4eea0099546fe59f80d359dbb34088fd90e0074a257302c9ff7399",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/updateText.ts",
+      "sha256": "13c69d6ba0cf7fdd757f800d70dbe1479cdb1ca94b8713e39f9d2daf516dde60",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/updater.ts",
+      "sha256": "6b1b4ee0b48022ed35b64868d3f63a2e93c642d615d0cbe1b97166f67ff627e5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-beluga-tauri-updater/evidence/panel-available.png",
+      "sha256": "ae69f432c6fb80d814b15da259a37a2bf5a3f528bb468b63acd12756d9fe7b19",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-beluga-tauri-updater/evidence/panel-small-ru.png",
+      "sha256": "7d09ded95f851f1c4bbae42ae57c7e67e9b18bb97b76f329216bf3b2dc9fa659",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-beluga-tauri-updater/evidence/verification.md",
+      "sha256": "9ea25252cc4d578e78059474e886ace0d95ba3f2958f0c3d4c2d3b5d16a9ff68",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

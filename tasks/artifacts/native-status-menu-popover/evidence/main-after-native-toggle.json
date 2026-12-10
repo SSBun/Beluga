@@ -1,0 +1,16 @@
+{
+  "app_name": "Beluga",
+  "element_count": 13,
+  "elements_complete": false,
+  "pid": 57256,
+  "returned_element_count": 13,
+  "snapshot_id": "s000000f0",
+  "timeout_ms": 1000,
+  "total_element_count": 13,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga\" [actions=[raise]]\n  - [1] AXButton [actions=[press]]\n  - [2] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [3] AXButton [actions=[press]]\n- [4] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [5] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [6] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [7] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [8] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [9] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [10] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [11] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [12] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796742280033118,
+  "window_id": 5732,
+  "window_title": "Beluga"
+}

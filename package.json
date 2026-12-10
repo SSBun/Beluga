@@ -1,6 +1,6 @@
 {
   "name": "beluga",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.11.0",
@@ -12,6 +12,7 @@
     "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
     "tauri": "tauri",
     "check": "tsc --noEmit -p tsconfig.json",
+    "build:update": "tsx scripts/build-update.ts",
     "build:app": "cargo build -p beluga --bin beluga-term && tauri build --debug --bundles app --config src-tauri/tauri.bundle.conf.json && tsx scripts/sign-local-app.ts"
   },
   "dependencies": {

@@ -1,0 +1,9 @@
+{
+  "initialLanguage": null,
+  "finalLanguage": "en",
+  "otherSettingsUnchanged": true,
+  "switchProcess": 35955,
+  "restartProcess": 81799,
+  "interactionMethod": "WKWebView 内编程触发真实 React 处理器、IPC 与原生设置；AX 读取界面和原生菜单；非物理鼠标切换。",
+  "testsRun": false
+}

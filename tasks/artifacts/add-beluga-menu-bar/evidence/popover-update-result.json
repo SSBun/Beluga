@@ -1,0 +1,75 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "Sent, effect not verified: Posted click at screen-point (1430,139) for pid 83254 (foreground: exact window activated, ha…",
+      "line": 1,
+      "ms": 499,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 2,
+      "detail": "window 4025 of pid 83254",
+      "line": 1,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 3,
+      "detail": "window 4025 of pid 83254",
+      "line": 1,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 4,
+      "detail": "window_id=4025 pid=83254 size=640x544 elements=19 snapshot_id=s00000019 ui_tree_revision=1796735150220882",
+      "line": null,
+      "ms": 118,
+      "ok": true,
+      "op": "get_window_state"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 4,
+  "elapsed_ms": 2645,
+  "max_calls": 100,
+  "ok": true,
+  "value": {
+    "app_name": "Beluga",
+    "capture_id": "capture_88dafcd472064a619d6e96835fdf8fa6_000000000000000b",
+    "element_count": 19,
+    "elements_complete": false,
+    "invalidated_snapshot_ids": [
+      "s00000016"
+    ],
+    "pid": 83254,
+    "returned_element_count": 19,
+    "screenshot_file_path": "/Users/caishilin/Desktop/Beluga/tasks/artifacts/add-beluga-menu-bar/evidence/popover-update-result.png",
+    "screenshot_frame_valid": true,
+    "screenshot_height": 544,
+    "screenshot_mime_type": "image/png",
+    "screenshot_scale": 2,
+    "screenshot_width": 640,
+    "snapshot_id": "s00000019",
+    "text": "window_id=4025 pid=83254 size=640x544 elements=19 snapshot_id=s00000019 ui_tree_revision=1796735150220882\nelement_token for row [N] = s00000019:N (row [1] is \"s00000019:1\")\n\n- [0] AXWindow \"Beluga 状态菜单\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - AXGroup \"Beluga 状态菜单\"\n      - [2] AXHeading \"Beluga\"\n      - [4] AXStaticText = \"自动补全已开启\"\n      - [5] AXCheckBox \"自动补全\" [actions=[press]]\n      - AXGroup \"应用操作\"\n        - [6] AXButton \"检查更新…\" [actions=[press]]\n        - [7] AXButton \"设置…\" [actions=[press]]\n        - [8] AXButton \"退出 Beluga\" [actions=[press]]\n      - [9] AXStaticText = \"尚无公开发布版本。\"\n- [10] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [11] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [12] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [13] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n\nInvalidated snapshots s00000016: their element_tokens are stale.",
+    "timeout_ms": 5000,
+    "total_element_count": 19,
+    "tree_format": "markdown",
+    "tree_markdown": "- [0] AXWindow \"Beluga 状态菜单\" [actions=[raise]]\n  - [1] AXWebArea (Beluga)\n    - AXGroup \"Beluga 状态菜单\"\n      - [2] AXHeading \"Beluga\"\n      - [4] AXStaticText = \"自动补全已开启\"\n      - [5] AXCheckBox \"自动补全\" [actions=[press]]\n      - AXGroup \"应用操作\"\n        - [6] AXButton \"检查更新…\" [actions=[press]]\n        - [7] AXButton \"设置…\" [actions=[press]]\n        - [8] AXButton \"退出 Beluga\" [actions=[press]]\n      - [9] AXStaticText = \"尚无公开发布版本。\"\n- [10] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [11] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [12] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [13] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+    "truncated": false,
+    "ui_tree_revision": 1796735150220882,
+    "window_bounds": {
+      "height": 272,
+      "width": 320,
+      "x": 1340,
+      "y": 34
+    },
+    "window_id": 4025,
+    "window_title": "Beluga 状态菜单"
+  }
+}

@@ -1,12 +1,34 @@
 # 任务索引
 
+- [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — In Progress (2026-12-10 12:56)
+
+- [接入 Tauri 自动更新与纯文本更新面板](tasks/integrate-beluga-tauri-updater.md) — Blocked (2026-12-10 12:15)
+
+- [设计 Beluga 更新面板单文件预览](tasks/design-beluga-update-panel.md) — Completed (2026-12-10 11:38)
+
+- [规划 Beluga 自动更新接入](tasks/plan-beluga-auto-update.md) — Pending (2026-12-09 10:58)
+
+- [显示 Beluga 命令的安装状态](tasks/disable-installed-beluga-cli-button.md) — Completed (2026-12-08 23:42)
+
+- [为 Beluga 提供状态与终端诊断命令](tasks/add-beluga-cli-doctor.md) — Blocked (2026-12-08 23:28)
+
+- [使用原生 macOS 弹出容器与玻璃材质呈现状态菜单](tasks/native-status-menu-popover.md) — Blocked (2026-12-09 11:07)
+
+- [移除 Rex 启动时调用的旧版 Shell 区块](tasks/remove-rex-legacy-startup.md) — Completed (2026-12-08 22:07)
+
+- [定位 Rex 新终端启动报错](tasks/diagnose-rex-shell-startup.md) — Completed (2026-12-08 22:01)
+
+- [移除状态浮动菜单的半透明外沿](tasks/fix-status-menu-clear-edge.md) — Completed (2026-12-08 22:06)
+
+- [增加 Beluga 菜单栏常驻与主窗口恢复入口](tasks/add-beluga-menu-bar.md) — Blocked (2026-12-08 21:42)
+
 - [确立 Beluga 独立应用标识](tasks/establish-beluga-identity.md) — Blocked (2026-12-08 16:24)
 
 - [评估 Beluga 应用更新方案](tasks/recommend-beluga-updater.md) — Completed (2026-12-08 15:55)
 
 - [交付 Beluga 多语言 README、分享封面与 GitHub 仓库](tasks/publish-beluga-github-readmes.md) — Pending (2026-12-08 15:53)
 
-- [为 Beluga 应用提供十种语言与持久化切换](tasks/localize-beluga-ten-languages.md) — Pending (2026-12-08 15:52)
+- [为 Beluga 应用提供十种语言与持久化切换](tasks/localize-beluga-ten-languages.md) — Blocked (2026-12-08 23:31)
 
 - [修复 Beluga Dock 名称、集成识别与设置冗余](tasks/fix-beluga-identity-integration-ui.md) — Blocked (2026-12-08 16:05)
 

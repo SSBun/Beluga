@@ -1,0 +1,29 @@
+{
+  "app_name": "Beluga",
+  "capture_id": "capture_88dafcd472064a619d6e96835fdf8fa6_0000000000000011",
+  "element_count": 10,
+  "elements_complete": false,
+  "pid": 61753,
+  "returned_element_count": 10,
+  "screenshot_file_path": "/Users/caishilin/Desktop/Beluga/tasks/artifacts/add-beluga-menu-bar/evidence/popover-final.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 480,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 640,
+  "snapshot_id": "s0000001c",
+  "timeout_ms": 1000,
+  "total_element_count": 10,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Beluga 状态菜单\" [actions=[raise]]\n- [1] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [2] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [3] AXMenuBarItem \"Beluga\" [actions=[cancel,press,pick]]\n  - [4] AXMenuBarItem \"File\" [actions=[cancel,press,pick]]\n  - [5] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [6] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [7] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [8] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [9] AXMenuBarItem [help=\"Beluga\" actions=[press]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796736135676882,
+  "window_bounds": {
+    "height": 240.0,
+    "width": 320.0,
+    "x": 1358.0,
+    "y": 34.0
+  },
+  "window_id": 4258,
+  "window_title": "Beluga 状态菜单"
+}

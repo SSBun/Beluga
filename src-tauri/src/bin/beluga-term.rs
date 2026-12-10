@@ -1,14 +1,14 @@
-use crossterm::terminal::{disable_raw_mode, enable_raw_mode, size};
 use beluga::input::{binding_bytes, Binding, InputAction, InputRouter};
 use beluga::integrations::application_data_dir;
 use beluga::terminal_model::TerminalModel;
+use crossterm::terminal::{disable_raw_mode, enable_raw_mode, size};
 use parking_lot::Mutex;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
 use serde_json::{json, Value};
 use std::{
     io::{BufRead, BufReader, Read, Write},
     os::unix::net::UnixStream,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::Arc,
 };
 
@@ -80,6 +80,14 @@ fn configured_bindings(p: &Value) -> Vec<Binding> {
     result
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::args_os()
+        .next()
+        .as_deref()
+        .and_then(|arg| Path::new(arg).file_name())
+        .is_some_and(|name| name == "beluga")
+    {
+        std::process::exit(i32::from(beluga::cli::run()));
+    }
     if std::env::args().any(|arg| arg == "--probe") {
         let home = PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?);
         UnixStream::connect(application_data_dir(&home).join("broker.sock"))?;

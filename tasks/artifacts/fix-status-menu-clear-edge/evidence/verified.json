@@ -1,0 +1,12 @@
+{
+  "pid": 34158,
+  "windowId": 4949,
+  "onlyRequestedTwoChanges": true,
+  "hasShadow": false,
+  "probeExitCode": 0,
+  "hashes": {
+    "src/style.css": "70b6c14952cb93d310c0615f13106deef09d9cf2068b4755b5ce02e47b602934",
+    "src-tauri/src/status_menu.rs": "193480d683cf9e90216a1cca5836990f58b58a2b39c0b8c18b07fd3887a2384d",
+    "target/debug/bundle/macos/Beluga.app/Contents/MacOS/Beluga": "9e805386bb6357a0035c617430bf8219ad20a0a67ec9ad420ceb492109f2a048"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "native-status-menu-popover",
+  "files": [
+    {
+      "path": "src-tauri/src/status_menu.rs",
+      "sha256": "b6047530405ad3aceac5c102e5be8756611b1953a0af4ece0c49eaca4741eeaa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/status_menu/macos.rs",
+      "sha256": "813374ea392e9929cbe7c78a90c7519371e794f38ebe95ca73d0c640b223aad2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/StatusMenu.tsx",
+      "sha256": "e38cd2a2978258ee626c1bf4ca267d1732dc8a3671d2ce907308fb01fff436cf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "2eb02b0d52790bc713b222159fcb67d91940f201eb16afc5ba896882b65ccf86",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a6670b0880c0a1303bcde61ce2fc53dad4a569c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-build.log",
+      "sha256": "8b9598398a4d32c65f54c8836a1c9303735459ed58883860fc962cfaec1dde25",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-check.log",
+      "sha256": "304648af0107479c3a347cf21732f3dcd884e59e27fec03deb8acc642aa9ed16",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-cleanup.json",
+      "sha256": "7f59626da2b7cbf2bd4357db7d64ba4a663f873f0495082fe469a5d509238281",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-glass-preview.png",
+      "sha256": "fdfd9c6c80e53eb4efaa65f658d198cd4aafebd0953cd3a65d221d723c094675",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-state.json",
+      "sha256": "7e34eccaf8bba4c7f2e2cbb3a76fed99c79b6849daa23c0941a8a4a520c0df99",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/smoke-verified.json",
+      "sha256": "01dc10992ab6700b1fcc95d0244e2bbb9ae21b52bbc45d740be531545bf6224e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/native-status-menu-popover/evidence/深色玻璃修订.md",
+      "sha256": "3c6fc755e02f2348d29131b115b7ba88c784bbf983043e3aecbbef47da387a5f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

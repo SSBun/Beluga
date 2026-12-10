@@ -1,0 +1,65 @@
+@beluga/autocomplete-parser:build: > @beluga/autocomplete-parser@0.2.0 build /Users/caishilin/Desktop/Beluga/packages/autocomplete-parser
+@beluga/autocomplete-parser:build: > tsc
+@beluga/autocomplete-parser:build: 
+@beluga/autocomplete:build: cache hit, replaying logs 6d69e5ad7833eaf8
+@beluga/autocomplete:build: 
+@beluga/autocomplete:build: > @beluga/autocomplete@1.0.0 build /Users/caishilin/Desktop/Beluga/packages/autocomplete
+@beluga/autocomplete:build: > tsc && vite build
+@beluga/autocomplete:build: 
+@beluga/autocomplete:build: vite v6.0.3 building for production...
+@beluga/autocomplete:build: transforming...
+@beluga/autocomplete:build: Browserslist: browsers data (caniuse-lite) is 25 months old. Please run:
+@beluga/autocomplete:build:   npx update-browserslist-db@latest
+@beluga/autocomplete:build:   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+@beluga/autocomplete:build: ✓ 327 modules transformed.
+@beluga/autocomplete:build: rendering chunks...
+@beluga/autocomplete:build: computing gzip size...
+@beluga/autocomplete:build: dist/index.html                     0.78 kB │ gzip:   0.43 kB
+@beluga/autocomplete:build: dist/assets/favicon-C49brna2.svg    1.52 kB │ gzip:   0.80 kB
+@beluga/autocomplete:build: dist/assets/index-Bp9yx-tu.css     14.93 kB │ gzip:   3.87 kB
+@beluga/autocomplete:build: dist/assets/index-CoKm4Wr6.js     569.94 kB │ gzip: 175.53 kB
+@beluga/autocomplete:build: 
+@beluga/autocomplete:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@beluga/autocomplete:build: - Using dynamic import() to code-split the application
+@beluga/autocomplete:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+@beluga/autocomplete:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@beluga/autocomplete:build: ✓ built in 3.93s
+
+ Tasks:    8 successful, 8 total
+Cached:    8 cached, 8 total
+  Time:    493ms >>> FULL TURBO
+
+vite v6.0.3 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 25 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 352 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/autocomplete.html                  0.34 kB │ gzip:  0.27 kB
+dist/index.html                         0.50 kB │ gzip:  0.30 kB
+dist/assets/whale-mark-CIg0Ka7B.png    24.85 kB
+dist/assets/app-icon-HGPew840.png      77.83 kB
+dist/assets/main-C-lLyoWM.css           9.86 kB │ gzip:  2.77 kB
+dist/assets/main-Bp9yx-tu.css          14.93 kB │ gzip:  3.87 kB
+dist/assets/core-Cis3tmtT.js            0.67 kB │ gzip:  0.46 kB
+dist/assets/event-CeUwoVRS.js           1.83 kB │ gzip:  0.90 kB
+dist/assets/autocomplete-hZF1nLYY.js    3.30 kB │ gzip:  1.57 kB
+dist/assets/index-DtTxqyxR.js           3.69 kB │ gzip:  1.47 kB
+dist/assets/from-json-DyworHoN.js      20.60 kB │ gzip:  6.45 kB
+dist/assets/bridge_pb-DXENRWLV.js      31.44 kB │ gzip: 11.65 kB
+dist/assets/file-BfHQwyZd.js           64.90 kB │ gzip: 17.11 kB
+dist/assets/main-C0yjz0Ou.js           74.70 kB │ gzip: 30.18 kB
+dist/assets/index-BTxx7pik.js         143.04 kB │ gzip: 45.96 kB
+dist/assets/main-TO0esCvs.js          290.87 kB │ gzip: 90.06 kB
+✓ built in 2.54s
+   Compiling beluga v0.1.0 (/Users/caishilin/Desktop/Beluga/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.32s
+       Built application at: /Users/caishilin/Desktop/Beluga/target/debug/Beluga
+    Bundling Beluga.app (/Users/caishilin/Desktop/Beluga/target/debug/bundle/macos/Beluga.app)
+    Finished 1 bundle at:
+        /Users/caishilin/Desktop/Beluga/target/debug/bundle/macos/Beluga.app (57.29 MiB)
+
+本地签名验证通过：com.ssbun.beluga（adhoc）
+当前为临时开发签名；重新构建后可能需要在 macOS 辅助功能设置中重新添加当前应用。跨版本保留身份需显式配置有效的个人开发签名证书。
