@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-10
+
+### 修复
+
+- 发布脚本通过列表接口发现草稿，再按 ID 读取状态，修正按标签接口无法读取未公开 Release 的问题。
+- 同一标签如果出现多个候选 Release，拒绝自动选择或覆盖。
+
+### 发布说明
+
+- macOS 构建号为 6，继续使用 ad-hoc／未经公证的免费分发，首次打开和辅助功能权限限制不变。
+- 保留 v0.2.3 标签；其发布流程在实际草稿验证后取消，空私有草稿已清理，未公开不完整资产。
+
 ## [0.2.3] - 2026-12-10
 
 ### 变更
@@ -68,7 +80,8 @@
 - 自动更新相关的先前复核义务保持 Required，本次源码发布不把它改为通过。
 - 检查采用类型检查和构建；未运行单元测试或项目测试套件。
 
-[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/SSBun/Beluga/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/SSBun/Beluga/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/SSBun/Beluga/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/SSBun/Beluga/compare/v0.2.0...v0.2.1

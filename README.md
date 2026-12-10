@@ -4,7 +4,7 @@
   <p><strong>面向 macOS 本地 zsh 的终端上下文补全应用。</strong></p>
   <p>在终端中输入命令，通过独立候选面板查看子命令、参数、文件和历史候选。</p>
   <p>
-    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.2.3-blue" alt="版本 0.2.3"></a>
+    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.2.4-blue" alt="版本 0.2.4"></a>
     <a href="#支持范围与限制"><img src="https://img.shields.io/badge/平台-macOS-silver" alt="平台 macOS"></a>
     <a href="LICENSE.MIT"><img src="https://img.shields.io/badge/上游许可-MIT%20%2F%20Apache--2.0-green" alt="上游许可 MIT 与 Apache-2.0"></a>
   </p>
@@ -18,7 +18,7 @@
 
 ## 项目状态
 
-Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前源码版本为 `0.2.3`（macOS 构建号 `5`），提供本地 debug 应用包构建方式。[GitHub Actions](https://github.com/SSBun/Beluga/actions) 提供双架构构建和标签发行；发行包采用 **ad-hoc 签名，未经 Apple 公证**，不需要付费 Apple 证书。首次从网上下载安装后，可能需要在「系统设置 → 隐私与安全」中手动允许；更新后辅助功能权限也可能需要重新授权。源码版本和发布资产的验签，不等于真实客户端升级已验收。版本变化见 [CHANGELOG](CHANGELOG.md)。
+Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前源码版本为 `0.2.4`（macOS 构建号 `6`），提供本地 debug 应用包构建方式。[GitHub Actions](https://github.com/SSBun/Beluga/actions) 提供双架构构建和标签发行；发行包采用 **ad-hoc 签名，未经 Apple 公证**，不需要付费 Apple 证书。首次从网上下载安装后，可能需要在「系统设置 → 隐私与安全」中手动允许；更新后辅助功能权限也可能需要重新授权。源码版本和发布资产的验签，不等于真实客户端升级已验收。版本变化见 [CHANGELOG](CHANGELOG.md)。
 
 ## 核心能力
 

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.3",
+  "build": "5",
+  "commit": "8f962bc9999720ddffeaa119ebe04bb3503c2134",
+  "arch": "aarch64",
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "files": {
+    "Beluga_0.2.3_aarch64.app.tar.gz": {
+      "sha256": "4dea18f310e2185fee847078e3a402b3301573c8f97ccca565a1cff7a035672b",
+      "size": 13577962
+    },
+    "Beluga_0.2.3_aarch64.app.tar.gz.sig": {
+      "sha256": "419bb3dcbb9f7805434d46b6ff2f781ec5625e97eeadb8c3de19de6d86da561f",
+      "size": 424
+    },
+    "Beluga_0.2.3_aarch64.app.tar.gz.sha256": {
+      "sha256": "e901e474a5433250873bd1639c37f1800f46c94efb95b4f153cc0a778a7bdc93",
+      "size": 98
+    },
+    "Beluga_0.2.3_aarch64.zip": {
+      "sha256": "5f75871c4e4218f74fa5938695dd89af6823ea147138b5b75d8f122479823c1e",
+      "size": 13349134
+    },
+    "Beluga_0.2.3_aarch64.zip.sha256": {
+      "sha256": "d2ac512dfcd2f92fbc8d67329707f9c2b0b74ed9775e1b2cfceef8457fd1e96a",
+      "size": 91
+    }
+  }
+}

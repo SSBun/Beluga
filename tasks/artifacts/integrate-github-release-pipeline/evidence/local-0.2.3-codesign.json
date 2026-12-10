@@ -1,0 +1,29 @@
+[
+  {
+    "path": "target/release/bundle/macos/Beluga.app",
+    "metadata": [
+      "Identifier=com.ssbun.beluga",
+      "CodeDirectory v=20500 size=33169 flags=0x10002(adhoc,runtime) hashes=1030+3 location=embedded",
+      "Signature=adhoc",
+      "TeamIdentifier=not set"
+    ]
+  },
+  {
+    "path": "target/release/bundle/macos/Beluga.app/Contents/Resources/bin/beluga-term",
+    "metadata": [
+      "Identifier=com.ssbun.beluga.term",
+      "CodeDirectory v=20500 size=4118 flags=0x10002(adhoc,runtime) hashes=123+2 location=embedded",
+      "Signature=adhoc",
+      "TeamIdentifier=not set"
+    ]
+  },
+  {
+    "path": "target/release/bundle/macos/Beluga.app/Contents/MacOS/beluga-term",
+    "metadata": [
+      "Identifier=beluga-term-555549443de9f1bfcccf39aaaa99d67b596bfa08",
+      "CodeDirectory v=20500 size=4149 flags=0x10002(adhoc,runtime) hashes=123+2 location=embedded",
+      "Signature=adhoc",
+      "TeamIdentifier=not set"
+    ]
+  }
+]

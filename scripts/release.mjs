@@ -115,12 +115,11 @@ function verify(directory) {
 }
 
 function releaseByTag(tag) {
-  // A missing tag is expected on first publication; authentication or API failures are not.
-  try { return JSON.parse(run('gh', ['api', `repos/${repository}/releases/tags/${tag}`], true)); }
-  catch (error) {
-    if (String(error.stderr).includes('HTTP 404')) return null;
-    throw error;
-  }
+  // The tag endpoint omits drafts. Writers can discover them through the list endpoint.
+  const id = run('gh', ['api', '--paginate', `repos/${repository}/releases?per_page=100`, '--jq', `.[] | select(.tag_name == ${JSON.stringify(tag)}) | .id`], true).trim();
+  if (!id) return null;
+  if (!/^[1-9]\d*$/.test(id)) fail('同一标签存在多份 Release，拒绝自动选择或覆盖。');
+  return JSON.parse(run('gh', ['api', `repos/${repository}/releases/${id}`], true));
 }
 
 function compareVersions(left, right) {

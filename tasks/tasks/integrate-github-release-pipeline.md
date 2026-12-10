@@ -22,7 +22,7 @@
 2. 标签发行校验版本、变更记录和 Tauri 更新密钥；再独立构建、ad-hoc 签名、完整更新签名验证并上传两架构产物，不使用 Apple 证书或公证。
 3. 发布任务合并清单并核对架构、版本、提交、摘要和完整更新签名；先创建 draft 并验证远端资产，再公开 Release，防止覆盖已发布版本或将 latest 降级。
 4. 复用已保存的 Tauri 签名密钥和客户端公钥，移除 Apple Secrets、证书导入及公证步骤；发布元数据明确 codeSigning=ad-hoc、notarized=false。
-5. 下一修复版本为 0.2.3／构建号 5；提交推送并实际检查双架构构建、Release 下载与清单。需要修改已打标签源码时继续递增补丁号，不移动既有标签。
+5. 当前修复版本为 0.2.4／构建号 6；提交推送并实际检查双架构构建、Release 下载与清单。0.2.3 在草稿查询问题复现后取消发行；后续修复仍递增补丁号，不移动既有标签。
 6. 执行适用的静态、构建和发行边界检查，不运行未经要求的项目测试套件。当前没有可用的新鲜只读 Reviewer 工具，保留 R2 独立复核缺口。
 
 ## Decisions
@@ -74,6 +74,22 @@ GitHub CI 48487946083 最终 conclusion=success，Intel 和 Apple Silicon 两个
 构建元数据与清单新增 codeSigning=ad-hoc、notarized=false；发布合并时检查两架构一致。Release 标题及更新说明明确注明首次打开和权限限制。用户可用 --adhoc 显式运行构建，旧 --notarize 不再接受。
 
 本地版本、Node 语法、TypeScript、发行脚本类型、Rust verifier 和 actionlint 检查通过。前置检查实际验证：移除所有 Apple 环境变量，仅提供现有 Tauri 私钥即可通过；缺该私钥仍拒绝，未输出私钥内容。下一步提交并推送源码与新标签，运行真实打包和发布验证，不移动旧标签。
+
+### 008 — 新标签与真实本地 release 归档
+
+已提交并推送 8f962bc9999720ddffeaa119ebe04bb3503c2134，新增 v0.2.3，不修改旧标签。GitHub Release run 48493747388 的前置检查成功，两架构正在 release 构建；CI run 48493738889 正在构建两架构。
+
+本地从同一版本提交执行 pnpm build:update --adhoc 已成功。实际生成 24.95 MiB App、12.95 MiB 更新归档、安装 ZIP、签名、摘要和清单；检查了 App／helper 的 ad-hoc 签名、版本、构建号与架构，并分别解开 ZIP／更新归档复核。生产更新密钥生成的完整 Tauri 签名与 0.2.3 版本绑定核对成功，未使用 Apple 证书或公证，未安装或重启当前运行应用。
+
+另以错误分发元数据调用 verify，确认声称 Developer ID／已公证的输入在上传前被拒绝。仍需等待远端两架构与公开 Release 下载验证，当前不声称发布成功。
+
+### 009 — 复现并修正草稿查询问题
+
+用户授权的草稿恢复验证暴露发布脚本缺陷：创建 v0.2.3 空私有草稿后，GitHub GET releases/tags/v0.2.3 返回 404；列表接口和按 ID 查询可见 draft=true、assets=0。实际草稿 ID 为 476308411，证据保存在 evidence/draft-query-0.2.3.json。官方接口说明也明确按标签接口查询已公开 Release。
+
+已取消 Release run 48493747388，清理本次创建的空私有草稿，保留 v0.2.3 标签，不公开或覆盖不完整资产。该 run 的 Apple Silicon release 构建已成功，Intel 构建取消前尚未完成。普通 CI run 48493738889 继续运行。
+
+releaseByTag 改为分页列表按标签取得唯一 ID，再按 ID 读取完整状态；多候选、认证及 API 错误均拒绝自动处理。对本次真实草稿执行相同列表／ID 命令，确认读取成功后清理。版本递增为 0.2.4／构建号 6，重新验证完整自动发布流程。
 
 ## Task Summary
 

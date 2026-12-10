@@ -1,0 +1,15 @@
+{
+  "version": "0.2.3",
+  "notes": "分发限制：此版本使用 ad-hoc 签名，未经 Apple 公证。首次打开可能需要在系统设置的“隐私与安全”中手动允许；升级后辅助功能权限可能需要重新授权。Tauri 更新签名验证不等于 Apple 公证。\n\n变更\n\n- GitHub Release 改用免费分发：Apple Silicon 和 Intel 应用使用 ad-hoc 签名，不导入 Apple 证书，也不进行公证。\n- 保留 Tauri 更新包的完整签名、签名版本绑定、双架构清单合并和公开下载核对。\n- 安装包、更新清单和 Release 说明明确标注 ad-hoc／未经公证，签名密钥缺失或验证失败时仍阻止发布。\n\n分发限制\n\n- macOS 构建号为 5。首次打开可能需要在「系统设置 → 隐私与安全」中手动允许。\n- 更新后辅助功能权限可能需要重新授权。Tauri 更新签名不能替代 Apple 公证或 Gatekeeper 信任。\n- 真实客户端升级和权限连续性需要单独验收，不以 CI 或归档验签结果代替。",
+  "pub_date": "2026-12-10T15:12:50+08:00",
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSMy9jZmpjWUhHZUdMeXJFV2VnRGRvL1ZjSEppWFBDS0JJdUJLZ2NVQ0FRQVJVcXYyeGhMaUJVSGRZQkZubG03bVlRZ2REN0YrWkc5Ny84ZzdyekRRMDgrZFRQMDRwM1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODg3MjA0CWZpbGU6QmVsdWdhLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuMwpYV3VYSDlNY1kxNk9aU09lTExZYzRRSGN6elUxR2pkdUlnQkVyVXJSYmFxVzkyMUkrQlhxUjFiNHhELzBQRTFNZlpkRkduN1VzcTR4YWF0UDZMNmRBUT09Cg==",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.2.3/Beluga_0.2.3_aarch64.app.tar.gz"
+    }
+  }
+}
