@@ -1,0 +1,238 @@
+{
+  "conclusion": "success",
+  "headSha": "d5ecdb64d99047ac172ff715bb788a20f763e229",
+  "jobs": [
+    {
+      "completedAt": "2026-12-10T07:41:48Z",
+      "conclusion": "success",
+      "databaseId": 148981271872,
+      "name": "macOS (aarch64)",
+      "startedAt": "2026-12-10T07:35:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T07:35:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T07:35:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T07:35:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:22Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 3,
+          "startedAt": "2026-12-10T07:35:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:31Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 4,
+          "startedAt": "2026-12-10T07:35:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:39Z",
+          "conclusion": "success",
+          "name": "Install Rust",
+          "number": 5,
+          "startedAt": "2026-12-10T07:35:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:44Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 6,
+          "startedAt": "2026-12-10T07:35:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:36:04Z",
+          "conclusion": "success",
+          "name": "Check version and source",
+          "number": 7,
+          "startedAt": "2026-12-10T07:35:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:40Z",
+          "conclusion": "success",
+          "name": "Build local macOS application",
+          "number": 8,
+          "startedAt": "2026-12-10T07:36:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:42Z",
+          "conclusion": "success",
+          "name": "Check packaged version and architecture",
+          "number": 9,
+          "startedAt": "2026-12-10T07:41:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 16,
+          "startedAt": "2026-12-10T07:41:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:43Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 17,
+          "startedAt": "2026-12-10T07:41:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-10T07:41:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:41:46Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-10T07:41:44Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48496888182/job/148981271872"
+    },
+    {
+      "completedAt": "2026-12-10T07:49:34Z",
+      "conclusion": "success",
+      "databaseId": 148981272293,
+      "name": "macOS (x86_64)",
+      "startedAt": "2026-12-10T07:35:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T07:35:15Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T07:35:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:21Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T07:35:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:35:34Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 3,
+          "startedAt": "2026-12-10T07:35:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:36:02Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 4,
+          "startedAt": "2026-12-10T07:35:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:36:17Z",
+          "conclusion": "success",
+          "name": "Install Rust",
+          "number": 5,
+          "startedAt": "2026-12-10T07:36:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:36:28Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 6,
+          "startedAt": "2026-12-10T07:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:37:12Z",
+          "conclusion": "success",
+          "name": "Check version and source",
+          "number": 7,
+          "startedAt": "2026-12-10T07:36:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:23Z",
+          "conclusion": "success",
+          "name": "Build local macOS application",
+          "number": 8,
+          "startedAt": "2026-12-10T07:37:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:29Z",
+          "conclusion": "success",
+          "name": "Check packaged version and architecture",
+          "number": 9,
+          "startedAt": "2026-12-10T07:49:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:30Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 16,
+          "startedAt": "2026-12-10T07:49:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:30Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 17,
+          "startedAt": "2026-12-10T07:49:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-10T07:49:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T07:49:32Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-10T07:49:31Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48496888182/job/148981272293"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/SSBun/Beluga/actions/runs/48496888182"
+}

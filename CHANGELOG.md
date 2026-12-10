@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-10
+
+### 修复
+
+- 创建草稿时直接使用 GitHub API 返回的 ID 和状态，后续按 ID 核对资产与发布结果，消除草稿列表复制延迟引起的首次发行失败。
+- 创建前核对远端标签实际指向构建源码提交，保留已有公开版本不覆盖及 latest 不回退限制。
+
+### 发布说明
+
+- macOS 构建号为 7，继续使用 ad-hoc／未经公证的免费分发。
+- 保留已公开且完成下载验签的 0.2.4；本版本验证新的首次草稿创建路径，不依赖人工重跑。
+
 ## [0.2.4] - 2026-12-10
 
 ### 修复
@@ -80,7 +92,8 @@
 - 自动更新相关的先前复核义务保持 Required，本次源码发布不把它改为通过。
 - 检查采用类型检查和构建；未运行单元测试或项目测试套件。
 
-[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/SSBun/Beluga/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/SSBun/Beluga/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/SSBun/Beluga/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/SSBun/Beluga/compare/v0.2.1...v0.2.2

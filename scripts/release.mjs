@@ -114,12 +114,37 @@ function verify(directory) {
   return { value, assets };
 }
 
+function releaseById(id) {
+  if (!/^[1-9]\d*$/.test(String(id))) fail('远端 Release ID 无效。');
+  return JSON.parse(run('gh', ['api', '--header', 'Cache-Control: no-cache', `repos/${repository}/releases/${id}`], true));
+}
+
 function releaseByTag(tag) {
-  // The tag endpoint omits drafts. Writers can discover them through the list endpoint.
+  // Listing is only for resuming an existing release; newly created drafts use the POST response.
   const id = run('gh', ['api', '--paginate', `repos/${repository}/releases?per_page=100`, '--jq', `.[] | select(.tag_name == ${JSON.stringify(tag)}) | .id`], true).trim();
   if (!id) return null;
   if (!/^[1-9]\d*$/.test(id)) fail('同一标签存在多份 Release，拒绝自动选择或覆盖。');
-  return JSON.parse(run('gh', ['api', `repos/${repository}/releases/${id}`], true));
+  return releaseById(id);
+}
+
+function createDraft(value) {
+  const ref = `refs/tags/${value.tag}`;
+  const remote = run('git', ['ls-remote', '--exit-code', `https://github.com/${repository}.git`, ref, `${ref}^{}`], true);
+  const refs = remote.trim().split('\n').map((line) => line.split(/\s+/));
+  const peeled = refs.find(([, name]) => name === `${ref}^{}`);
+  const commit = (peeled ?? refs.find(([, name]) => name === ref))?.[0];
+  if (commit !== value.commit) fail('远端标签不存在或与构建源码提交不一致。');
+  const payload = join(root, 'target/release-create.json');
+  writeFileSync(payload, JSON.stringify({
+    tag_name: value.tag,
+    target_commitish: value.commit,
+    name: `Beluga ${value.version} (ad-hoc, not notarized)`,
+    body: value.notes,
+    draft: true,
+    prerelease: false,
+    make_latest: 'false',
+  }));
+  return JSON.parse(run('gh', ['api', '--method', 'POST', `repos/${repository}/releases`, '--input', payload], true));
 }
 
 function compareVersions(left, right) {
@@ -147,8 +172,7 @@ async function publish(directory) {
   try { latest = JSON.parse(run('gh', ['api', `repos/${repository}/releases/latest`], true)); }
   catch (error) { if (!String(error.stderr).includes('HTTP 404')) throw error; }
   if (latest && compareVersions(value.version, latest.tag_name.replace(/^v/, '')) <= 0) fail('新版本必须高于当前稳定 Release，防止 latest 回退。');
-  if (!existing) run('gh', ['release', 'create', value.tag, '--repo', repository, '--verify-tag', '--draft', '--title', `Beluga ${value.version} (ad-hoc, not notarized)`, '--notes-file', 'target/release-notes.txt']);
-  const draft = releaseByTag(value.tag);
+  const draft = existing ?? createDraft(value);
   if (!draft?.draft || draft.prerelease || draft.tag_name !== value.tag) fail('远端 draft Release 状态不正确。');
   const expectedNames = assets.map((path) => basename(path));
   if (draft.assets.some((asset) => !expectedNames.includes(asset.name))) fail('Draft 包含未知资产，拒绝覆盖。');
@@ -163,7 +187,7 @@ async function publish(directory) {
         if (remote.size !== lstatSync(path).size || sha256(saved) !== sha256(path)) fail(`Draft 资产与当前构建不同：${name}。请使用新修复版本或处理旧 draft，不会 clobber。`);
       } else run('gh', ['release', 'upload', value.tag, path, '--repo', repository]);
     }
-    const verified = releaseByTag(value.tag);
+    const verified = releaseById(draft.id);
     if (verified.assets.length !== assets.length) fail('远端资产数量不一致。');
     const remoteDir = join(temporary, 'downloaded');
     mkdirSync(remoteDir);
@@ -177,7 +201,7 @@ async function publish(directory) {
       run('cargo', ['run', '--release', '--locked', '-p', 'beluga-update-verifier', '--', 'src-tauri/updater.pub', `${archive}.sig`, archive, value.version]);
     }
     run('gh', ['release', 'edit', value.tag, '--repo', repository, '--draft=false', '--latest']);
-    const published = releaseByTag(value.tag);
+    const published = releaseById(draft.id);
     if (!published || published.draft || published.prerelease) fail('Release 未成功公开。');
     const publicDir = join(temporary, 'public');
     mkdirSync(publicDir);

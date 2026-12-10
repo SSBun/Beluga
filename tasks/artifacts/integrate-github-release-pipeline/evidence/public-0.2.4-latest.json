@@ -1,0 +1,19 @@
+{
+  "version": "0.2.4",
+  "notes": "分发限制：此版本使用 ad-hoc 签名，未经 Apple 公证。首次打开可能需要在系统设置的“隐私与安全”中手动允许；升级后辅助功能权限可能需要重新授权。Tauri 更新签名验证不等于 Apple 公证。\n\n修复\n\n- 发布脚本通过列表接口发现草稿，再按 ID 读取状态，修正按标签接口无法读取未公开 Release 的问题。\n- 同一标签如果出现多个候选 Release，拒绝自动选择或覆盖。\n\n发布说明\n\n- macOS 构建号为 6，继续使用 ad-hoc／未经公证的免费分发，首次打开和辅助功能权限限制不变。\n- 保留 v0.2.3 标签；其发布流程在实际草稿验证后取消，空私有草稿已清理，未公开不完整资产。",
+  "pub_date": "2026-12-10T15:34:57+08:00",
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSMy9jZmpjWUhHZUZ6QWpQNGsyNVRYR3FHZGtNT1A0NngwcXh2aFlXSHJqTlRuQlJ4Y1BITElzNzZYNDVvYjgyU1lZS2VRb1I3ZmtVdG9USWZyc09zeU5EVEcrb3dQcUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODg4ODM2CWZpbGU6QmVsdWdhLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNAo0K0Fyb1gwRXV5c2dmNnpONG1rZFVhRU95cDdGRVl3SFM2dHI0SVVTSVByNWxuenFrd1hBa2xydTN3MGhSdGxyZFpOckRLK0lXUVF6TWVWNG1vWE9EUT09Cg==",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.2.4/Beluga_0.2.4_aarch64.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSMy9jZmpjWUhHZU9TREN3dkRrbzdSc2hzZXY1Skl2eDhXbFh0ai9FMGZtYnpKZ25Bayt6ZmZ5WlBzTmZlVEpCcVViWEt4WkpFb0Q3dDdEUC9BL0w4ZzNyMXBwOTZsa3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODg5NDU0CWZpbGU6QmVsdWdhLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNAppbFdOaG1UYVFuY1d0UnRNdHdOZ0tNQXlkNEExV1I0VVI2eXd0RWtqSG5DdXFUN05ldm9pRXpwbE0yVERleEtWU3dRczJBS2JweXNGell5QVV1UldEQT09Cg==",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.2.4/Beluga_0.2.4_x86_64.app.tar.gz"
+    }
+  }
+}

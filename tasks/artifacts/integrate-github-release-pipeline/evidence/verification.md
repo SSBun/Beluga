@@ -1,41 +1,56 @@
 # GitHub CI/CD 实际验证
 
-## 已推送版本
+## 当前分发方式
 
-- `v0.2.1`：提交 `a6d22b7950fd20434861dea72d313da6ec4c2c1e`，首次接入流水线。
-- `v0.2.2`：提交 `dc84c661324cfc19943367917360ef67efaf6d36`，修复全新 runner 的工作区输出依赖顺序。
-- 原有 `v0.2.0` 未移动。
+用户明确接受免费分发：应用为 ad-hoc 签名、未经 Apple 公证；保留现有 Tauri 更新密钥、完整签名和版本绑定。首次打开与辅助功能权限限制写入 README、更新说明和 Release 标题。Apple 凭据不再是当前发行的前置条件。
 
-这些是源码验证标签；当前没有公开 GitHub Release 或安装包。
+`0.2.4` 已公开，双架构全部公开下载与固定 endpoint 已独立核对。`0.2.5` 修正首次创建草稿的复制延迟窗口，当前尚待新的完整 GitHub 运行。
 
-## 本地检查
+## 已推送与验证的版本
 
-- actionlint 1.7.12 检查两份 workflow 通过；下载的官方 actionlint 归档已核对其公开 SHA-256。
-- Node 语法、TypeScript、发行脚本类型、Rust locked 和版本配置检查通过。
-- 使用一次性临时密钥与 Tauri signer 生成实际签名，验证工具接受合法归档，拒绝版本不匹配和被篡改字节。没有使用正式更新私钥签署这些验证数据。
-- 只提交公钥；私钥通过标准输入保存至 GitHub Secret，并保留在仓库外的受限目录。没有读取或记录 GitHub Secret 原值。
-- 未运行项目单元测试或测试套件。
-
-## 真实 GitHub 运行
-
-| 运行 | 结果 | 观察 |
+| 版本 | 源码提交 | 结果 |
 | --- | --- | --- |
-| [0.2.1 CI](https://github.com/SSBun/Beluga/actions/runs/48487201670) | 失败 | 两种架构均在 pnpm check 找不到 proto、解析器和 API 绑定输出。根因为新 runner 没有先构建工作区依赖。 |
-| [0.2.2 CI](https://github.com/SSBun/Beluga/actions/runs/48487946083) | 成功 | 两个全新 macOS runner 先构建工作区依赖后，版本／类型、实际 App 构建及包内版本、CPU 架构、严格本地签名核对均通过。总耗时约 12 分钟。 |
-| [0.2.2 Release](https://github.com/SSBun/Beluga/actions/runs/48487993019) | 前置检查失败，后续跳过 | 标签和版本／构建号检查通过；明确缺少 Apple 证书、证书密码、签名身份及完整公证凭据。没有创建不完整 Release。 |
+| 0.2.1 | a6d22b7950fd20434861dea72d313da6ec4c2c1e | 首次流水线；CI 发现工作区输出依赖顺序缺陷。 |
+| 0.2.2 | dc84c661324cfc19943367917360ef67efaf6d36 | 双架构 CI 通过；当时采用 Developer ID／公证方案，缺 Apple 凭据时正确阻止发行。 |
+| 0.2.3 | 8f962bc9999720ddffeaa119ebe04bb3503c2134 | 改用 ad-hoc；双架构 CI 通过，ARM release 和本地完整归档通过；草稿按标签查询缺陷复现后取消发行，空草稿清理。 |
+| 0.2.4 | d5ecdb64d99047ac172ff715bb788a20f763e229 | 双架构 CI／release 构建通过；发布 job 第二次尝试成功，11 个资产公开。 |
 
-成功 CI 的 API 记录见 [ci-0.2.2.json](ci-0.2.2.json)。Release 记录见 [release-0.2.2.json](release-0.2.2.json)。通过已登录的 GitHub 网页再次核对 CI Summary，状态为 Success、2 jobs completed；核对结束后关闭本次浏览器任务。
+既有标签全部保留，不移动、覆盖或重签已公开版本。
 
-GitHub 账号通过 API 确认为 SSBun，Actions enabled；Secret 名单当前只有 TAURI_SIGNING_PRIVATE_KEY，Variables 为空。gh release list 读回为空。
+## 0.2.4 的真实公开发布
 
-## 未完成条件
+- [CI 48496888182](https://github.com/SSBun/Beluga/actions/runs/48496888182)：Apple Silicon 和 Intel 均 success。
+- [Release 48496895272](https://github.com/SSBun/Beluga/actions/runs/48496895272)：两架构构建成功；attempt 1 创建草稿后立即列表查询未获得预期状态，未上传或公开不完整资产；仅重跑失败的发布 job，attempt 2 success。
+- [公开版本 v0.2.4](https://github.com/SSBun/Beluga/releases/tag/v0.2.4)：双架构 ZIP、更新 tar.gz、更新签名、各归档 SHA-256，以及统一 latest.json，共 11 个文件。
+- 已独立无认证下载全部公开文件，完整更新签名、版本绑定和 SHA-256 均通过。
+- 对两种架构的 ZIP 和更新 tar.gz 分别解包，检查 CF 版本 0.2.4、构建号 6、标识 com.ssbun.beluga、main／两份 helper 的 ad-hoc 签名和 CPU 架构，均通过。
+- 公开文件逐个与 GitHub 原构建 build-info 的长度和 SHA-256 比对，11 个文件及合并清单一致。
+- 固定 endpoint 的原始字节与合并清单一致，平台为 darwin-aarch64、darwin-x86_64；distribution 明确 codeSigning=ad-hoc、notarized=false，说明含分发限制。
 
-要继续正式发行，需要配置：
+证据：[CI](ci-0.2.4.json)、[Release](release-0.2.4.json)、[ARM 元数据](ci-0.2.4-aarch64-build-info.json)、[Intel 元数据](ci-0.2.4-x86_64-build-info.json)、[公开下载与 App 核对](public-0.2.4-verification.json)、[公开清单](public-0.2.4-latest.json)。
 
-- Secrets：`APPLE_CERTIFICATE`、`APPLE_CERTIFICATE_PASSWORD`。
-- Variable：`APPLE_SIGNING_IDENTITY`，必须为 Developer ID Application。
-- 一套公证 Secrets：`APPLE_ID`／`APPLE_PASSWORD`／`APPLE_TEAM_ID`，或 `APPLE_API_KEY`／`APPLE_API_ISSUER`／`APPLE_API_KEY_CONTENT`。
+## 0.2.5 修正与验证前提
 
-未执行正式签名、公证、ZIP／更新包正向发布、draft 远端下载验签、公开 latest 清单核对及真实客户端 A → B 升级。相关流程代码已经提交，但目前只验证了缺凭据时拒绝发行的保护路径，不能声称完整发布链路通过。
+GitHub release 列表存在复制延迟，不能把创建后列表暂时缺失视为草稿不存在。与本次观察相符的官方说明见 [cli/cli#6599](https://github.com/cli/cli/issues/6599)。
 
-当前会话没有可用的新鲜独立 Reviewer 工具，独立复核义务保持 Required，未以自审或 CI 成功代替。
+修正后由创建 API 直接返回 draft 对象与 ID，后续按 ID 检查资产及公开状态；列表只用于恢复既有版本。创建前核对远端 peeled tag 指向构建源码提交。
+
+已在既有 0.2.3 标签上验证相同 POST 参数：立即返回有效草稿 ID，立即按 ID 读取成功，再删除本次空私有草稿，确认既有 latest 0.2.4 未受影响。证据见 [draft-post-response.json](draft-post-response.json)。该检查不代替新的完整 GitHub 标签运行。
+
+## 保护路径与本地检查
+
+- actionlint、Node 语法、TypeScript、发行脚本类型、Rust verifier 和版本配置检查通过。
+- 移除所有 Apple 环境变量，仅提供现有 Tauri 私钥时 preflight 通过；缺 Tauri 私钥仍拒绝，未输出密钥。
+- 构建子进程过滤 APPLE_*，显式 --adhoc；不导入证书、不提交公证、不声称 Gatekeeper 信任通过。
+- 错误分发元数据在上传前拒绝；完整签名工具接受合法包，拒绝错误版本和被篡改字节。
+- 本地 0.2.3 与 0.2.4 的真实 release App、ZIP 和签名更新包均通过检查，使用同一生产更新密钥，没有更换公钥。
+- 私钥仅保存在仓库外受限目录和 GitHub Secret；未记录 GitHub Secret 原值。
+- 未运行单元测试或项目测试套件。
+
+## 保留的验收边界
+
+签名完整性与 Tauri 更新真实性均不等于 Apple 公证。当前版本始终为 ad-hoc／未公证，不需要新增 Apple Secrets 或 Variables。
+
+没有安装或重启用户正在运行的应用；真实客户端 A → B 升级、设置保留、辅助功能权限连续性和新终端接入仍未验证。0.2.0 没有更新公钥和 endpoint，需要手动安装一次新版。
+
+当前会话没有可用的新鲜独立 Reviewer 工具。独立复核义务保持 Required，不以自审、构建或公开下载成功代替。

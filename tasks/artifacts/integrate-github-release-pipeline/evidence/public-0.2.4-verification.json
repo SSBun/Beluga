@@ -1,0 +1,207 @@
+{
+  "version": "0.2.4",
+  "build": "6",
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "endpoint": "https://github.com/SSBun/Beluga/releases/latest/download/latest.json",
+  "files": {
+    "Beluga_0.2.4_aarch64.app.tar.gz": {
+      "sha256": "95982298a7d778f84abc3510bb647b9b1576a14809476bd6e5c1d2a5b02582ea",
+      "size": 13648619
+    },
+    "Beluga_0.2.4_aarch64.app.tar.gz.sig": {
+      "sha256": "5da273ca13c5c033a8058d95bd4f148dcb93ce3fb0d39b4105a471a8e29e960a",
+      "size": 424
+    },
+    "Beluga_0.2.4_aarch64.app.tar.gz.sha256": {
+      "sha256": "4d409174bca74e086383ba1c8d95be01a267fbbfc4129c2b008f5ddd70c9cf2f",
+      "size": 98
+    },
+    "Beluga_0.2.4_aarch64.zip": {
+      "sha256": "a3a98cf00049f1cf266eca98e07d7439ce4abc6d470d65931414b0cec39db37e",
+      "size": 13415425
+    },
+    "Beluga_0.2.4_aarch64.zip.sha256": {
+      "sha256": "0d4491ddbfc745f6610fdde960a84f72524b860c2971531bc056fbc077a22d74",
+      "size": 91
+    },
+    "Beluga_0.2.4_x86_64.app.tar.gz": {
+      "sha256": "b23cf4d0e84e6de831f9572158cbe1836c67fa4f941c7bc4effc612c73166aa2",
+      "size": 14073425
+    },
+    "Beluga_0.2.4_x86_64.app.tar.gz.sig": {
+      "sha256": "493d0496cca4c5aac77ecaef3ac67ed0116e6662a10a4d035952a25f14a3e57f",
+      "size": 424
+    },
+    "Beluga_0.2.4_x86_64.app.tar.gz.sha256": {
+      "sha256": "68a451e88bcc4165413b8fdb49bf7386b59bab06b28e50ce647af029f3376fdd",
+      "size": 97
+    },
+    "Beluga_0.2.4_x86_64.zip": {
+      "sha256": "196bf14699a491404554d1a100123e8bc1ac02254e96202f154531f7f1a122a4",
+      "size": 13917059
+    },
+    "Beluga_0.2.4_x86_64.zip.sha256": {
+      "sha256": "0c9013f960216cbeb485494332dcd51f1db53616a5009448265aba0991f42add",
+      "size": 90
+    },
+    "latest.json": {
+      "sha256": "f720e28f0602a7a3d769a7cdbcb88a0a24fbf511915b24eee095d263d2f5723d",
+      "size": 2100
+    }
+  },
+  "platforms": {
+    "aarch64": {
+      "signature": "已使用已提交的更新公钥验证",
+      "archives": {
+        "updater": {
+          "version": "0.2.4",
+          "build": "6",
+          "identifier": "com.ssbun.beluga",
+          "architecture": "arm64",
+          "code": [
+            {
+              "path": "Beluga.app",
+              "metadata": [
+                "Identifier=com.ssbun.beluga",
+                "CodeDirectory v=20500 size=131857 flags=0x10002(adhoc,runtime) hashes=4114+3 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/Resources/bin/beluga-term",
+              "metadata": [
+                "Identifier=com.ssbun.beluga.term",
+                "CodeDirectory v=20500 size=15926 flags=0x10002(adhoc,runtime) hashes=492+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/MacOS/beluga-term",
+              "metadata": [
+                "Identifier=beluga-term-555549440522e5ed3da030bb801908c014caa437",
+                "CodeDirectory v=20500 size=15957 flags=0x10002(adhoc,runtime) hashes=492+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            }
+          ]
+        },
+        "installer": {
+          "version": "0.2.4",
+          "build": "6",
+          "identifier": "com.ssbun.beluga",
+          "architecture": "arm64",
+          "code": [
+            {
+              "path": "Beluga.app",
+              "metadata": [
+                "Identifier=com.ssbun.beluga",
+                "CodeDirectory v=20500 size=131857 flags=0x10002(adhoc,runtime) hashes=4114+3 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/Resources/bin/beluga-term",
+              "metadata": [
+                "Identifier=com.ssbun.beluga.term",
+                "CodeDirectory v=20500 size=15926 flags=0x10002(adhoc,runtime) hashes=492+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/MacOS/beluga-term",
+              "metadata": [
+                "Identifier=beluga-term-555549440522e5ed3da030bb801908c014caa437",
+                "CodeDirectory v=20500 size=15957 flags=0x10002(adhoc,runtime) hashes=492+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "x86_64": {
+      "signature": "已使用已提交的更新公钥验证",
+      "archives": {
+        "updater": {
+          "version": "0.2.4",
+          "build": "6",
+          "identifier": "com.ssbun.beluga",
+          "architecture": "x86_64",
+          "code": [
+            {
+              "path": "Beluga.app",
+              "metadata": [
+                "Identifier=com.ssbun.beluga",
+                "CodeDirectory v=20500 size=136625 flags=0x10002(adhoc,runtime) hashes=4263+3 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/Resources/bin/beluga-term",
+              "metadata": [
+                "Identifier=com.ssbun.beluga.term",
+                "CodeDirectory v=20500 size=16758 flags=0x10002(adhoc,runtime) hashes=518+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/MacOS/beluga-term",
+              "metadata": [
+                "Identifier=beluga-term-55554944eb7b347c433f3c85937f9fdc2b3bfa61",
+                "CodeDirectory v=20500 size=16789 flags=0x10002(adhoc,runtime) hashes=518+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            }
+          ]
+        },
+        "installer": {
+          "version": "0.2.4",
+          "build": "6",
+          "identifier": "com.ssbun.beluga",
+          "architecture": "x86_64",
+          "code": [
+            {
+              "path": "Beluga.app",
+              "metadata": [
+                "Identifier=com.ssbun.beluga",
+                "CodeDirectory v=20500 size=136625 flags=0x10002(adhoc,runtime) hashes=4263+3 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/Resources/bin/beluga-term",
+              "metadata": [
+                "Identifier=com.ssbun.beluga.term",
+                "CodeDirectory v=20500 size=16758 flags=0x10002(adhoc,runtime) hashes=518+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            },
+            {
+              "path": "Beluga.app/Contents/MacOS/beluga-term",
+              "metadata": [
+                "Identifier=beluga-term-55554944eb7b347c433f3c85937f9fdc2b3bfa61",
+                "CodeDirectory v=20500 size=16789 flags=0x10002(adhoc,runtime) hashes=518+2 location=embedded",
+                "Signature=adhoc",
+                "TeamIdentifier=not set"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

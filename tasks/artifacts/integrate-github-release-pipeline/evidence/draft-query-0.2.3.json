@@ -5,5 +5,5 @@
   "listAndIdEndpointStatus": 200,
   "draft": true,
   "assets": 0,
-  "cleanup": "deleted empty private draft; tag preserved"
+  "cleanup": "已删除空私有草稿，保留版本标签"
 }
