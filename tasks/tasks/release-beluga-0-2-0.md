@@ -2,13 +2,12 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In Progress (2026-12-10 12:56) |
+| Status | Blocked (2026-12-10 13:23) |
 | Kind | Task |
 
 ## Target
-
-- [ ] T1: 核对并提交全部本地改动，将应用版本和发行记录同步为 0.2.0。
-- [ ] T2: 在 SSBun 账号创建公开的 Beluga 仓库，将提交与 v0.2.0 版本标签推送到该仓库，并核对远端引用；保留签名、审核和真实升级的未完成说明，不虚报正式自动更新可用。
+- [x] T1: 核对并提交全部本地改动，将应用版本和发行记录同步为 0.2.0。
+- [x] T2: 在 SSBun 账号创建公开的 Beluga 仓库，将提交与 v0.2.0 版本标签推送到该仓库，并核对远端引用；保留签名、审核和真实升级的未完成说明，不虚报正式自动更新可用。
 
 ## Scope
 
@@ -45,10 +44,44 @@ pnpm check、Rust check、发行脚本类型检查、git diff --check 和 pnpm b
 
 全部本地变更已暂存。commit-guard 检查结果 blocked=false；Pi Hook 配置为 enabled／valid／supported。完整暂存空白检查发现既有原始构建／调试日志包含行尾空格和空白行；为保持证据字节不改写这些日志。排除 tasks/artifacts 原始证据后的源码、配置和文档空白检查通过。这是已知日志格式限制，不是应用构建失败。
 
+### 004 — 源码与标签已发布
+
+提交 380f1d1483db4844ccc66b03ee3dd1d3ead2fe22（feat: release Beluga 0.2.0）包含全部 258 个变更文件。创建 annotated v0.2.0，标签对象为 3d24f7552f1c882589cd4b8c3167606e82dd3779。通过原子推送将 main 和标签上传；git ls-remote 读回 main 和 peeled tag 均指向该版本提交。GitHub API 读回 PUBLIC、默认分支 main、仓库非空，地址 https://github.com/SSBun/Beluga。
+
+未创建 GitHub Release 或上传安装包，未公证。独立 Reviewer 工具仍不可用；此次记录实际提交和推送结果，不将未完成的独立复核或原更新器验收改为通过。随后仅提交本任务的发布核验记录，不移动 v0.2.0 标签。
+
 ## Task Summary
 
 **版本元数据**：[项目根目录](../../) 将应用与 workspace 版本同步为 0.2.0，由 Cargo 更新锁定文件，Tauri 独立构建号设为 2。
 
 **发布说明**：[CHANGELOG](../../CHANGELOG.md) 新增 0.2.0 源码版本条目；README 和品牌说明同步公开仓库地址与现状，不声称已通过正式更新验收。
 
-**GitHub 仓库**：创建公开 SSBun/Beluga，配置 origin；按用户要求准备提交全部既有本地改动及任务资料，不清理或重写本地历史。
+**GitHub 仓库**：创建公开 SSBun/Beluga，配置 origin，提交并推送全部本地改动与任务资料，发布 annotated v0.2.0 标签；不清理或重写本地历史。
+
+## Self Assessment
+
+| 维度 | 等级 | 依据和证据 | 局限 |
+| --- | --- | --- | --- |
+| 简洁性 | S | 仅同步版本、说明和现有本地改动，直接使用 git 与 gh，没有建立额外发布系统。 | 只发布源码与标签，不含安装包。 |
+| 稳定性 | B | 类型、Rust、脚本类型检查和实际 0.2.0 App 构建通过；包内版本与构建号、严格验签、远端引用均已读回。 | 全部源码的独立复核未完成；原更新器仍未做正式签名与 A → B 升级，不能把源码推送视为这些能力已验收。 |
+| 完整性 | B | 全部本地改动已提交，公开仓库、主分支和版本标签均已发布并核对。 | 当前工具集不能启动新鲜独立 Reviewer，R2 复核义务仍需保持 Required。 |
+
+## Block
+
+- Reason: 公开源码和标签已经发布，但当前没有可用的新鲜只读 Reviewer 启动工具，无法完成全部发布内容的 R2 独立复核；原更新器的既有 Required 义务也未解决。
+- Unblock when: 具备独立 Reviewer 工具后，对发布提交和本任务实际修改执行复核，验证发现项并完成必要修复。不得以此次源码已推送为由将原更新器任务改为通过。
+
+## Result
+
+- T1: 380f1d1483db4844ccc66b03ee3dd1d3ead2fe22 提交全部 258 个文件变更；Cargo／package／Tauri 版本 0.2.0、构建号 2；类型与 App 构建和签名检查通过，未运行测试套件。
+- T2: GitHub API 确认 SSBun/Beluga 为 PUBLIC、默认 main；原子推送后 main 与 v0.2.0 peeled 引用均为 380f1d1483db4844ccc66b03ee3dd1d3ead2fe22。保留签名／真实升级与独立复核限制，没有上传安装包。
+- Review gate: Required — 全部发布源码需独立复核；当前工具集无新鲜 Reviewer，义务保留，未以自审替代。
+## Review Assessment
+
+- Schema: task-review-assessment/v1
+- Level: R2
+- State: Current
+- Reason: 本次发布全部历史及复杂功能源码；版本和远端可验证，但源码独立复核尚缺，不用机械版本更新的低风险豁免覆盖整体公开范围。
+- Snapshot: Git release commit 380f1d1483db4844ccc66b03ee3dd1d3ead2fe22; tag object 3d24f7552f1c882589cd4b8c3167606e82dd3779; subsequent lifecycle-only record excluded from product scope
+- Evidence: Execution Log 002–004；构建、凭据模式检查与远端引用读回。
+- Task fingerprint: 242cf323ea26222f1dfd19b6f2f7d315f39aad9a9d5d7156e4a2d74dc679a9ce

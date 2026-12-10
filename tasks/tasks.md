@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — In Progress (2026-12-10 12:56)
+- [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — Blocked (2026-12-10 13:23)
 
 - [接入 Tauri 自动更新与纯文本更新面板](tasks/integrate-beluga-tauri-updater.md) — Blocked (2026-12-10 12:15)
 
