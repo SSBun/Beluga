@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10
+
+### 新增
+
+- GitHub Actions 在主分支推送和 PR 中检查版本、类型并构建 Apple Silicon／Intel 应用。
+- 版本标签触发正式签名、公证、双架构归档及 GitHub Release 发布流程；缺少必要凭据时阻止发布。
+- 客户端固定更新地址和持久更新公钥，更新归档签名必须绑定发行版本。
+- 发布前核对双架构版本、源码提交、摘要和完整更新签名，独立下载 draft 资产后才公开 Release。
+- 正式 Release 提供 ZIP 安装包、Tauri 更新归档、签名、SHA-256 和统一 latest.json。
+
+### 发布说明
+
+- macOS 构建号为 3；保留既有 v0.2.0 标签。
+- Apple 发行证书和公证凭据需要一次性配置。流水线不会自动改用 ad-hoc 正式发布，也不会覆盖已公开归档。
+- 构建与公开下载检查不等于真实客户端 A → B 升级验收；独立代码复核仍需单独完成。
+
 ## [0.2.0] - 2026-12-10
 
 ### 新增
@@ -27,5 +43,6 @@
 - 自动更新相关的先前复核义务保持 Required，本次源码发布不把它改为通过。
 - 检查采用类型检查和构建；未运行单元测试或项目测试套件。
 
-[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/SSBun/Beluga/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/SSBun/Beluga/tree/v0.2.0

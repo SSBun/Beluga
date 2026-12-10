@@ -1,5 +1,7 @@
 # 任务索引
 
+- [接入 GitHub CI 与 macOS 自动发行流水线](tasks/integrate-github-release-pipeline.md) — In Progress (2026-12-10 14:05)
+
 - [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — Blocked (2026-12-10 13:23)
 
 - [接入 Tauri 自动更新与纯文本更新面板](tasks/integrate-beluga-tauri-updater.md) — Blocked (2026-12-10 12:15)

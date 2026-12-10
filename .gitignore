@@ -6,3 +6,8 @@ dist/
 packages/*/dist/
 proto/dist/
 *.tsbuildinfo
+.env
+.env.local
+*.key
+*.p12
+*.p8

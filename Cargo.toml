@@ -1,9 +1,9 @@
 [workspace]
-members = ["src-tauri", "crates/alacritty_terminal", "crates/shell-color"]
+members = ["src-tauri", "crates/alacritty_terminal", "crates/shell-color", "tools/update-verifier"]
 resolver = "2"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 authors = ["Beluga contributors"]
 homepage = "https://github.com/aws/amazon-q-developer-cli"

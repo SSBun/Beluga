@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: macOS (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: aarch64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.11.0
+          run_install: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.91.0 --profile minimal
+          rustup default 1.91.0
+      - run: pnpm install --frozen-lockfile
+      - name: Check version and source
+        run: |
+          node scripts/release.mjs check
+          node --check scripts/release.mjs
+          node --check scripts/prepare-signing.mjs
+          pnpm check
+          pnpm exec tsc --noEmit --module NodeNext --moduleResolution NodeNext --target ES2022 --types node --skipLibCheck scripts/build-update.ts
+          cargo check --locked -p beluga-update-verifier
+      - name: Build local macOS application
+        run: pnpm build:app
+      - name: Check packaged version and architecture
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          python3 - <<'PY'
+          import json, os, plistlib, subprocess
+          from pathlib import Path
+          config = json.loads(Path('src-tauri/tauri.conf.json').read_text())
+          app = Path('target/debug/bundle/macos/Beluga.app')
+          info = plistlib.loads((app/'Contents/Info.plist').read_bytes())
+          assert info['CFBundleShortVersionString'] == config['version']
+          assert info['CFBundleVersion'] == config['bundle']['macOS']['bundleVersion']
+          expected = 'arm64' if os.environ['EXPECTED_ARCH'] == 'aarch64' else 'x86_64'
+          for binary in ['Contents/MacOS/Beluga', 'Contents/Resources/bin/beluga-term']:
+              actual = subprocess.check_output(['lipo', '-archs', str(app/binary)], text=True).strip()
+              assert actual == expected, (binary, actual, expected)
+          subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
+          print('Version, architecture and local signatures verified. This is not a notarized release.')
+          PY
