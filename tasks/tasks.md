@@ -1,6 +1,6 @@
 # 任务索引
 
-- [接入 GitHub CI 与 macOS 自动发行流水线](tasks/integrate-github-release-pipeline.md) — Blocked (2026-12-10 16:52)
+- [接入 GitHub CI 与 macOS 自动发行流水线](tasks/integrate-github-release-pipeline.md) — Blocked (2026-12-10 16:57)
 
 - [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — Blocked (2026-12-10 13:23)
 

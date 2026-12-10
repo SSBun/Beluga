@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Blocked (2026-12-10 16:52) |
+| Status | Blocked (2026-12-10 16:57) |
 | Artifacts | [Artifacts](../artifacts/integrate-github-release-pipeline/) |
 | Kind | Task |
 
@@ -122,6 +122,10 @@ CI 48502918542 与 Release 48502926904 均为 run attempt 1 success，源码 17d
 
 发行目标已由真实运行与公开资产支持；真实客户端升级／权限连续性不在本轮已实测结论内。没有可用的新鲜只读 Reviewer 工具，R2 独立复核保持 Required，任务不冒充完成该质量闸门。
 
+### 014 — 证据提交后的快照身份刷新
+
+发布证据已由 e9ccbba 提交并推送。随后 check-evidence 发现首次快照在证据仍未跟踪时捕获，其 Git 身份与提交后的已跟踪状态不同；文件内容和公开资产校验结果未变化。仅刷新已跟踪证据的快照绑定与评估，不改产品源码、发布资产或标签。独立 Reviewer 仍不可用，Required 保留，修正存档后继续保持 Blocked。
+
 ## Task Summary
 
 **GitHub Actions**：[.github/workflows](../../.github/workflows/) 提供双架构 CI 和标签发行，固定 Actions commit、最小权限及发行串行控制。0.2.5 的源码推送 CI 和首次标签发行均实际成功；PR 触发器、同一构建路径和权限仅做静态核对，未创建或运行真实 PR。
@@ -147,7 +151,7 @@ CI 48502918542 与 Release 48502926904 均为 run attempt 1 success，源码 17d
 - T1: v0.2.5／17d7d9b：源码推送 CI 48502918542 双架构 success；标签 Release 48502926904 run attempt 1 全部 success，包括首次创建、验签与公开下载。PR 仅静态确认同一 YAML job 与 read 权限，未实际创建 PR。证据 evidence/ci-0.2.5.json、release-0.2.5.json。
 - T2: 已公开 v0.2.5／构建号7：双架构 ZIP、完整签名更新包、摘要与合并 latest 共11个上传文件；无认证独立下载与原 CI metadata 全匹配，解包检查版本／架构及三处代码对象 ad-hoc 签名通过，签名绑定0.2.5。固定 endpoint 字节一致；0.2.4 与旧标签未覆盖。缺密钥、错误分发模式和错误签名／版本拒绝路径有证据。见 evidence/public-0.2.5-verification.json、public-0.2.5-latest.json、verification.md。
 - T3: README、CHANGELOG、docs/自动更新.md 与工作流已推送，说明仅需原 Tauri 更新 Secret、ad-hoc／未公证及首次允许／权限限制；登录 SSBun 的 GitHub 页面显示0.2.5 Latest与全部上传资产。无Apple前置条件，无安装重启、真实客户端A→B、权限连续性或独立复核的通过声明，未运行项目测试套件。见 evidence/verification.md、github-release-0.2.5.jpg。
-- Review gate: Required — 当前无可用的新鲜只读 subagent 派发工具，无法完成独立 task-review；保留 Required，未创建虚假报告或以自查替代。
+- Review gate: Required — 没有可用的新鲜只读 Reviewer 工具；未派发或伪造独立复核，不以主 Agent 自查替代。
 ## Block
 
 - Reason: 当前工具没有可派发的新鲜只读 Reviewer；R2 独立复核为 Required，不能以主 Agent 自查或 CI／Release 成功替代。已公开 0.2.5 的发行与下载核对结果保留，不回退为缺 Apple 凭据阻塞。
@@ -158,7 +162,7 @@ CI 48502918542 与 Release 48502926904 均为 run attempt 1 success，源码 17d
 - Schema: task-review-assessment/v1
 - Level: R2
 - State: Current
-- Reason: 涉及持久更新密钥、公开资产、双架构清单与客户端更新信任；完整 CI 和公开验签已成功，仍需独立复核，既有 Required 不可跳过。
-- Snapshot: snapshot:tasks/artifacts/integrate-github-release-pipeline/evidence/8132a824c6551033f7d10dc8204e47058e8a45ad87c2c1ff233c953d7d849405.json#8132a824c6551033f7d10dc8204e47058e8a45ad87c2c1ff233c953d7d849405
-- Evidence: evidence/verification.md；0.2.5 CI 48502918542／Release 48502926904 attempt 1 success；公开文件与 CI、完整更新签名、解包 App 版本／架构／ad-hoc 签名及固定 endpoint 均通过。
-- Task fingerprint: b59c539e687e840445f1bdb73e814d52beb3571dbe8bab051778930deb0c4345
+- Reason: 涉及持久更新密钥、公开资产与客户端更新信任；0.2.5 的发行及公开核对成功，既有独立复核义务保持 Required。
+- Snapshot: snapshot:tasks/artifacts/integrate-github-release-pipeline/evidence/e3063fb0de5d7d682126f15e9c48aba401a12686fc37987d075b981040c381b4.json#e3063fb0de5d7d682126f15e9c48aba401a12686fc37987d075b981040c381b4
+- Evidence: evidence/verification.md、public-0.2.5-verification.json；CI 48502918542／Release 48502926904 attempt 1 success；证据现已提交，刷新 Git 身份，字节未变化。
+- Task fingerprint: 64ac0b2ef67a142fd4c6a16962dbf357ca2a40093993d2f3fca2ff518e8e1ab5
