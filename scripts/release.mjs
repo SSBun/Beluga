@@ -12,6 +12,11 @@ const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 const fail = (message) => { throw new Error(message); };
 const stableVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const distribution = { codeSigning: 'ad-hoc', notarized: false };
+const distributionNotice = '分发限制：此版本使用 ad-hoc 签名，未经 Apple 公证。首次打开可能需要在系统设置的“隐私与安全”中手动允许；升级后辅助功能权限可能需要重新授权。Tauri 更新签名验证不等于 Apple 公证。';
+function verifyDistribution(value) {
+  if (value?.codeSigning !== 'ad-hoc' || value?.notarized !== false || Object.keys(value).length !== 2) fail('分发模式元数据必须明确为 ad-hoc／未公证。');
+}
 
 function info() {
   const config = json(join(root, 'src-tauri/tauri.conf.json'));
@@ -28,8 +33,9 @@ function info() {
   const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
   const section = changelog.split(new RegExp(`^## \\[${version.replaceAll('.', '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}\\s*$`, 'm'));
   if (section.length !== 2) fail('CHANGELOG 缺少当前版本的唯一条目。');
-  const notes = section[1].split(/^## \[/m)[0].trim().replace(/^###\s+/gm, '');
-  if (!notes) fail('当前版本更新说明为空。');
+  const changes = section[1].split(/^## \[/m)[0].trim().replace(/^###\s+/gm, '');
+  if (!changes) fail('当前版本更新说明为空。');
+  const notes = `${distributionNotice}\n\n${changes}`;
   const commit = run('git', ['rev-parse', 'HEAD'], true).trim();
   const tag = `v${version}`;
   if (process.env.RELEASE_TAG) {
@@ -37,7 +43,7 @@ function info() {
     if (run('git', ['rev-parse', `${tag}^{commit}`], true).trim() !== commit) fail('当前 checkout 不是标签指向的提交。');
     if (process.env.GITHUB_SHA && process.env.GITHUB_SHA !== commit) fail('工作流提交与源码提交不一致。');
   }
-  return { version, build, commit, tag, notes, pub_date: run('git', ['show', '-s', '--format=%cI', 'HEAD'], true).trim() };
+  return { version, build, commit, tag, notes, distribution, pub_date: run('git', ['show', '-s', '--format=%cI', 'HEAD'], true).trim() };
 }
 
 function check() {
@@ -52,14 +58,8 @@ function check() {
 function preflight() {
   const value = check();
   if (process.env.GITHUB_REPOSITORY !== repository) fail('发行仅允许在 SSBun/Beluga 运行。');
-  const required = ['TAURI_SIGNING_PRIVATE_KEY', 'APPLE_CERTIFICATE', 'APPLE_CERTIFICATE_PASSWORD', 'APPLE_SIGNING_IDENTITY'];
-  const missing = required.filter((name) => !process.env[name]?.trim());
-  const account = ['APPLE_ID', 'APPLE_PASSWORD', 'APPLE_TEAM_ID'].every((name) => process.env[name]?.trim());
-  const api = ['APPLE_API_KEY', 'APPLE_API_ISSUER', 'APPLE_API_KEY_CONTENT'].every((name) => process.env[name]?.trim());
-  if (!account && !api) missing.push('完整 Apple ID 公证凭据或完整 Apple API 公证凭据');
-  if (missing.length) fail(`缺少发行 Secrets／Variables：${missing.join('、')}。不会创建或公开 Release。`);
-  if (!process.env.APPLE_SIGNING_IDENTITY.startsWith('Developer ID Application:')) fail('发行身份必须是 Developer ID Application。');
-  console.log(`${value.tag} 发行凭据存在性检查通过。`);
+  if (!process.env.TAURI_SIGNING_PRIVATE_KEY?.trim()) fail('缺少 TAURI_SIGNING_PRIVATE_KEY，不会创建或公开 Release。');
+  console.log(`${value.tag} 更新签名密钥已配置；发行模式为 ad-hoc／未公证，不需要 Apple 凭据。`);
 }
 
 function allFiles(directory) {
@@ -81,6 +81,7 @@ function verify(directory) {
   for (const record of records) {
     const metadata = json(record);
     const { arch } = metadata;
+    verifyDistribution(metadata.distribution);
     if (!architectures.includes(arch) || platforms[`darwin-${arch}`]) fail('架构缺失、重复或未知。');
     if (metadata.version !== value.version || metadata.build !== value.build || metadata.commit !== value.commit) fail('发行版本、构建号或源码提交不匹配。');
     const dir = dirname(record);
@@ -98,6 +99,7 @@ function verify(directory) {
       if (readFileSync(join(dir, `${name}.sha256`), 'utf8').trim() !== `${sha256(join(dir, name))}  ${name}`) fail('校验文件与归档不匹配。');
     }
     const manifest = json(join(dir, 'latest.json'));
+    verifyDistribution(manifest.distribution);
     if (manifest.version !== value.version || manifest.notes !== value.notes || manifest.pub_date !== value.pub_date || Object.keys(manifest.platforms).length !== 1) fail('架构清单的版本、说明或发布日期不一致。');
     const platform = manifest.platforms[`darwin-${arch}`];
     if (!platform || platform.url !== `https://github.com/${repository}/releases/download/${value.tag}/${archive}` || platform.signature !== readFileSync(join(dir, `${archive}.sig`), 'utf8').trim()) fail('更新下载地址或签名不正确。');
@@ -106,7 +108,7 @@ function verify(directory) {
   }
   const merged = join(root, 'target/publish/latest.json');
   mkdirSync(dirname(merged), { recursive: true });
-  writeFileSync(merged, JSON.stringify({ version: value.version, notes: value.notes, pub_date: value.pub_date, platforms }, null, 2) + '\n');
+  writeFileSync(merged, JSON.stringify({ version: value.version, notes: value.notes, pub_date: value.pub_date, distribution, platforms }, null, 2) + '\n');
   assets.push(merged);
   console.log('双架构产物、源码提交、摘要、更新签名和统一清单检查通过。');
   return { value, assets };
@@ -146,7 +148,7 @@ async function publish(directory) {
   try { latest = JSON.parse(run('gh', ['api', `repos/${repository}/releases/latest`], true)); }
   catch (error) { if (!String(error.stderr).includes('HTTP 404')) throw error; }
   if (latest && compareVersions(value.version, latest.tag_name.replace(/^v/, '')) <= 0) fail('新版本必须高于当前稳定 Release，防止 latest 回退。');
-  if (!existing) run('gh', ['release', 'create', value.tag, '--repo', repository, '--verify-tag', '--draft', '--title', `Beluga ${value.version}`, '--notes-file', 'target/release-notes.txt']);
+  if (!existing) run('gh', ['release', 'create', value.tag, '--repo', repository, '--verify-tag', '--draft', '--title', `Beluga ${value.version} (ad-hoc, not notarized)`, '--notes-file', 'target/release-notes.txt']);
   const draft = releaseByTag(value.tag);
   if (!draft?.draft || draft.prerelease || draft.tag_name !== value.tag) fail('远端 draft Release 状态不正确。');
   const expectedNames = assets.map((path) => basename(path));
@@ -187,7 +189,7 @@ async function publish(directory) {
     const endpoint = join(temporary, 'latest.json');
     await publicDownload(`https://github.com/${repository}/releases/latest/download/latest.json`, endpoint);
     if (sha256(endpoint) !== sha256(join(root, 'target/publish/latest.json'))) fail('客户端固定 endpoint 未指向本次清单。');
-    if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `## Beluga ${value.version}\n\n发布与公开下载检查通过：https://github.com/${repository}/releases/tag/${value.tag}\n\n两个 CPU 架构的归档、完整签名、摘要和固定更新清单均已核对。真实客户端 A → B 升级仍需单独验收。\n`, { flag: 'a' });
+    if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `## Beluga ${value.version}\n\n发布与公开下载检查通过：https://github.com/${repository}/releases/tag/${value.tag}\n\n两个 CPU 架构的归档、完整 Tauri 更新签名、摘要和固定更新清单均已核对。App 为 ad-hoc 签名，未经 Apple 公证；首次打开和辅助功能权限可能需要手动处理。真实客户端 A → B 升级仍需单独验收。\n`, { flag: 'a' });
   } finally { rmSync(temporary, { recursive: true, force: true }); }
 }
 

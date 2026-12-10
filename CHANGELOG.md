@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-10
+
+### 变更
+
+- GitHub Release 改用免费分发：Apple Silicon 和 Intel 应用使用 ad-hoc 签名，不导入 Apple 证书，也不进行公证。
+- 保留 Tauri 更新包的完整签名、签名版本绑定、双架构清单合并和公开下载核对。
+- 安装包、更新清单和 Release 说明明确标注 ad-hoc／未经公证，签名密钥缺失或验证失败时仍阻止发布。
+
+### 分发限制
+
+- macOS 构建号为 5。首次打开可能需要在「系统设置 → 隐私与安全」中手动允许。
+- 更新后辅助功能权限可能需要重新授权。Tauri 更新签名不能替代 Apple 公证或 Gatekeeper 信任。
+- 真实客户端升级和权限连续性需要单独验收，不以 CI 或归档验签结果代替。
+
 ## [0.2.2] - 2026-12-10
 
 ### 修复
@@ -54,7 +68,8 @@
 - 自动更新相关的先前复核义务保持 Required，本次源码发布不把它改为通过。
 - 检查采用类型检查和构建；未运行单元测试或项目测试套件。
 
-[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/SSBun/Beluga/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/SSBun/Beluga/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/SSBun/Beluga/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/SSBun/Beluga/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/SSBun/Beluga/tree/v0.2.0

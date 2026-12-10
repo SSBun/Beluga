@@ -4,7 +4,7 @@
   <p><strong>面向 macOS 本地 zsh 的终端上下文补全应用。</strong></p>
   <p>在终端中输入命令，通过独立候选面板查看子命令、参数、文件和历史候选。</p>
   <p>
-    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.2.2-blue" alt="版本 0.2.2"></a>
+    <a href="src-tauri/tauri.conf.json"><img src="https://img.shields.io/badge/版本-0.2.3-blue" alt="版本 0.2.3"></a>
     <a href="#支持范围与限制"><img src="https://img.shields.io/badge/平台-macOS-silver" alt="平台 macOS"></a>
     <a href="LICENSE.MIT"><img src="https://img.shields.io/badge/上游许可-MIT%20%2F%20Apache--2.0-green" alt="上游许可 MIT 与 Apache-2.0"></a>
   </p>
@@ -18,7 +18,7 @@
 
 ## 项目状态
 
-Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前源码版本为 `0.2.2`（macOS 构建号 `4`），提供本地 debug 应用包构建方式。[GitHub Actions](https://github.com/SSBun/Beluga/actions) 已配置双架构构建和标签发行流程；正式发行仍需有效的 Developer ID 和公证凭据。本次源码版本不代表真实客户端自动升级已验收。版本变化见 [CHANGELOG](CHANGELOG.md)。
+Beluga 是本地开发阶段的独立应用，主窗口使用 Tauri，候选界面使用 React。当前源码版本为 `0.2.3`（macOS 构建号 `5`），提供本地 debug 应用包构建方式。[GitHub Actions](https://github.com/SSBun/Beluga/actions) 提供双架构构建和标签发行；发行包采用 **ad-hoc 签名，未经 Apple 公证**，不需要付费 Apple 证书。首次从网上下载安装后，可能需要在「系统设置 → 隐私与安全」中手动允许；更新后辅助功能权限也可能需要重新授权。源码版本和发布资产的验签，不等于真实客户端升级已验收。版本变化见 [CHANGELOG](CHANGELOG.md)。
 
 ## 核心能力
 
@@ -72,7 +72,7 @@ open target/debug/bundle/macos/Beluga.app
 BELUGA_SIGNING_IDENTITY="你的个人开发证书名称" pnpm build:app
 ```
 
-这不会自动完成 Developer ID 分发、公证或发布。临时签名随重新构建可能变化，旧辅助功能授权不保证适用于新版。
+这不会完成 Apple 公证或发布。当前发行流水线也使用 ad-hoc 签名，下载后的首次打开需要用户自行允许；Tauri 更新归档的签名与 macOS 信任是不同机制。临时代码签名随重新构建可能变化，旧辅助功能授权不保证适用于新版。
 
 ### 首次使用
 
@@ -89,7 +89,7 @@ BELUGA_SIGNING_IDENTITY="你的个人开发证书名称" pnpm build:app
 
 关闭主窗口只会隐藏窗口，Beluga 和终端服务会继续运行。点击菜单栏鲸尾图标可打开 macOS 原生浮动菜单：状态区开关可直接启停自动补全，「设置…」恢复主窗口，「退出 Beluga」结束应用；点击菜单外部或按 Esc 收起菜单。快捷开关与主窗口使用同一份设置。弹出容器和玻璃材质由 AppKit 提供，菜单内容继续使用 React。
 
-「检查更新…」和「关于」页现在打开 Tauri Updater 更新窗口，支持纯文本更新说明、下载进度、取消和重试。下载验签通过后，由用户选择「重启并更新」。后台检查默认在启动约 30 秒后及每 24 小时执行，可关闭；无更新或后台检查失败时不弹窗。客户端使用固定的 GitHub 更新清单和仓库内公钥；尚无正式 Release 或网络失败时会明确显示检查错误，不会假报「已是最新」。正式签名、更新清单和真实升级要求见[自动更新](docs/自动更新.md)。
+「检查更新…」和「关于」页现在打开 Tauri Updater 更新窗口，支持纯文本更新说明、下载进度、取消和重试。下载验签通过后，由用户选择「重启并更新」。后台检查默认在启动约 30 秒后及每 24 小时执行，可关闭；无更新或后台检查失败时不弹窗。客户端使用固定的 GitHub 更新清单和仓库内公钥；尚无正式 Release 或网络失败时会明确显示检查错误，不会假报「已是最新」。免费分发、更新清单和真实升级要求见[自动更新](docs/自动更新.md)。
 
 | 目标 | 入口或位置 |
 | --- | --- |

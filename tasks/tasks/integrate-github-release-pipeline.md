@@ -2,32 +2,32 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Blocked (2026-12-10 14:47) |
+| Status | In Progress (2026-12-10 15:05) |
 | Artifacts | [Artifacts](../artifacts/integrate-github-release-pipeline/) |
 | Kind | Task |
 
 ## Target
 
 - [ ] T1: GitHub 对源码推送和 PR 执行构建检查，推送版本标签后自动构建并发布对应 macOS GitHub Release。
-- [ ] T2: Release 包含可安装产物、签名更新包及合并后的更新清单，版本与标签一致；凭据缺失或构建验签失败时不公开不完整版本。
+- [ ] T2: Release 包含 ad-hoc 签名且未公证的可安装产物、经 Tauri 完整签名验证的更新包及合并清单，版本与标签一致并明确分发限制；缺少更新签名密钥或构建验签失败时不公开不完整版本。
 - [x] T3: 提供 Secrets 配置和发布操作说明，提交并推送流水线，核对可执行的 GitHub 运行结果，明确签名、公证、升级及独立复核的未验证项。
 
 ## Scope
 
-用户已确认上轮展示的 CI／双架构自动发行目标，并授权登录检查 GitHub 状态、发布新的修复版本验证。保留 v0.2.0，不降级为未经公证的正式发布；不会伪造 Apple 凭据。只在明确缺少既有密钥时初始化 Tauri 更新签名，并将私钥安全配置到本仓库 Secrets。
+用户已确认 CI／双架构自动发行，并授权登录检查 GitHub 状态、发布新的修复版本验证。用户随后明确说明没有付费 Apple 证书，并接受免费分发方案：应用使用 ad-hoc 签名，不进行公证；首次打开可能需要手动允许，辅助功能权限连续性需实测。保留既有标签和 Tauri 更新密钥，发布说明与更新说明明确标注限制。
 
 ## Plan
 
 1. 普通 main 推送和 PR 执行双架构 macOS 构建及类型检查，不向 PR 提供发行 Secrets。
-2. 标签发行先校验版本、变更记录和必要凭据；再独立构建、正式签名、公证、验签并上传两套架构产物。
+2. 标签发行校验版本、变更记录和 Tauri 更新密钥；再独立构建、ad-hoc 签名、完整更新签名验证并上传两架构产物，不使用 Apple 证书或公证。
 3. 发布任务合并清单并核对架构、版本、提交、摘要和完整更新签名；先创建 draft 并验证远端资产，再公开 Release，防止覆盖已发布版本或将 latest 降级。
-4. 初始化缺失的 Tauri 密钥，仅保存安全的本机私钥与 GitHub Secret，提交公钥和固定更新 endpoint。Apple 证书和公证凭据缺失时明确阻止发行，不生成替代身份。
-5. 以 0.2.1／构建号 3 起进行修复版本验证，当前修复为 0.2.2／构建号 4；提交推送并检查真实 GitHub Actions 与 Release 状态，不移动已有标签。
+4. 复用已保存的 Tauri 签名密钥和客户端公钥，移除 Apple Secrets、证书导入及公证步骤；发布元数据明确 codeSigning=ad-hoc、notarized=false。
+5. 下一修复版本为 0.2.3／构建号 5；提交推送并实际检查双架构构建、Release 下载与清单。需要修改已打标签源码时继续递增补丁号，不移动既有标签。
 6. 执行适用的静态、构建和发行边界检查，不运行未经要求的项目测试套件。当前没有可用的新鲜只读 Reviewer 工具，保留 R2 独立复核缺口。
 
 ## Decisions
 
-复用现有 build-update.ts 和官方 Tauri updater 产物格式；安装产物使用 ZIP（可解压复制 App），更新产物使用 .app.tar.gz。发布必须具备 Developer ID 与公证，不将 Apple Development 或 ad-hoc 当作正式签名。
+复用 build-update.ts、官方 Tauri updater 格式和现有更新签名密钥。安装产物为 ZIP，更新产物为 .app.tar.gz。当前发行模式为用户明确接受的 ad-hoc／未公证分发，不能声称具备 Developer ID、Apple 公证或 Gatekeeper 正常分发信任。Tauri 更新签名和版本绑定仍必须通过完整验证。
 
 ## Execution Log
 
@@ -63,6 +63,18 @@ GitHub CI 48487946083 最终 conclusion=success，Intel 和 Apple Silicon 两个
 
 正式 Release 仍停在 Apple 凭据缺失处，gh release list 为空；不将 CI debug 包构建成功等同于正式签名、公证或客户端升级通过。完成记录后只提交证据／任务状态，使用 skip-ci 避免为无产品代码变化的记录提交重复启动已通过的 native CI；不修改版本标签或产品源码。
 
+### 006 — 用户接受免费分发方案
+
+用户说明没有付费 Apple 开发者证书，随后明确接受 ad-hoc 签名、未公证的双架构发布和 Tauri 更新签名方案，并接受首次 Gatekeeper 手动允许与权限连续性需实测的限制。该授权替代之前的 Apple 凭据阻塞条件，不替代真实下载／更新验收和独立复核。当前 GitHub 仍只有 TAURI_SIGNING_PRIVATE_KEY，公开 Release 为空，工作区产品源码干净；复用同一密钥，不重新生成或轮换。
+
+### 007 — ad-hoc 流程实现与本地检查
+
+当前版本调整为 0.2.3／构建号 5。Release 只读取现有 Tauri 更新密钥，移除全部 Apple Secrets／Variables、证书导入、公证与 Gatekeeper 通过断言。helper 和 App 均强制 ad-hoc，完整 Tauri 签名与签名版本绑定保持不变。构建子进程过滤 APPLE_* 环境变量，避免残留环境触发 Apple 服务。
+
+构建元数据与清单新增 codeSigning=ad-hoc、notarized=false；发布合并时检查两架构一致。Release 标题及更新说明明确注明首次打开和权限限制。用户可用 --adhoc 显式运行构建，旧 --notarize 不再接受。
+
+本地版本、Node 语法、TypeScript、发行脚本类型、Rust verifier 和 actionlint 检查通过。前置检查实际验证：移除所有 Apple 环境变量，仅提供现有 Tauri 私钥即可通过；缺该私钥仍拒绝，未输出私钥内容。下一步提交并推送源码与新标签，运行真实打包和发布验证，不移动旧标签。
+
 ## Task Summary
 
 **GitHub Actions**：[.github/workflows](../../.github/workflows/) 新增双架构 CI 和标签发行工作流，固定 Actions commit、最小权限及发行串行控制，普通 PR 不读取发行 Secrets。
@@ -81,11 +93,6 @@ GitHub CI 48487946083 最终 conclusion=success，Intel 和 Apple Silicon 两个
 | 稳定性 | B | actionlint、本地语法／类型／Rust 检查、实际完整签名拒绝路径通过；GitHub 两架构 CI 均成功，缺 Apple 凭据时实际阻止 Release。 | 正式签名、公证、产物上传和远端验签正向路径未运行；缺独立 Reviewer 工具，不能证明生产发布安全完整。 |
 | 完整性 | B | 工作流、更新器适配、Secrets 初始化、配置说明、提交与验证标签及真实 Actions 状态均已交付。 | 尚无 Apple 证书／公证配置，未公开正式 Release，未执行 A → B 升级或独立复核。 |
 
-## Block
-
-- Reason: 正式发行缺少 APPLE_CERTIFICATE、APPLE_CERTIFICATE_PASSWORD、APPLE_SIGNING_IDENTITY 和完整 Apple 公证凭据；Release 48487993019 已据此拒绝继续。当前工具集还缺新鲜只读 Reviewer，R2 独立复核未完成。
-- Unblock when: 在 GitHub 配置有效 Developer ID 证书、密码、签名身份和一套完整公证凭据，重新运行 v0.2.2 Release 并核对完整产物、远端下载／更新清单及真实升级；具备独立 Reviewer 工具后完成复核和必要修复。保留已有标签，不用未公证发布替代。
-
 ## Result
 
 - T3: 工作流、更新器公钥／endpoint、Secrets 说明和验证修复标签已推送；已登录 GitHub 网页及 API 确认 0.2.2 两架构 CI 成功，Release 48487993019 因缺 Apple 凭据停止且无公开 Release。正式签名、升级与独立复核未完成。见 evidence/verification.md。
@@ -94,7 +101,7 @@ GitHub CI 48487946083 最终 conclusion=success，Intel 和 Apple Silicon 两个
 
 - Schema: task-review-assessment/v1
 - Level: R2
-- State: Current
+- State: Stale
 - Reason: 自动发行涉及 Secrets、代码签名、公证、公开资产与客户端更新信任；CI 成功不能替代未运行的正式发行和独立复核。
 - Snapshot: snapshot:tasks/artifacts/integrate-github-release-pipeline/evidence/e7cf870b89bcad87e08b08ad7f68ec248b6c3051451fc087e0480a1d32ac49db.json#e7cf870b89bcad87e08b08ad7f68ec248b6c3051451fc087e0480a1d32ac49db
 - Evidence: evidence/verification.md；GitHub CI 48487946083 success，Release 48487993019 缺凭据失败；完整签名正负路径本地核对。
