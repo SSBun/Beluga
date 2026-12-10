@@ -1,0 +1,444 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-github-release-pipeline",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "c5d7fe1650a3a93823c15de85f1c5b1c2b0b707ea57a3be90faf818d9cb7db6e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4bddd2388c2ea5c81606564b8e4c1df9123554e6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4bddd2388c2ea5c81606564b8e4c1df9123554e6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "ce997f0e6a6ecfb921e966edfe0b846c7756b3e95235984e2e49f1d13b8b88f4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1ee1872bad34350b45b0071a262841af835f82ad"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1ee1872bad34350b45b0071a262841af835f82ad",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "4aec7ba58b79097dd72b701be8e75a97408df36a4922fdee0ceeedd8725c057c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "20b9f2b8b43da5805c23b6104dc933f72941b80c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "20b9f2b8b43da5805c23b6104dc933f72941b80c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "79a9faf32ecd6bc32bbfdf7561e4d01efa44b5380df9b20ba6acf392451c3049",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d876d07e2135793c12ae3a393d0151cdd8a5a562"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d876d07e2135793c12ae3a393d0151cdd8a5a562",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "78c0436d14446a4f7f5ba2ae0ac339242756e7c4134933c1862a80176521d6b1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2b7471fc9f72fc77df468550753c71458b0bafef"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2b7471fc9f72fc77df468550753c71458b0bafef",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "7b9d4a60baf456ea614d0ea8806b95ac52f5c765798c9e759e489564e0b1773f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "18087e8ed5e5fbcd8b459c5bb1b14c2bde1c4584"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "18087e8ed5e5fbcd8b459c5bb1b14c2bde1c4584",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/自动更新.md",
+      "sha256": "caeb1c60848ffc62a4979460185a1f904a7ff100f3f02c956e2ad96dc8fcdee1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5ee399e19c99722121123438aecbaec81af5632"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5ee399e19c99722121123438aecbaec81af5632",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "627b531bcfb692bab73f1549ba15a1236111f1fd7285c61121a50c3a4d136359",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d7b83dfcf1f078ff5a6ba491fb3e542062971ffa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d7b83dfcf1f078ff5a6ba491fb3e542062971ffa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "4b50c669356dab3e907b97a7301a91e2d46a70147af5d05313a43d381f05a0c1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cfdc18fd463c0c2341c036f1b17301e68c247dad"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cfdc18fd463c0c2341c036f1b17301e68c247dad",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-update.ts",
+      "sha256": "29d22c2b30af59c1cdc8316a81917f0c45db81ebcea200ffb395ee2eb6f2fa00",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c46b72b4c9e90b598c7aad10be57739980d4213c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c46b72b4c9e90b598c7aad10be57739980d4213c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/prepare-signing.mjs",
+      "sha256": "f26b921602b55ab3b15ad6374662dffebb138e2af7d11bec7c377a97c4df71ae",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d4172f8f9b408591f9d140083bc825ba42a0fb2e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d4172f8f9b408591f9d140083bc825ba42a0fb2e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/release.mjs",
+      "sha256": "3eed66a11ac87c403b5a328c6710ccc1ab1018625e341efe4117963321f83999",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7decee0dda1cbe54a108d4eef0682c98b2ecec88"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7decee0dda1cbe54a108d4eef0682c98b2ecec88",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/sign-local-app.ts",
+      "sha256": "634ea297a9a500a33300ae465dac4701dcd789953eff092191c4112e4298cb8e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "41466bde430b35e053da85c975f9c3277c85f7af"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "41466bde430b35e053da85c975f9c3277c85f7af",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "40f7eb50883331031e82889e6c016c40071505e295fa2fe1c89d09f554a7bca5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "076480b3827b2e874266a8da6884df01cc5d3947"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "076480b3827b2e874266a8da6884df01cc5d3947",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/updater.rs",
+      "sha256": "d82be4d21126e4076bcb885f01f69a17e25d3a128d4c1239f83568a516011c9a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "45d8146a33cfd98606ba7f71d11d6007af66618d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "45d8146a33cfd98606ba7f71d11d6007af66618d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "d9d25690c38393a7b316395cca513a304e6e8d128e588a639c6e848ddbfff383",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1b07cfea0f9fa8676566142ad1ed0e73b31347a2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1b07cfea0f9fa8676566142ad1ed0e73b31347a2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/updater.pub",
+      "sha256": "f9df76d0d73403b46c6bbe87e130c2c4af40900bb9d82bf1937a7c791e4d529a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dacd9d53bd551b3d1f878155efd5919cc9aa23ed"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dacd9d53bd551b3d1f878155efd5919cc9aa23ed",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/ci-0.2.5-aarch64-build-info.json",
+      "sha256": "e7b2a1cb24bc081d626d1ef01561a326ab3f281771f844f17fd57e553270a2ec",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/ci-0.2.5-x86_64-build-info.json",
+      "sha256": "609231df86b37e2bb71b73bc31408ed2aedf2fdb6345d7b22207af0ebe9758eb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/ci-0.2.5.json",
+      "sha256": "dafa792f7010ee96a927a823e07af60ce44fa440ce5db0d74b26620b5d10474d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/draft-post-response.json",
+      "sha256": "bd6e023f6a8cfd46c647539ad817611ca571b065c72ad968bf42f34d04f23dfd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "51fc8190725108259a14cc28f0af65b3991b4e71"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "51fc8190725108259a14cc28f0af65b3991b4e71",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/draft-query-0.2.3.json",
+      "sha256": "1373572f42cf140760dcee3d5a095f5fd1946eb3f0f0569423f7747966038113",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a2559c384ce0e9c717958fbf7f5e3462d399f44c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a2559c384ce0e9c717958fbf7f5e3462d399f44c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/github-release-0.2.5.jpg",
+      "sha256": "5269ff08e628cb9b461c48e4e4aaa2c9861d8efbec784a5205677e24907e1d2c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/public-0.2.5-latest.json",
+      "sha256": "2991a18e920283df91c558a9fb774689ed6999781399e18599787377ee5423b4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/public-0.2.5-verification.json",
+      "sha256": "be162f26e1f2ca88461fb6ffee0517a5ff66935e1a32aeb415d104e0552f157e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/release-0.2.5-assets.json",
+      "sha256": "66369f1d295bbcd0bd4f10f288890b7a1072500fc205fdb5d100a7954fdaa87f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/release-0.2.5.json",
+      "sha256": "47ac4decf049e2d0b173948e400dd41e63a22b591acea2adfb9dc06338195257",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/verification.md",
+      "sha256": "0fe6429d43c0464d3c6c97e5152a2248a4a5ca3010878aaab0d89dd0956a753d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3b8317964980d862e89001ea8c6e176e006f3dfb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3b8317964980d862e89001ea8c6e176e006f3dfb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tools/update-verifier/Cargo.toml",
+      "sha256": "e1425713d6887a2fdb1f339375bf91583e980e16b83daa0e953442b629abc6d3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1e4a35d361e166b43275a879da45bafb50faf129"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1e4a35d361e166b43275a879da45bafb50faf129",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tools/update-verifier/src/main.rs",
+      "sha256": "431db739c63f336fca1d1b8fc95957e519a9e77c8f9e101dc888cd206f4d6640",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "765402603147d248cccbc1aea5e857e0bf72e035"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "765402603147d248cccbc1aea5e857e0bf72e035",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

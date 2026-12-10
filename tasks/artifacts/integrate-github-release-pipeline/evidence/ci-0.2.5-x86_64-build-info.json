@@ -1,0 +1,32 @@
+{
+  "version": "0.2.5",
+  "build": "7",
+  "commit": "17d7d9b3c21e31d179ce0d8c00e01ec7d87afc31",
+  "arch": "x86_64",
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "files": {
+    "Beluga_0.2.5_x86_64.app.tar.gz": {
+      "sha256": "8265896be7ef8b50ea872a482b882332f4d0f20ee95b8b80c790d5d982f714f8",
+      "size": 14073356
+    },
+    "Beluga_0.2.5_x86_64.app.tar.gz.sig": {
+      "sha256": "5947ac9cc0f922fbe8667c5cfe9c0c07dfdaf3090f688e0144e3eb04d60e1fd0",
+      "size": 424
+    },
+    "Beluga_0.2.5_x86_64.app.tar.gz.sha256": {
+      "sha256": "245c103e8b2a738adc886553eb81e65f15cad128de218e3a45f365f16a73d7df",
+      "size": 97
+    },
+    "Beluga_0.2.5_x86_64.zip": {
+      "sha256": "2f047e9949b6f8d46d841df4a96f65508347b3fada0107a406f5033f5614f9ec",
+      "size": 13916990
+    },
+    "Beluga_0.2.5_x86_64.zip.sha256": {
+      "sha256": "323f840f04d9f72789b110e704380ba81ca0537d99b830f0a903fa30a8c0e70a",
+      "size": 90
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": 476381360,
+  "tag_name": "v0.2.5",
+  "name": "Beluga 0.2.5 (ad-hoc, not notarized)",
+  "draft": false,
+  "prerelease": false,
+  "html_url": "https://github.com/SSBun/Beluga/releases/tag/v0.2.5",
+  "published_at": "2026-12-10T08:44:31Z",
+  "assets": [
+    {
+      "name": "Beluga_0.2.5_aarch64.app.tar.gz",
+      "size": 13645960,
+      "digest": "sha256:96ac2cf237b4af95fe900c7a4a5d3106348026dd7d5a430a0e3731fd05ebfa43",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_aarch64.app.tar.gz"
+    },
+    {
+      "name": "Beluga_0.2.5_aarch64.app.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:7d20422029089072e4dd6fa0410e6fea44ba50ea216d7c851aea24ee61ccb7ea",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_aarch64.app.tar.gz.sha256"
+    },
+    {
+      "name": "Beluga_0.2.5_aarch64.app.tar.gz.sig",
+      "size": 424,
+      "digest": "sha256:b04172c4d10f0d1af180b88a18d9ed27b6c1d2360a094b6e41272803beeb0fb9",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_aarch64.app.tar.gz.sig"
+    },
+    {
+      "name": "Beluga_0.2.5_aarch64.zip",
+      "size": 13415187,
+      "digest": "sha256:d98acff5fe58c7a3c5db5b73101edc4f722c893f6c65866379e92e6b6f0ad5e1",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_aarch64.zip"
+    },
+    {
+      "name": "Beluga_0.2.5_aarch64.zip.sha256",
+      "size": 91,
+      "digest": "sha256:f213bfce78592f79001b13494a03eb9ac172a4df48071d3dfd4399ecec99bf54",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_aarch64.zip.sha256"
+    },
+    {
+      "name": "Beluga_0.2.5_x86_64.app.tar.gz",
+      "size": 14073356,
+      "digest": "sha256:8265896be7ef8b50ea872a482b882332f4d0f20ee95b8b80c790d5d982f714f8",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_x86_64.app.tar.gz"
+    },
+    {
+      "name": "Beluga_0.2.5_x86_64.app.tar.gz.sha256",
+      "size": 97,
+      "digest": "sha256:245c103e8b2a738adc886553eb81e65f15cad128de218e3a45f365f16a73d7df",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_x86_64.app.tar.gz.sha256"
+    },
+    {
+      "name": "Beluga_0.2.5_x86_64.app.tar.gz.sig",
+      "size": 424,
+      "digest": "sha256:5947ac9cc0f922fbe8667c5cfe9c0c07dfdaf3090f688e0144e3eb04d60e1fd0",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_x86_64.app.tar.gz.sig"
+    },
+    {
+      "name": "Beluga_0.2.5_x86_64.zip",
+      "size": 13916990,
+      "digest": "sha256:2f047e9949b6f8d46d841df4a96f65508347b3fada0107a406f5033f5614f9ec",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_x86_64.zip"
+    },
+    {
+      "name": "Beluga_0.2.5_x86_64.zip.sha256",
+      "size": 90,
+      "digest": "sha256:323f840f04d9f72789b110e704380ba81ca0537d99b830f0a903fa30a8c0e70a",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/Beluga_0.2.5_x86_64.zip.sha256"
+    },
+    {
+      "name": "latest.json",
+      "size": 2126,
+      "digest": "sha256:2991a18e920283df91c558a9fb774689ed6999781399e18599787377ee5423b4",
+      "browser_download_url": "https://github.com/SSBun/Beluga/releases/download/v0.2.5/latest.json"
+    }
+  ]
+}

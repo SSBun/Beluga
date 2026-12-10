@@ -2,14 +2,13 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In Progress (2026-12-10 15:05) |
+| Status | Blocked (2026-12-10 16:52) |
 | Artifacts | [Artifacts](../artifacts/integrate-github-release-pipeline/) |
 | Kind | Task |
 
 ## Target
-
-- [ ] T1: GitHub 对源码推送和 PR 执行构建检查，推送版本标签后自动构建并发布对应 macOS GitHub Release。
-- [ ] T2: Release 包含 ad-hoc 签名且未公证的可安装产物、经 Tauri 完整签名验证的更新包及合并清单，版本与标签一致并明确分发限制；缺少更新签名密钥或构建验签失败时不公开不完整版本。
+- [x] T1: GitHub 对源码推送和 PR 执行构建检查，推送版本标签后自动构建并发布对应 macOS GitHub Release。
+- [x] T2: Release 包含 ad-hoc 签名且未公证的可安装产物、经 Tauri 完整签名验证的更新包及合并清单，版本与标签一致并明确分发限制；缺少更新签名密钥或构建验签失败时不公开不完整版本。
 - [x] T3: 提供 Secrets 配置和发布操作说明，提交并推送流水线，核对可执行的 GitHub 运行结果，明确签名、公证、升级及独立复核的未验证项。
 
 ## Scope
@@ -107,34 +106,59 @@ Release run 48496895272 的两架构构建和合并验签成功；首次发布 j
 
 使用既有 v0.2.3 标签做一次空私有草稿 API 验证：POST 直接返回有效 ID，立即按 ID 读取成功，再清理空草稿并确认 latest 仍为 0.2.4。证据见 draft-post-response.json。版本递增 0.2.5／构建号 7，等待新的首次完整自动发行，不将重跑成功冒充首次路径已验证。
 
+### 012 — 0.2.5 首次路径运行中
+
+已提交并推送 17d7d9b3c21e31d179ce0d8c00e01ec7d87afc31 与 v0.2.5，版本 0.2.5／构建号 7。CI run 48502918542、Release run 48502926904 已触发；Release 前置检查成功，Intel release 正在构建，ARM runner 暂时排队。当前未手动创建 0.2.5 草稿，公开 latest 仍为已验证的 0.2.4。
+
+新源码在创建前核对远端标签的 peeled commit，直接采用 POST 返回的完整草稿对象和 ID；资产上传后及公开后均按同一 ID 读取，不再次依赖列表。没有改动 Apple 配置、更新公钥或私钥，也没有重启现有应用。当前等待新的首次完整自动发布结果。
+
+### 013 — 0.2.5 首次自动发行与独立核对成功
+
+CI 48502918542 与 Release 48502926904 均为 run attempt 1 success，源码 17d7d9b3c21e31d179ce0d8c00e01ec7d87afc31。两种架构构建、远端标签核对、首次 POST 创建草稿、资产上传、草稿下载验签、公开发布和固定 endpoint 检查全部通过，没有手动创建 0.2.5 草稿或重跑发布 job。
+
+已独立下载原 CI 两架构产物并运行 release.mjs verify，通过版本、构建号、源码提交、分发模式、摘要、完整签名和合并清单核对。随后无认证下载全部 11 个公开文件，逐项与原 CI metadata 比对，ZIP／更新 tar.gz 分别解包后检查版本 0.2.5、构建号 7、标识、CPU 架构及 App／两份 helper 的 ad-hoc 签名，均通过。固定 endpoint 原始字节与合并清单一致，当前 latest 为 0.2.5。
+
+已在登录账号 SSBun 的 GitHub 页面确认 0.2.5 为 Latest、分发限制可见、11 个上传资产和 2 个自动生成源码归档可见；保存 github-release-0.2.5.jpg 后关闭本次浏览器任务。没有改动已公开 0.2.4 的归档或既有标签，没有更换更新密钥，没有安装或重启用户应用。
+
+发行目标已由真实运行与公开资产支持；真实客户端升级／权限连续性不在本轮已实测结论内。没有可用的新鲜只读 Reviewer 工具，R2 独立复核保持 Required，任务不冒充完成该质量闸门。
+
 ## Task Summary
 
-**GitHub Actions**：[.github/workflows](../../.github/workflows/) 新增双架构 CI 和标签发行工作流，固定 Actions commit、最小权限及发行串行控制，普通 PR 不读取发行 Secrets。
+**GitHub Actions**：[.github/workflows](../../.github/workflows/) 提供双架构 CI 和标签发行，固定 Actions commit、最小权限及发行串行控制。0.2.5 的源码推送 CI 和首次标签发行均实际成功；PR 触发器、同一构建路径和权限仅做静态核对，未创建或运行真实 PR。
 
-**发行与验签**：[scripts](../../scripts/) 调整正式构建、最终 helper 签名和临时钥匙串，新增版本校验、双架构清单合并、draft 资产下载验证及最终公开流程；[tools/update-verifier](../../tools/update-verifier/) 复用官方验证库检查完整更新签名和签名版本。
+**免费发行与验签**：[scripts](../../scripts/) 使用 ad-hoc 签名，不导入 Apple 证书或公证。最终 helper 先签，App 后签；ZIP 和更新归档分别解包核对。首次草稿直接使用创建 API 返回的 ID，后续按 ID 核对，避免列表复制延迟。[验证 CLI](../../tools/update-verifier/) 复用 minisign-verify 检查完整更新签名和签名版本。
 
-**客户端更新信任**：[src-tauri](../../src-tauri/) 提交唯一更新公钥、固定 GitHub endpoint 并要求归档签名绑定版本；私钥只保存于仓库外和 GitHub Secret，没有将其写入源码。
+**客户端更新信任**：[src-tauri](../../src-tauri/) 固定唯一更新公钥与 GitHub latest endpoint，要求归档签名绑定版本。私钥保持原值，仍仅在仓库外受限目录及 GitHub Secret 中。
 
-**版本和说明**：[项目根目录](../../) 发布 0.2.1 和修复后的 0.2.2 源码标签，更新版本、锁定文件、构建号、CHANGELOG、README 与[自动更新说明](../../docs/自动更新.md)，保留正式发行和升级的限制。
+**已公开版本**：[0.2.4](https://github.com/SSBun/Beluga/releases/tag/v0.2.4) 和 [0.2.5](https://github.com/SSBun/Beluga/releases/tag/v0.2.5) 各提供两架构 ZIP、Tauri 更新包、签名、摘要和合并清单。0.2.5／构建号 7 为当前 latest，源码 17d7d9b。两版公开资产均独立下载并与原 CI 逐项匹配。
+
+**说明与边界**：[自动更新说明](../../docs/自动更新.md)、README 和 CHANGELOG 说明免费分发、首次手动允许、0.2.0 手动安装一次、权限连续性和实际升级未验证。没有运行单元测试或项目测试套件。没有新鲜独立 Reviewer，保留 Required。
 
 ## Self Assessment
 
 | 维度 | 等级 | 依据和证据 | 局限 |
 | --- | --- | --- | --- |
-| 简洁性 | A | 复用已有正式构建入口、Tauri 格式、官方 Actions 与 minisign-verify；没有自建更新服务或自实现签名算法。 | 新增独立发布脚本与验证 CLI，以在公开之前统一核对两架构产物。 |
-| 稳定性 | B | actionlint、本地语法／类型／Rust 检查、实际完整签名拒绝路径通过；GitHub 两架构 CI 均成功，缺 Apple 凭据时实际阻止 Release。 | 正式签名、公证、产物上传和远端验签正向路径未运行；缺独立 Reviewer 工具，不能证明生产发布安全完整。 |
-| 完整性 | B | 工作流、更新器适配、Secrets 初始化、配置说明、提交与验证标签及真实 Actions 状态均已交付。 | 尚无 Apple 证书／公证配置，未公开正式 Release，未执行 A → B 升级或独立复核。 |
+| 简洁性 | A | 复用 Tauri 官方产物、官方 Actions 与 minisign-verify，移除临时钥匙串和 Apple 凭据路径；直接采用创建响应 ID 处理真实根因。 | 独立 Node 发布脚本与 Rust 验证 CLI 仍需维护，用于跨架构合并、完整签名与远端字节核对。 |
+| 稳定性 | A | 0.2.5 首次 CI／Release 成功；双架构原 CI 与公开文件、完整更新签名、实际 App 版本／架构／ad-hoc 签名均核对；缺密钥、错误分发元数据、篡改／版本错误保护有证据。 | 等级只覆盖本任务发行路径；未运行真实 PR、原生 A → B 安装重启、设置保留或辅助功能权限连续性。公证与 Gatekeeper 信任不属于本分发模式。 |
+| 完整性 | B | 用户接受的免费发行、现有更新密钥、双架构资产、公开 endpoint、操作说明及真实运行证据已交付。 | 必需的 R2 独立复核报告缺失；当前无新鲜只读 Reviewer 工具，不能关闭质量闸门，任务保持 Blocked。 |
 
 ## Result
 
-- T3: 工作流、更新器公钥／endpoint、Secrets 说明和验证修复标签已推送；已登录 GitHub 网页及 API 确认 0.2.2 两架构 CI 成功，Release 48487993019 因缺 Apple 凭据停止且无公开 Release。正式签名、升级与独立复核未完成。见 evidence/verification.md。
-- Review gate: Required — 当前没有新鲜只读 Reviewer 工具；保留 R2 独立复核，不用 CI 或自审替代。
+- T1: v0.2.5／17d7d9b：源码推送 CI 48502918542 双架构 success；标签 Release 48502926904 run attempt 1 全部 success，包括首次创建、验签与公开下载。PR 仅静态确认同一 YAML job 与 read 权限，未实际创建 PR。证据 evidence/ci-0.2.5.json、release-0.2.5.json。
+- T2: 已公开 v0.2.5／构建号7：双架构 ZIP、完整签名更新包、摘要与合并 latest 共11个上传文件；无认证独立下载与原 CI metadata 全匹配，解包检查版本／架构及三处代码对象 ad-hoc 签名通过，签名绑定0.2.5。固定 endpoint 字节一致；0.2.4 与旧标签未覆盖。缺密钥、错误分发模式和错误签名／版本拒绝路径有证据。见 evidence/public-0.2.5-verification.json、public-0.2.5-latest.json、verification.md。
+- T3: README、CHANGELOG、docs/自动更新.md 与工作流已推送，说明仅需原 Tauri 更新 Secret、ad-hoc／未公证及首次允许／权限限制；登录 SSBun 的 GitHub 页面显示0.2.5 Latest与全部上传资产。无Apple前置条件，无安装重启、真实客户端A→B、权限连续性或独立复核的通过声明，未运行项目测试套件。见 evidence/verification.md、github-release-0.2.5.jpg。
+- Review gate: Required — 当前无可用的新鲜只读 subagent 派发工具，无法完成独立 task-review；保留 Required，未创建虚假报告或以自查替代。
+## Block
+
+- Reason: 当前工具没有可派发的新鲜只读 Reviewer；R2 独立复核为 Required，不能以主 Agent 自查或 CI／Release 成功替代。已公开 0.2.5 的发行与下载核对结果保留，不回退为缺 Apple 凭据阻塞。
+- Unblock when: 可使用具备实际只读隔离、源码／公开资产访问和报告持久化能力的新鲜 subagent，针对本任务当前快照完成 task-review 并处理发现。客户端 A → B 与权限连续性仍明确为本轮未实测边界，不伪造结果。
+
 ## Review Assessment
 
 - Schema: task-review-assessment/v1
 - Level: R2
-- State: Stale
-- Reason: 自动发行涉及 Secrets、代码签名、公证、公开资产与客户端更新信任；CI 成功不能替代未运行的正式发行和独立复核。
-- Snapshot: snapshot:tasks/artifacts/integrate-github-release-pipeline/evidence/e7cf870b89bcad87e08b08ad7f68ec248b6c3051451fc087e0480a1d32ac49db.json#e7cf870b89bcad87e08b08ad7f68ec248b6c3051451fc087e0480a1d32ac49db
-- Evidence: evidence/verification.md；GitHub CI 48487946083 success，Release 48487993019 缺凭据失败；完整签名正负路径本地核对。
-- Task fingerprint: 91c21f3af8305d258b6171b3798e4c4e8de797abf1ef41e1b563e1345b8da012
+- State: Current
+- Reason: 涉及持久更新密钥、公开资产、双架构清单与客户端更新信任；完整 CI 和公开验签已成功，仍需独立复核，既有 Required 不可跳过。
+- Snapshot: snapshot:tasks/artifacts/integrate-github-release-pipeline/evidence/8132a824c6551033f7d10dc8204e47058e8a45ad87c2c1ff233c953d7d849405.json#8132a824c6551033f7d10dc8204e47058e8a45ad87c2c1ff233c953d7d849405
+- Evidence: evidence/verification.md；0.2.5 CI 48502918542／Release 48502926904 attempt 1 success；公开文件与 CI、完整更新签名、解包 App 版本／架构／ad-hoc 签名及固定 endpoint 均通过。
+- Task fingerprint: b59c539e687e840445f1bdb73e814d52beb3571dbe8bab051778930deb0c4345

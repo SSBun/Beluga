@@ -4,7 +4,7 @@
 
 用户明确接受免费分发：应用为 ad-hoc 签名、未经 Apple 公证；保留现有 Tauri 更新密钥、完整签名和版本绑定。首次打开与辅助功能权限限制写入 README、更新说明和 Release 标题。Apple 凭据不再是当前发行的前置条件。
 
-`0.2.4` 已公开，双架构全部公开下载与固定 endpoint 已独立核对。`0.2.5` 修正首次创建草稿的复制延迟窗口，当前尚待新的完整 GitHub 运行。
+`0.2.5` 已作为 latest 公开，完整 CI／Release 均在 run attempt 1 成功。双架构全部公开下载与固定 endpoint 已独立核对；`0.2.4` 保留，既有标签和资产均未覆盖。
 
 ## 已推送与验证的版本
 
@@ -14,8 +14,22 @@
 | 0.2.2 | dc84c661324cfc19943367917360ef67efaf6d36 | 双架构 CI 通过；当时采用 Developer ID／公证方案，缺 Apple 凭据时正确阻止发行。 |
 | 0.2.3 | 8f962bc9999720ddffeaa119ebe04bb3503c2134 | 改用 ad-hoc；双架构 CI 通过，ARM release 和本地完整归档通过；草稿按标签查询缺陷复现后取消发行，空草稿清理。 |
 | 0.2.4 | d5ecdb64d99047ac172ff715bb788a20f763e229 | 双架构 CI／release 构建通过；发布 job 第二次尝试成功，11 个资产公开。 |
+| 0.2.5 | 17d7d9b3c21e31d179ce0d8c00e01ec7d87afc31 | 双架构 CI 和完整 Release 首次运行成功；直接使用创建响应 ID，无手动草稿或重跑。 |
 
 既有标签全部保留，不移动、覆盖或重签已公开版本。
+
+## 0.2.5 的首次完整发行
+
+- [CI 48502918542](https://github.com/SSBun/Beluga/actions/runs/48502918542)：两架构均 success，run attempt 1。
+- [Release 48502926904](https://github.com/SSBun/Beluga/actions/runs/48502926904)：前置检查、两架构 release 构建、远端标签核对、首次创建草稿、上传、草稿下载验签、公开及固定 endpoint 核对均 success，run attempt 1。
+- [公开版本 v0.2.5](https://github.com/SSBun/Beluga/releases/tag/v0.2.5)：11 个上传资产。GitHub 页面显示 13 项，因为另有 2 个自动生成的源码归档。
+- 主 Agent 再次独立下载原 CI 产物，检查源码提交、版本、构建号、摘要、完整签名及合并清单；随后无认证下载 11 个公开文件，逐项与原 CI metadata 匹配。
+- 两种架构 ZIP 和更新归档分别解包，实际 App 版本 0.2.5、构建号 7、标识 com.ssbun.beluga、main／两份 helper 的 CPU 架构和 ad-hoc 签名全部符合预期。
+- 固定 endpoint 原始字节与合并清单一致，版本 0.2.5、两平台完整，distribution 明确 ad-hoc／未公证；完整更新签名绑定 0.2.5。
+- 已登录 SSBun 的浏览器页面显示 Latest、正确标签／源码提交、分发警告和全部上传资产，保存截图后关闭任务空间。
+- 没有建立或运行真实 PR；仅从 YAML 静态确认 pull_request 与 main 推送共享同一构建 job，并且没有发行 Secrets。
+
+证据：[CI](ci-0.2.5.json)、[Release](release-0.2.5.json)、[公开资产](release-0.2.5-assets.json)、[ARM 元数据](ci-0.2.5-aarch64-build-info.json)、[Intel 元数据](ci-0.2.5-x86_64-build-info.json)、[公开下载和 App 核对](public-0.2.5-verification.json)、[当前清单](public-0.2.5-latest.json)、[GitHub 页面](github-release-0.2.5.jpg)。
 
 ## 0.2.4 的真实公开发布
 
@@ -29,13 +43,13 @@
 
 证据：[CI](ci-0.2.4.json)、[Release](release-0.2.4.json)、[ARM 元数据](ci-0.2.4-aarch64-build-info.json)、[Intel 元数据](ci-0.2.4-x86_64-build-info.json)、[公开下载与 App 核对](public-0.2.4-verification.json)、[公开清单](public-0.2.4-latest.json)。
 
-## 0.2.5 修正与验证前提
+## 草稿复制延迟修复
 
 GitHub release 列表存在复制延迟，不能把创建后列表暂时缺失视为草稿不存在。与本次观察相符的官方说明见 [cli/cli#6599](https://github.com/cli/cli/issues/6599)。
 
 修正后由创建 API 直接返回 draft 对象与 ID，后续按 ID 检查资产及公开状态；列表只用于恢复既有版本。创建前核对远端 peeled tag 指向构建源码提交。
 
-已在既有 0.2.3 标签上验证相同 POST 参数：立即返回有效草稿 ID，立即按 ID 读取成功，再删除本次空私有草稿，确认既有 latest 0.2.4 未受影响。证据见 [draft-post-response.json](draft-post-response.json)。该检查不代替新的完整 GitHub 标签运行。
+已在既有 0.2.3 标签上验证相同 POST 参数：立即返回有效草稿 ID，立即按 ID 读取成功，再删除本次空私有草稿，确认既有 latest 0.2.4 未受影响。证据见 [draft-post-response.json](draft-post-response.json)。该单项 API 检查随后由 0.2.5 的首次完整 GitHub 运行验证补充，没有将重跑成功冒充首次路径通过。
 
 ## 保护路径与本地检查
 

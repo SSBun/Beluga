@@ -1,0 +1,389 @@
+{
+  "conclusion": "success",
+  "headSha": "17d7d9b3c21e31d179ce0d8c00e01ec7d87afc31",
+  "jobs": [
+    {
+      "completedAt": "2026-12-10T08:15:59Z",
+      "conclusion": "success",
+      "databaseId": 149001477443,
+      "name": "Release prerequisites",
+      "startedAt": "2026-12-10T08:15:41Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T08:15:45Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T08:15:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:50Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T08:15:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 3,
+          "startedAt": "2026-12-10T08:15:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:56Z",
+          "conclusion": "success",
+          "name": "Validate tag, version and updater signing key",
+          "number": 4,
+          "startedAt": "2026-12-10T08:15:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:56Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 7,
+          "startedAt": "2026-12-10T08:15:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:56Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 8,
+          "startedAt": "2026-12-10T08:15:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:15:56Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-12-10T08:15:56Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48502926904/job/149001477443"
+    },
+    {
+      "completedAt": "2026-12-10T08:28:51Z",
+      "conclusion": "success",
+      "databaseId": 149001670860,
+      "name": "Release build (aarch64)",
+      "startedAt": "2026-12-10T08:21:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T08:21:05Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T08:21:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:08Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T08:21:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:12Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 3,
+          "startedAt": "2026-12-10T08:21:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:18Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 4,
+          "startedAt": "2026-12-10T08:21:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:23Z",
+          "conclusion": "success",
+          "name": "Install Rust",
+          "number": 5,
+          "startedAt": "2026-12-10T08:21:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:27Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 6,
+          "startedAt": "2026-12-10T08:21:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:21:41Z",
+          "conclusion": "success",
+          "name": "Validate source",
+          "number": 7,
+          "startedAt": "2026-12-10T08:21:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:44Z",
+          "conclusion": "success",
+          "name": "Build and verify ad-hoc archives (not notarized)",
+          "number": 8,
+          "startedAt": "2026-12-10T08:21:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:47Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-10T08:28:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:47Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 16,
+          "startedAt": "2026-12-10T08:28:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:47Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 17,
+          "startedAt": "2026-12-10T08:28:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-10T08:28:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:28:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-10T08:28:48Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48502926904/job/149001670860"
+    },
+    {
+      "completedAt": "2026-12-10T08:43:48Z",
+      "conclusion": "success",
+      "databaseId": 149001670916,
+      "name": "Release build (x86_64)",
+      "startedAt": "2026-12-10T08:16:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T08:16:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T08:16:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:16:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T08:16:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:16:32Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 3,
+          "startedAt": "2026-12-10T08:16:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:17:02Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 4,
+          "startedAt": "2026-12-10T08:16:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:17:25Z",
+          "conclusion": "success",
+          "name": "Install Rust",
+          "number": 5,
+          "startedAt": "2026-12-10T08:17:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:17:41Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 6,
+          "startedAt": "2026-12-10T08:17:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:18:38Z",
+          "conclusion": "success",
+          "name": "Validate source",
+          "number": 7,
+          "startedAt": "2026-12-10T08:17:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:38Z",
+          "conclusion": "success",
+          "name": "Build and verify ad-hoc archives (not notarized)",
+          "number": 8,
+          "startedAt": "2026-12-10T08:18:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:43Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-10T08:43:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 16,
+          "startedAt": "2026-12-10T08:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:44Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "number": 17,
+          "startedAt": "2026-12-10T08:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-10T08:43:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:46Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-10T08:43:45Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48502926904/job/149001670916"
+    },
+    {
+      "completedAt": "2026-12-10T08:44:36Z",
+      "conclusion": "success",
+      "databaseId": 149016587566,
+      "name": "Verify and publish GitHub Release",
+      "startedAt": "2026-12-10T08:43:51Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-10T08:43:54Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-10T08:43:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-10T08:43:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:43:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 3,
+          "startedAt": "2026-12-10T08:43:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:03Z",
+          "conclusion": "success",
+          "name": "Install signature verifier toolchain",
+          "number": 4,
+          "startedAt": "2026-12-10T08:43:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:07Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "number": 5,
+          "startedAt": "2026-12-10T08:44:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:34Z",
+          "conclusion": "success",
+          "name": "Merge and verify manifests, upload draft assets, then publish",
+          "number": 6,
+          "startedAt": "2026-12-10T08:44:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:34Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "number": 11,
+          "startedAt": "2026-12-10T08:44:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:34Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-10T08:44:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-10T08:44:34Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-10T08:44:34Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SSBun/Beluga/actions/runs/48502926904/job/149016587566"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/SSBun/Beluga/actions/runs/48502926904",
+  "runAttempt": 1
+}
