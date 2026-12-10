@@ -1,0 +1,302 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-github-release-pipeline",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "c5d7fe1650a3a93823c15de85f1c5b1c2b0b707ea57a3be90faf818d9cb7db6e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4bddd2388c2ea5c81606564b8e4c1df9123554e6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4bddd2388c2ea5c81606564b8e4c1df9123554e6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "1d2695b40de4d07bb282e584dee14dc4fbb0c47192dcdbad3d247a615c1b60dc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2c51565039c3617b5eec26646370e3e45a306785"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2c51565039c3617b5eec26646370e3e45a306785",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "9936624bea44c0d253ef1705afb3e264bdcf88ca22bc1c0b856802783ba54759",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "99163406753bc681b7922ca436a25ead5983b67a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "99163406753bc681b7922ca436a25ead5983b67a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "c3fc43f1df2940facb8ab42d0fbf3d95c9546a014880031ec943db96badb455d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "85737411f48f1673688fa15bb9ce3ad2fce5afff"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "85737411f48f1673688fa15bb9ce3ad2fce5afff",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "726b00c6ab8e9ac858cecdef70a08565b245fe9e1fc10ae8e21d007d2cad6b26",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "faf4be31c2fd88e0ea8366449e3a345fb6d89447"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "faf4be31c2fd88e0ea8366449e3a345fb6d89447",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "addc5bef4251a79f852df3b39ff80f4371aa7a732722779b319abad53cf5cd2d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0015e872c9239786e9312061a5e2bf044a34f0e6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0015e872c9239786e9312061a5e2bf044a34f0e6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "dad3b39fb658573289a7f8d3dfeceda6ab94df384597ae08edd4f2eee152342a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2d988b5662915e53ef5aefea763341009aa1f316"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2d988b5662915e53ef5aefea763341009aa1f316",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/自动更新.md",
+      "sha256": "158dc996c9fa0c6b6cff3539572ba857f382bbd06fa67a482fe64b30ac413aef",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "220280639a35fd59478f11eb28ce47495e1facd2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "220280639a35fd59478f11eb28ce47495e1facd2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "dadce54b5dad951bf31bf207048ede50c375c1aff6849adc062dbd2b7b8cc104",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "843f3111e68351168d7f400d21e0a3d48b7a596e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "843f3111e68351168d7f400d21e0a3d48b7a596e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-update.ts",
+      "sha256": "9dfc38369769aad372307ba334dbd895b0e86b3e7d52d9dff7b5e9cf7bea9f3d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "500c4e1a8851612aed4b1df7e356e5a9e75ebc7b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "500c4e1a8851612aed4b1df7e356e5a9e75ebc7b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/prepare-signing.mjs",
+      "sha256": "5c9dfeecbb4aadaccbbde769e7e9059d5d71278198fdf8a2d4fba317eb19d78c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "30ecb888dd99d2b377a7b6ed1e7ecd3bcbb40ac9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "30ecb888dd99d2b377a7b6ed1e7ecd3bcbb40ac9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/release.mjs",
+      "sha256": "15013a942ce6f8e365a8e787b8b7263fb9c049469b552e11ffe69ad1d7a312c2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e4429b0033807331d79b1eb251bcfae22c5ca422"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e4429b0033807331d79b1eb251bcfae22c5ca422",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "7776792d66fe4a0f4fbb69f536cf39a379327f20a6feee34ae69bd0385a6e952",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "060f5414c49110cdf676a77ba1f47f51c2c70667"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "060f5414c49110cdf676a77ba1f47f51c2c70667",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/updater.pub",
+      "sha256": "f9df76d0d73403b46c6bbe87e130c2c4af40900bb9d82bf1937a7c791e4d529a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dacd9d53bd551b3d1f878155efd5919cc9aa23ed"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dacd9d53bd551b3d1f878155efd5919cc9aa23ed",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/ci-0.2.2.json",
+      "sha256": "c0988d020af52b9cb64627ec975c43e2c17995c5a2c760f89ecf0684bbe5ca2f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/release-0.2.2.json",
+      "sha256": "b9e99cfd5a42cff41d2333bd3803c6c20e858bcf4a7aefdda2e74c9eff8ab79e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-github-release-pipeline/evidence/verification.md",
+      "sha256": "741d71b3ac997a1874d8c285d9622b0cd9c89a59e581beb75af95e73973497f9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tools/update-verifier/Cargo.toml",
+      "sha256": "e1425713d6887a2fdb1f339375bf91583e980e16b83daa0e953442b629abc6d3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1e4a35d361e166b43275a879da45bafb50faf129"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1e4a35d361e166b43275a879da45bafb50faf129",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tools/update-verifier/src/main.rs",
+      "sha256": "431db739c63f336fca1d1b8fc95957e519a9e77c8f9e101dc888cd206f4d6640",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "765402603147d248cccbc1aea5e857e0bf72e035"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "765402603147d248cccbc1aea5e857e0bf72e035",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}
