@@ -1,0 +1,72 @@
+[
+  {
+    "file": "README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "198ae4f773995615d4284beb4e6b4ae30315884c925053bd60a430f6f4d205a7"
+  },
+  {
+    "file": "docs/i18n/de/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "356a320fddb77d40823ba78f8e87e44f5a223a103e800d88cda01b97712af5f0"
+  },
+  {
+    "file": "docs/i18n/es/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "a6ae86c2e999fc63615a76f948c313af82a65c179a590886e92a26e21f6db43e"
+  },
+  {
+    "file": "docs/i18n/fr/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "ec40c89b60e21051a1ea8f7c290642e2d9f58c4537d1da8cf0e41104fe02a826"
+  },
+  {
+    "file": "docs/i18n/ja/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "5d72e86f009e5ce231b17f95cc214362a5164282aebc1ecad3c7e9adac8a589d"
+  },
+  {
+    "file": "docs/i18n/ko/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "ef779ed0734065da94e79903e6554a81267ecabb493f254d9c7e060ac8a487a1"
+  },
+  {
+    "file": "docs/i18n/pt-BR/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "b891d644093ec16d13bad9eab8a3b50f32ede133e4d848a446d131debebbf24a"
+  },
+  {
+    "file": "docs/i18n/ru/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "6660da002593850b71ab88c591702f7ec1582f84a40cc813dad6bc777eb24101"
+  },
+  {
+    "file": "docs/i18n/zh-CN/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "740e3ad0d1d108f1caeea0238b97ce7b6d281aa5a53684aa296f4b2621ac23b4"
+  },
+  {
+    "file": "docs/i18n/zh-TW/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "localLinks": 30,
+    "sha256": "c4771778a89d614800886d13d1d61302c3df45c941d6f89dcb1871fd4892f74b"
+  }
+]

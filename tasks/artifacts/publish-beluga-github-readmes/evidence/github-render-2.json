@@ -1,0 +1,278 @@
+[
+  {
+    "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ko/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "version": true,
+    "navigation": [
+      {
+        "text": "English",
+        "url": "https://github.com/SSBun/Beluga/blob/main/README.md"
+      },
+      {
+        "text": "简体中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-CN/README.md"
+      },
+      {
+        "text": "繁體中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-TW/README.md"
+      },
+      {
+        "text": "日本語",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ja/README.md"
+      },
+      {
+        "text": "한국어",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ko/README.md"
+      },
+      {
+        "text": "Deutsch",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/de/README.md"
+      },
+      {
+        "text": "Français",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/fr/README.md"
+      },
+      {
+        "text": "Español",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/es/README.md"
+      },
+      {
+        "text": "Português (Brasil)",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/pt-BR/README.md"
+      },
+      {
+        "text": "Русский",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ru/README.md"
+      }
+    ],
+    "images": [
+      {
+        "alt": "Beluga",
+        "src": "https://github.com/SSBun/Beluga/raw/main/src/assets/app-icon.png",
+        "complete": true,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "alt": "CI",
+        "src": "https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main",
+        "complete": true,
+        "width": 90,
+        "height": 20
+      },
+      {
+        "alt": "GitHub Release",
+        "src": "https://camo.githubusercontent.com/050785b48aab5a8e59471e478898563690af71b9f7dee20c6712fb80c4ce59c6/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f535342756e2f42656c756761",
+        "complete": true,
+        "width": 94,
+        "height": 20
+      },
+      {
+        "alt": "macOS",
+        "src": "https://camo.githubusercontent.com/047f434f6b4e583a3cd35b002b06306821447e97e2ebecbbd31071cd25b47d87/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f706c6174666f726d2d6d61634f532d73696c766572",
+        "complete": true,
+        "width": 106,
+        "height": 20
+      },
+      {
+        "alt": "MIT / Apache-2.0",
+        "src": "https://camo.githubusercontent.com/57dcbd0e260873eb8b5c547ede968a498a8c91e995a5743f5303a0d692bc29f0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542532302532462532304170616368652d2d322e302d677265656e",
+        "complete": true,
+        "width": 154,
+        "height": 20
+      },
+      {
+        "alt": "Beluga 0.2.5 설정: 언어 선택과 자동 완성 제어",
+        "src": "https://github.com/SSBun/Beluga/raw/main/docs/images/settings-general.png",
+        "complete": true,
+        "width": 1366,
+        "height": 1003
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/de/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "version": true,
+    "navigation": [
+      {
+        "text": "English",
+        "url": "https://github.com/SSBun/Beluga/blob/main/README.md"
+      },
+      {
+        "text": "简体中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-CN/README.md"
+      },
+      {
+        "text": "繁體中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-TW/README.md"
+      },
+      {
+        "text": "日本語",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ja/README.md"
+      },
+      {
+        "text": "한국어",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ko/README.md"
+      },
+      {
+        "text": "Deutsch",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/de/README.md"
+      },
+      {
+        "text": "Français",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/fr/README.md"
+      },
+      {
+        "text": "Español",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/es/README.md"
+      },
+      {
+        "text": "Português (Brasil)",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/pt-BR/README.md"
+      },
+      {
+        "text": "Русский",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ru/README.md"
+      }
+    ],
+    "images": [
+      {
+        "alt": "Beluga",
+        "src": "https://github.com/SSBun/Beluga/raw/main/src/assets/app-icon.png",
+        "complete": true,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "alt": "CI",
+        "src": "https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main",
+        "complete": true,
+        "width": 90,
+        "height": 20
+      },
+      {
+        "alt": "GitHub Release",
+        "src": "https://camo.githubusercontent.com/050785b48aab5a8e59471e478898563690af71b9f7dee20c6712fb80c4ce59c6/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f535342756e2f42656c756761",
+        "complete": true,
+        "width": 94,
+        "height": 20
+      },
+      {
+        "alt": "macOS",
+        "src": "https://camo.githubusercontent.com/047f434f6b4e583a3cd35b002b06306821447e97e2ebecbbd31071cd25b47d87/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f706c6174666f726d2d6d61634f532d73696c766572",
+        "complete": true,
+        "width": 106,
+        "height": 20
+      },
+      {
+        "alt": "MIT / Apache-2.0",
+        "src": "https://camo.githubusercontent.com/57dcbd0e260873eb8b5c547ede968a498a8c91e995a5743f5303a0d692bc29f0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542532302532462532304170616368652d2d322e302d677265656e",
+        "complete": true,
+        "width": 154,
+        "height": 20
+      },
+      {
+        "alt": "Beluga 0.2.5: Sprachauswahl und Vervollständigungseinstellungen",
+        "src": "https://github.com/SSBun/Beluga/raw/main/docs/images/settings-general.png",
+        "complete": true,
+        "width": 1366,
+        "height": 1003
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/fr/README.md",
+    "sections": 6,
+    "codeBlocks": 3,
+    "version": true,
+    "navigation": [
+      {
+        "text": "English",
+        "url": "https://github.com/SSBun/Beluga/blob/main/README.md"
+      },
+      {
+        "text": "简体中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-CN/README.md"
+      },
+      {
+        "text": "繁體中文",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/zh-TW/README.md"
+      },
+      {
+        "text": "日本語",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ja/README.md"
+      },
+      {
+        "text": "한국어",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ko/README.md"
+      },
+      {
+        "text": "Deutsch",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/de/README.md"
+      },
+      {
+        "text": "Français",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/fr/README.md"
+      },
+      {
+        "text": "Español",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/es/README.md"
+      },
+      {
+        "text": "Português (Brasil)",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/pt-BR/README.md"
+      },
+      {
+        "text": "Русский",
+        "url": "https://github.com/SSBun/Beluga/blob/main/docs/i18n/ru/README.md"
+      }
+    ],
+    "images": [
+      {
+        "alt": "Beluga",
+        "src": "https://github.com/SSBun/Beluga/raw/main/src/assets/app-icon.png",
+        "complete": true,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "alt": "CI",
+        "src": "https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main",
+        "complete": true,
+        "width": 90,
+        "height": 20
+      },
+      {
+        "alt": "GitHub Release",
+        "src": "https://camo.githubusercontent.com/050785b48aab5a8e59471e478898563690af71b9f7dee20c6712fb80c4ce59c6/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f535342756e2f42656c756761",
+        "complete": true,
+        "width": 94,
+        "height": 20
+      },
+      {
+        "alt": "macOS",
+        "src": "https://camo.githubusercontent.com/047f434f6b4e583a3cd35b002b06306821447e97e2ebecbbd31071cd25b47d87/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f706c6174666f726d2d6d61634f532d73696c766572",
+        "complete": true,
+        "width": 106,
+        "height": 20
+      },
+      {
+        "alt": "MIT / Apache-2.0",
+        "src": "https://camo.githubusercontent.com/57dcbd0e260873eb8b5c547ede968a498a8c91e995a5743f5303a0d692bc29f0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542532302532462532304170616368652d2d322e302d677265656e",
+        "complete": true,
+        "width": 154,
+        "height": 20
+      },
+      {
+        "alt": "Réglages de Beluga 0.2.5 : langue et commandes de complétion",
+        "src": "https://github.com/SSBun/Beluga/raw/main/docs/images/settings-general.png",
+        "complete": true,
+        "width": 1366,
+        "height": 1003
+      }
+    ]
+  }
+]

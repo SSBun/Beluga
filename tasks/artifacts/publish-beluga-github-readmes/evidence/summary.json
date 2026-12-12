@@ -1,0 +1,28 @@
+{
+  "commit": "2250f84b3b79cfb798ecc94d5f3404a207897d19",
+  "publishedFiles": [
+    "README.md",
+    "assets/branding/README.md",
+    "assets/branding/social-preview.png",
+    "assets/branding/social-preview.svg",
+    "docs/README.md",
+    "docs/i18n/de/README.md",
+    "docs/i18n/es/README.md",
+    "docs/i18n/fr/README.md",
+    "docs/i18n/ja/README.md",
+    "docs/i18n/ko/README.md",
+    "docs/i18n/pt-BR/README.md",
+    "docs/i18n/ru/README.md",
+    "docs/i18n/zh-CN/README.md",
+    "docs/i18n/zh-TW/README.md",
+    "docs/images/settings-general.png",
+    "\"docs/\\345\\212\\237\\350\\203\\275\\344\\270\\216\\351\\252\\214\\350\\257\\201.md\""
+  ],
+  "languages": 10,
+  "pagesVerified": 10,
+  "imagesVerified": 60,
+  "socialImageSha256": "ccd7b1ed1500e7c9e0ae6df1be3b7a374f99fcc8ff8e870ca1fc7029c2dc4fd7",
+  "themeCheck": "使用 GitHub 原生 light／dark CSS 的页面级预览，未修改账号主题设置",
+  "unitTests": "未运行",
+  "runtimeBoundary": "实际启动 0.2.5 采集设置页，未授权系统权限、未安装终端支持或验证 A→B 升级"
+}

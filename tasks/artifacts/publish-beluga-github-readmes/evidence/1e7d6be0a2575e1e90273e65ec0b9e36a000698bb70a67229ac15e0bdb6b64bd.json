@@ -1,0 +1,350 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "publish-beluga-github-readmes",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "198ae4f773995615d4284beb4e6b4ae30315884c925053bd60a430f6f4d205a7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ad23aaa31d0d82edd1cc78f786493d85f587ecac"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ad23aaa31d0d82edd1cc78f786493d85f587ecac",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "1b0abe53d9049388d85f6246f9a9c0a552436ddfa92b15bca68d36f453fa48dc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "389d2056e4bed4cbc505af7d3cc2a0eadca5b492"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "389d2056e4bed4cbc505af7d3cc2a0eadca5b492",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/social-preview.png",
+      "sha256": "ccd7b1ed1500e7c9e0ae6df1be3b7a374f99fcc8ff8e870ca1fc7029c2dc4fd7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "873173b03c22ab3931588f0e5b79c89cc65eb068"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "873173b03c22ab3931588f0e5b79c89cc65eb068",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/branding/social-preview.svg",
+      "sha256": "6b90a35a84c698a7af91cd5a27d080ffb4c21a3109273113f75d4c8fdf2d625c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4f46401904863f03f9a4b9d5142e915be7146683"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4f46401904863f03f9a4b9d5142e915be7146683",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "802868483734a7c567edf2cadefbd8ffeadb490343aa79a53e3b76acf1813d6c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "870a6cda48aabc1810ae6c873fd7da97a77d8942"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "870a6cda48aabc1810ae6c873fd7da97a77d8942",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/de/README.md",
+      "sha256": "356a320fddb77d40823ba78f8e87e44f5a223a103e800d88cda01b97712af5f0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b356b62294a819eeffdc8fdb85df47eb9d79348a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b356b62294a819eeffdc8fdb85df47eb9d79348a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/es/README.md",
+      "sha256": "a6ae86c2e999fc63615a76f948c313af82a65c179a590886e92a26e21f6db43e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5042f0c45c8c5127439159f69437672b6cc8b707"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5042f0c45c8c5127439159f69437672b6cc8b707",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/fr/README.md",
+      "sha256": "ec40c89b60e21051a1ea8f7c290642e2d9f58c4537d1da8cf0e41104fe02a826",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8a646783f1dd0dc2069bcbfa0d5f1661cb0ad749"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8a646783f1dd0dc2069bcbfa0d5f1661cb0ad749",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ja/README.md",
+      "sha256": "5d72e86f009e5ce231b17f95cc214362a5164282aebc1ecad3c7e9adac8a589d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "38104f3ba1b0734a64f51d86638ce87769e047e0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "38104f3ba1b0734a64f51d86638ce87769e047e0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ko/README.md",
+      "sha256": "ef779ed0734065da94e79903e6554a81267ecabb493f254d9c7e060ac8a487a1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d42273ab6c27c1c3f584ce8a18e1b475fb58344a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d42273ab6c27c1c3f584ce8a18e1b475fb58344a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/pt-BR/README.md",
+      "sha256": "b891d644093ec16d13bad9eab8a3b50f32ede133e4d848a446d131debebbf24a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5c5f4aa46497740820a22a9e76c6deac12c769da"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5c5f4aa46497740820a22a9e76c6deac12c769da",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ru/README.md",
+      "sha256": "6660da002593850b71ab88c591702f7ec1582f84a40cc813dad6bc777eb24101",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "378053302feef73a553fd71d672bc4961589138a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "378053302feef73a553fd71d672bc4961589138a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-CN/README.md",
+      "sha256": "740e3ad0d1d108f1caeea0238b97ce7b6d281aa5a53684aa296f4b2621ac23b4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7f4b56879edaf25290d5e8fc42ab4e5329b3aaea"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7f4b56879edaf25290d5e8fc42ab4e5329b3aaea",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-TW/README.md",
+      "sha256": "c4771778a89d614800886d13d1d61302c3df45c941d6f89dcb1871fd4892f74b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "26a951197775ace8b424d82f029e2306aebe8b74"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "26a951197775ace8b424d82f029e2306aebe8b74",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/images/settings-general.png",
+      "sha256": "e86ddc2e1675c440f76809e92b07dc4eb31f73e4e69448a96c3d283b50166b88",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f690674bc48910fed5afdaa7c8c24b8ddc7f487f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f690674bc48910fed5afdaa7c8c24b8ddc7f487f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/功能与验证.md",
+      "sha256": "d5b5af540fa420d52a99625581c58c8f763893fc712d4792512807181692116f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-1.json",
+      "sha256": "3489e660d9e2cb10dd9f51da06aaff8c9ab29a7bafce24ae794e83a8374fca1a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-2.json",
+      "sha256": "a16f3644e9e7a56208ac5f5dc0d6a9650494de16d371c4f3c9a192aed9ec9656",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-3.json",
+      "sha256": "06892f3f64a18216fc0f97a73f43c4ebaa87452306f1d1ff9910ce749ec4ea36",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/local-validation.json",
+      "sha256": "c38abc54561b19a43a17b5ea1063fa2b4c78b76f513363d2a8cc767d9ff184b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/readme-dark.jpg",
+      "sha256": "f7836775450768c15e0c8e12335905d6e4bc0bfaee9294c9aa0a1401cbccf3c9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/readme-light.jpg",
+      "sha256": "618bde96c0db3113741e498d82e605957b584c037877bb13121f763bc3891a95",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/social-meta.json",
+      "sha256": "472c1237bd2e5fb23e4ca772f5fc1c3978c605d29fca049fcbf18e673f2aa1dd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/summary.json",
+      "sha256": "3834d40f34ca4cb441f68c2956539882477141d278f33ea5a0991cd0699e7256",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/publish-beluga-github-readmes/evidence/verification.md",
+      "sha256": "c1c5d22f71f8b0224ad6b76917fc379dade93d7235cbdea1dcba5e1cb328fe3d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}
