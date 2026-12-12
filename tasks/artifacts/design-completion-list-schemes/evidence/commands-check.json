@@ -1,0 +1,61 @@
+[
+  {
+    "context": "commands",
+    "width": 320,
+    "rows": [
+      {
+        "name": "checkout",
+        "height": 28,
+        "hint": "Switch branches"
+      },
+      {
+        "name": "commit",
+        "height": 28,
+        "hint": "Record changes"
+      },
+      {
+        "name": "cherry-pick",
+        "height": 28,
+        "hint": "Apply a commit"
+      },
+      {
+        "name": "clean",
+        "height": 28,
+        "hint": "Remove untracked"
+      },
+      {
+        "name": "clone",
+        "height": 28,
+        "hint": "Copy repository"
+      },
+      {
+        "name": "config",
+        "height": 28,
+        "hint": "Read or set values"
+      }
+    ],
+    "footer": "Switch branches or restore working tree files.",
+    "icons": 6
+  },
+  {
+    "insertedCommand": "git commit",
+    "footer": "Record staged changes in a new commit."
+  },
+  {
+    "context": "options",
+    "prompt": "git commit --",
+    "firstOption": "--message",
+    "hint": "<message>",
+    "footer": "Use the supplied message as the commit message.",
+    "width": 320,
+    "height": 28
+  },
+  {
+    "insertedOption": "git commit --message"
+  },
+  {
+    "viewport": 390,
+    "documentWidth": 390,
+    "listWidth": 320
+  }
+]

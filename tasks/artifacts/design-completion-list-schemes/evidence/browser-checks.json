@@ -1,0 +1,37 @@
+[
+  {
+    "scheme": "detailed",
+    "descriptionVisible": "block",
+    "rowHeight": 56
+  },
+  {
+    "mono": true
+  },
+  {
+    "typesHidden": true
+  },
+  {
+    "rows": 6,
+    "command": "j "
+  },
+  {
+    "selected": "\n  \n\nblogArticles and notesFolder⇥",
+    "path": "~/blog/"
+  },
+  {
+    "insertion": "j blog/",
+    "status": "Preview insertion: blog · No command executed"
+  },
+  {
+    "compact": "compact",
+    "iconsHidden": true,
+    "rowHeight": 28
+  },
+  {
+    "width": 390,
+    "documentWidth": 390,
+    "light": true,
+    "svgCount": 14,
+    "externalResources": []
+  }
+]

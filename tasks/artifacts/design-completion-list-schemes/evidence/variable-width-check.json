@@ -1,0 +1,100 @@
+[
+  {
+    "context": "files",
+    "width": 200,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 36,
+    "footerTextHeight": 12
+  },
+  {
+    "context": "folders",
+    "width": 200,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 36,
+    "footerTextHeight": 12
+  },
+  {
+    "context": "commands",
+    "width": 249,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 34,
+    "footerTextHeight": 15
+  },
+  {
+    "context": "commands",
+    "width": 249,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 34,
+    "footerTextHeight": 15
+  },
+  {
+    "context": "commands",
+    "width": 249,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 34,
+    "footerTextHeight": 15
+  },
+  {
+    "context": "options",
+    "width": 240,
+    "rows": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "footerWhiteSpace": "nowrap",
+    "footerHeight": 34,
+    "footerTextHeight": 15
+  },
+  {
+    "viewport": 390,
+    "pageWidth": 390,
+    "panelWidth": 233,
+    "footerWhiteSpace": "nowrap"
+  }
+]
