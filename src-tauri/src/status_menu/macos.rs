@@ -4,7 +4,7 @@ use objc2::{
     define_class, msg_send, rc::Retained, runtime::{AnyClass, AnyObject}, sel, AnyThread, MainThreadOnly,
 };
 use objc2_app_kit::{
-    NSAppearance, NSAppearanceCustomization, NSAppearanceNameVibrantDark, NSAutoresizingMaskOptions, NSBackingStoreType,
+    NSApplication, NSAppearance, NSAppearanceCustomization, NSAppearanceNameVibrantDark, NSAutoresizingMaskOptions, NSBackingStoreType,
     NSColor, NSEventMask, NSImage, NSPanel, NSPopUpMenuWindowLevel, NSStatusBar, NSStatusItem,
     NSVariableStatusItemLength, NSView, NSVisualEffectBlendingMode, NSVisualEffectMaterial,
     NSVisualEffectState, NSVisualEffectView, NSWindowCollectionBehavior, NSWindowStyleMask,
@@ -46,7 +46,7 @@ define_class!(
         }
 
         #[unsafe(method(cancelOperation:))]
-        fn cancel(&self, _sender: Option<&AnyObject>) { self.orderOut(None); }
+        fn cancel(&self, _sender: Option<&AnyObject>) { dismiss(self); }
     }
 );
 
@@ -60,27 +60,25 @@ define_class!(
         #[unsafe(method(toggle:))]
         fn toggle(&self, _sender: Option<&AnyObject>) {
             let mtm = MainThreadMarker::from(self);
-            MENU.with_borrow(|menu| {
-                let Some(menu) = menu else { return };
-                if menu.panel.isVisible() {
-                    menu.panel.orderOut(None);
-                    return;
-                }
-                let Some(button) = menu.item.button(mtm) else { return };
-                let Some(anchor) = button.window() else { return };
-                let Some(screen) = anchor.screen() else { return };
-                let icon = anchor.convertRectToScreen(button.convertRect_toView(button.bounds(), None));
-                let area = screen.visibleFrame();
-                // AppKit coordinates are points with a bottom-left origin on
-                // each screen; no pixel/scale conversion is necessary.
-                let x = icon.origin.x
-                    .clamp(area.origin.x, (area.origin.x + area.size.width - WIDTH).max(area.origin.x));
-                let y = (icon.origin.y - HEIGHT)
-                    .clamp(area.origin.y, (area.origin.y + area.size.height - HEIGHT).max(area.origin.y));
-                menu.panel.setFrameOrigin(NSPoint::new(x, y));
-                menu.panel.makeKeyAndOrderFront(None);
-                let _ = menu.app.emit_to(LABEL, "status-menu-opened", ());
-            });
+            let Some((app, item, panel)) = MENU.with_borrow(|menu| {
+                menu.as_ref().map(|menu| (menu.app.clone(), menu.item.clone(), menu.panel.clone()))
+            }) else { return };
+            // AppKit activation may re-enter application callbacks; hold no RefCell borrow here.
+            if panel.isVisible() { dismiss(&panel); return; }
+            let Some(button) = item.button(mtm) else { return };
+            let Some(anchor) = button.window() else { return };
+            let Some(screen) = anchor.screen() else { return };
+            let icon = anchor.convertRectToScreen(button.convertRect_toView(button.bounds(), None));
+            let area = screen.visibleFrame();
+            let x = icon.origin.x
+                .clamp(area.origin.x, (area.origin.x + area.size.width - WIDTH).max(area.origin.x));
+            let y = (icon.origin.y - HEIGHT)
+                .clamp(area.origin.y, (area.origin.y + area.size.height - HEIGHT).max(area.origin.y));
+            panel.setFrameOrigin(NSPoint::new(x, y));
+            #[allow(deprecated)]
+            NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
+            panel.makeKeyAndOrderFront(None);
+            let _ = app.emit_to(LABEL, "status-menu-opened", ());
         }
     }
 );
@@ -122,7 +120,7 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
     let panel: Retained<MenuPanel> = unsafe {
         msg_send![MenuPanel::alloc(mtm),
             initWithContentRect: bounds,
-            styleMask: NSWindowStyleMask::Borderless | NSWindowStyleMask::NonactivatingPanel,
+            styleMask: NSWindowStyleMask::Borderless,
             backing: NSBackingStoreType::Buffered,
             defer: false
         ]
@@ -133,8 +131,8 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
     panel.setBackgroundColor(Some(&NSColor::clearColor()));
     panel.setHasShadow(true);
     panel.setLevel(NSPopUpMenuWindowLevel);
-    panel.setBecomesKeyOnlyIfNeeded(false);
-    panel.setHidesOnDeactivate(false);
+    panel.setBecomesKeyOnlyIfNeeded(true);
+    panel.setHidesOnDeactivate(true);
     panel.setCollectionBehavior(
         NSWindowCollectionBehavior::CanJoinAllSpaces
             | NSWindowCollectionBehavior::FullScreenAuxiliary
@@ -171,28 +169,29 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
     });
 }
 
+fn dismiss(panel: &MenuPanel) {
+    if panel.isKeyWindow() { panel.resignKeyWindow(); }
+    panel.orderOut(None);
+}
+
 pub fn hide() {
-    MENU.with_borrow(|menu| {
-        if let Some(menu) = menu {
-            menu.panel.orderOut(None);
-        }
-    });
+    let panel = MENU.with_borrow(|menu| menu.as_ref().map(|menu| menu.panel.clone()));
+    if let Some(panel) = panel { dismiss(&panel); }
 }
 
 pub fn shutdown() {
     let Some(mtm) = MainThreadMarker::new() else {
         return;
     };
-    MENU.with_borrow_mut(|menu| {
-        if let Some(menu) = menu.take() {
-            menu.panel.orderOut(None);
-            if let Some(button) = menu.item.button(mtm) {
-                unsafe {
-                    button.setTarget(None);
-                    button.setAction(None);
-                }
+    let menu = MENU.with_borrow_mut(|menu| menu.take());
+    if let Some(menu) = menu {
+        dismiss(&menu.panel);
+        if let Some(button) = menu.item.button(mtm) {
+            unsafe {
+                button.setTarget(None);
+                button.setAction(None);
             }
-            NSStatusBar::systemStatusBar().removeStatusItem(&menu.item);
         }
-    });
+        NSStatusBar::systemStatusBar().removeStatusItem(&menu.item);
+    }
 }
