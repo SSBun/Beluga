@@ -1,10 +1,11 @@
+use crate::input_safety::{read_message, leased_intercepts, frontend_lease_fresh, BoundedSocket};
 use crate::geometry::{place_panel, Rect};
 use crate::integrations::application_data_dir;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use std::{
     collections::HashMap,
-    io::{BufRead, BufReader, Write},
+    io::BufReader,
     os::unix::{
         fs::PermissionsExt,
         net::{UnixListener, UnixStream},
@@ -14,13 +15,13 @@ use std::{
         atomic::{AtomicBool, Ordering},
         Arc,
     },
-    time::Duration,
+    time::{Duration, Instant},
 };
 use tauri::{Emitter, Manager};
 
 #[derive(Clone)]
 struct Session {
-    writer: Arc<Mutex<UnixStream>>,
+    writer: Arc<BoundedSocket>,
     context: Value,
     buffer: String,
     cursor: u64,
@@ -36,6 +37,8 @@ struct Store {
     candidate_ready: AtomicBool,
     panel_request: Mutex<Value>,
     intercept_request: Mutex<Value>,
+    intercept_updated: Mutex<Option<Instant>>,
+    shutting_down: AtomicBool,
     panel_visible: AtomicBool,
     contexts: Mutex<HashMap<String, Value>>,
     integration_lock: Mutex<()>,
@@ -44,7 +47,7 @@ struct Store {
 
 impl Store {
     fn enabled(&self) -> bool {
-        completion_enabled(&self.settings.lock())
+        !self.shutting_down.load(Ordering::Acquire) && completion_enabled(&self.settings.lock())
     }
 }
 
@@ -112,8 +115,16 @@ fn write_json(path: PathBuf, value: &Value) -> Result<(), String> {
     std::fs::rename(tmp, path).map_err(|e| e.to_string())
 }
 fn send(session: &Session, value: Value) -> Result<(), String> {
-    let mut writer = session.writer.lock();
-    writeln!(writer, "{value}").map_err(|e| e.to_string())
+    session.writer.send(&value).map_err(|error| error.to_string())
+}
+
+fn release_input(state: &Store) {
+    state.shutting_down.store(true, Ordering::Release);
+    state.panel_visible.store(false, Ordering::Release);
+    if let Some(mut intercept) = state.intercept_request.try_lock() { *intercept = json!({}); }
+    if let Some(sessions) = state.sessions.try_lock() {
+        for session in sessions.values() { session.writer.close(); }
+    }
 }
 
 fn broker(app: tauri::AppHandle, listener: UnixListener) {
@@ -124,24 +135,18 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
             let Ok(writer) = stream.try_clone() else {
                 return;
             };
-            let writer = Arc::new(Mutex::new(writer));
+            let writer = Arc::new(BoundedSocket::new(writer));
+            let mut reader = BufReader::new(stream);
             let mut session_id: Option<String> = None;
             let mut registered = false;
-            for line in BufReader::new(stream).lines() {
-                let Ok(line) = line else { break };
-                if line.len() > 1024 * 1024 {
-                    break;
-                }
-                let Ok(value) = serde_json::from_str::<Value>(&line) else {
-                    break;
-                };
+            while let Ok(Some(value)) = read_message(&mut reader) {
                 if session_id.is_none() && value["kind"].as_str() == Some(crate::service_status::STATUS_REQUEST) {
                     let response = crate::service_status::BrokerReply::ServiceStatus {
                         terminal_helper: terminal_binary(&app).ok(),
                         accessibility: crate::platform::trusted(),
                     };
-                    if let Ok(message) = serde_json::to_string(&response) {
-                        let _ = writeln!(writer.lock(), "{message}");
+                    if let Ok(message) = serde_json::to_value(&response) {
+                        let _ = writer.send(&message);
                     }
                     break;
                 }
@@ -221,6 +226,10 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         registered = true;
                         let focused = value["focused"].as_bool() == Some(true);
                         state.focused.lock().insert(id.into(), focused);
+                        if !focused {
+                            let session = state.sessions.lock().get(id).cloned();
+                            if let Some(session) = session { let _ = send(&session, json!({"kind":"intercept","value":disabled_intercepts(&json!({}))})); }
+                        }
                         if focused {
                             *state.active.lock() = Some(id.into());
                             replay_current_buffer(&app);
@@ -257,6 +266,8 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         if let Some(session) = state.sessions.lock().get_mut(id) {
                             session.running = true;
                         }
+                        let session = state.sessions.lock().get(id).cloned();
+                        if let Some(session) = session { let _ = send(&session, json!({"kind":"intercept","value":disabled_intercepts(&json!({}))})); }
                         if state.active.lock().as_deref() != Some(id) {
                             continue;
                         }
@@ -786,6 +797,7 @@ async fn dispatch(
     request: &Value,
 ) -> Result<Value, String> {
     let state = app.state::<Store>();
+    if state.shutting_down.load(Ordering::Acquire) { return Err("Beluga is shutting down".into()); }
     let (kind, value) = request
         .as_object()
         .ok_or("无效请求")?
@@ -933,17 +945,12 @@ async fn dispatch(
                 configured["onlyShowOnTab"] = settings["autocomplete.onlyShowOnTab"].clone();
                 drop(settings);
                 *state.intercept_request.lock() = configured.clone();
-                let mut effective = configured;
-                if !state.enabled() {
-                    effective = disabled_intercepts(&effective);
-                }
-                if session_caret(&state, id).is_none() {
-                    effective = disabled_intercepts(&effective);
-                }
-
-                if !state.panel_visible.load(Ordering::SeqCst) {
-                    effective["interceptBoundKeystrokes"] = json!(false);
-                }
+                *state.intercept_updated.lock() = Some(Instant::now());
+                let effective = leased_intercepts(
+                    &configured,
+                    state.enabled() && session_caret(&state, id).is_some(),
+                    state.panel_visible.load(Ordering::SeqCst),
+                );
                 send(&session, json!({"kind":"intercept","value":effective}))?;
                 if value["interceptBoundKeystrokes"].as_bool() == Some(false) {
                     panel.hide().map_err(|e| e.to_string())?;
@@ -1098,7 +1105,7 @@ pub fn run() {
                 if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
             }
         })
-        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
+        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
         .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
@@ -1118,21 +1125,27 @@ pub fn run() {
                 loop {
                     tokio::time::sleep(Duration::from_millis(80)).await;
                     let state=handle.state::<Store>();
+                    if state.shutting_down.load(Ordering::Acquire) { break; }
                     let intercept=state.intercept_request.lock().clone();
+                    let fresh=frontend_lease_fresh(*state.intercept_updated.lock(), Instant::now());
                     let wants=intercept["interceptBoundKeystrokes"].as_bool()==Some(true);
                     let frame=state.panel_request.lock().clone();
                     let id=intercept["currentTerminalSessionId"].as_str();
                     let session=id.and_then(|id|state.sessions.lock().get(id).cloned()).filter(|s|!s.running);
-                    let has_focus=id.is_some_and(|id| session_caret(&state, id).is_some());
-                    let available=state.enabled() && wants && session.is_some() && has_focus;
+                    let has_focus=fresh && crate::platform::trusted() && id.is_some_and(|id| session_caret(&state, id).is_some());
+                    let allowed=state.enabled() && fresh && session.is_some() && has_focus;
+                    let available=allowed && wants;
                     let Some(panel)=handle.get_webview_window("autocomplete") else {break};
-                    let was=state.panel_visible.load(Ordering::SeqCst);
                     if available && frame.get("size").is_some() {
-                        if dispatch(&handle,&panel,&json!({"positionWindowRequest":frame})).await.is_err() { continue; }
-                    } else if was { let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst); }
-                    let now=state.panel_visible.load(Ordering::SeqCst);
-                    if now!=was {
-                        if let Some(session)=session { let mut effective=intercept; effective["interceptBoundKeystrokes"]=json!(now); if !state.enabled() || !has_focus {effective=disabled_intercepts(&effective);} let _=send(&session,json!({"kind":"intercept","value":effective})); }
+                        if dispatch(&handle,&panel,&json!({"positionWindowRequest":frame})).await.is_err() {
+                            let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst);
+                        }
+                    } else {
+                        if state.panel_visible.swap(false,Ordering::SeqCst) { let _=panel.hide(); }
+                    }
+                    if let Some(session)=session {
+                        let effective=leased_intercepts(&intercept, allowed, available && state.panel_visible.load(Ordering::SeqCst));
+                        let _=send(&session,json!({"kind":"intercept","value":effective}));
                     }
                 }
             });
@@ -1141,7 +1154,9 @@ pub fn run() {
         .build(tauri::generate_context!()).expect("Beluga 启动失败")
         .run(move |app, event| match event {
             tauri::RunEvent::Reopen { .. } => crate::status_menu::show_main(app),
+            tauri::RunEvent::ExitRequested { .. } => release_input(&app.state::<Store>()),
             tauri::RunEvent::Exit => {
+                release_input(&app.state::<Store>());
                 crate::status_menu::shutdown();
                 let _ = std::fs::remove_file(&socket);
             }

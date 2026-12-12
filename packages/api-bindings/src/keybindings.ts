@@ -34,7 +34,7 @@ export function setInterceptKeystrokes(
   globalIntercept?: boolean,
   currentTerminalSessionId?: string,
 ) {
-  sendUpdateApplicationPropertiesRequest({
+  return sendUpdateApplicationPropertiesRequest({
     interceptBoundKeystrokes: intercept,
     interceptGlobalKeystrokes: globalIntercept,
     actionList: create(ActionListSchema, { actions }),

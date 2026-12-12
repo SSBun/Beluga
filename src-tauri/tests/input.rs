@@ -1,6 +1,23 @@
 use beluga::input::{binding_bytes, Binding, InputAction, InputRouter};
 
 #[test]
+fn detached_router_flushes_pending_bytes_and_cannot_capture_any_more_keys() {
+    let mut router = InputRouter::default();
+    let bindings = vec![Binding {
+        bytes: b"\x1b[A".to_vec(),
+        action: "up".into(),
+    }];
+    assert!(router.route(b"\x1b[", &bindings).is_empty());
+    assert_eq!(router.detach(), b"\x1b[");
+    let bytes = b"A\x1b[A\t\r\x1b[I\x1b[200~paste\x1b[201~";
+    assert_eq!(
+        router.route(bytes, &bindings),
+        vec![InputAction::Forward(bytes.to_vec())]
+    );
+    assert!(router.flush(&bindings).is_empty());
+}
+
+#[test]
 fn focus_reports_are_consumed_but_pasted_reports_remain_literal() {
     let mut router = InputRouter::default();
     assert!(router.route(b"\x1b[", &[]).is_empty());

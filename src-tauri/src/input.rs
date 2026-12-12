@@ -13,6 +13,7 @@ pub enum InputAction {
 pub struct InputRouter {
     pending: Vec<u8>,
     pasting: bool,
+    detached: bool,
 }
 const START: &[u8] = b"\x1b[200~";
 const END: &[u8] = b"\x1b[201~";
@@ -27,7 +28,19 @@ fn forward(result: &mut Vec<InputAction>, data: Vec<u8>) {
     }
 }
 impl InputRouter {
+    pub fn detach(&mut self) -> Vec<u8> {
+        self.detached = true;
+        self.pasting = false;
+        std::mem::take(&mut self.pending)
+    }
     pub fn route(&mut self, data: &[u8], bindings: &[Binding]) -> Vec<InputAction> {
+        if self.detached {
+            return if data.is_empty() {
+                Vec::new()
+            } else {
+                vec![InputAction::Forward(data.to_vec())]
+            };
+        }
         self.pending.extend_from_slice(data);
         let mut result = Vec::new();
         while !self.pending.is_empty() {

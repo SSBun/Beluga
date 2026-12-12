@@ -47,6 +47,7 @@ import {
 import Suggestion from "./components/Suggestion";
 import Description, { DescriptionPosition } from "./components/Description";
 import { setFontFamily, setFontSize, setTheme } from "./beluga/themes";
+import { startInputLease } from "./hooks/inputLease";
 import LoadingIcon from "./components/LoadingIcon";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -234,16 +235,24 @@ function App() {
   // Make sure panel dimensions align with our desired dimensions.
   const isHidden = visibleState !== Visibility.VISIBLE;
   const interceptKeystrokes = Boolean(!isHidden && suggestions.length > 0);
+  const inputLeaseFlight = useRef({ pending: false });
 
   useEffect(() => {
     logger.info("Setting intercept keystrokes", {
       suggestions,
       interceptKeystrokes,
     });
-    setInterceptKeystrokes(
-      interceptKeystrokes,
-      suggestions.length > 0,
-      shellContext?.sessionId,
+    const sessionId = shellContext?.sessionId;
+    if (!sessionId) return;
+    return startInputLease(
+      () =>
+        setInterceptKeystrokes(
+          interceptKeystrokes,
+          suggestions.length > 0,
+          sessionId,
+        ),
+      (error) => logger.warn("Unable to renew completion input lease", error),
+      inputLeaseFlight.current,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [interceptKeystrokes, suggestions.length, shellContext?.sessionId]);
