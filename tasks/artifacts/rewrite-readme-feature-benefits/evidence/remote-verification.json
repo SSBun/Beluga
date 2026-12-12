@@ -1,0 +1,59 @@
+{
+  "commit": "50255bea1bdcc44ec0b66f0b646ec29122e63647",
+  "remote": "https://github.com/SSBun/Beluga",
+  "ref": "main",
+  "files": [
+    {
+      "file": "README.md",
+      "gitBlob": "5f7b552ea30752d0d725f3c2544b7c9e32bab9fa",
+      "sha256": "42fbbf4c9097a53c8e81273442a97f8081a0cb26d04463f29edad5bfc5247358"
+    },
+    {
+      "file": "docs/i18n/de/README.md",
+      "gitBlob": "aedc7e361759d621cd2e50168ec330cac8f1e2a1",
+      "sha256": "0330dae7e8a9bdec43bdb304346e9f88c86d888d2b28b88b322953d23a092a17"
+    },
+    {
+      "file": "docs/i18n/es/README.md",
+      "gitBlob": "04aa5134e45874c5a6c0afe57a2d2b036a2004d1",
+      "sha256": "99abade46c89328764ab1569bf043a3e4cc394c18e101be1b43f729ae56f82b2"
+    },
+    {
+      "file": "docs/i18n/fr/README.md",
+      "gitBlob": "88e99c5526cbf075cc4e0def75f8d630af5d169c",
+      "sha256": "027067620ba1b1d62a3890399b510971fde823481534b900089cc79d552dc336"
+    },
+    {
+      "file": "docs/i18n/ja/README.md",
+      "gitBlob": "93f5c8d5407ba7732d38f9823f29bd5aa759eadc",
+      "sha256": "0d69b85c6d22acade81b71f797dfdd6dc01b33f462c7c0dff9b528cb0517ad24"
+    },
+    {
+      "file": "docs/i18n/ko/README.md",
+      "gitBlob": "05736e858f34d3016e88233ea7d9861192292e7d",
+      "sha256": "968c24445d14220bfb2d68e8130370321d451f64d77517c5bc8cf0285c4f790b"
+    },
+    {
+      "file": "docs/i18n/pt-BR/README.md",
+      "gitBlob": "b33cbe622a074654286b62bfcb67b82038d3bb51",
+      "sha256": "d2fc4b29b578d5a721e3a793de8d3906b625aca3324e35582fdb6ff80171c119"
+    },
+    {
+      "file": "docs/i18n/ru/README.md",
+      "gitBlob": "3c3e526978888689ec5afae5ee8bdadbfbce5d63",
+      "sha256": "10e449fe527e3703cb363e992de50cfbb1f9243f654026425f7501a0eececf87"
+    },
+    {
+      "file": "docs/i18n/zh-CN/README.md",
+      "gitBlob": "4cf092008127ac1825afd4abbb98db01c1dfa184",
+      "sha256": "d06e98d00aa2dc4ddfd28eb2245e6f2f35ee1b496972d16f40b3e5ae42e52011"
+    },
+    {
+      "file": "docs/i18n/zh-TW/README.md",
+      "gitBlob": "d5151d1f906f5924a1d8444fa9228908c1c27e9f",
+      "sha256": "e2195cd0ad4ef37933928b7d229b6c8463d283599a0cc5e1685cda6c7128ab6d"
+    }
+  ],
+  "testsRun": false,
+  "releaseChanged": false
+}

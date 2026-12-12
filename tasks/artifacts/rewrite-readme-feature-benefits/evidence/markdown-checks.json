@@ -1,0 +1,92 @@
+[
+  {
+    "file": "README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">What Beluga does</h2>\n<p dir=\"auto\">Beluga helps you find commands and enter them with less typing.</p>\n<ul dir=\"auto\">\n<li><strong>Find what to type next</strong>. See suggestions for commands and options as you type.</li>\n<li><strong>Understand your choices</strong>. Read short descriptions for commands and options in the suggestion panel.</li>\n<li><strong>Skip long paths</strong>. Pick matching files and folders from the suggestion list instead of typing each name in full.</li>\n<li><strong>Keep using your terminal</strong>. Use local zsh in Terminal.app, iTerm2, Ghostty or Rex.</li>\n<li><strong>Make it comfortable</strong>. Choose Classic or Modern, use the app in one of ten languages, and turn completion on or off from the menu bar.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Try Beluga</a> in your next terminal session.</p>"
+  },
+  {
+    "file": "docs/i18n/de/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">Funktionen</h2>\n<p dir=\"auto\">Finden Sie Befehle leichter und tippen Sie weniger.</p>\n<ul dir=\"auto\">\n<li><strong>Sehen, was als Nächstes passt</strong>. Beim Tippen erscheinen Vorschläge für Befehle und Optionen.</li>\n<li><strong>Vor der Auswahl verstehen</strong>. Lesen Sie kurze Erklärungen zu Befehlen und Optionen direkt im Vorschlagsfenster.</li>\n<li><strong>Lange Pfade nicht ausschreiben</strong>. Wählen Sie passende Dateien und Ordner aus der Vorschlagsliste, statt jeden Namen vollständig einzugeben.</li>\n<li><strong>Beim gewohnten Terminal bleiben</strong>. Nutzen Sie lokales zsh in Terminal.app, iTerm2, Ghostty oder Rex.</li>\n<li><strong>Nach Ihren Wünschen einstellen</strong>. Wählen Sie Classic oder Modern und eine von zehn Oberflächensprachen. Die Vervollständigung lässt sich in der Menüleiste ein- und ausschalten.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Beluga herunterladen</a> und in Ihrer nächsten Terminalsitzung ausprobieren.</p>"
+  },
+  {
+    "file": "docs/i18n/es/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">Funciones</h2>\n<p dir=\"auto\">Encuentra los comandos que necesitas y escribe menos.</p>\n<ul dir=\"auto\">\n<li><strong>Descubre qué escribir a continuación</strong>. Ve sugerencias de comandos y opciones mientras escribes.</li>\n<li><strong>Entiende antes de elegir</strong>. Lee descripciones breves de comandos y opciones en el panel de sugerencias.</li>\n<li><strong>Evita escribir rutas enteras</strong>. Elige los archivos y carpetas que coincidan en la lista de sugerencias.</li>\n<li><strong>Sigue con tu terminal habitual</strong>. Usa zsh local en Terminal.app, iTerm2, Ghostty o Rex.</li>\n<li><strong>Ajústalo a tu gusto</strong>. Elige Classic o Modern y uno de los diez idiomas de interfaz. Activa o desactiva el autocompletado desde la barra de menús.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Descarga Beluga</a> y pruébalo en tu próxima sesión de terminal.</p>"
+  },
+  {
+    "file": "docs/i18n/fr/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">Fonctions</h2>\n<p dir=\"auto\">Trouvez vos commandes plus facilement et tapez moins.</p>\n<ul dir=\"auto\">\n<li><strong>Trouvez quoi saisir ensuite</strong>. Des suggestions de commandes et d’options apparaissent pendant la saisie.</li>\n<li><strong>Comprenez avant de choisir</strong>. Lisez de courtes descriptions des commandes et options dans le panneau de suggestions.</li>\n<li><strong>Évitez de taper les chemins en entier</strong>. Choisissez les fichiers et dossiers correspondants dans la liste de suggestions.</li>\n<li><strong>Gardez votre terminal habituel</strong>. Utilisez zsh en local dans Terminal.app, iTerm2, Ghostty ou Rex.</li>\n<li><strong>Adaptez Beluga à vos habitudes</strong>. Choisissez Classic ou Modern et l’une des dix langues d’interface. Activez ou désactivez la complétion depuis la barre des menus.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Téléchargez Beluga</a> et essayez-le lors de votre prochaine session de terminal.</p>"
+  },
+  {
+    "file": "docs/i18n/ja/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">主な機能</h2>\n<p dir=\"auto\">コマンドを思い出す手間や、長いパスを入力する手間を減らせます。</p>\n<ul dir=\"auto\">\n<li><strong>次に入力する内容が見つかる</strong>：入力に合わせて、コマンドやオプションの候補を表示します。</li>\n<li><strong>意味を確認して選べる</strong>：候補パネルでコマンドやオプションの短い説明を読めます。</li>\n<li><strong>長いパスを打ち込まずに選べる</strong>：候補からファイルやフォルダーを選べるので、名前を最後まで入力する手間を省けます。</li>\n<li><strong>いつものターミナルで使える</strong>：Terminal.app、iTerm2、Ghostty、Rex のローカル zsh に対応します。</li>\n<li><strong>好みに合わせられる</strong>：Classic と Modern の表示、10言語の UI を選べます。補完はメニューバーからオン・オフできます。</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Beluga をダウンロード</a>して、次のターミナルセッションで試してみてください。</p>"
+  },
+  {
+    "file": "docs/i18n/ko/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">주요 기능</h2>\n<p dir=\"auto\">명령어를 떠올리거나 긴 경로를 입력하는 수고를 줄여 보세요.</p>\n<ul dir=\"auto\">\n<li><strong>다음에 입력할 내용을 찾아보세요</strong>: 입력하는 동안 명령어와 옵션을 제안합니다.</li>\n<li><strong>뜻을 확인하고 선택하세요</strong>: 제안 패널에서 명령어와 옵션의 짧은 설명을 읽을 수 있습니다.</li>\n<li><strong>긴 경로를 끝까지 입력하지 마세요</strong>: 제안 목록에서 일치하는 파일과 폴더를 골라 이름을 전부 입력하는 수고를 덜 수 있습니다.</li>\n<li><strong>익숙한 터미널을 그대로 쓰세요</strong>: Terminal.app, iTerm2, Ghostty, Rex의 로컬 zsh를 지원합니다.</li>\n<li><strong>취향에 맞게 설정하세요</strong>: Classic 또는 Modern 스타일과 10개 UI 언어 중 하나를 선택하세요. 메뉴 막대에서 자동 완성을 켜고 끌 수 있습니다.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Beluga를 다운로드</a>하고 다음 터미널 세션에서 사용해 보세요.</p>"
+  },
+  {
+    "file": "docs/i18n/pt-BR/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">Recursos</h2>\n<p dir=\"auto\">Encontre os comandos de que precisa e digite menos.</p>\n<ul dir=\"auto\">\n<li><strong>Saiba o que digitar a seguir</strong>. Veja sugestões de comandos e opções enquanto digita.</li>\n<li><strong>Entenda antes de escolher</strong>. Leia descrições curtas de comandos e opções no painel de sugestões.</li>\n<li><strong>Evite digitar caminhos inteiros</strong>. Escolha os arquivos e pastas correspondentes na lista de sugestões.</li>\n<li><strong>Continue no seu terminal</strong>. Use zsh local no Terminal.app, iTerm2, Ghostty ou Rex.</li>\n<li><strong>Ajuste ao seu gosto</strong>. Escolha Classic ou Modern e um dos dez idiomas de interface. Ative ou desative o autocompletar pela barra de menus.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Baixe o Beluga</a> e experimente na sua próxima sessão de terminal.</p>"
+  },
+  {
+    "file": "docs/i18n/ru/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">Возможности</h2>\n<p dir=\"auto\">Находите нужные команды и меньше печатайте.</p>\n<ul dir=\"auto\">\n<li><strong>Узнавайте, что ввести дальше</strong>. Во время ввода появляются подсказки команд и параметров.</li>\n<li><strong>Выбирайте с пониманием</strong>. Читайте краткие описания команд и параметров прямо в панели подсказок.</li>\n<li><strong>Не набирайте длинные пути целиком</strong>. Выбирайте подходящие файлы и папки из списка подсказок.</li>\n<li><strong>Оставайтесь в привычном терминале</strong>. Работайте с локальным zsh в Terminal.app, iTerm2, Ghostty или Rex.</li>\n<li><strong>Настройте под себя</strong>. Выберите Classic или Modern и один из десяти языков интерфейса. Включайте и отключайте дополнение из строки меню.</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">Скачайте Beluga</a> и попробуйте в следующем сеансе терминала.</p>"
+  },
+  {
+    "file": "docs/i18n/zh-CN/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">核心能力</h2>\n<p dir=\"auto\">少记命令，少打路径，让终端操作更顺手。</p>\n<ul dir=\"auto\">\n<li><strong>边输入，边找命令</strong>：输入时就能看到命令和选项建议。</li>\n<li><strong>看懂再选</strong>：在候选面板中查看命令和选项的简短说明。</li>\n<li><strong>长路径，不必打全</strong>：从候选列表中选择匹配的文件和文件夹，省下逐字输入的操作。</li>\n<li><strong>继续用熟悉的终端</strong>：支持 Terminal.app、iTerm2、Ghostty 和 Rex 的本地 zsh 会话。</li>\n<li><strong>按习惯调整</strong>：选择 Classic 或 Modern 样式，使用十种界面语言之一，随时从菜单栏开关补全。</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">下载 Beluga</a>，在下一个终端会话中试试。</p>"
+  },
+  {
+    "file": "docs/i18n/zh-TW/README.md",
+    "featureItems": 5,
+    "linksChecked": 23,
+    "unchangedCodeBlocks": 3,
+    "otherSectionsUnchanged": true,
+    "constraintsRelocated": true,
+    "githubRenderedHTML": "<h2 dir=\"auto\">核心功能</h2>\n<p dir=\"auto\">少記指令、少打路徑，讓終端機操作更順手。</p>\n<ul dir=\"auto\">\n<li><strong>邊輸入，邊找指令</strong>：輸入時就能看到指令與選項建議。</li>\n<li><strong>看懂再選</strong>：在候選面板查看指令與選項的簡短說明。</li>\n<li><strong>長路徑，不必打全</strong>：從候選清單選擇符合的檔案與資料夾，省下逐字輸入的操作。</li>\n<li><strong>繼續用熟悉的終端機</strong>：支援 Terminal.app、iTerm2、Ghostty 與 Rex 的本機 zsh 工作階段。</li>\n<li><strong>依習慣調整</strong>：選擇 Classic 或 Modern 樣式，使用十種介面語言之一，隨時從選單列開關補全。</li>\n</ul>\n<p dir=\"auto\"><a href=\"https://github.com/SSBun/Beluga/releases/latest\">下載 Beluga</a>，在下一個終端機工作階段試試。</p>"
+  }
+]
