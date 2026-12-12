@@ -34,10 +34,15 @@ Installing support backs up and adds a Beluga-managed block at the top of `~/.zs
 
 ## What Beluga does
 
-- Reuses upstream command specifications, argument parsing and dynamic generators for command, option, file and history suggestions.
-- Detects and manages local zsh integrations for Terminal.app, iTerm2, Ghostty and Rex.
-- Provides ten interface languages, persistent preferences, permission guidance and a menu-bar completion switch. Closing the settings window hides it; quitting stops the app and its terminal service.
-- Keeps settings and app session history locally. Missing command specifications are fetched over HTTPS, so the app is not fully offline. Specifications can execute commands: use only trusted specifications.
+Beluga helps you find commands and enter them with less typing.
+
+- **Find what to type next**. See suggestions for commands and options as you type.
+- **Understand your choices**. Read short descriptions for commands and options in the suggestion panel.
+- **Skip long paths**. Pick matching files and folders from the suggestion list instead of typing each name in full.
+- **Keep using your terminal**. Use local zsh in Terminal.app, iTerm2, Ghostty or Rex.
+- **Make it comfortable**. Choose Classic or Modern, use the app in one of ten languages, and turn completion on or off from the menu bar.
+
+[Try Beluga](https://github.com/SSBun/Beluga/releases/latest) in your next terminal session.
 
 ## Updates and common commands
 
@@ -65,6 +70,8 @@ beluga doctor --fix
 The bundle ID is `com.ssbun.beluga`; the terminal helper is `beluga-term`.
 
 ## Scope and verification
+
+Settings and app session history are saved locally. Missing command specifications are fetched over HTTPS, so the app is not fully offline. Specifications can execute commands: use only trusted specifications.
 
 Beluga is under active development. Its native integration covers macOS, local zsh and the four terminals above. The minimum macOS version has not been independently verified. Rex support is local to the machine running Beluga. SSH, tmux, screen, other shells, Linux and Windows are outside this native path. AI chat, AWS account login, telemetry and the old InputMethodKit extension were not migrated into this app.
 

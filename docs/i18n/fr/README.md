@@ -34,10 +34,15 @@ L’installation sauvegarde `~/.zshenv`, ajoute un bloc géré par Beluga en tê
 
 ## Fonctions
 
-- Réutilise les spécifications de commandes, l’analyse des arguments et les générateurs dynamiques du projet d’origine pour suggérer commandes, options, fichiers et historique.
-- Détecte et gère les intégrations zsh locales de Terminal.app, iTerm2, Ghostty et Rex.
-- Propose dix langues d’interface, des préférences persistantes, un guide d’autorisations et un interrupteur dans la barre des menus. Fermer les réglages masque la fenêtre ; quitter arrête l’application et son service terminal.
-- Conserve localement réglages et historique des sessions de l’application. Les spécifications absentes sont téléchargées par HTTPS : le fonctionnement n’est pas entièrement hors ligne. Elles peuvent exécuter des commandes ; utilisez uniquement des sources fiables.
+Trouvez vos commandes plus facilement et tapez moins.
+
+- **Trouvez quoi saisir ensuite**. Des suggestions de commandes et d’options apparaissent pendant la saisie.
+- **Comprenez avant de choisir**. Lisez de courtes descriptions des commandes et options dans le panneau de suggestions.
+- **Évitez de taper les chemins en entier**. Choisissez les fichiers et dossiers correspondants dans la liste de suggestions.
+- **Gardez votre terminal habituel**. Utilisez zsh en local dans Terminal.app, iTerm2, Ghostty ou Rex.
+- **Adaptez Beluga à vos habitudes**. Choisissez Classic ou Modern et l’une des dix langues d’interface. Activez ou désactivez la complétion depuis la barre des menus.
+
+[Téléchargez Beluga](https://github.com/SSBun/Beluga/releases/latest) et essayez-le lors de votre prochaine session de terminal.
 
 ## Mises à jour et commandes courantes
 
@@ -65,6 +70,8 @@ beluga doctor --fix
 L’identifiant du bundle est `com.ssbun.beluga` et le helper terminal est `beluga-term`.
 
 ## Périmètre et vérification
+
+Les réglages et l’historique des sessions de l’application sont conservés localement. Les spécifications de commandes absentes sont téléchargées par HTTPS : le fonctionnement n’est pas entièrement hors ligne. Elles peuvent exécuter des commandes ; utilisez uniquement des sources fiables.
 
 Beluga est en développement actif. L’intégration native couvre macOS, zsh local et les quatre terminaux cités. La version minimale de macOS n’a pas été vérifiée indépendamment. Rex couvre uniquement les sessions de la machine exécutant Beluga. SSH, tmux, screen, les autres shells, Linux et Windows ne font pas partie de ce chemin natif. Le chat IA, la connexion au compte AWS, la télémétrie et l’ancienne extension InputMethodKit n’ont pas été portés dans cette application.
 
