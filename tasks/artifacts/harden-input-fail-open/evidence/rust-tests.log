@@ -1,0 +1,49 @@
+   Compiling beluga v0.2.5 (/Users/caishilin/Desktop/Beluga/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.24s
+     Running tests/controls.rs (target/debug/deps/controls-73dc782518863217)
+
+running 3 tests
+test switch_defaults_on_and_respects_persisted_off ... ok
+test turning_off_releases_both_intercept_modes ... ok
+test enabled_setting_is_persisted_and_failed_save_keeps_previous_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/input.rs (target/debug/deps/input-13669c3e89765e39)
+
+running 7 tests
+test control_aliases_match_legacy_bindings ... ok
+test fragmented_arrow_is_one_action_not_escape ... ok
+test bracketed_paste_does_not_trigger_menu_actions ... ok
+test focus_reports_are_consumed_but_pasted_reports_remain_literal ... ok
+test unbound_input_remains_byte_exact ... ok
+test fragmented_paste_preserves_every_byte ... ok
+test standalone_escape_waits_then_hides ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/input_safety.rs (target/debug/deps/input_safety-62fc4cfdfda7067f)
+
+running 19 tests
+test a_stalled_or_missing_frontend_cannot_keep_renewing_helper_interception ... ok
+test disconnected_and_oversized_frames_disable_transport ... ok
+test broker_connection_failure_is_bounded ... ok
+test framing_is_bounded_before_parsing_or_allocating_an_unlimited_line ... ok
+test full_pty_queue_rejects_an_entire_insertion_without_blocking ... ok
+test helper_lease_expires_even_when_the_socket_stays_open ... ok
+test development_uses_the_cargo_helper_and_never_a_stale_resource_copy ... ok
+test darwin_raw_to_cooked_roundtrip_preserves_modes_and_marks_pending_retype ... ok
+test an_application_bundle_uses_only_its_bundled_resource_helper ... ok
+test revoked_permission_or_expired_frontend_disables_all_interception ... ok
+test notification_producers_fail_open_without_waiting_for_the_broker ... ok
+test a_stalled_broker_cannot_hold_a_socket_writer_indefinitely ... ok
+test pty_queue_preserves_complete_insertions_and_following_raw_input ... ok
+test retained_pty_input_is_delivered_byte_exactly_after_backpressure_clears ... ok
+test child_pty_backpressure_returns_partial_progress_instead_of_blocking_input ... ok
+test guardian_restores_original_terminal_after_normal_parent_disconnect ... ok
+test guardian_restores_terminal_when_the_only_lifeline_owner_is_killed ... ok
+test guardian_restores_after_the_lifeline_owner_exits_normally ... ok
+test a_non_tty_launch_falls_back_to_a_regular_shell_without_recursive_integration ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+

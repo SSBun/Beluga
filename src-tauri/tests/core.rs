@@ -11,11 +11,13 @@ fn generator_timeout_uses_legacy_secs_and_nanos() {
 
 #[tokio::test]
 async fn generator_executes_with_explicit_environment_and_times_out() {
-    let output = beluga::app::run_process(&serde_json::json!({"executable":"/usr/bin/printenv","arguments":["BELUGA_TEST_VALUE"],"env":[{"key":"BELUGA_TEST_VALUE","value":"fixture"}]})).await.unwrap();
+    let helper = std::path::Path::new(env!("CARGO_BIN_EXE_beluga-term"));
+    let owner = beluga::process_guard::GeneratorOwner::default();
+    let output = beluga::app::run_process(&serde_json::json!({"executable":"/usr/bin/printenv","arguments":["BELUGA_TEST_VALUE"],"env":[{"key":"BELUGA_TEST_VALUE","value":"fixture"}]}), helper, &owner).await.unwrap();
     assert_eq!(output["stdout"], "fixture\n");
     let start = std::time::Instant::now();
-    let error = beluga::app::run_process(&serde_json::json!({"executable":"/bin/sh","arguments":["-c","sleep 20"],"timeout":{"secs":"0","nanos":100_000_000}})).await.unwrap_err();
-    assert!(error.contains("超时"));
+    let error = beluga::app::run_process(&serde_json::json!({"executable":"/bin/sh","arguments":["-c","sleep 20"],"timeout":{"secs":"0","nanos":100_000_000}}), helper, &owner).await.unwrap_err();
+    assert!(error.contains("timed out"));
     assert!(start.elapsed() < std::time::Duration::from_secs(5));
 }
 

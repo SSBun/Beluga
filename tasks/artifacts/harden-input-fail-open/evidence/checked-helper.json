@@ -1,0 +1,6 @@
+{
+  "path": "target/debug/beluga-term",
+  "sha256": "21ad84a015da091da500c0706810c00274e13e2a3dd7b88d448a00ffc00612ab",
+  "size": 7369600,
+  "说明": "当前19项输入安全测试所执行的Cargo辅助程序；不是已安装或已启动的桌面应用。"
+}

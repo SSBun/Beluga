@@ -39,6 +39,7 @@ struct Store {
     intercept_request: Mutex<Value>,
     intercept_updated: Mutex<Option<Instant>>,
     shutting_down: AtomicBool,
+    generators: crate::process_guard::GeneratorOwner,
     panel_visible: AtomicBool,
     contexts: Mutex<HashMap<String, Value>>,
     integration_lock: Mutex<()>,
@@ -120,6 +121,7 @@ fn send(session: &Session, value: Value) -> Result<(), String> {
 
 fn release_input(state: &Store) {
     state.shutting_down.store(true, Ordering::Release);
+    state.generators.stop();
     state.panel_visible.store(false, Ordering::Release);
     if let Some(mut intercept) = state.intercept_request.try_lock() { *intercept = json!({}); }
     if let Some(sessions) = state.sessions.try_lock() {
@@ -722,53 +724,8 @@ pub fn generator_timeout(value: &Value) -> Duration {
         .clamp(Duration::from_millis(1), Duration::from_secs(120))
 }
 
-pub async fn run_process(value: &Value) -> Result<Value, String> {
-    use std::os::unix::process::CommandExt;
-    let executable = value["executable"].as_str().ok_or("缺少可执行文件")?;
-    let mut command = tokio::process::Command::new(executable);
-    command.args(
-        value["arguments"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(Value::as_str),
-    );
-    if let Some(cwd) = value["workingDirectory"].as_str() {
-        command.current_dir(cwd);
-    }
-    for entry in value["env"].as_array().into_iter().flatten() {
-        if let Some(key) = entry["key"].as_str() {
-            if let Some(val) = entry["value"].as_str() {
-                command.env(key, val);
-            } else {
-                command.env_remove(key);
-            }
-        }
-    }
-    command
-        .kill_on_drop(true)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::piped());
-    command.as_std_mut().process_group(0);
-    let child = command.spawn().map_err(|e| e.to_string())?;
-    let pid = child.id();
-    match tokio::time::timeout(generator_timeout(value), child.wait_with_output()).await {
-        Ok(result) => {
-            let output = result.map_err(|e| e.to_string())?;
-            Ok(
-                json!({"stdout":String::from_utf8_lossy(&output.stdout),"stderr":String::from_utf8_lossy(&output.stderr),"exitCode":output.status.code().unwrap_or(-1)}),
-            )
-        }
-        Err(_) => {
-            if let Some(pid) = pid {
-                unsafe {
-                    libc::kill(-(pid as i32), libc::SIGKILL);
-                }
-            }
-            Err("候选生成命令超时".into())
-        }
-    }
+pub async fn run_process(value: &Value, helper: &std::path::Path, owner: &crate::process_guard::GeneratorOwner) -> Result<Value, String> {
+    crate::process_guard::run(value, helper, owner, generator_timeout(value)).await
 }
 
 #[tauri::command]
@@ -876,7 +833,7 @@ async fn dispatch(
                         session.context["currentWorkingDirectory"].clone();
                 }
             }
-            Ok(json!({"runProcessResponse":run_process(&execution).await?}))
+            Ok(json!({"runProcessResponse":run_process(&execution, &terminal_binary(app)?, &state.generators).await?}))
         }
         "readFileRequest" => Ok(
             json!({"readFileResponse":{"text":std::fs::read_to_string(file_path(&value["path"])?).map_err(|e|e.to_string())?}}),
@@ -1105,7 +1062,7 @@ pub fn run() {
                 if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
             }
         })
-        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
+        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
         .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;

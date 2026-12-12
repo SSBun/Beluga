@@ -95,6 +95,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     {
         std::process::exit(i32::from(beluga::cli::run()));
     }
+    if std::env::args().any(|arg| arg == "--process-guard") {
+        use std::os::unix::process::ExitStatusExt;
+        let status = beluga::process_guard::watch_parent()?;
+        if let Some(code) = status.code() { std::process::exit(code); }
+        // Report signal termination without crashing the supervisor itself or
+        // producing an additional macOS crash report/dialog for Beluga.
+        std::process::exit(status.signal().map(|signal| 128 + signal).unwrap_or(1));
+    }
     if std::env::args().any(|arg| arg == "--tty-guard") {
         return Ok(beluga::terminal_guard::watch_parent()?);
     }
