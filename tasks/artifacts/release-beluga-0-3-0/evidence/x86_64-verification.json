@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "build": "8",
+  "arch": "x86_64",
+  "sha256": "277027c39d9be469903620672be33e12b2330705f8a26d6f5b42e12522988788",
+  "size": 14238003,
+  "signature": "verified with existing updater public key; trusted version 0.3.0",
+  "binaries": {
+    "Contents/MacOS/Beluga": "x86_64",
+    "Contents/Resources/bin/beluga-term": "x86_64"
+  },
+  "bundleIdentifier": "com.ssbun.beluga"
+}

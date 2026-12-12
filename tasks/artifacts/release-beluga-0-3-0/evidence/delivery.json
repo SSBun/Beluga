@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "5e7ac4770346b8360a01ddfeda052df8d771002d",
+  "tag": "v0.3.0",
+  "tagObject": "01a4749b2fe5d1d8ad26bce47daa191c282b57c1",
+  "version": "0.3.0",
+  "build": "8",
+  "ciRun": "https://github.com/SSBun/Beluga/actions/runs/48993168516",
+  "releaseRun": "https://github.com/SSBun/Beluga/actions/runs/48995032782",
+  "release": "https://github.com/SSBun/Beluga/releases/tag/v0.3.0",
+  "publicLatestVerified": true,
+  "assets": 11,
+  "platforms": [
+    "darwin-aarch64",
+    "darwin-x86_64"
+  ],
+  "independentPublicArchiveChecks": [
+    "SHA-256 sidecar",
+    "GitHub asset size and digest",
+    "full updater signature and trusted version",
+    "Info.plist version/build/id",
+    "main and helper Mach-O CPU type"
+  ],
+  "distribution": {
+    "codeSigning": "ad-hoc",
+    "notarized": false
+  },
+  "testsRun": false,
+  "remainingAcceptance": [
+    "fresh independent input-safety review",
+    "real native Quit/focus/drag lifecycle",
+    "client A-to-B installation and permission continuity"
+  ]
+}

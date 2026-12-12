@@ -1,0 +1,95 @@
+{
+  "id": 479631741,
+  "url": "https://github.com/SSBun/Beluga/releases/tag/v0.3.0",
+  "tag": "v0.3.0",
+  "publishedAt": "2026-12-12T16:28:28Z",
+  "latest": true,
+  "assets": [
+    {
+      "name": "Beluga_0.3.0_aarch64.app.tar.gz",
+      "size": 13785582,
+      "digest": "sha256:5848a651b3b94ad1ab8d46cbda0ac08f58eacb7f300770c804c7365c650e6fb6",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.app.tar.gz"
+    },
+    {
+      "name": "Beluga_0.3.0_aarch64.app.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:9e504d0b13a6b01e300a224bf8bb463a72e134978db7fdafa0726f7144601eaf",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.app.tar.gz.sha256"
+    },
+    {
+      "name": "Beluga_0.3.0_aarch64.app.tar.gz.sig",
+      "size": 424,
+      "digest": "sha256:3db8e241e65a0477e072c21b87c66f31f545e81dd4d27e1eb6ee41834a84b6fb",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.app.tar.gz.sig"
+    },
+    {
+      "name": "Beluga_0.3.0_aarch64.zip",
+      "size": 13546344,
+      "digest": "sha256:43ec30307569f558243bfd86d49c4be32b0f86a53196f8716bdaa6c1fa175ca5",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.zip"
+    },
+    {
+      "name": "Beluga_0.3.0_aarch64.zip.sha256",
+      "size": 91,
+      "digest": "sha256:06906d95897a482c27b39903e0fafd5cb62877284504aff2fa0d58a03ee0b579",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.zip.sha256"
+    },
+    {
+      "name": "Beluga_0.3.0_x86_64.app.tar.gz",
+      "size": 14238003,
+      "digest": "sha256:277027c39d9be469903620672be33e12b2330705f8a26d6f5b42e12522988788",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.app.tar.gz"
+    },
+    {
+      "name": "Beluga_0.3.0_x86_64.app.tar.gz.sha256",
+      "size": 97,
+      "digest": "sha256:ce87cb6f14fbacdb98f2277969de6caae1beb8995cdcbd789c876154de8e6445",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.app.tar.gz.sha256"
+    },
+    {
+      "name": "Beluga_0.3.0_x86_64.app.tar.gz.sig",
+      "size": 424,
+      "digest": "sha256:7a58ab7c915f7012c805fd92c7144a9b4acb2026ce04e3d5246cfedb2e3fea64",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.app.tar.gz.sig"
+    },
+    {
+      "name": "Beluga_0.3.0_x86_64.zip",
+      "size": 14076132,
+      "digest": "sha256:92b48eb03b0f777d433f656d60fe248ee67207c68904a2f23dce3b1a9beb71d2",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.zip"
+    },
+    {
+      "name": "Beluga_0.3.0_x86_64.zip.sha256",
+      "size": 90,
+      "digest": "sha256:df722b58f22211ca80632e9ab316d3effbbd95029851ac7afb93ad6f0872e6f9",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.zip.sha256"
+    },
+    {
+      "name": "latest.json",
+      "size": 3321,
+      "digest": "sha256:10265c446de39ffbad14538049ae5578b4af122fc814ad451fa4b76013c25444",
+      "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/latest.json"
+    }
+  ],
+  "manifestSHA256": "10265c446de39ffbad14538049ae5578b4af122fc814ad451fa4b76013c25444",
+  "manifest": {
+    "version": "0.3.0",
+    "notes": "分发限制：此版本使用 ad-hoc 签名，未经 Apple 公证。首次打开可能需要在系统设置的“隐私与安全”中手动允许；升级后辅助功能权限可能需要重新授权。Tauri 更新签名验证不等于 Apple 公证。\n\n新增\n\n- 提供 Classic 与 Modern 补全样式方案，设置自动保存并同步到终端；Classic 保持默认。\n- Modern 使用实心分类图标与适应内容的列表宽度，详情区最多显示两行，右侧仅显示简短且不重复的元数据。\n- About 页增加 GitHub／Star 分段链接，提供十语言帮助文字和可见键盘焦点。\n- 增加可离线阅读的架构导览与补全界面设计预览。\n\n修复\n\n- 为终端代理通信、PTY 队列及按键拦截增加有界等待与租约，服务失联后转为直接传递输入，并由独立守护进程恢复终端模式。\n- 应用退出或候选请求取消时清理候选生成进程组，限制输出与并发；离线会话卸载补全钩子并保留已有用户命令。\n- 开发模式预先构建并选择当前辅助程序，避免使用过期资源副本；正式包使用自身的辅助程序。\n- 限制辅助功能请求等待时间，调整原生状态菜单焦点与重入处理，权限引导改用真实鼠标事件启动的 AppKit 拖拽会话。\n- 菜单开关以滑块内提示点显示键盘焦点，保留开启状态颜色。\n\n发布说明\n\n- macOS 构建号为 8，提供 Apple Silicon 与 Intel ZIP 安装包和 Tauri 签名更新包，继续使用 ad-hoc 签名，未经 Apple 公证。\n- 输入保护已有隔离 PTY／进程测试证据，但独立代码审查及真实 Quit、焦点、拖拽退出和客户端 A → B 升级仍待验收；不将组件测试等同于整个 Mac 输入故障已消除。\n- 主动脱离候选进程组的后代不在当前清理保证内。现有终端代理不会自动重连，更新后需新开终端会话；辅助功能权限可能需要重新授权。",
+    "pub_date": "2026-12-12T23:43:37+08:00",
+    "distribution": {
+      "codeSigning": "ad-hoc",
+      "notarized": false
+    },
+    "platforms": {
+      "darwin-aarch64": {
+        "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSMy9jZmpjWUhHZUIvNGZXYXdibWlyOE9tMTFWVFIybHU2Ri9pSEdvc244azJBOFlIcG5OMmlUUGZJcjZ1WkRPK0hFcUYza0d0UlY3SlhXcktVWHZRT0VJQWU2eDZFYVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDkxODA1CWZpbGU6QmVsdWdhLmFwcC50YXIuZ3oJdmVyc2lvbjowLjMuMApMREJON3Z4cEdEYnZNbXozQXJheUhlcCtyM0x5OFpxOENILzNlZzcwSmVaZnpsejZlcXBHenNDVzRkNGRxSnVmRnhEYjhlQVdnaHV3REJpek9CWFVCZz09Cg==",
+        "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_aarch64.app.tar.gz"
+      },
+      "darwin-x86_64": {
+        "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSMy9jZmpjWUhHZU1UYU0zWnZiSXk1SlFNQ05jdkxQQlRWTGRGUVkzam43ZUp6b3V1ODhtakdtdm1ZR24zeGpmVWJYWEpKNE1YSGZDd0RzREt6ckRQazBwWGlPWEN0NEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDkyODMxCWZpbGU6QmVsdWdhLmFwcC50YXIuZ3oJdmVyc2lvbjowLjMuMApPc1lYbDl2QUtRVzhLU3RPaCtrS0VNOU5GVWRGZGtyb0N3TU5WOU11YW90bWpQdnMxcEtXaTNRdER1cDYrSUFQWUgxVzlDZm9rQ0I2c1BtVUJJaWpBZz09Cg==",
+        "url": "https://github.com/SSBun/Beluga/releases/download/v0.3.0/Beluga_0.3.0_x86_64.app.tar.gz"
+      }
+    }
+  }
+}

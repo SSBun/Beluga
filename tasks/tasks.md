@@ -1,6 +1,6 @@
 # 任务索引
 
-- [发布并推送Beluga 0.3.0](tasks/release-beluga-0-3-0.md) — In Progress (2026-12-12 23:33)
+- [发布并推送Beluga 0.3.0](tasks/release-beluga-0-3-0.md) — Completed (2026-12-13 00:32)
 
 - [按功能拆分并提交全部本地改动](tasks/organize-local-feature-commits.md) — Completed (2026-12-12 23:17)
 

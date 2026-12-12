@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "5e7ac4770346b8360a01ddfeda052df8d771002d",
+  "version": "0.3.0",
+  "build": "8",
+  "arch": "aarch64",
+  "sha256": "5848a651b3b94ad1ab8d46cbda0ac08f58eacb7f300770c804c7365c650e6fb6",
+  "updateSignatureWithTrustedVersion": "verified independently",
+  "bundleVersion": "0.3.0",
+  "bundleBuild": "8",
+  "mainAndHelperArchitecture": "aarch64",
+  "scope": "CI产物独立验证，公开下载随后单独检查"
+}
