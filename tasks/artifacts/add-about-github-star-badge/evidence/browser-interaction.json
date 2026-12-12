@@ -1,0 +1,30 @@
+{
+  "focus": {
+    "active": "github-star-link",
+    "visible": true,
+    "outline": "rgb(10, 133, 255) solid 3px",
+    "links": 1
+  },
+  "calls": [
+    {
+      "command": "open_project_repository",
+      "args": {}
+    },
+    {
+      "command": "open_project_repository",
+      "args": {}
+    },
+    {
+      "command": "open_project_repository",
+      "args": {}
+    }
+  ],
+  "href": "https://github.com/SSBun/Beluga",
+  "anchors": 1,
+  "childrenFocusable": 0,
+  "iconsHidden": [
+    "true",
+    "true"
+  ],
+  "note": "实际React组件，原生invoke为浏览器模拟；原生调用另见native-link-result.json。"
+}

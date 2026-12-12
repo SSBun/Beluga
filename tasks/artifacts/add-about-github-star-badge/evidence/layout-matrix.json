@@ -1,0 +1,147 @@
+[
+  {
+    "scenario": "dark-minimum",
+    "viewport": 2022,
+    "rect": {
+      "left": 1046.3046875,
+      "right": 1189.6875,
+      "width": 143.3828125,
+      "height": 29.9921875
+    },
+    "border": "1px",
+    "borderColor": "rgba(255, 255, 255, 0.08)",
+    "radius": "6px",
+    "font": "12px",
+    "lineHeight": "16px",
+    "separator": "1px",
+    "segmentBackground": "rgba(127, 127, 127, 0.12)",
+    "mark": {
+      "width": "14px",
+      "height": "14px",
+      "mask": true
+    },
+    "star": {
+      "width": "11px",
+      "height": "11px",
+      "mask": true
+    },
+    "unclipped": true,
+    "text": "GitHubStar"
+  },
+  {
+    "scenario": "light-background",
+    "viewport": 2022,
+    "rect": {
+      "left": 1046.3046875,
+      "right": 1189.6875,
+      "width": 143.3828125,
+      "height": 29.9921875
+    },
+    "border": "1px",
+    "borderColor": "rgba(0, 0, 0, 0.14)",
+    "radius": "6px",
+    "font": "12px",
+    "lineHeight": "16px",
+    "separator": "1px",
+    "segmentBackground": "rgba(127, 127, 127, 0.12)",
+    "mark": {
+      "width": "14px",
+      "height": "14px",
+      "mask": true
+    },
+    "star": {
+      "width": "11px",
+      "height": "11px",
+      "mask": true
+    },
+    "unclipped": true,
+    "text": "GitHubStar"
+  },
+  {
+    "scenario": "increased-contrast",
+    "viewport": 2022,
+    "rect": {
+      "left": 1046.3046875,
+      "right": 1189.6875,
+      "width": 143.3828125,
+      "height": 29.9921875
+    },
+    "border": "1px",
+    "borderColor": "rgb(245, 245, 247)",
+    "radius": "6px",
+    "font": "12px",
+    "lineHeight": "16px",
+    "separator": "1px",
+    "segmentBackground": "rgba(127, 127, 127, 0.12)",
+    "mark": {
+      "width": "14px",
+      "height": "14px",
+      "mask": true
+    },
+    "star": {
+      "width": "11px",
+      "height": "11px",
+      "mask": true
+    },
+    "unclipped": true,
+    "text": "GitHubStar"
+  },
+  {
+    "scenario": "large-font",
+    "viewport": 2022,
+    "rect": {
+      "left": 1019.0078125,
+      "right": 1216.9921875,
+      "width": 197.984375,
+      "height": 45.9921875
+    },
+    "border": "1px",
+    "borderColor": "rgba(255, 255, 255, 0.08)",
+    "radius": "6px",
+    "font": "24px",
+    "lineHeight": "32px",
+    "separator": "1px",
+    "segmentBackground": "rgba(127, 127, 127, 0.12)",
+    "mark": {
+      "width": "14px",
+      "height": "14px",
+      "mask": true
+    },
+    "star": {
+      "width": "11px",
+      "height": "11px",
+      "mask": true
+    },
+    "unclipped": true,
+    "text": "GitHubStar"
+  },
+  {
+    "scenario": "minimum-200-percent",
+    "viewport": 2022,
+    "rect": {
+      "left": 1086.5078125,
+      "right": 1363.4921875,
+      "width": 276.984375,
+      "height": 59.9921875
+    },
+    "border": "1px",
+    "borderColor": "rgba(255, 255, 255, 0.08)",
+    "radius": "6px",
+    "font": "12px",
+    "lineHeight": "16px",
+    "separator": "1px",
+    "segmentBackground": "rgba(127, 127, 127, 0.12)",
+    "mark": {
+      "width": "14px",
+      "height": "14px",
+      "mask": true
+    },
+    "star": {
+      "width": "11px",
+      "height": "11px",
+      "mask": true
+    },
+    "unclipped": true,
+    "text": "GitHubStar"
+  }
+]

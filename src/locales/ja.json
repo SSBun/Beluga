@@ -1,4 +1,5 @@
 {
+  "githubStarLink": "GitHub で {app} を見る・応援する",
   "scheme": "スタイル",
   "schemeDescription": "補完候補の表示を選択します。すべてのターミナルに適用されます。",
   "schemeClassicDescription": "従来のリスト、アイコン、行間を維持します。",

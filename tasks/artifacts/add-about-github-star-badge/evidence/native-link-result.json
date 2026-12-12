@@ -1,0 +1,89 @@
+{
+  "app_name": "Beluga",
+  "element_count": 180,
+  "elements": [
+    {
+      "actions": [
+        "AXRaise"
+      ],
+      "depth": 0,
+      "element_index": 0,
+      "element_token": "s00000126:0",
+      "frame": {
+        "h": 690.0,
+        "w": 940.0,
+        "x": 810.0,
+        "y": 210.0
+      },
+      "label": "Beluga",
+      "role": "AXWindow",
+      "subrole": "AXStandardWindow",
+      "title": "Beluga"
+    },
+    {
+      "actions": [
+        "AXShowMenu",
+        "AXScrollToVisible"
+      ],
+      "depth": 1,
+      "description": "Beluga",
+      "element_index": 1,
+      "element_token": "s00000126:1",
+      "enabled": true,
+      "frame": {
+        "h": 690.0,
+        "w": 940.0,
+        "x": 810.0,
+        "y": 210.0
+      },
+      "in_web_content": true,
+      "label": "Beluga",
+      "parent_index": 0,
+      "role": "AXWebArea",
+      "selected": false
+    },
+    {
+      "actions": [
+        "AXPress",
+        "AXShowMenu",
+        "AXScrollToVisible"
+      ],
+      "depth": 2,
+      "description": "在 GitHub 查看并支持 Beluga [native:opened]",
+      "element_index": 17,
+      "element_token": "s00000126:17",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 144.0,
+        "x": 1315.0,
+        "y": 476.0
+      },
+      "in_web_content": true,
+      "label": "在 GitHub 查看并支持 Beluga [native:opened]",
+      "parent_index": 1,
+      "role": "AXLink",
+      "selected": false,
+      "title": "在 GitHub 查看并支持 Beluga [native:opened]",
+      "url": "https://github.com/SSBun/Beluga"
+    }
+  ],
+  "elements_complete": false,
+  "filtered_element_count": 3,
+  "invalidated_snapshot_ids": [
+    "s00000120"
+  ],
+  "observations": [],
+  "pid": 56491,
+  "returned_element_count": 3,
+  "since": "s0000011f",
+  "since_status": "too_much_changed",
+  "snapshot_id": "s00000126",
+  "timeout_ms": 5000,
+  "total_element_count": 180,
+  "tree_format": "elements",
+  "truncated": false,
+  "ui_tree_revision": 1797085776248677,
+  "window_id": 4953,
+  "window_title": "Beluga"
+}

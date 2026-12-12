@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
 import { UpdateSettings } from "./UpdatePanel";
 import { SchemeSettings } from "./SchemeSettings";
+import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
@@ -153,7 +154,7 @@ export function App() {
           <button className="text-button" disabled={busy !== null} onClick={() => void action("refresh-terminals", refreshTerminalSettings)}>{t("detectAgain")}</button>
         </>}
         {page === "permissions" && <><p className="page-description">{t("permissionsDescription")}</p><Group title={t("systemPermissions")}>{permissionRow}<Row title={t("checkPermissions")} description={t("checkPermissionsDescription")}><button className="button" disabled={busy !== null} onClick={() => void action("check-permissions", refresh, { key: "permissionsChecked" })}>{t(busy === "check-permissions" ? "checking" : "checkAgain")}</button></Row></Group><Group title={t("permissionRecovery")}><Row title={t("showApp")} description={t("showAppDescription")}><button className="button" data-action="reveal-app" disabled={busy !== null} onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group><p className="section-note">{t("permissionNote")}</p></>}
-        {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Beluga</h2><p>{t("tagline")}</p><span className="status-label">{t("version", { version: status?.version ?? "—" })}</span></div><Group title={t("appInformation")}><UpdateSettings /><Row title={t("appLocation")}><button className="button" onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group></>}
+        {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Beluga</h2><p>{t("tagline")}</p><span className="status-label">{t("version", { version: status?.version ?? "—" })}</span><GitHubStarLink /></div><Group title={t("appInformation")}><UpdateSettings /><Row title={t("appLocation")}><button className="button" onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group></>}
         {notice && noticePage === page && <p className="feedback" role="status">{t(notice.key, notice.values)}</p>}
         {languageError && <p className="feedback error" role="alert">{t(languageError)}</p>}
         {error && <ErrorFeedback error={error} />}

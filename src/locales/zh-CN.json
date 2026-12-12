@@ -1,4 +1,5 @@
 {
+  "githubStarLink": "在 GitHub 查看并支持 {app}",
   "scheme": "样式方案",
   "schemeDescription": "选择补全候选的显示样式。所有终端共用此设置。",
   "schemeClassicDescription": "保留原有列表、图标与间距。",

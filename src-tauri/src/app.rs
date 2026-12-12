@@ -506,6 +506,19 @@ async fn open_accessibility_settings(
 }
 
 #[tauri::command]
+async fn open_project_repository(window: tauri::WebviewWindow) -> Result<(), String> {
+    ensure_main(&window)?;
+    let mut command = tokio::process::Command::new("/usr/bin/open");
+    command.arg("https://github.com/SSBun/Beluga").kill_on_drop(true);
+    let status = tokio::time::timeout(Duration::from_secs(5), command.status())
+        .await
+        .map_err(|_| "Opening the project repository timed out".to_owned())?
+        .map_err(|error| format!("Unable to open the project repository: {error}"))?;
+    if !status.success() { return Err("The system could not open the project repository".into()); }
+    Ok(())
+}
+
+#[tauri::command]
 fn reveal_current_application(window: tauri::WebviewWindow) -> Result<(), String> {
     if window.label() != "main" && window.label() != crate::permission_guide::LABEL {
         return Err("该操作仅允许从设置页或授权引导调用".into());
@@ -1104,7 +1117,7 @@ pub fn run() {
             }
         })
         .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_completion_scheme, set_completion_scheme, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_completion_scheme, set_completion_scheme, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;

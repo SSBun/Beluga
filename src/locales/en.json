@@ -1,4 +1,5 @@
 {
+  "githubStarLink": "View and support {app} on GitHub",
   "scheme": "Scheme",
   "schemeDescription": "Choose how completion suggestions look. Your choice applies to every terminal.",
   "schemeClassicDescription": "The original list with familiar icons and spacing.",

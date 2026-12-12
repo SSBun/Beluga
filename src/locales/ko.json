@@ -1,4 +1,5 @@
 {
+  "githubStarLink": "GitHub에서 {app} 확인 및 응원하기",
   "scheme": "스타일",
   "schemeDescription": "자동 완성 목록의 모양을 선택하세요. 모든 터미널에 적용됩니다.",
   "schemeClassicDescription": "기존 목록, 아이콘 및 간격을 유지합니다.",

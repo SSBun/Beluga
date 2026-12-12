@@ -1,0 +1,4 @@
+
+> beluga@0.2.5 check /Users/caishilin/Desktop/Beluga
+> tsc --noEmit -p tsconfig.json
+
