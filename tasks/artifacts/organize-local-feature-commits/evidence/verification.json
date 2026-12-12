@@ -1,0 +1,15 @@
+{
+  "base": "2250f84",
+  "featureHead": "ec7d2f4",
+  "featureCommitCount": 12,
+  "originalChangedFilesVerified": 162,
+  "workingTreeMatchesOriginal": true,
+  "committedBytesMatchOriginal": true,
+  "remainingPathsBeforeBookkeeping": [
+    "tasks/tasks.md",
+    "tasks/tasks/organize-local-feature-commits.md"
+  ],
+  "preserved": "原任务状态和捕获日志字节保持原样；日志既有行尾空白未清理。",
+  "testsRun": false,
+  "pushed": false
+}

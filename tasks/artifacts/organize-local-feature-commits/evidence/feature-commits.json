@@ -1,0 +1,255 @@
+[
+  {
+    "commit": "e56fbcb7b556655c9077bccbb9d437793c1a89e2",
+    "message": "fix: keep status switch focus indication inside the thumb",
+    "paths": [
+      "src/style.css",
+      "tasks/tasks/fix-status-menu-switch-focus-border.md"
+    ]
+  },
+  {
+    "commit": "b580e91581c116e06f363024913ae6739e9feee1",
+    "message": "docs: archive multilingual README delivery and follow-up evidence",
+    "paths": [
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/1e7d6be0a2575e1e90273e65ec0b9e36a000698bb70a67229ac15e0bdb6b64bd.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-1.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-2.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/github-render-3.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/local-validation.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/readme-dark.jpg",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/readme-light.jpg",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/social-meta.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/summary.json",
+      "tasks/artifacts/publish-beluga-github-readmes/evidence/verification.md",
+      "tasks/tasks/clarify-readme-default-english.md",
+      "tasks/tasks/publish-beluga-github-readmes.md"
+    ]
+  },
+  {
+    "commit": "de1d0bcad4a982b296a0e4e33a2ccdb5527a5e24",
+    "message": "docs: add an offline Beluga architecture guide",
+    "paths": [
+      "docs/beluga-architecture.html",
+      "tasks/tasks/document-beluga-architecture.md"
+    ]
+  },
+  {
+    "commit": "23ce87e5d0fe612b25ce3d9b928e8ad229647f51",
+    "message": "docs: add completion scheme design previews and candidate analysis",
+    "paths": [
+      "tasks/artifacts/design-completion-list-schemes/evidence/browser-checks.json",
+      "tasks/artifacts/design-completion-list-schemes/evidence/commands-check.json",
+      "tasks/artifacts/design-completion-list-schemes/evidence/commands-preview.png",
+      "tasks/artifacts/design-completion-list-schemes/evidence/compact-icons-check.json",
+      "tasks/artifacts/design-completion-list-schemes/evidence/compact-icons-preview.png",
+      "tasks/artifacts/design-completion-list-schemes/evidence/default-preview.png",
+      "tasks/artifacts/design-completion-list-schemes/evidence/filled-icons-check.json",
+      "tasks/artifacts/design-completion-list-schemes/evidence/filled-icons-preview.png",
+      "tasks/artifacts/design-completion-list-schemes/evidence/variable-width-check.json",
+      "tasks/artifacts/design-completion-list-schemes/evidence/variable-width-preview.png",
+      "tasks/artifacts/design-completion-list-schemes/specs/list-schemes.html",
+      "tasks/tasks/design-completion-list-schemes.md",
+      "tasks/tasks/inspect-completion-kinds.md"
+    ]
+  },
+  {
+    "commit": "4f5b24ff80017830e4a0e12c1dfa7c1bb9d413f8",
+    "message": "fix: resolve and build the correct terminal helper in development",
+    "paths": [
+      "package.json",
+      "src-tauri/src/app.rs",
+      "src-tauri/src/integrations.rs",
+      "src-tauri/tauri.conf.json",
+      "tasks/tasks/diagnose-current-probe-termination.md"
+    ]
+  },
+  {
+    "commit": "0af3e3392e53e9f543782228e486614051187d1a",
+    "message": "fix: release status menu focus without reentrant borrows",
+    "paths": [
+      "src-tauri/src/status_menu/macos.rs"
+    ]
+  },
+  {
+    "commit": "dc1b2cb4b0b0292efec638b4887250a56c5b5c8a",
+    "message": "fix: bound macOS accessibility request latency",
+    "paths": [
+      "src-tauri/src/platform.rs"
+    ]
+  },
+  {
+    "commit": "e9dab10a2666610bc5b4557706133586287e222b",
+    "message": "fix: use native AppKit sessions for permission guide file drags",
+    "paths": [
+      "Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/src/permission_guide.rs",
+      "src-tauri/src/permission_guide/macos.rs"
+    ]
+  },
+  {
+    "commit": "7c0cd70e247f512da4221bc0f2f62b4b95e69de3",
+    "message": "fix: fail open terminal input when completion services become unavailable",
+    "paths": [
+      "packages/api-bindings/src/keybindings.ts",
+      "packages/autocomplete/src/App.tsx",
+      "packages/autocomplete/src/hooks/inputLease.ts",
+      "src-tauri/shell/integration.zsh",
+      "src-tauri/src/app.rs",
+      "src-tauri/src/bin/beluga-term.rs",
+      "src-tauri/src/input.rs",
+      "src-tauri/src/input_safety.rs",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/terminal_guard.rs",
+      "src-tauri/tests/input.rs",
+      "src-tauri/tests/input_safety.rs",
+      "tests/completion-heartbeat.test.ts"
+    ]
+  },
+  {
+    "commit": "1fbf29e9127537a6d91907df327b2774751df462",
+    "message": "fix: supervise completion generators across cancellation and app exit",
+    "paths": [
+      "src-tauri/src/app.rs",
+      "src-tauri/src/bin/beluga-term.rs",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/process_guard.rs",
+      "src-tauri/tests/core.rs",
+      "src-tauri/tests/exit_safety.rs",
+      "tasks/artifacts/harden-input-fail-open/evidence/89e815a0ea3f36f00d4fd6eab9a016257368624682e74149a30d74c476610f29.json",
+      "tasks/artifacts/harden-input-fail-open/evidence/9ab980f62af325ac704ee946e815b13bad3e928928c70637d0d356444ce5a66e.json",
+      "tasks/artifacts/harden-input-fail-open/evidence/checked-helper-quit.json",
+      "tasks/artifacts/harden-input-fail-open/evidence/checked-helper.json",
+      "tasks/artifacts/harden-input-fail-open/evidence/entry-check.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/frontend-build.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/heartbeat-tests.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/quit-tests.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/quit-validation.md",
+      "tasks/artifacts/harden-input-fail-open/evidence/rust-tests.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/typecheck.log",
+      "tasks/artifacts/harden-input-fail-open/evidence/verification.md",
+      "tasks/tasks/diagnose-global-input-lock.md",
+      "tasks/tasks/harden-input-fail-open.md"
+    ]
+  },
+  {
+    "commit": "d399de3f4d25d6be6d103d69c6ddaaccef38d877",
+    "message": "feat: add classic and modern completion schemes",
+    "paths": [
+      "packages/api-bindings-wrappers/src/settings.ts",
+      "packages/autocomplete/src/App.tsx",
+      "packages/autocomplete/src/assets/modern/LICENSE",
+      "packages/autocomplete/src/assets/modern/box-fill.svg",
+      "packages/autocomplete/src/assets/modern/clock-fill.svg",
+      "packages/autocomplete/src/assets/modern/file-earmark-code-fill.svg",
+      "packages/autocomplete/src/assets/modern/file-earmark-image-fill.svg",
+      "packages/autocomplete/src/assets/modern/file-earmark-lock-fill.svg",
+      "packages/autocomplete/src/assets/modern/file-earmark-text-fill.svg",
+      "packages/autocomplete/src/assets/modern/file-earmark-zip-fill.svg",
+      "packages/autocomplete/src/assets/modern/flag-fill.svg",
+      "packages/autocomplete/src/assets/modern/folder-fill.svg",
+      "packages/autocomplete/src/assets/modern/terminal-fill.svg",
+      "packages/autocomplete/src/beluga/hooks.ts",
+      "packages/autocomplete/src/components/Description.tsx",
+      "packages/autocomplete/src/components/ModernIcon.tsx",
+      "packages/autocomplete/src/components/Suggestion.tsx",
+      "packages/autocomplete/src/modern.css",
+      "packages/autocomplete/src/modern.ts",
+      "src-tauri/src/app.rs",
+      "src/App.tsx",
+      "src/SchemeSettings.tsx",
+      "src/locales/de.json",
+      "src/locales/en.json",
+      "src/locales/es.json",
+      "src/locales/fr.json",
+      "src/locales/ja.json",
+      "src/locales/ko.json",
+      "src/locales/pt.json",
+      "src/locales/ru.json",
+      "src/locales/zh-CN.json",
+      "src/locales/zh-TW.json",
+      "src/scheme.css",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/58db9ab3611a6e2d6152a2953a28afa4eb6a891212d1f10b4ceb4b8879a97ede.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/8e970d410fc40c116dc5a5d0fd953fd2bd6b4a41508cf0d5a4d6ead37815036b.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/app-build.log",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/browser-ipc-fixture.js",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/candidate-observations.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/cargo-check.log",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/f460ae7221b2447f15d249fab88588edb9eee19d2b2fbb79a6cb86c0f248c68a.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/final-candidate.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/format.log",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/modern-candidate-commands.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/modern-candidate-files.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/native-modern-settings.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/native-persistence.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/native-restored-classic.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/native-settings.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/notification-observations.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/settings-classic.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/settings-modern.png",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/settings-observations.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/typography-before.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/typography-build.log",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/typography-comparison.json",
+      "tasks/artifacts/add-completion-scheme-settings/evidence/typography-modern.png",
+      "tasks/artifacts/refine-modern-footer/evidence/metrics.json",
+      "tasks/artifacts/refine-modern-footer/evidence/preview-original.jpg",
+      "tasks/artifacts/refine-modern-footer/evidence/preview.html",
+      "tasks/artifacts/refine-modern-footer/evidence/preview.png",
+      "tasks/artifacts/refine-modern-footer/evidence/verification.md",
+      "tasks/artifacts/refine-modern-subtitles/evidence/verification.md",
+      "tasks/tasks/add-completion-scheme-settings.md"
+    ]
+  },
+  {
+    "commit": "ec7d2f4a947e8f50ae910a5d746670935053159a",
+    "message": "feat: add an accessible GitHub Star link to About",
+    "paths": [
+      "public/licenses/primer-octicons.txt",
+      "src-tauri/src/app.rs",
+      "src/App.tsx",
+      "src/GitHubStarLink.tsx",
+      "src/assets/github/LICENSE",
+      "src/assets/github/README.md",
+      "src/assets/github/mark-github.svg",
+      "src/assets/github/star-fill.svg",
+      "src/locales/de.json",
+      "src/locales/en.json",
+      "src/locales/es.json",
+      "src/locales/fr.json",
+      "src/locales/ja.json",
+      "src/locales/ko.json",
+      "src/locales/pt.json",
+      "src/locales/ru.json",
+      "src/locales/zh-CN.json",
+      "src/locales/zh-TW.json",
+      "src/style.css",
+      "tasks/artifacts/add-about-github-star-badge/evidence/badge-contrast.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/badge-dark.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/badge-light.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/browser-interaction.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/c5841e8cfa29b5b2167cc55d2ccf6a49c769a70608f720f1f08570c87a68ccf9.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/cargo-check.log",
+      "tasks/artifacts/add-about-github-star-badge/evidence/dark-minimum.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/frontend-build.log",
+      "tasks/artifacts/add-about-github-star-badge/evidence/increased-contrast.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/keyboard-focus.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/large-font.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/layout-matrix.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/light-background.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/minimum-200-percent.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-about.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-before.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-link-click.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-link-result.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-minimum-ax.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-minimum-frame.json",
+      "tasks/artifacts/add-about-github-star-badge/evidence/native-minimum.png",
+      "tasks/artifacts/add-about-github-star-badge/evidence/preview.html",
+      "tasks/artifacts/add-about-github-star-badge/evidence/repository-url.txt",
+      "tasks/artifacts/add-about-github-star-badge/evidence/typecheck.log",
+      "tasks/artifacts/add-about-github-star-badge/evidence/verification.md",
+      "tasks/tasks/add-about-github-star-badge.md"
+    ]
+  }
+]

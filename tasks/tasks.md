@@ -1,5 +1,27 @@
 # 任务索引
 
+- [按功能拆分并提交全部本地改动](tasks/organize-local-feature-commits.md) — Completed (2026-12-12 23:17)
+
+- [按SOP新增About页GitHub Star徽章](tasks/add-about-github-star-badge.md) — Completed (2026-12-12 22:59)
+
+- [加固输入链路并限制冻结风险](tasks/harden-input-fail-open.md) — Blocked (2026-12-12 16:01)
+
+- [定位全局键盘与鼠标输入失效风险](tasks/diagnose-global-input-lock.md) — In Progress (2026-12-12 13:25)
+
+- [定位当前调试辅助程序启动被终止](tasks/diagnose-current-probe-termination.md) — Completed (2026-12-12 12:53)
+
+- [新增 Classic 与 Modern 补全方案设置](tasks/add-completion-scheme-settings.md) — Completed (2026-12-12 12:38)
+
+- [核查补全候选分类能力](tasks/inspect-completion-kinds.md) — Completed (2026-12-12 11:36)
+
+- [编写 Beluga 单文件架构与实现导览](tasks/document-beluga-architecture.md) — Completed (2026-12-12 11:40)
+
+- [设计补全列表样式单文件预览](tasks/design-completion-list-schemes.md) — Completed (2026-12-12 11:45)
+
+- [移除菜单栏自动补全开关的蓝色外圈](tasks/fix-status-menu-switch-focus-border.md) — Completed (2026-12-12 11:13)
+
+- [明确 README SOP 的默认英语入口规则](tasks/clarify-readme-default-english.md) — Blocked (2026-12-10 18:23)
+
 - [接入 GitHub CI 与 macOS 自动发行流水线](tasks/integrate-github-release-pipeline.md) — Blocked (2026-12-10 16:57)
 
 - [提交全部本地改动并推送 Beluga 0.2.0](tasks/release-beluga-0-2-0.md) — Blocked (2026-12-10 13:23)
@@ -28,7 +50,7 @@
 
 - [评估 Beluga 应用更新方案](tasks/recommend-beluga-updater.md) — Completed (2026-12-08 15:55)
 
-- [交付 Beluga 多语言 README、分享封面与 GitHub 仓库](tasks/publish-beluga-github-readmes.md) — Pending (2026-12-08 15:53)
+- [交付 Beluga 多语言 README、分享封面与 GitHub 仓库](tasks/publish-beluga-github-readmes.md) — Completed (2026-12-10 17:46)
 
 - [为 Beluga 应用提供十种语言与持久化切换](tasks/localize-beluga-ten-languages.md) — Blocked (2026-12-08 23:31)
 
