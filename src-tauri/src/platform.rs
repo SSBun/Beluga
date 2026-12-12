@@ -31,6 +31,7 @@ struct Range {
 #[link(name = "ApplicationServices", kind = "framework")]
 unsafe extern "C" {
     fn AXIsProcessTrusted() -> bool;
+    fn AXUIElementSetMessagingTimeout(element: CF, timeout: f32) -> i32;
     fn AXUIElementCreateSystemWide() -> CF;
     fn AXUIElementCopyAttributeValue(element: CF, name: CF, value: *mut CF) -> i32;
     fn AXUIElementCopyParameterizedAttributeValue(
@@ -74,6 +75,8 @@ fn string(value: &str) -> Owned {
     Owned(unsafe { CFStringCreateWithCString(ptr::null(), value.as_ptr(), 0x08000100) })
 }
 fn attribute(element: CF, name: &str) -> Option<Owned> {
+    // A stalled or permission-revoked accessibility target must not hold this worker indefinitely.
+    if unsafe { AXUIElementSetMessagingTimeout(element, 0.05) } != 0 { return None; }
     let mut result = ptr::null();
     let status = unsafe { AXUIElementCopyAttributeValue(element, string(name).0, &mut result) };
     (status == 0 && !result.is_null()).then_some(Owned(result))
@@ -291,6 +294,7 @@ pub fn caret_for(program: &str, grid: Option<crate::terminal_model::CursorGrid>)
     }
     let system = Owned(unsafe { AXUIElementCreateSystemWide() });
     let focused = attribute(system.0, "AXFocusedUIElement")?;
+    if unsafe { AXUIElementSetMessagingTimeout(focused.0, 0.05) } != 0 { return None; }
     let mut pid = 0;
     if unsafe { AXUIElementGetPid(focused.0, &mut pid) } != 0 {
         return None;
@@ -346,7 +350,7 @@ pub fn caret_for(program: &str, grid: Option<crate::terminal_model::CursorGrid>)
 }
 
 fn range_caret(focused: CF, mut range: Range) -> Option<Rect> {
-    if range.location < 0 {
+    if range.location < 0 || unsafe { AXUIElementSetMessagingTimeout(focused, 0.05) } != 0 {
         return None;
     }
     range.length = 1;
