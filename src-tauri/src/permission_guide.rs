@@ -1,11 +1,20 @@
 use crate::geometry::Rect;
 use serde_json::{json, Value};
-use std::{path::PathBuf, time::Duration};
+use std::{path::PathBuf, time::Duration, sync::{Arc, atomic::{AtomicBool, Ordering}}};
 use tauri::Manager;
+
+mod macos;
+use macos::current_drag_event;
 
 pub const LABEL: &str = "permission-guide";
 const WIDTH: f64 = 340.;
 const HEIGHT: f64 = 394.;
+static DRAG_IN_PROGRESS: AtomicBool = AtomicBool::new(false);
+struct DragPermit;
+impl Drop for DragPermit {
+    fn drop(&mut self) { DRAG_IN_PROGRESS.store(false, Ordering::Release); }
+}
+
 
 pub fn current_application() -> Result<PathBuf, String> {
     let executable = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -161,35 +170,34 @@ pub fn close_permission_guide(window: tauri::WebviewWindow) -> Result<(), String
 pub async fn drag_current_application(window: tauri::WebviewWindow) -> Result<(), String> {
     ensure_guide(&window)?;
     let bundle = current_application()?;
+    if DRAG_IN_PROGRESS.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).is_err() {
+        return Err("A file drag is already active; release the mouse or press Escape".into());
+    }
+    let permit = Arc::new(DragPermit);
     let app = window.app_handle().clone();
     let (tx, rx) = tokio::sync::oneshot::channel();
     let reply = std::sync::Arc::new(parking_lot::Mutex::new(Some(tx)));
     app.run_on_main_thread(move || {
         let completion = reply.clone();
+        let completed_permit = parking_lot::Mutex::new(Some(permit.clone()));
         let result = (|| {
-            if !crate::platform::left_mouse_button_down() {
+            if !current_drag_event(&window) {
                 return Err("请按住应用图标并拖动".to_string());
             }
             let icon = crate::platform::application_drag_icon(&bundle.to_string_lossy())
                 .ok_or("无法读取当前应用图标")?;
-            if !crate::platform::left_mouse_button_down() {
+            if !current_drag_event(&window) {
                 return Err("鼠标已松开，请重新拖动应用图标".to_string());
             }
-            drag::start_drag(
-                &window,
-                drag::DragItem::Files(vec![bundle]),
-                drag::Image::Raw(icon),
-                move |_result, _| {
+            macos::start_drag(
+                &window, bundle, icon,
+                move || {
+                    drop(completed_permit.lock().take());
                     if let Some(tx) = completion.lock().take() {
                         let _ = tx.send(Ok(()));
                     }
                 },
-                drag::Options {
-                    mode: drag::DragMode::Copy,
-                    ..Default::default()
-                },
             )
-            .map_err(|e| e.to_string())
         })();
         if let Err(error) = result {
             if let Some(tx) = reply.lock().take() {
@@ -198,5 +206,7 @@ pub async fn drag_current_application(window: tauri::WebviewWindow) -> Result<()
         }
     })
     .map_err(|e| e.to_string())?;
-    rx.await.map_err(|e| e.to_string())?
+    tokio::time::timeout(Duration::from_secs(30), rx).await
+        .map_err(|_| "File drag did not finish; release the mouse or press Escape".to_string())?
+        .map_err(|e| e.to_string())?
 }
