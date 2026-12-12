@@ -22,7 +22,7 @@
 
 ## ダウンロードと初回設定
 
-[最新リリース](https://github.com/SSBun/Beluga/releases/latest)を開いてください。**0.2.5**（macOS ビルド **7**）では、`aarch64`（Apple Silicon）と `x86_64`（Intel）用の ZIP を配布しています。展開した `Beluga.app` を Applications にコピーします。
+[最新リリース](https://github.com/SSBun/Beluga/releases/latest)を開いてください。**0.3.0**（macOS ビルド **8**）では、`aarch64`（Apple Silicon）と `x86_64`（Intel）用の ZIP を配布しています。展開した `Beluga.app` を Applications にコピーします。
 
 **ad-hoc 署名を使用し、Apple の公証は受けていません。** 有料の Apple 開発者証明書は不要です。初回起動時は「システム設定 → プライバシーとセキュリティ」で手動の許可が必要になる場合があります。更新後はアクセシビリティ権限の再付与が必要になる場合もあります。0.2.0 には更新用公開鍵と endpoint がないため、一度手動で新しい版をインストールしてください。
 

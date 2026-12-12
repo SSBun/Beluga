@@ -22,7 +22,7 @@
 
 ## 다운로드 및 처음 사용
 
-[최신 릴리스](https://github.com/SSBun/Beluga/releases/latest)에서 **0.2.5**(macOS 빌드 **7**)의 `aarch64`(Apple Silicon) 또는 `x86_64`(Intel) ZIP을 받으세요. 압축을 풀고 `Beluga.app`을 Applications에 복사합니다.
+[최신 릴리스](https://github.com/SSBun/Beluga/releases/latest)에서 **0.3.0**(macOS 빌드 **8**)의 `aarch64`(Apple Silicon) 또는 `x86_64`(Intel) ZIP을 받으세요. 압축을 풀고 `Beluga.app`을 Applications에 복사합니다.
 
 **ad-hoc 서명을 사용하며 Apple 공증을 받지 않았습니다.** 유료 Apple 개발자 인증서는 필요하지 않습니다. 처음 실행할 때 시스템 설정 → 개인정보 보호 및 보안에서 수동으로 허용해야 할 수 있습니다. 업데이트 후 손쉬운 사용 권한을 다시 허용해야 할 수도 있습니다. 0.2.0에는 업데이트 공개 키와 endpoint가 없으므로 한 번은 새 버전을 수동 설치해야 합니다.
 

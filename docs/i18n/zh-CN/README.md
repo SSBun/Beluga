@@ -22,7 +22,7 @@
 
 ## 下载与首次使用
 
-前往[最新 Release](https://github.com/SSBun/Beluga/releases/latest)。**0.2.5**（macOS 构建号 **7**）提供 `aarch64`（Apple Silicon）和 `x86_64`（Intel）ZIP 安装包。解压后将 `Beluga.app` 复制到 Applications。
+前往[最新 Release](https://github.com/SSBun/Beluga/releases/latest)。**0.3.0**（macOS 构建号 **8**）提供 `aarch64`（Apple Silicon）和 `x86_64`（Intel）ZIP 安装包。解压后将 `Beluga.app` 复制到 Applications。
 
 **使用 ad-hoc 签名，未经 Apple 公证**，不需要付费 Apple 开发者证书。首次打开时，可能需要在「系统设置 → 隐私与安全」中手动允许；升级后辅助功能权限可能需要重新授权。0.2.0 未配置更新公钥和 endpoint，需要手动安装一次新版。
 

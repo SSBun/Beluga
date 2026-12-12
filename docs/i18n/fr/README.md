@@ -22,7 +22,7 @@
 
 ## Téléchargement et premier lancement
 
-La [dernière version](https://github.com/SSBun/Beluga/releases/latest) propose **0.2.5**, build macOS **7**, en ZIP pour `aarch64` (Apple Silicon) et `x86_64` (Intel). Décompressez le ZIP et copiez `Beluga.app` dans Applications.
+La [dernière version](https://github.com/SSBun/Beluga/releases/latest) propose **0.3.0**, build macOS **8**, en ZIP pour `aarch64` (Apple Silicon) et `x86_64` (Intel). Décompressez le ZIP et copiez `Beluga.app` dans Applications.
 
 **Signature ad-hoc, sans notarisation Apple.** Aucun certificat Apple développeur payant n’est nécessaire. Au premier lancement, vous devrez peut-être autoriser l’application dans Réglages Système → Confidentialité et sécurité. L’autorisation d’accessibilité peut devoir être renouvelée après une mise à jour. La version 0.2.0 n’a ni clé ni endpoint de mise à jour : installez une version récente manuellement une fois.
 
