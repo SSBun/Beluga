@@ -27,6 +27,14 @@
 
 Tauri为版本源，Cargo workspace与package.json同步0.3.0/build8；cargo check自动更新锁中的四个工作区包版本，没有依赖升级。CHANGELOG完整列出新功能、保护改动及未完成验证；十语言仅更新当前下载版本/build，保留真实0.2.5截图与历史CI事实。Rust检查、根TypeScript、前端完整构建、发行版本校验、构建脚本类型/语法检查与git diff空白均通过，未运行测试套件。已再次fetch main并核实可快进，准备提交与推送main进入双架构CI。
 
+### 003 — 源码推送与CI开始
+
+发布准备提交07a898892291cdfcff23fb9003f8ba9d3cd16ce1已快进推送origin/main，包含前轮13个本地提交和本轮版本元数据；远端已启动CI 48992550982（https://github.com/SSBun/Beluga/actions/runs/48992550982）。等待Apple Silicon与Intel两条构建通过后，再创建指向该源码提交的新标签；当前未创建Release或移动旧标签。
+
+### 004 — 补齐分发许可
+
+等待CI时核对新增图标的分发入口，发现Modern Bootstrap图标MIT许可仅在源码assets目录；补充原字节副本到public/licenses/bootstrap-icons.txt，使Tauri静态资产包含声明，与既有GitHub图标许可分发方式一致。此项只补充已有资产许可，不改变功能、版本或发行流程；以包含该副本的新源码重新运行CI，旧07a8988不作为最终tag目标。
+
 ## Target
 
 - [ ] T1: 版本0.3.0和构建号8的元数据、变更记录及当前下载说明一致，本地类型与构建检查通过。
