@@ -114,6 +114,8 @@ summary { cursor: pointer; }
 .status-popover .switch { width: 30px; height: 18px; }
 .status-popover .switch span { width: 14px; height: 14px; }
 .status-popover .switch.is-on span { transform: translateX(12px); }
+.status-popover .switch:focus-visible { outline: none; }
+.status-popover .switch:focus-visible span { background-image: radial-gradient(circle, #3a3a41 2.5px, transparent 3px); }
 .status-popover-permission { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 26px; padding: 5px 8px; }
 .status-popover-permission-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-popover-permission-state { flex-shrink: 0; color: var(--muted); }
