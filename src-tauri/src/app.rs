@@ -306,21 +306,10 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
     }
 }
 
-fn terminal_binary(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let resource = app
-        .path()
-        .resource_dir()
-        .ok()
-        .map(|dir| dir.join("bin/beluga-term"));
-    let path = resource.filter(|path| path.is_file()).unwrap_or(
-        std::env::current_exe()
-            .map_err(|e| e.to_string())?
-            .with_file_name("beluga-term"),
-    );
-    if !path.is_file() {
-        return Err("终端组件缺失，请重新安装完整应用。".into());
-    }
-    Ok(path)
+fn terminal_binary(_app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let executable = std::env::current_exe().map_err(|e| e.to_string())?;
+    crate::integrations::terminal_helper(&executable)
+        .ok_or_else(|| "Terminal helper is missing. Rebuild the development helper or reinstall Beluga.".into())
 }
 
 fn ensure_main(window: &tauri::WebviewWindow) -> Result<(), String> {

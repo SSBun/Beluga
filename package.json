@@ -9,6 +9,7 @@
     "test:watch": "vitest",
     "build:packages": "turbo build --filter=@beluga/autocomplete...",
     "build": "pnpm build:packages && vite build",
+    "dev:native": "cargo build -p beluga --bin beluga-term && pnpm dev",
     "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
     "tauri": "tauri",
     "check": "tsc --noEmit -p tsconfig.json",

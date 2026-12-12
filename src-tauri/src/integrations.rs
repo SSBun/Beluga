@@ -9,6 +9,17 @@ use std::{
     path::{Path, PathBuf},
 };
 
+// Resolve from the running executable, so Cargo development cannot select a stale resource copy.
+pub fn terminal_helper(executable: &Path) -> Option<PathBuf> {
+    let directory = executable.parent()?;
+    let helper = if directory.ends_with("Contents/MacOS") {
+        directory.parent()?.join("Resources/bin/beluga-term")
+    } else {
+        directory.join("beluga-term")
+    };
+    helper.is_file().then_some(helper)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Terminal {
