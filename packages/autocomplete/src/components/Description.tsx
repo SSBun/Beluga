@@ -7,6 +7,7 @@ import { AutocompleteAction } from "../actions";
 export type DescriptionPosition = "unknown" | "left" | "right";
 
 type DescriptionProps = {
+  modern?: boolean;
   currentArg: Arg | null;
   hasSuggestions: boolean;
   selectedItem: Suggestion;
@@ -16,6 +17,7 @@ type DescriptionProps = {
 };
 
 const Description = ({
+  modern = false,
   currentArg,
   hasSuggestions,
   selectedItem,
@@ -99,6 +101,22 @@ const Description = ({
   if (!description) {
     description = currentArg?.description?.trim() || "";
     name = currentArg?.name?.trim() || "";
+  }
+
+  if (modern) {
+    const text = [name, description].filter(Boolean).join(": ");
+    if (!hasSuggestions && !text) return null;
+    return (
+      <div
+        id="description"
+        className={`${hasSuggestions ? "withSuggestions" : "px-2"} modern-description`}
+        style={{ minHeight: height, lineHeight: `${height}px` }}
+      >
+        <span className="modern-description-text" title={text}>
+          {text || "No description"}
+        </span>
+      </div>
+    );
   }
 
   const emptyDescription = (

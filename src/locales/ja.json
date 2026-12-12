@@ -1,4 +1,11 @@
 {
+  "scheme": "スタイル",
+  "schemeDescription": "補完候補の表示を選択します。すべてのターミナルに適用されます。",
+  "schemeClassicDescription": "従来のリスト、アイコン、行間を維持します。",
+  "schemeModernDescription": "塗りつぶしアイコンとコンパクトな行を使用し、内容に幅を合わせます。",
+  "schemeSaving": "スタイルを保存中…",
+  "schemeSaved": "変更は自動保存され、新しい補完候補に適用されます。",
+  "schemeRetry": "再試行",
   "commandLine": "コマンドライン", "commandLineDescription": "新しい zsh セッションで beluga status または beluga doctor を実行します。", "installCli": "beluga コマンドをインストール", "installingCli": "インストール中…", "cliInstalledLabel": "インストール済み", "cliInstalled": "コマンドをインストールしました。新しい zsh セッションで beluga を使用できます。",
   "general": "一般",
   "terminals": "ターミナル連携",

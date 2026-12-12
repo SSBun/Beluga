@@ -1,0 +1,9 @@
+{
+  "restored": {
+    "selected": "modern",
+    "fixture": true
+  },
+  "saveFailure": "Modern selection retained; alert shown; buttons enabled",
+  "retry": "Classic selected and simulated persistence updated",
+  "scope": "Real frontend components with simulated Tauri IPC; native persistence not covered"
+}

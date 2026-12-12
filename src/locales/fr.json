@@ -1,4 +1,11 @@
 {
+  "scheme": "Style",
+  "schemeDescription": "Choisissez l’apparence des suggestions. Ce réglage s’applique à tous les terminaux.",
+  "schemeClassicDescription": "La liste d’origine, avec ses icônes et son espacement habituels.",
+  "schemeModernDescription": "Icônes pleines par type de fichier, lignes compactes et largeur adaptée au contenu.",
+  "schemeSaving": "Enregistrement du style…",
+  "schemeSaved": "Les modifications sont enregistrées automatiquement et appliquées aux nouvelles suggestions.",
+  "schemeRetry": "Réessayer",
   "commandLine": "Ligne de commande", "commandLineDescription": "Ouvrez une nouvelle session zsh et exécutez beluga status ou beluga doctor.", "installCli": "Installer la commande beluga", "installingCli": "Installation en cours…", "cliInstalledLabel": "Installée", "cliInstalled": "Commande installée. Ouvrez une nouvelle session zsh pour utiliser beluga.",
   "general": "Général",
   "terminals": "Intégration des terminaux",

@@ -5,8 +5,11 @@ import { Suggestion as SuggestionT } from "@beluga/shared/internal";
 import { makeArray } from "@beluga/shared/utils";
 import { getQueryTermForSuggestion } from "../suggestions/helpers";
 import SuggestionIcon from "./SuggestionIcon";
+import ModernIcon from "./ModernIcon";
+import { modernSuggestionHint, modernSuggestionLabel } from "../modern";
 
 type SuggestionProps = {
+  modern?: boolean;
   style: CSSProperties;
   suggestion: SuggestionT;
   onClick: (item: SuggestionT) => void;
@@ -271,6 +274,7 @@ const getTitle = (
 };
 
 const Suggestion = ({
+  modern = false,
   style,
   suggestion,
   commonPrefix,
@@ -292,6 +296,55 @@ const Suggestion = ({
     () => getTitle(suggestion, commonPrefix, searchTerm, fuzzySearchEnabled),
     [suggestion, commonPrefix, searchTerm, fuzzySearchEnabled],
   );
+
+  if (modern) {
+    const name = makeArray(suggestion.name || "")[0] || "";
+    const hint = modernSuggestionHint(suggestion);
+    return (
+      <div
+        style={style}
+        className={`modern-suggestion flex items-center overflow-hidden pl-1.5 ${isActive ? "bg-selected-bg brightness-95" : ""}`}
+        data-active-item={isActive || undefined}
+        onClick={onSuggestionClick}
+      >
+        <span
+          style={{
+            height: iconSize,
+            display: "flex",
+            width: iconSize,
+            minWidth: iconSize,
+            marginRight: 5,
+            alignItems: "center",
+            justifyContent: "center",
+            color: isActive ? "rgb(var(--selected-text-color))" : undefined,
+          }}
+        >
+          <ModernIcon
+            name={name}
+            type={suggestion.type}
+            active={isActive}
+            size={iconSize * 0.8}
+          />
+        </span>
+        <span
+          className="modern-suggestion-name text data-[active-item]:text-selected-text group"
+          data-active-item={isActive || undefined}
+          title={modernSuggestionLabel(suggestion)}
+        >
+          {Title}
+        </span>
+        {hint && (
+          <span
+            className="modern-suggestion-hint text data-[active-item]:text-selected-text"
+            data-active-item={isActive || undefined}
+            title={hint}
+          >
+            {hint}
+          </span>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -8,10 +8,7 @@ import {
   Types,
 } from "@beluga/api-bindings";
 import { AliasMap } from "@beluga/shell-parser";
-import {
-  SettingsMap,
-  updateSettings,
-} from "@beluga/api-bindings-wrappers";
+import { SettingsMap, updateSettings } from "@beluga/api-bindings-wrappers";
 import { clearSpecIndex } from "@beluga/autocomplete-parser";
 import { updateSelectSuggestionKeybindings } from "../actions";
 import { generatorCache } from "../generators/helpers";
@@ -68,24 +65,44 @@ export const useBelugaSettings = (
   setSettings: React.Dispatch<React.SetStateAction<Record<string, unknown>>>,
 ) => {
   useEffect(() => {
-    Settings.current().then((settings) => {
+    let active = true;
+    let revision = 0;
+    let unsubscribe: (() => void) | undefined;
+    const apply = (settings: SettingsMap) => {
+      if (!active) return;
       setSettings(settings);
-      updateSettings(settings as SettingsMap);
-      updateSelectSuggestionKeybindings(settings as SettingsMap);
-    });
-  }, []);
-
-  useBelugaSubscriptionEffect(
-    () =>
-      Settings.didChange.subscribe((notification) => {
-        const settings = JSON.parse(notification.jsonBlob ?? "{}");
-        setSettings(settings);
-        updateSettings(settings);
-        updateSelectSuggestionKeybindings(settings as SettingsMap);
+      updateSettings(settings);
+      updateSelectSuggestionKeybindings(settings);
+    };
+    // Subscribe before reading, and never replace a newer notification with a stale read.
+    void Settings.didChange
+      .subscribe((notification) => {
+        ++revision;
+        try {
+          apply(JSON.parse(notification.jsonBlob ?? "{}"));
+        } catch (cause) {
+          console.error("Invalid completion settings", cause);
+        }
         return { unsubscribe: false };
-      }),
-    [],
-  );
+      })
+      ?.then(async (subscription) => {
+        unsubscribe = subscription.unsubscribe;
+        if (!active) {
+          unsubscribe();
+          return;
+        }
+        const current = revision;
+        const settings = await Settings.current();
+        if (active && revision === current) apply(settings);
+      })
+      .catch((cause) =>
+        console.error("Unable to load completion settings", cause),
+      );
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
+  }, [setSettings]);
 };
 
 export const useBelugaKeypress = (

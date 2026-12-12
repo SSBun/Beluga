@@ -1,0 +1,7 @@
+packages/autocomplete/src/modern.ts 28ms
+packages/autocomplete/src/components/ModernIcon.tsx 8ms
+packages/autocomplete/src/modern.css 11ms
+packages/autocomplete/src/components/Suggestion.tsx 21ms
+packages/autocomplete/src/components/Description.tsx 14ms
+packages/autocomplete/src/App.tsx 22ms
+packages/autocomplete/src/beluga/hooks.ts 5ms

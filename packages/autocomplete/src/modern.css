@@ -1,0 +1,50 @@
+.autocomplete-modern {
+  color: rgb(var(--main-text-color));
+}
+.modern-suggestion {
+  min-width: 0;
+  white-space: nowrap;
+}
+.modern-suggestion-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.modern-suggestion-hint {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  opacity: 0.6;
+  margin-left: 5px;
+}
+.modern-suggestion[data-active-item] .modern-suggestion-hint {
+  opacity: 0.8;
+}
+.autocomplete-modern #description.modern-description {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 0;
+  overflow: hidden;
+  background-color: rgb(var(--main-bg-color));
+  background-image: linear-gradient(
+    rgb(var(--main-text-color) / 0.05),
+    rgb(var(--main-text-color) / 0.05)
+  );
+}
+.modern-description-text {
+  min-width: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}

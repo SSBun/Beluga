@@ -1,4 +1,11 @@
 {
+  "scheme": "Оформление",
+  "schemeDescription": "Выберите вид подсказок автодополнения. Настройка применяется ко всем терминалам.",
+  "schemeClassicDescription": "Исходный список с привычными значками и интервалами.",
+  "schemeModernDescription": "Залитые значки типов файлов, компактные строки и ширина по содержимому.",
+  "schemeSaving": "Сохранение оформления…",
+  "schemeSaved": "Изменения сохраняются автоматически и применяются к новым подсказкам.",
+  "schemeRetry": "Повторить",
   "commandLine": "Командная строка", "commandLineDescription": "Откройте новый сеанс zsh и выполните beluga status или beluga doctor.", "installCli": "Установить команду beluga", "installingCli": "Установка…", "cliInstalledLabel": "Установлено", "cliInstalled": "Команда установлена. Откройте новый сеанс zsh, чтобы использовать beluga.",
   "general": "Основные",
   "terminals": "Интеграция терминалов",

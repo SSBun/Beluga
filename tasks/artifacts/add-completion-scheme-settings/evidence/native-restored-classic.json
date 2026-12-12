@@ -1,0 +1,56 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Beluga",
+      "diff_counts": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "element_count": 172,
+      "elements": [],
+      "elements_complete": false,
+      "filtered_element_count": 4,
+      "focused_element": "[5] AXButton \"样式方案\"",
+      "invalidated_snapshot_ids": [
+        "s00000046"
+      ],
+      "pid": 249,
+      "returned_element_count": 0,
+      "since": "s00000046",
+      "since_status": "no_change",
+      "snapshot_id": "s00000047",
+      "timeout_ms": 1000,
+      "total_element_count": 172,
+      "tree_diff": "no change since s00000046; focused element is [5] AXButton \"样式方案\". Rows and indices are as before; use snapshot_id s00000047 in element_tokens (s00000047:N).",
+      "tree_format": "elements",
+      "truncated": false,
+      "ui_tree_revision": 1797049526679756,
+      "window_id": 3436,
+      "window_title": "Beluga"
+    },
+    "summary": "no change since s00000046",
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [14] AXCheckBox \"Classic 保留原有列表、图标与间距。\".",
+      "ok": true,
+      "target": {
+        "window": {
+          "app": null,
+          "pid": 249,
+          "title": null,
+          "window_id": 3436
+        }
+      },
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "modern": true,
+    "rowHeight": 28,
+    "paddingLeft": "10px",
+    "paddingRight": "10px",
+    "gap": "8px",
+    "fontFamily": "monospace",
+    "fontSize": "12.8px",
+    "iconSize": 16,
+    "footerFont": "monospace",
+    "footerSize": "10.24px",
+    "footerPadding": "10px"
+  },
+  {
+    "modern": false,
+    "rowHeight": 20,
+    "paddingLeft": "4.8px",
+    "paddingRight": "0px",
+    "gap": "normal",
+    "fontFamily": "Monaco, Hack, monospace, Monaco, Hack, monospace",
+    "fontSize": "12.8px",
+    "iconSize": 15,
+    "footerFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+    "footerSize": "12.8px",
+    "footerPadding": "5px"
+  }
+]

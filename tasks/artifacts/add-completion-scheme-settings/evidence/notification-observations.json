@@ -1,0 +1,13 @@
+[
+  {
+    "event": "settingsChangedNotification modern",
+    "modern": true,
+    "width": 200,
+    "rowHeight": 28
+  },
+  {
+    "event": "settingsChangedNotification classic",
+    "modern": false,
+    "width": 320
+  }
+]

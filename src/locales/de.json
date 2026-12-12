@@ -1,4 +1,11 @@
 {
+  "scheme": "Darstellung",
+  "schemeDescription": "Wählen Sie das Aussehen der Vorschläge. Die Einstellung gilt für alle Terminals.",
+  "schemeClassicDescription": "Die ursprüngliche Liste mit vertrauten Symbolen und Abständen.",
+  "schemeModernDescription": "Gefüllte Dateitypsymbole, kompakte Zeilen und eine an den Inhalt angepasste Breite.",
+  "schemeSaving": "Darstellung wird gespeichert…",
+  "schemeSaved": "Änderungen werden automatisch gespeichert und auf neue Vorschläge angewendet.",
+  "schemeRetry": "Erneut versuchen",
   "commandLine": "Befehlszeile", "commandLineDescription": "Öffne eine neue zsh-Sitzung und führe beluga status oder beluga doctor aus.", "installCli": "Befehl beluga installieren", "installingCli": "Wird installiert…", "cliInstalledLabel": "Installiert", "cliInstalled": "Befehl installiert. Öffne eine neue zsh-Sitzung, um beluga zu verwenden.",
   "general": "Allgemein",
   "terminals": "Terminalintegration",

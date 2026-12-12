@@ -1,0 +1,4 @@
+   Compiling beluga v0.2.5 (/Users/caishilin/Desktop/Beluga/src-tauri)
+    Checking shell-color v0.2.5 (/Users/caishilin/Desktop/Beluga/crates/shell-color)
+    Checking alacritty_terminal v0.2.5 (/Users/caishilin/Desktop/Beluga/crates/alacritty_terminal)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.87s

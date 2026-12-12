@@ -1,4 +1,11 @@
 {
+  "scheme": "Scheme",
+  "schemeDescription": "Choose how completion suggestions look. Your choice applies to every terminal.",
+  "schemeClassicDescription": "The original list with familiar icons and spacing.",
+  "schemeModernDescription": "Filled file-type icons, compact rows, and a width that fits the content.",
+  "schemeSaving": "Saving scheme…",
+  "schemeSaved": "Changes are saved automatically and apply to new suggestions.",
+  "schemeRetry": "Try again",
   "commandLine": "Command line", "commandLineDescription": "Open a new zsh session and run beluga status or beluga doctor.", "installCli": "Install beluga command", "installingCli": "Installing…", "cliInstalledLabel": "Installed", "cliInstalled": "Command installed. Open a new zsh session to use beluga.",
   "general": "General",
   "terminals": "Terminal integration",

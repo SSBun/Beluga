@@ -1,4 +1,11 @@
 {
+  "scheme": "스타일",
+  "schemeDescription": "자동 완성 목록의 모양을 선택하세요. 모든 터미널에 적용됩니다.",
+  "schemeClassicDescription": "기존 목록, 아이콘 및 간격을 유지합니다.",
+  "schemeModernDescription": "채워진 파일 유형 아이콘과 간결한 행을 사용하며 내용에 맞게 너비를 조절합니다.",
+  "schemeSaving": "스타일 저장 중…",
+  "schemeSaved": "변경 사항이 자동 저장되어 새 자동 완성 목록에 적용됩니다.",
+  "schemeRetry": "다시 시도",
   "commandLine": "명령줄", "commandLineDescription": "새 zsh 세션에서 beluga status 또는 beluga doctor를 실행하세요.", "installCli": "beluga 명령 설치", "installingCli": "설치 중…", "cliInstalledLabel": "설치됨", "cliInstalled": "명령을 설치했습니다. 새 zsh 세션에서 beluga를 사용하세요.",
   "general": "일반",
   "terminals": "터미널 연동",

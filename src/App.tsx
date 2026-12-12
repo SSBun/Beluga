@@ -3,10 +3,11 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
 import { UpdateSettings } from "./UpdatePanel";
+import { SchemeSettings } from "./SchemeSettings";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
-type Page = "general" | "terminals" | "permissions" | "about";
+type Page = "general" | "scheme" | "terminals" | "permissions" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
   version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
@@ -14,6 +15,7 @@ type Status = {
 };
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
   { id: "general", name: "general", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m-2-5h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3l-2-2 2-4 3 1 3-1z", color: "gray" },
+  { id: "scheme", name: "scheme", icon: "M4 4h16v16H4zM4 9h16M9 9v11", color: "purple" },
   { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
   { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
   { id: "about", name: "about", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
@@ -132,6 +134,7 @@ export function App() {
             <Row title={t("engine")}><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{t(status?.candidateReady ? "ready" : "loading")}</span></Row>
           </Group>
         </>}
+        {page === "scheme" && <SchemeSettings />}
         {page === "terminals" && <>
           <p className="page-description">{t("terminalsDescription")}</p>
           <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {

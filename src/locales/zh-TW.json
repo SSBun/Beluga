@@ -1,4 +1,11 @@
 {
+  "scheme": "樣式方案",
+  "schemeDescription": "選擇補全候選的顯示樣式。所有終端共用此設定。",
+  "schemeClassicDescription": "保留原有清單、圖示與間距。",
+  "schemeModernDescription": "實心檔案類型圖示、緊湊單行，寬度隨內容調整。",
+  "schemeSaving": "正在儲存樣式方案…",
+  "schemeSaved": "變更會自動儲存，並套用至新的補全候選。",
+  "schemeRetry": "重試",
   "commandLine": "命令列", "commandLineDescription": "開啟新的 zsh 工作階段後執行 beluga status 或 beluga doctor。", "installCli": "安裝 beluga 命令", "installingCli": "正在安裝…", "cliInstalledLabel": "已安裝", "cliInstalled": "命令已安裝。請開啟新的 zsh 工作階段使用 beluga。",
   "general": "一般",
   "terminals": "終端機整合",

@@ -7,6 +7,7 @@ export enum SETTINGS {
   DEV_COMPLETIONS_SERVER_PORT = "autocomplete.devCompletionsServerPort",
 
   // Style settings
+  SCHEME = "autocomplete.scheme",
   WIDTH = "autocomplete.width",
   HEIGHT = "autocomplete.height",
   THEME = "autocomplete.theme",

@@ -1,0 +1,36 @@
+<!doctype html>
+<html dark>
+<head><meta charset="utf-8"><title>Modern 候选底栏预览</title>
+<style>
+body { margin: 0; padding: 32px; background: #14181e; font-family: Monaco, monospace; }
+#root { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.preview { width: 260px; }
+h2 { margin: 0 0 12px; font: 12px system-ui; color: #b0bac8; }
+.panel { overflow: hidden; border-radius: 4px; background: rgb(var(--main-bg-color)); box-shadow: 0 0 3px #555; }
+.light { --main-bg-color: 254 254 254; --main-text-color: 7 7 7; --description-text-color: 7 7 7; --selected-bg-color: 41 105 218; --selected-text-color: 253 253 253; }
+</style></head>
+<body><div id="root"></div>
+<script src="/tasks/artifacts/add-completion-scheme-settings/evidence/browser-ipc-fixture.js"></script>
+<script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import Suggestion from '/packages/autocomplete/src/components/Suggestion.tsx';
+import Description from '/packages/autocomplete/src/components/Description.tsx';
+import '/packages/autocomplete/src/index.css';
+import '/packages/autocomplete/src/modern.css';
+const paths = [
+ ['一行路径', '/tmp/Shark', ''],
+ ['两行路径', '/Users/caishilin/Desktop/personal/Shark', ''],
+ ['长路径最多两行', '/Users/caishilin/Desktop/personal/VeryLongProjectDirectory/AnotherLongDirectory/Packages/Components/Shark', ''],
+ ['浅色背景', '/Users/caishilin/Desktop/personal/Shark', 'light'],
+];
+createRoot(document.getElementById('root')).render(React.createElement(React.Fragment, null,
+ ...paths.map(([title,path,theme],i) => React.createElement('section', {key:i,className:`preview ${theme}`},
+  React.createElement('h2',null,title),
+  React.createElement('div',{className:'autocomplete-modern panel'},
+   ...['Shark','Shark','SharkSpace'].map((name,index)=>React.createElement(Suggestion,{key:index,modern:true,style:{height:20},suggestion:{name,type:'arg',description:path},commonPrefix:'',searchTerm:'shark',fuzzySearchEnabled:false,isActive:index===0,onClick:()=>{},iconSize:15})),
+   React.createElement('div',{style:{display:'flex'}},React.createElement(Description,{modern:true,currentArg:null,hasSuggestions:true,selectedItem:{name:'Shark',type:'arg',description:path},shouldShowHint:false,position:'unknown',height:20}))
+  )
+ ))
+));
+</script></body></html>

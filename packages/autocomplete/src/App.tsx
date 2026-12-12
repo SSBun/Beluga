@@ -1,7 +1,4 @@
-import {
-  WindowPosition,
-  Settings,
-} from "@beluga/api-bindings";
+import { WindowPosition, Settings } from "@beluga/api-bindings";
 import { SETTINGS } from "@beluga/api-bindings-wrappers";
 import React, {
   useState,
@@ -47,6 +44,8 @@ import {
 import Suggestion from "./components/Suggestion";
 import Description, { DescriptionPosition } from "./components/Description";
 import { setFontFamily, setFontSize, setTheme } from "./beluga/themes";
+import { isModernScheme, modernListWidth } from "./modern";
+import "./modern.css";
 import { startInputLease } from "./hooks/inputLease";
 import LoadingIcon from "./components/LoadingIcon";
 
@@ -100,7 +99,8 @@ function App() {
     [SETTINGS.DEV_MODE_NPM]: devMode,
   } = settings;
 
-  const [size, setSize] = useState({
+  const modern = isModernScheme(settings[SETTINGS.SCHEME]);
+  const [baseSize, setSize] = useState({
     fontSize: settingsFontSize as number | undefined,
     maxHeight: getMaxHeight(),
     suggestionWidth: getMaxWidth(),
@@ -108,6 +108,25 @@ function App() {
     // in settings. If not set, row height should default to 20px.
     itemSize: 20,
   });
+
+  const size = useMemo(() => {
+    if (!modern) return baseSize;
+    const fontSize = baseSize.fontSize ?? 12.8;
+    const screenWidth = window.screen.availWidth || 380;
+    const widthLimit =
+      typeof settingsWidth === "number" && settingsWidth > 0
+        ? settingsWidth
+        : 380;
+    return {
+      ...baseSize,
+      suggestionWidth: modernListWidth(
+        suggestions,
+        `${fontSize}px ${typeof fontFamily === "string" && fontFamily ? fontFamily : "Monaco, Hack, monospace"}`,
+        Math.min(widthLimit, screenWidth - 16),
+        baseSize.itemSize * 0.75 + 5 + fontSize * 0.375 + 8,
+      ),
+    };
+  }, [modern, baseSize, suggestions, settingsWidth, fontFamily]);
 
   useEffect(() => {
     setSize((oldSize) => ({
@@ -161,6 +180,7 @@ function App() {
 
   // Effect hooks into Beluga autocomplete events, parser, async generator results, and keypresses.
   const toggleDescriptionPopout = () => {
+    if (modern) return;
     setWindowState((state) => ({
       // if we are bringing the description back to the suggestion list, set isAboveCursor to false.
       isAboveCursor: state.isDescriptionSeparate ? false : state.isAboveCursor,
@@ -282,8 +302,9 @@ function App() {
     let isMostRecentEffect = true;
 
     if (
-      windowState.isDescriptionSeparate ||
-      Boolean(suggestions[selectedIndex]?.previewComponent)
+      !modern &&
+      (windowState.isDescriptionSeparate ||
+        Boolean(suggestions[selectedIndex]?.previewComponent))
     ) {
       WindowPosition.isValidFrame({
         height: size.maxHeight,
@@ -315,6 +336,7 @@ function App() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    modern,
     size.suggestionWidth,
     size.maxHeight,
     buffer,
@@ -331,6 +353,7 @@ function App() {
     useCallback(
       ({ height, width }) => {
         const onLeft =
+          !modern &&
           !hasSpecialArgDescription &&
           windowState.descriptionPosition === "left";
 
@@ -344,9 +367,10 @@ function App() {
         WindowPosition.setFrame(frame)
           .then(({ isClipped, isAbove }) => {
             setWindowState((state) =>
-              state.isDescriptionSeparate ||
-              devMode ||
-              Boolean(suggestions[selectedIndex]?.previewComponent)
+              !modern &&
+              (state.isDescriptionSeparate ||
+                devMode ||
+                Boolean(suggestions[selectedIndex]?.previewComponent))
                 ? {
                     ...state,
                     descriptionPosition: isClipped ? "left" : "right",
@@ -362,6 +386,7 @@ function App() {
       },
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [
+        modern,
         windowState.descriptionPosition,
         hasSpecialArgDescription,
         isHidden,
@@ -383,12 +408,13 @@ function App() {
   const hasSuggestions = suggestions.length > 0;
 
   const descriptionPosition =
-    hasSuggestions && windowState.isDescriptionSeparate
+    !modern && hasSuggestions && windowState.isDescriptionSeparate
       ? windowState.descriptionPosition
       : "unknown";
 
   const description = (
     <Description
+      modern={modern}
       currentArg={currentArg}
       hasSuggestions={hasSuggestions}
       selectedItem={suggestions[selectedIndex]}
@@ -476,6 +502,7 @@ function App() {
             >
               {({ index, style }) => (
                 <Suggestion
+                  modern={modern}
                   style={style}
                   suggestion={suggestions[index]}
                   commonPrefix={commonPrefix || ""}
@@ -512,7 +539,7 @@ function App() {
     <div
       ref={autocompleteWindowRef}
       id="autocompleteWindow"
-      className="relative flex flex-col overflow-hidden"
+      className={`relative flex flex-col overflow-hidden ${modern ? "autocomplete-modern" : ""}`}
     >
       {contents}
     </div>
