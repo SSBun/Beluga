@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-rex-completion-panel",
+  "files": [
+    {
+      "path": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fe48020277c35cd30603aaae31186f6e13e71530"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fe48020277c35cd30603aaae31186f6e13e71530",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-rex-completion-panel/evidence/rex-ls-options.png",
+      "sha256": "10e3d95ef94a32a56775fb9c0486ed9ff1ebd899cfe693f517d3f3b614eb71c5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

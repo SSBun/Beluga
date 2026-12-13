@@ -1,5 +1,7 @@
 # 任务索引
 
+- [修复 Rex 中 Beluga 补全面板不出现](tasks/fix-rex-completion-panel.md) — Blocked (2026-12-13 01:03)
+
 - [将README功能介绍改为用户价值文案](tasks/rewrite-readme-feature-benefits.md) — Completed (2026-12-13 00:49)
 
 - [发布并推送Beluga 0.3.0](tasks/release-beluga-0-3-0.md) — Completed (2026-12-13 00:32)

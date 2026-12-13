@@ -1,4 +1,4 @@
-use crate::geometry::Rect;
+use crate::{geometry::Rect, integrations::Terminal};
 use std::{
     ffi::{c_void, CString},
     ptr,
@@ -33,6 +33,7 @@ unsafe extern "C" {
     fn AXIsProcessTrusted() -> bool;
     fn AXUIElementSetMessagingTimeout(element: CF, timeout: f32) -> i32;
     fn AXUIElementCreateSystemWide() -> CF;
+    fn AXUIElementCreateApplication(pid: i32) -> CF;
     fn AXUIElementCopyAttributeValue(element: CF, name: CF, value: *mut CF) -> i32;
     fn AXUIElementCopyParameterizedAttributeValue(
         element: CF,
@@ -263,7 +264,7 @@ pub fn application_path(bundle: &str) -> Option<std::path::PathBuf> {
     })
 }
 
-pub fn focused_terminal_program() -> Option<&'static str> {
+fn frontmost_terminal() -> Option<(Terminal, i32)> {
     use objc2::{class, msg_send, runtime::AnyObject};
     use objc2_foundation::NSString;
     objc2::rc::autoreleasepool(|_| unsafe {
@@ -277,11 +278,14 @@ pub fn focused_terminal_program() -> Option<&'static str> {
             return None;
         }
         let bundle = (*bundle).to_string();
-        crate::integrations::Terminal::ALL
-            .into_iter()
-            .find(|t| t.bundle() == bundle)
-            .map(|t| t.program())
+        let terminal = Terminal::ALL.into_iter().find(|t| t.bundle() == bundle)?;
+        let pid: i32 = msg_send![app, processIdentifier];
+        Some((terminal, pid))
     })
+}
+
+pub fn focused_terminal_program() -> Option<&'static str> {
+    frontmost_terminal().map(|(terminal, _)| terminal.program())
 }
 
 pub fn caret() -> Option<Rect> {
@@ -292,11 +296,22 @@ pub fn caret_for(program: &str, grid: Option<crate::terminal_model::CursorGrid>)
     if !trusted() {
         return None;
     }
-    let system = Owned(unsafe { AXUIElementCreateSystemWide() });
-    let focused = attribute(system.0, "AXFocusedUIElement")?;
+    let terminal = Terminal::from_program(program)?;
+    let (frontmost, frontmost_pid) = frontmost_terminal()?;
+    if terminal != frontmost {
+        return None;
+    }
+    // Rex exposes the focused terminal pane on its application AX element.
+    let target = Owned(unsafe {
+        match terminal {
+            Terminal::Rex => AXUIElementCreateApplication(frontmost_pid),
+            _ => AXUIElementCreateSystemWide(),
+        }
+    });
+    let focused = attribute(target.0, "AXFocusedUIElement")?;
     if unsafe { AXUIElementSetMessagingTimeout(focused.0, 0.05) } != 0 { return None; }
     let mut pid = 0;
-    if unsafe { AXUIElementGetPid(focused.0, &mut pid) } != 0 {
+    if unsafe { AXUIElementGetPid(focused.0, &mut pid) } != 0 || pid != frontmost_pid {
         return None;
     }
     let mut path = [0u8; 4096];
@@ -305,9 +320,8 @@ pub fn caret_for(program: &str, grid: Option<crate::terminal_model::CursorGrid>)
         return None;
     }
     let path = String::from_utf8_lossy(&path[..count as usize]);
-    let terminal = crate::integrations::Terminal::from_program(program)?;
     let bundle_path = application_path(terminal.bundle())?;
-    if focused_terminal_program()? != program
+    if frontmost_terminal()? != (terminal, pid)
         || !std::path::Path::new(path.as_ref()).starts_with(bundle_path)
     {
         return None;
