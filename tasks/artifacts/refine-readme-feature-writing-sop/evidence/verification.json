@@ -1,0 +1,35 @@
+{
+  "sopVersion": "1.5",
+  "discovery": "passed",
+  "backup": {
+    "state": "failure",
+    "category": "source",
+    "issues": [
+      {
+        "code": "SOURCE_CHANGED",
+        "category": "source",
+        "message": "Source changed while copying: csl-agent-kit:configuration"
+      }
+    ]
+  },
+  "status": {
+    "state": "degraded",
+    "category": "warning",
+    "counts": {
+      "sources": 17,
+      "files": 1573,
+      "drift": 103
+    },
+    "issues": [
+      {
+        "code": "MIRROR_DRIFT",
+        "category": "warning",
+        "message": "Local sources differ from the synchronized mirror",
+        "nextAction": "Run backup to update the mirror or restore to recover local sources"
+      }
+    ]
+  },
+  "sopSourceSHA256": "16809fb7fb579c8ad9bcad3804b008b4e6aaea4ac6f057b157419c78eddc6a8a",
+  "sopMirrorSHA256": "0e4dd40fec79ec5578085a140a7f2f4bb06b75dfa45dd8da022473f15eb2792c",
+  "sopSynchronized": false
+}
