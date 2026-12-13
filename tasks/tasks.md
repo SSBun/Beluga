@@ -1,5 +1,7 @@
 # 任务索引
 
+- [按关注点分别提交当前本地改动](tasks/group-current-local-commits.md) — Completed (2026-12-13 10:45)
+
 - [实测 Terminal.app、iTerm2 和 Ghostty 补全](tasks/verify-other-terminal-completion.md) — Completed (2026-12-13 10:36)
 
 - [完善README功能介绍文案规范](tasks/refine-readme-feature-writing-sop.md) — Blocked (2026-12-13 01:02)
