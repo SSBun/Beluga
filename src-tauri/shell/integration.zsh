@@ -24,6 +24,10 @@ function _beluga_precmd() {
   fi
   printf '\033]697;Dir=%s\007' "$PWD"
   printf '\033]697;ShellPath=/bin/zsh\007\033]697;Shell=zsh\007'
+  # Report the plugin's style without changing how ZLE draws the suggestion.
+  local style=${ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE-}
+  [[ $style != *[^a-zA-Z0-9,#=_-]* ]] || style=''
+  printf '\033]697;ZshAutosuggestionColor=%s\007' "$style"
 }
 function _beluga_line_init() { printf '\033]697;NewCmd=%s\007' "$BELUGA_SESSION_ID" }
 add-zsh-hook preexec _beluga_preexec

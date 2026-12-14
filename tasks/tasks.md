@@ -1,5 +1,7 @@
 # 任务索引
 
+- [排除未接受的 zsh 历史建议对补全的干扰](tasks/fix-zsh-inline-suggestions.md) — Completed (2026-12-14 15:54)
+
 - [按关注点分别提交当前本地改动](tasks/group-current-local-commits.md) — Completed (2026-12-13 10:45)
 
 - [实测 Terminal.app、iTerm2 和 Ghostty 补全](tasks/verify-other-terminal-completion.md) — Completed (2026-12-13 10:36)

@@ -702,6 +702,7 @@ impl<T> Term<T> {
             false => None,
         };
 
+        let zsh = self.shell_state.get_context().shell.as_deref() == Some("zsh");
         for cell in self.grid().iter_from_to_post_increment(start, end) {
             if last_char_width > 0 {
                 last_char_width = last_char_width.saturating_sub(1);
@@ -710,7 +711,10 @@ impl<T> Term<T> {
 
             if cell.c == '\0'
                 || cell.shell_flags.contains(ShellCellFlags::IN_PROMPT)
-                || cell.shell_flags.contains(ShellCellFlags::IN_SUGGESTION)
+                // ZLE can reuse the suggestion color for typed syntax. Keep the
+                // accepted prefix even if the terminal has not repainted it yet.
+                || (cell.shell_flags.contains(ShellCellFlags::IN_SUGGESTION)
+                    && (!zsh || cell.point >= cursor))
             {
                 padding = padding.saturating_add(1);
             } else if cell.c as u32 != u32::MAX {
@@ -1848,12 +1852,12 @@ impl<T: EventListener> Handler for Term<T> {
         }
         trace!("Beluga zsh suggestion color: {color:?}");
 
-        if let Some(color_support) = self.shell_state().color_support {
-            self.shell_state.zsh_autosuggestion_color = Some(shell_color::parse_suggestion_color_zsh_autosuggest(
-                color,
-                color_support,
-            ));
-        }
+        // An empty or style-only value has no color to match. Leaving both
+        // channels unset would otherwise match every character.
+        self.shell_state.zsh_autosuggestion_color = self.shell_state().color_support.and_then(|support| {
+            let style = shell_color::parse_suggestion_color_zsh_autosuggest(color, support);
+            (style.fg().is_some() || style.bg().is_some()).then_some(style)
+        });
     }
 
     #[inline]

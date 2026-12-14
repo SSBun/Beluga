@@ -58,6 +58,22 @@ fn model_tracks_unicode_cursor_and_refuses_running_command() {
 }
 
 #[test]
+fn zsh_history_suggestion_is_not_input_until_accepted() {
+    let mut model = TerminalModel::new("one", 80, 24);
+    model.feed(b"\x1b]697;Shell=zsh\x07\x1b]697;ZshAutosuggestionColor=fg=8\x07\x1b]697;NewCmd=one\x07");
+    model.feed(b"cd \x1b[38;5;8msrc/\x1b[0m\x1b[4D");
+    let prompt = model.snapshot().unwrap();
+    assert_eq!((prompt.buffer.as_str(), prompt.cursor), ("cd ", 3));
+
+    // Accepting the suggestion can move the cursor before ZLE repaints it.
+    model.feed(b"\x1b[4C");
+    assert_eq!(model.snapshot().unwrap().buffer, "cd src/");
+    model.feed(b"\x1b[4Dsrc/\x1b[2D");
+    let edited = model.snapshot().unwrap();
+    assert_eq!((edited.buffer.as_str(), edited.cursor), ("cd src/", 5));
+}
+
+#[test]
 fn new_prompt_does_not_reuse_prior_command() {
     let mut model = TerminalModel::new("one", 80, 24);
     model.feed(

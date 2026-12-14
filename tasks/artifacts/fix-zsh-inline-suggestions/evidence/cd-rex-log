@@ -1,0 +1,36 @@
+home /tmp/brx-ew5ysgug
+initial window:01a25496-f91a-7a7b-b11d-cc2a30b8889b
+app 34882 None True
+QA block:01a2738a-c750-70cc-bc39-4be057401994
+('helper', 'context', None, None, None, None, None)
+('helper', 'buffer', None, '', 0, '/Users/caishilin/Desktop/Beluga/src', None)
+('helper', 'focus', False, None, None, None, None)
+('app', 'intercept', None, None, None, None, False)
+('helper', 'focus', True, None, None, None, None)
+('helper', 'buffer', None, 'c', 1, '/Users/caishilin/Desktop/Beluga/src', None)
+('helper', 'buffer', None, 'cd', 2, '/Users/caishilin/Desktop/Beluga/src', None)
+('helper', 'buffer', None, 'cd ', 3, '/Users/caishilin/Desktop/Beluga/src', None)
+('app', 'intercept', None, None, None, None, True)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > cd src/
+
+windows ['14501 1 5 {\n    Height = 86;\n    Width = 326;\n    X = 280;\n    Y = 1603;\n}', '14500 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 5
+b'> cd \x1b[0m\x1b[38;5;8msrc/\x1b[0m\n'
+('helper', 'buffer', None, 'cd src/', 7, '/Users/caishilin/Desktop/Beluga/src', None)
+('app', 'intercept', None, None, None, None, False)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > cd src/
+
+windows ['14500 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 5
+('helper', 'buffer', None, 'cd src/', 6, '/Users/caishilin/Desktop/Beluga/src', None)
+('helper', 'buffer', None, 'cd src/', 5, '/Users/caishilin/Desktop/Beluga/src', None)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > cd src/
+
+windows ['14500 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 5

@@ -1,0 +1,73 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-zsh-inline-suggestions",
+  "files": [
+    {
+      "path": "crates/alacritty_terminal/src/term/mod.rs",
+      "sha256": "7f188383bb651b520b2a188eb51853ff1b02b4d715042e098539e2f7daab7e75",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2d2f9ea30164bfc1b080e6fb0e353d6b2c6d2e9f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2d2f9ea30164bfc1b080e6fb0e353d6b2c6d2e9f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "ad007f7ec87e962a5051cc1895e8987a13c972646c8fc2d1255828e166e7d0cc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "edc179f912158c5c8b7a1ee874280e8ce3794abd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "edc179f912158c5c8b7a1ee874280e8ce3794abd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/tests/core.rs",
+      "sha256": "22580b0ef8fa4b563d37ff59002f62e614cd51122cc95b24e12b83eb22dcda5c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3977ad8f06e1ae3d2a5effcdc327e0028c694592"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3977ad8f06e1ae3d2a5effcdc327e0028c694592",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-zsh-inline-suggestions/evidence/cd-panel.png",
+      "sha256": "5542a4fcf51ade9fc1c1b6be90ad05b84cf1ab871b40e45b1386d499c86410b2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-zsh-inline-suggestions/evidence/cd-rex-log",
+      "sha256": "be73b5f060f2d5f1058985f6fd4a71eda95ee5313c18e083ad0f32135d52291e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}
