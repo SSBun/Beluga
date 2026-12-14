@@ -1,5 +1,25 @@
 # 任务索引
 
+- [提交本会话 Beluga 功能与任务记录](tasks/commit-session-features.md) — Completed (2026-12-15 00:27)
+
+- [F04.2 多占位符、动态变量与片段编辑器语法高亮](tasks/advanced-snippet-editor.md) — Completed (2026-12-14 23:54)
+
+- [优化命令片段设置页布局](tasks/improve-snippets-layout.md) — Completed (2026-12-14 23:15)
+
+- [实现 F04.1 基础命令片段](tasks/implement-basic-snippets.md) — Completed (2026-12-14 21:37)
+
+- [过滤智能历史中的空白候选和无效输入](tasks/filter-invalid-smart-history.md) — Completed (2026-12-14 19:41)
+
+- [整合内部补全源与项目历史排序](tasks/beluga-completion-sources.md) — Completed (2026-12-14 17:30)
+
+- [在终端设置显示各连接会话的状态](tasks/beluga-session-status.md) — Completed (2026-12-14 17:19)
+
+- [实现 Beluga v0.4.0 智能补全](tasks/beluga-smart-completion.md) — Blocked (2026-12-14 17:30)
+
+- [创建 Beluga 功能待办主题](tasks/create-feature-todo.md) — Completed (2026-12-14 15:53)
+
+- [核查 Beluga 分层与协议](tasks/explain-beluga-layers.md) — In Progress (2026-12-14 14:33)
+
 - [排除未接受的 zsh 历史建议对补全的干扰](tasks/fix-zsh-inline-suggestions.md) — Completed (2026-12-14 15:54)
 
 - [按关注点分别提交当前本地改动](tasks/group-current-local-commits.md) — Completed (2026-12-13 10:45)

@@ -1,0 +1,225 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "beluga-completion-sources",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "dd890a3423ac43c2b698a2756b5923347f56ee7508432f3af3d27d09c5b426ec",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d0c243957f548d4a4f3a2f7462cdee8446bfbb0b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d0c243957f548d4a4f3a2f7462cdee8446bfbb0b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/App.tsx",
+      "sha256": "ac240f2dfbbfc68f0edd627fc68d25b2bdd3c60821026c499ea8556628499c60",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4904a23e9bc034e147159dfc30b1d63b82d70948"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4904a23e9bc034e147159dfc30b1d63b82d70948",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/providers.ts",
+      "sha256": "4f5535f947d61ef7aeff37e73eb05a5ed0ab73ee913cc383bc24b72c865ccdf1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/state/index.ts",
+      "sha256": "5f11b444a7c80999486c73dc6e76f82f093e7b9f95720ea32aecf123e525d961",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "316591717bfdd910609e8f10290ede65ccf6f599"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "316591717bfdd910609e8f10290ede65ccf6f599",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/state/insertion.ts",
+      "sha256": "87131b30dbafef1860d31144c81390a9575a3ca9204797863d314b83403da566",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d605171c05943de982aae76288671a29d196ba36"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d605171c05943de982aae76288671a29d196ba36",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/state/types.ts",
+      "sha256": "388969f0040e974a3be631584db88fe2a58cf7275ec7b764c22e9467282a3941",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "34379c5a7f3ad9a03eb8e7a5b4affecfed072bc5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "34379c5a7f3ad9a03eb8e7a5b4affecfed072bc5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/suggestions/sorting.ts",
+      "sha256": "68004eef239c8b45a095350e4326e46059af823a511cb71fd93b018699b7da5a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b52890efae76691dd70cc6ae4a48c41a11ddfbb7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b52890efae76691dd70cc6ae4a48c41a11ddfbb7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "2fbc63ba20941d40abcbb73b6787b87285751ff42da5252cadd9a54d7a8f22ec",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7ac7060a19352b218fa06ad29206b0b0b1a84c53"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7ac7060a19352b218fa06ad29206b0b0b1a84c53",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "1355e59ce6cb5e3327a0b5290efacc9efac52ccca0cf74adf31bd1a3719f7c94",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4ce357a5c696c3d37891da84be9fc28cceccee72"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4ce357a5c696c3d37891da84be9fc28cceccee72",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app/smart.rs",
+      "sha256": "eadbf93daa3cc1428bbc6a88e2340d645cea1d4d919e4505a8055dde01245fe1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/app/smart/project.rs",
+      "sha256": "ea68a0172baac8ce812c4916713a3ebe62ffa4166fcdbfa8fb44d6ea2e254750",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "9e2988d137b05fd08e4468d12ccc6884ea45c13cfb61205e1bb95cc40be983cd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "efdf278040b4f5d34f55f0d85085203edcabd742"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "efdf278040b4f5d34f55f0d85085203edcabd742",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/HistorySettings.tsx",
+      "sha256": "1a8f4e976058a1ae1127c11e8d320356ace264502b9360d7f9dae5e49a1c38e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/autocomplete-host.ts",
+      "sha256": "c22de7f7bbacefc58475e95b38e0516a424299bcd7788dc326caeaf098ae15bb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "261c4fa3efa0eea2fefa354761f85ea22af46501"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "261c4fa3efa0eea2fefa354761f85ea22af46501",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c4939eede0add9d5f8e63a8b6a309fc5ba75dc7576f64f87933d2b4ee898e392",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e2e1e0654e5ae8c405e77e40595fafa74f8b67a3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e2e1e0654e5ae8c405e77e40595fafa74f8b67a3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}
