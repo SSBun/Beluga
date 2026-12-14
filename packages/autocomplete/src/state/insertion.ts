@@ -20,6 +20,7 @@ import {
   getQueryTermForSuggestion,
 } from "../suggestions/helpers";
 import { updateAutocompleteIndexFromUserInsert } from "../suggestions/sorting";
+import { isSnippet } from "../providers";
 import { InsertPrefixError } from "./errors";
 
 const sendTextToTerminal = (
@@ -33,14 +34,14 @@ const sendTextToTerminal = (
     parserResult: { searchTerm },
     terminalState: { buffer },
   } = state;
-  const queryTerm = getQueryTermForSuggestion(item, searchTerm);
+  const queryTerm = isSnippet(item) ? item.snippetInput : getQueryTermForSuggestion(item, searchTerm);
   // See if we need to move the cursor
   let valToInsert = text;
   const cursorIdx = valToInsert.indexOf("{cursor}");
   let moveCursor = "";
   if (cursorIdx > -1) {
     valToInsert = valToInsert.replace(/{cursor}/, "");
-    moveCursor = "\x1b[D".repeat(valToInsert.length - cursorIdx);
+    moveCursor = "\x1b[D".repeat(Array.from(valToInsert.slice(cursorIdx)).length);
   }
 
   // Get the number of characters the user has already input so we can delete them
@@ -76,7 +77,7 @@ const sendTextToTerminal = (
   const finalStringToInsert =
     "\b".repeat(numCharsToDelete) + valToInsert + moveCursor;
 
-  logger.info(`inserting: ${finalStringToInsert}`);
+  if (!isSnippet(item)) logger.info(`inserting: ${finalStringToInsert}`);
 
   Shell.insert(
     finalStringToInsert,
@@ -118,9 +119,17 @@ const insertString = (
     }
   });
 
-  if (isFullCompletion) {
+  if (isFullCompletion && !isSnippet(item)) {
     const suggestionName = makeArray(item.name)[0] || "";
-    updateAutocompleteIndexFromUserInsert(rootCommand, suggestionName);
+    if (window.smartCompletion) {
+      const buffer = state.terminalState.buffer;
+      if (buffer.endsWith(parserResult.searchTerm)) {
+        const command = buffer.slice(0, buffer.length - parserResult.searchTerm.length) + suggestionName;
+        void window.smartCompletion.accept(command).catch(() => {});
+      }
+    } else {
+      updateAutocompleteIndexFromUserInsert(rootCommand, suggestionName);
+    }
   }
 
   const metadata: Record<string, string | boolean> | null = specLocation
@@ -199,6 +208,27 @@ const makeInsertTextForItem =
       fuzzySearchEnabled,
       settings,
     } = state;
+    if (isSnippet(item)) {
+      const {buffer, cursorLocation, shellContext} = state.terminalState;
+      if (buffer !== item.snippetInput || cursorLocation !== buffer.length ||
+          item.snippetSession !== shellContext?.sessionId || !state.suggestions.includes(item) ||
+          /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(item.insertValue)) return;
+      if (/\$\{(?:[1-9]\d*(?::[^{}]*)?|cwd|project|git\.branch|date|time)\}/.test(item.snippetTemplate)) {
+        const host = window.smartCompletion;
+        if (!host) return;
+        void host.applySnippet(item.snippetSession, buffer, item.snippetTrigger, item.snippetTemplate)
+          .then(() => {
+            if (get().terminalState.buffer === buffer && get().terminalState.shellContext?.sessionId === item.snippetSession) {
+              state.updateVisibilityPostInsert(item, true);
+            }
+          })
+          .catch((error) => {
+            if (get().suggestions.includes(item)) window.dispatchEvent(new CustomEvent("beluga-snippet-error", {detail: String(error)}));
+          });
+        return;
+      }
+      return insertString(state, item, item.insertValue, true);
+    }
     let text = getFullInsertion(
       item,
       searchTerm,
@@ -237,7 +267,7 @@ const makeInsertCommonPrefix =
     const selectedItem = suggestions[selectedIndex];
 
     const queryTerm = getQueryTermForSuggestion(selectedItem, searchTerm);
-    if (suggestions.length === 1) {
+    if (isSnippet(selectedItem) || suggestions.length === 1) {
       return insertTextForItem(selectedItem);
     }
 

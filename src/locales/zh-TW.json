@@ -120,5 +120,8 @@
   "menuFullscreen": "進入全螢幕",
   "menuMinimize": "縮到最小",
   "menuMaximize": "縮放",
-  "menuSyncFailed": "無法更新應用程式選單，請重新選擇語言。"
+  "menuSyncFailed": "無法更新應用程式選單，請重新選擇語言。",
+  "snippets": "指令片段",
+  "commandTemplate": "指令範本",
+  "templateHint": "輸入單行指令。用 ${1:預設值} 定義欄位，Tab 前進，Shift+Tab 返回，${0} 標記最終位置。插入後不會自動執行。"
 }

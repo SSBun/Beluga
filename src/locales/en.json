@@ -120,5 +120,8 @@
   "menuFullscreen": "Enter Full Screen",
   "menuMinimize": "Minimize",
   "menuMaximize": "Zoom",
-  "menuSyncFailed": "Could not update the app menu. Please select the language again."
+  "menuSyncFailed": "Could not update the app menu. Please select the language again.",
+  "snippets": "Snippets",
+  "commandTemplate": "Command template",
+  "templateHint": "Enter one line. Use ${1:default} for a field and ${0} for the final cursor. Tab moves forward. Shift+Tab moves back. Insertion does not run the command."
 }

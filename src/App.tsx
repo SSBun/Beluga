@@ -3,12 +3,14 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
 import { UpdateSettings } from "./UpdatePanel";
+import { HistorySettings } from "./HistorySettings";
+import { SnippetSettings } from "./SnippetSettings";
 import { SchemeSettings } from "./SchemeSettings";
 import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
-type Page = "general" | "scheme" | "terminals" | "permissions" | "about";
+type Page = "general" | "scheme" | "snippets" | "terminals" | "permissions" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
   version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
@@ -17,6 +19,7 @@ type Status = {
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
   { id: "general", name: "general", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m-2-5h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3l-2-2 2-4 3 1 3-1z", color: "gray" },
   { id: "scheme", name: "scheme", icon: "M4 4h16v16H4zM4 9h16M9 9v11", color: "purple" },
+  { id: "snippets", name: "snippets", icon: "M14 2 4 14h7l-1 8 10-12h-7z", color: "blue" },
   { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
   { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
   { id: "about", name: "about", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
@@ -134,8 +137,10 @@ export function App() {
           <Group title={t("completion")}><Row title={t("autocomplete")} description={t("completionDescription")}><button className={`switch ${status?.enabled ? "is-on" : ""}`} role="switch" aria-label={t("autocomplete")} aria-checked={Boolean(status?.enabled)} disabled={!status || busy !== null} onClick={() => void toggle()}><span /></button></Row>
             <Row title={t("engine")}><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{t(status?.candidateReady ? "ready" : "loading")}</span></Row>
           </Group>
+          <HistorySettings />
         </>}
         {page === "scheme" && <SchemeSettings />}
+        {page === "snippets" && <SnippetSettings directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
         {page === "terminals" && <>
           <p className="page-description">{t("terminalsDescription")}</p>
           <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {
@@ -147,6 +152,14 @@ export function App() {
               <div className="row-actions"><button className="button" data-action="open-terminal" disabled={!terminal.appInstalled || busy !== null} onClick={() => void open(terminal)}>{t("open")}</button><button className={`button ${terminal.integrated ? "" : "accent"}`} data-action="configure-terminal" disabled={busy !== null || !terminal.appInstalled || !status?.terminalAvailable} onClick={() => void configure(terminal)}>{t(busy === `configure:${terminal.id}` ? "processing" : terminal.integrated ? "removeSupport" : "installSupport")}</button></div>
             </div>;
           })}{!terminals.length && <Row title={t("detectingTerminals")} description={t("detectingDescription")} />}</Group>
+          <Group title={t("connectedSessions", { count: status?.sessions.length ?? 0 })}>
+            {status?.sessions.slice().sort((a, b) => a.id.localeCompare(b.id)).map((session) => {
+              const name = terminals.find(({ program }) => program === session.terminal)?.name || session.terminal || "zsh";
+              return <Row key={session.id} title={`${name} · ${session.id.slice(0, 8)}`} description={session.cwd}>
+                <span className="status-label"><span className="dot ready" />{t(session.running ? "processing" : "ready")}</span>
+              </Row>;
+            })}
+          </Group>
           <p className="section-note">{t("terminalNote")}</p>
           <Group title={t("commandLine")}><Row title={t("commandLine")} description={t("commandLineDescription")}>
             <button className="button" data-action="install-cli" disabled={busy !== null || !status?.terminalAvailable || cliInstalled !== false} onClick={() => void installCli()}>{t(cliLabel)}</button>

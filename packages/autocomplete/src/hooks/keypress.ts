@@ -7,6 +7,7 @@ import {
 } from "@beluga/api-bindings-wrappers";
 import { ACTIONS, AutocompleteAction } from "../actions";
 import { useAutocompleteStore } from "../state";
+import { isSnippet } from "../providers";
 import { Visibility } from "../state/types";
 
 export const setInterceptKeystrokes = (
@@ -137,6 +138,10 @@ export const useAutocompleteKeypressCallback = (
           insertTextForItem(selectedItem, true);
           break;
         case AutocompleteAction.EXECUTE:
+          if (isSnippet(selectedItem)) {
+            insertTextForItem(selectedItem);
+            break;
+          }
           Shell.insert("\n", undefined, terminalState.shellContext?.sessionId);
           break;
         case AutocompleteAction.HIDE_AUTOCOMPLETE:

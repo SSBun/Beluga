@@ -12,7 +12,15 @@ await listen<{ kind: string; value: unknown }>("autocomplete-notification", ({ p
     if (receiver) receiver(message); else pending.push(message);
   }
 });
+await listen("snippets-changed", () => window.dispatchEvent(new Event("beluga-snippets-changed")));
+await listen("history-changed", () => window.dispatchEvent(new Event("beluga-history-changed")));
 Object.assign(window, {
+  smartCompletion: {
+    applySnippet: (session: string, input: string, trigger: string, template: string) => invoke("apply_snippet", { session, input, trigger, template }),
+    snippets: (session: string, input: string) => invoke("smart_candidates", { source: "snippet", session, input }),
+    query: (source: string, session: string, input: string) => invoke("smart_candidates", { source, session, input }),
+    accept: (command: string) => invoke("accept_history", { command }),
+  },
   belugaRequest: async (request: Record<string, unknown>) => {
     const id = String(request.id);
     if (request.notificationRequest) {

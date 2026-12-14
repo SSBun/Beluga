@@ -142,6 +142,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let id = uuid::Uuid::new_v4().to_string();
     let zdot = dir.join("sessions").join(&id);
     std::fs::create_dir_all(&zdot)?;
+    std::fs::set_permissions(&zdot, <std::fs::Permissions as std::os::unix::fs::PermissionsExt>::from_mode(0o700))?;
+    std::fs::write(zdot.join("snippets.zsh"), include_str!("../../shell/snippets.zsh"))?;
     let original = std::env::var_os("ZDOTDIR")
         .map(PathBuf::from)
         .unwrap_or(home.clone());
@@ -204,6 +206,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let context = context.clone();
         let input_closed = input_closed.clone();
         let focus_released = focus_released.clone();
+        let field_marker = zdot.join("snippet-active");
         std::thread::spawn(move || {
             let _closed = InputClosed(input_closed);
             let mut buffer = [0u8; 8192];
@@ -247,9 +250,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             context.lock()["currentWorkingDirectory"] = json!(cwd);
                         }
                         previous_command = snapshot.buffer.clone();
+                        // ZLE owns editing until the final tab stop. Keep the panel hidden.
+                        let editing = field_marker.metadata().is_ok_and(|m|m.len()>0);
+                        let (buffer,cursor) = if editing { ("", 0) } else { (snapshot.buffer.as_str(),snapshot.cursor) };
                         send(
                             &socket,
-                            json!({"kind":"buffer","sessionId":id,"buffer":snapshot.buffer,"cursor":snapshot.cursor,"grid":snapshot.grid,"context":*context.lock()}),
+                            json!({"kind":"buffer","sessionId":id,"buffer":buffer,"cursor":cursor,"grid":snapshot.grid,"context":*context.lock(),"snippetReady":true}),
                         );
                     } else {
                         send(&socket, json!({"kind":"running","sessionId":id}));
@@ -270,6 +276,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let writer = writer.clone();
         let properties = properties.clone();
         let socket = socket.clone();
+        let snippet_dir = zdot.clone();
         std::thread::spawn(move || {
             let mut reader = BufReader::new(stream);
             while let Ok(Some(value)) = read_message(&mut reader) {
@@ -283,7 +290,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             .collect::<Vec<_>>();
                         if !writer.enqueue(&bytes) { properties.lock().revoke(); socket.close(); }
                     }
-                    Some("insert") => {
+                    Some("insert" | "snippet") => {
                         let snapshot = model.lock().snapshot();
                         if let Some(snapshot) = snapshot {
                             if value["expectedBuffer"]
@@ -292,7 +299,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             {
                                 continue;
                             }
-                            if let Some(text) = value["text"].as_str() {
+                            if value["kind"] == "snippet" {
+                            let Some(payload) = value["payload"].as_str() else {continue};
+                            let dir = &snippet_dir;
+                            if snapshot.cursor != snapshot.buffer.encode_utf16().count() || snapshot.buffer.contains(['\n','\r']) {continue}
+                            let tmp = dir.join("snippet.tmp");
+                            if std::fs::write(&tmp,format!("{}\n{payload}",snapshot.buffer)).and_then(|_|std::fs::rename(tmp,dir.join("snippet-input"))).is_err(){continue}
+                            // Only the private widget key goes through the PTY, never the template.
+                            if !writer.enqueue(b"\x1b[697;42~") { properties.lock().revoke(); socket.close(); }
+                        } else if let Some(text) = value["text"].as_str() {
                                 if !writer.enqueue(text.as_bytes()) { properties.lock().revoke(); socket.close(); }
                             }
                         }
@@ -308,6 +323,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         });
     }
     {
+        let field_marker = zdot.join("snippet-active");
         let master = master.clone();
         let model = model.clone();
         let properties = properties.clone();
@@ -373,7 +389,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         InputAction::Action(action, bytes) => {
                             let leased = socket.alive() && properties.try_lock_for(Duration::from_millis(5))
                                 .is_some_and(|lease| lease.current(Instant::now()).is_some());
-                            if !leased || !send(&socket,
+                            if field_marker.metadata().is_ok_and(|m| m.len() > 0) || !leased || !send(&socket,
                                 json!({"kind":"key","sessionId":id,"action":action,"bytes":bytes,"keypress":{"appleKeyCode":if bytes==b"\t" {48} else {0}},"context":*context.lock()}),
                             ) {
                                 pending_write.extend(bytes);

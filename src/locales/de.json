@@ -120,5 +120,8 @@
   "menuFullscreen": "Vollbildmodus ein",
   "menuMinimize": "Im Dock ablegen",
   "menuMaximize": "Zoomen",
-  "menuSyncFailed": "App-Menü konnte nicht aktualisiert werden. Sprache erneut auswählen."
+  "menuSyncFailed": "App-Menü konnte nicht aktualisiert werden. Sprache erneut auswählen.",
+  "snippets": "Textbausteine",
+  "commandTemplate": "Befehlsvorlage",
+  "templateHint": "Geben Sie eine Zeile ein. ${1:Vorgabe} definiert ein Feld, ${0} die Endposition. Tab springt vor, Shift+Tab zurück. Der Befehl wird nicht ausgeführt."
 }

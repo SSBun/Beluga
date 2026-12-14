@@ -61,7 +61,7 @@ export const updatePriorities = (suggestions: Suggestion[], cmd: string) => {
     idxToUse = recencyIndex;
   }
 
-  const cmdRecency = idxToUse && idxToUse[cmd];
+  const cmdRecency = !window.smartCompletion && idxToUse && idxToUse[cmd];
 
   return suggestions.map((suggestion) => {
     const name = makeArray(suggestion.name)[0] || "";

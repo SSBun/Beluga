@@ -17,6 +17,8 @@ use std::{
     },
     time::{Duration, Instant},
 };
+mod smart;
+mod snippets;
 use tauri::{Emitter, Manager};
 
 #[derive(Clone)]
@@ -26,9 +28,12 @@ struct Session {
     buffer: String,
     cursor: u64,
     running: bool,
+    snippet_ready: bool,
     grid: Option<crate::terminal_model::CursorGrid>,
 }
 struct Store {
+    snippets: snippets::Repository,
+    history: Mutex<smart::History>,
     dir: PathBuf,
     sessions: Mutex<HashMap<String, Session>>,
     active: Mutex<Option<String>>,
@@ -184,6 +189,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 buffer: buffer.clone(),
                                 cursor: value["cursor"].as_u64().unwrap_or(0),
                                 running: false,
+                                snippet_ready: value["snippetReady"] == true,
                                 grid: serde_json::from_value(value["grid"].clone()).ok(),
                             },
                         );
@@ -294,10 +300,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         }
                     }
                     Some("history") => {
-                        if let Ok(db) = rusqlite::Connection::open(state.dir.join("history.sqlite"))
-                        {
-                            let _ = db.execute("INSERT INTO history(command,shell,session_id,cwd,start_time,exit_code) VALUES (?1,'zsh',?2,?3,strftime('%s','now'),NULL)", rusqlite::params![value["command"].as_str().unwrap_or(""),id,value["cwd"].as_str().unwrap_or("")]);
-                        }
+                        let _ = state.history.lock().record(&state.dir, id, &value);
                     }
                     _ => {}
                 }
@@ -1030,6 +1033,9 @@ async fn dispatch(
             Ok(json!({"positionWindowResponse":{"isAbove":above,"isClipped":clipped}}))
         }
         "historyQueryRequest" => {
+            if !state.history.lock().readable() {
+                return Ok(json!({"historyQueryResponse":{"jsonArray":"[]"}}));
+            }
             let db = rusqlite::Connection::open(state.dir.join("history.sqlite"))
                 .map_err(|e| e.to_string())?;
             let mut statement = db
@@ -1116,8 +1122,8 @@ pub fn run() {
                 if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
             }
         })
-        .manage(Store { settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_completion_scheme, set_completion_scheme, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .manage(Store { snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
+        .invoke_handler(tauri::generate_handler![snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_completion_scheme, set_completion_scheme, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;

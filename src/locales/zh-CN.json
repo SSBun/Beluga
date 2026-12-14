@@ -120,5 +120,8 @@
   "menuFullscreen": "进入全屏幕",
   "menuMinimize": "最小化",
   "menuMaximize": "缩放",
-  "menuSyncFailed": "无法更新应用菜单，请重新选择语言。"
+  "menuSyncFailed": "无法更新应用菜单，请重新选择语言。",
+  "snippets": "命令片段",
+  "commandTemplate": "命令模板",
+  "templateHint": "输入单行命令。用 ${1:默认值} 定义字段，Tab 前进，Shift+Tab 返回，${0} 标记最终位置。插入后不会自动执行。"
 }

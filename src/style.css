@@ -46,6 +46,13 @@ button:focus-visible { outline: 3px solid rgb(10 133 255 / 70%); outline-offset:
 .setting-group { background: var(--group); border: 1px solid rgb(255 255 255 / 3%); border-radius: 10px; overflow: hidden; padding: 0 13px; }
 .setting-row, .terminal-row { display: flex; align-items: center; min-height: 51px; gap: 15px; padding: 13px 0; }
 .setting-row + .setting-row, .terminal-row + .terminal-row { border-top: 1px solid var(--line); }
+.history-settings { margin: 24px 0; font-size: 12px; }
+.history-settings h2 { font-size: 13px; margin-bottom: 8px; }
+.history-settings textarea { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--line); background: #25252a; color: inherit; padding: 6px; resize: vertical; border-radius: 6px; }
+.history-list { padding: 12px 0; border-top: 1px solid var(--line); }
+.history-list summary { cursor: pointer; }
+.history-list[open] summary { margin-bottom: 10px; }
+.history-list .text-button { margin-left: 10px; }
 .setting-copy { min-width: 0; flex: 1; }
 .setting-copy h3 { font-size: 13px; line-height: 1.4; margin: 0; font-weight: 450; }
 .setting-copy p { margin: 4px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }

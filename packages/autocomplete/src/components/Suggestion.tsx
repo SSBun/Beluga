@@ -4,6 +4,7 @@ import fuzzysort from "@beluga/fuzzysort";
 import { Suggestion as SuggestionT } from "@beluga/shared/internal";
 import { makeArray } from "@beluga/shared/utils";
 import { getQueryTermForSuggestion } from "../suggestions/helpers";
+import { isSnippet } from "../providers";
 import SuggestionIcon from "./SuggestionIcon";
 import ModernIcon from "./ModernIcon";
 import { modernSuggestionHint, modernSuggestionLabel } from "../modern";
@@ -319,12 +320,12 @@ const Suggestion = ({
             color: isActive ? "rgb(var(--selected-text-color))" : undefined,
           }}
         >
-          <ModernIcon
+          {isSnippet(suggestion) ? <span aria-label="Snippet">⚡</span> : <ModernIcon
             name={name}
             type={suggestion.type}
             active={isActive}
             size={iconSize * 0.8}
-          />
+          />}
         </span>
         <span
           className="modern-suggestion-name text data-[active-item]:text-selected-text group"

@@ -120,5 +120,8 @@
   "menuFullscreen": "Entrar em Tela Cheia",
   "menuMinimize": "Minimizar",
   "menuMaximize": "Zoom",
-  "menuSyncFailed": "Não foi possível atualizar o menu. Selecione o idioma novamente."
+  "menuSyncFailed": "Não foi possível atualizar o menu. Selecione o idioma novamente.",
+  "snippets": "Fragmentos",
+  "commandTemplate": "Modelo de comando",
+  "templateHint": "Escreva uma linha. Use ${1:valor} para um campo e ${0} para a posição final. Tab avança e Shift+Tab recua. O comando não é executado."
 }

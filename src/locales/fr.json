@@ -120,5 +120,8 @@
   "menuFullscreen": "Activer le mode plein écran",
   "menuMinimize": "Réduire",
   "menuMaximize": "Réduire/agrandir",
-  "menuSyncFailed": "Impossible de mettre à jour le menu. Sélectionnez à nouveau la langue."
+  "menuSyncFailed": "Impossible de mettre à jour le menu. Sélectionnez à nouveau la langue.",
+  "snippets": "Extraits de commandes",
+  "commandTemplate": "Modèle de commande",
+  "templateHint": "Saisissez une ligne. Utilisez ${1:valeur} pour un champ et ${0} pour la position finale. Tab avance et Maj+Tab recule. La commande ne s’exécute pas."
 }

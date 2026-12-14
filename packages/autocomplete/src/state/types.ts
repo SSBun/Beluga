@@ -45,6 +45,8 @@ type AutocompleteActions = {
 };
 
 export type AutocompleteState = {
+  providerBatches: import("../providers").Batch[];
+  setProviderBatches: (batches: import("../providers").Batch[]) => void;
   terminalState: TerminalState;
   parserResult: ArgumentParserResult;
   generatorStates: GeneratorState[];

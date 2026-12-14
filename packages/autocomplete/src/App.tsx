@@ -15,6 +15,7 @@ import * as jsxRuntime from "react/jsx-runtime";
 import * as belugaApiBindings from "@beluga/api-bindings";
 import { getMaxHeight, getMaxWidth, POPOUT_WIDTH } from "./window";
 import { useParseArgumentsEffect } from "./parser/hooks";
+import { useProviders } from "./providers";
 import { loadHistory } from "./history";
 import "./index.css";
 import AutoSizedList, { AutoSizedHandleRef } from "./components/AutoSizedList";
@@ -64,6 +65,8 @@ const getIconPath = (cwd: string): string => {
 };
 
 function App() {
+  const store = useAutocompleteStore();
+  useProviders(store, SETTINGS.DISABLE_HISTORY_LOADING);
   const {
     generatorStates,
     suggestions,
@@ -78,8 +81,15 @@ function App() {
     fuzzySearchEnabled,
     setUserFuzzySearchEnabled,
     setTerminalState,
-  } = useAutocompleteStore();
+  } = store;
 
+  const [snippetError, setSnippetError] = useState("");
+  useEffect(() => {
+    const show = (event: Event) => setSnippetError((event as CustomEvent<string>).detail);
+    window.addEventListener("beluga-snippet-error", show);
+    return () => window.removeEventListener("beluga-snippet-error", show);
+  }, []);
+  useEffect(() => setSnippetError(""), [buffer, selectedIndex, shellContext?.sessionId, visibleState]);
   const [systemTheme] = useSystemTheme();
   const [isShaking, shake] = useShake();
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
@@ -227,6 +237,7 @@ function App() {
   useBelugaClearCache();
 
   useEffect(() => {
+    if (window.smartCompletion) return;
     Settings.get(SETTINGS.DISABLE_HISTORY_LOADING)
       .catch(() => undefined)
       .then((res) => {
@@ -417,7 +428,7 @@ function App() {
       modern={modern}
       currentArg={currentArg}
       hasSuggestions={hasSuggestions}
-      selectedItem={suggestions[selectedIndex]}
+      selectedItem={snippetError ? {...suggestions[selectedIndex], description: snippetError} : suggestions[selectedIndex]}
       shouldShowHint={!isLoading && !alwaysShowDescription}
       position={descriptionPosition}
       height={size.itemSize}

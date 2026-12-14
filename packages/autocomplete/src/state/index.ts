@@ -34,6 +34,7 @@ import {
 
 import { GeneratorState } from "../generators/helpers";
 
+import { matchingSnippets, mergeProviders } from "../providers";
 import { getFullHistorySuggestions } from "../history";
 import { createGeneratorState } from "./generators";
 import { createInsertionState } from "./insertion";
@@ -159,6 +160,7 @@ const computeSuggestions = (
     suggestions = historySuggestions;
   }
 
+  suggestions = mergeProviders(state, suggestions, historyMode === "history_only" || state.historyModeEnabled);
   suggestions = updatePriorities(
     suggestions,
     command?.tokens[0]?.text ?? "",
@@ -172,6 +174,10 @@ const computeSuggestions = (
       getSetting(SETTINGS.ALWAYS_SUGGEST_CURRENT_TOKEN, false),
     settings,
   );
+
+  if (historyMode !== "history_only" && !state.historyModeEnabled) {
+    filtered.unshift(...matchingSnippets(state));
+  }
 
   // Deduplication is relatively slow, so we only do it if there aren't
   // enough suggestions to cause any noticeable performance issues.
@@ -209,6 +215,7 @@ const updateSuggestions =
             "parserResult",
             "generatorStates",
             "historyModeEnabled",
+            "providerBatches",
           ]) ||
           !fieldsAreEqual(updatedState.terminalState, state.terminalState, [
             "cwd",
@@ -292,6 +299,8 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
 
       return {
         ...(initialState as AutocompleteState),
+        providerBatches: [],
+        setProviderBatches: (providerBatches) => setNamed("providerBatches", { providerBatches }),
         ...insertionState,
 
         setParserResult: (

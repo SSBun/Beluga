@@ -33,3 +33,4 @@ function _beluga_line_init() { printf '\033]697;NewCmd=%s\007' "$BELUGA_SESSION_
 add-zsh-hook preexec _beluga_preexec
 add-zsh-hook precmd _beluga_precmd
 add-zle-hook-widget line-init _beluga_line_init
+source "$BELUGA_INTEGRATION_ZDOTDIR/snippets.zsh"
