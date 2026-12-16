@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "feature-commits",
+  "title": "按功能提交本地更改",
+  "version": 11,
+  "updatedAt": "2026-12-16T08:02:47.019Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:00:19.008Z",
+  "scope": "拆分所有 Git 可见变更，仅本地提交",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "git",
+      "description": "分组提交且工作区干净"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "split",
+      "description": "核对并逐组提交"
+    },
+    {
+      "id": "verify",
+      "description": "核对最终内容与历史"
+    }
+  ],
+  "startedAt": "2026-12-16T08:00:19.088Z",
+  "states": {
+    "split": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:01:00.413Z",
+      "result": "1a8e743 至 5c1b672 共 11 次提交，逐组核对暂存路径和空白。",
+      "finishedAt": "2026-12-16T08:02:46.089Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:02:46.199Z",
+      "result": "提交前全部 66 文件 SHA256 匹配 HEAD，仅剩本任务记录。",
+      "finishedAt": "2026-12-16T08:02:46.314Z"
+    }
+  },
+  "results": {
+    "git": "git log 5c56d61..HEAD 分组历史、全部原始变更哈希匹配、git diff --check 和 pnpm check 通过。任务关闭后单独提交记录并复查状态。"
+  },
+  "childVersions": {},
+  "summary": "按功能拆分共享文件，未改写历史或推送，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "本地分组提交，无新增功能或内容变化。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "3c5fec217f29bd3311c5f3ec55ff4deeb867326686496380c1527e92cccdbf1c",
+        "git": "4a0c5fce4b06b531b13960ab27579bfec799362fdcd407b9cf6b2d3e40460480"
+      },
+      {
+        "file": "src/App.tsx",
+        "sha256": "2e7db3f8a65f0a7193c5e9138da4cd807fc57ac7083a8fa57026a17720ee6fcf",
+        "git": "1f16ea6ae5e68f896700d9ec92b1f87f228f6f5f96043e11a8d9aba2a64afe82"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "25981158578911e3375b1d7befa8bcae6950afd1e5d763951517450a7127d087",
+    "snapshot": "snapshot:feature-commits:25981158578911e3375b1d7befa8bcae6950afd1e5d763951517450a7127d087"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "11 次本地提交及其内容已核验，工作区仅余本次任务自身记录。",
+    "at": "2026-12-16T08:02:46.838Z"
+  },
+  "completedAt": "2026-12-16T08:02:47.019Z"
+}
