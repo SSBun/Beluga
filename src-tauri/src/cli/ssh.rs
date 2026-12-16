@@ -42,7 +42,7 @@ fn bootstrap(ssh: &mut Command, extension: Option<&str>) -> String {
         .and_then(|path| std::fs::read(path).ok())
         .and_then(|data| serde_json::from_slice(&data).ok())
         .is_none_or(|settings| {
-            crate::app::completion_enabled(&settings)
+            crate::app::completion_enabled(&settings) && crate::app::ssh_panel_enabled(&settings)
         });
     if enabled && env::var("BELUGA_SSH_PANEL").as_deref() == Ok("1") {
         if let Some(channel) = channel(ssh, extension) {

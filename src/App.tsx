@@ -14,10 +14,10 @@ import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
-type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "permissions" | "developer" | "about";
+type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "ssh" | "permissions" | "developer" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
-  version: string; enabled: boolean; documentation: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
+  version: string; enabled: boolean; documentation: boolean; ssh: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
   sessions: { id: string; cwd: string; running: boolean; terminal?: string }[];
 };
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
@@ -27,6 +27,7 @@ const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
   { id: "snippets", name: "snippets", icon: "M14 2 4 14h7l-1 8 10-12h-7z", color: "blue" },
   { id: "extensions", name: "extTitle", icon: "M4 4h6a3 3 0 1 1 6 0h4v6a3 3 0 1 0 0 6v4H4v-5a3 3 0 1 0 0-6z", color: "ext-icon" },
   { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
+  { id: "ssh", name: "sshTitle", icon: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18Z", color: "indigo" },
   { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
   { id: "developer", name: "developer", icon: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16", color: "indigo" },
   { id: "sync", name: "deviceSync", icon: "M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6", color: "blue" },
@@ -36,8 +37,8 @@ const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
 function Row({ title, description, children }: { title: string; description?: string; children?: React.ReactNode }) {
   return <div className="setting-row"><div className="setting-copy"><h3>{title}</h3>{description && <p>{description}</p>}</div><div className="row-actions">{children}</div></div>;
 }
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="setting-section" aria-label={title}><h2>{title}</h2><div className="setting-group">{children}</div></section>;
+function Group({ title, children, selectable }: { title: string; children: React.ReactNode; selectable?: boolean }) {
+  return <section className="setting-section" aria-label={title}><h2>{title}</h2><div className={selectable ? "setting-group session-row" : "setting-group"}>{children}</div></section>;
 }
 export function App() {
   const { language, ready: languageReady, saving: languageSaving, error: languageError, changeLanguage, t } = useLanguage();
@@ -174,6 +175,23 @@ export function App() {
         {page === "history" && <HistorySettings />}
         {page === "snippets" && <SnippetSettings historyDraft={historyDraft} consumeDraft={() => setHistoryDraft(undefined)} directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
         {page === "extensions" && <ExtensionSettings directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
+        {page === "ssh" && <>
+          <p className="page-description">{t("sshIntro")}</p>
+          <Group title={t("completion")}>
+            <Row title={t("sshPanel")} description={t("sshHint")}>
+              <button className={`switch ${status?.ssh ? "is-on" : ""}`} role="switch"
+                aria-label={t("sshPanel")} aria-checked={Boolean(status?.ssh)} disabled={!status || busy !== null}
+                onClick={() => void action("ssh", () => invoke("set_ssh_panel", { enabled: !status?.ssh }))}>
+                <span />
+              </button>
+            </Row>
+            {status && !status.enabled && <Row title={t("sshGlobalOff")} />}
+          </Group>
+          <Group title={t("sshConnect")} selectable>
+            <Row title="beluga ssh user@host" description={t("sshRequirements")} />
+            <Row title="beluga ssh --extension mycli user@host" description={t("sshShare")} />
+          </Group>
+        </>}
         {page === "terminals" && <>
           <p className="page-description">{t("terminalsDescription")}</p>
           <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {
