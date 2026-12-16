@@ -1,0 +1,14 @@
+{"id":"ssh-panel","version":1,"type":"task.created","at":"2026-12-16T04:17:30.951Z","change":{"status":"pending","planRevision":1}}
+{"id":"ssh-panel","version":2,"type":"task.start","at":"2026-12-16T04:17:40.430Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-panel","version":3,"type":"task.node","at":"2026-12-16T04:17:40.557Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"in_progress"}}
+{"id":"ssh-panel","version":4,"type":"task.node","at":"2026-12-16T04:18:59.769Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"completed"}}
+{"id":"ssh-panel","version":5,"type":"task.node","at":"2026-12-16T04:18:59.875Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"in_progress"}}
+{"id":"ssh-panel","version":6,"type":"task.node","at":"2026-12-16T04:28:25.746Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"completed"}}
+{"id":"ssh-panel","version":7,"type":"task.node","at":"2026-12-16T04:28:25.851Z","change":{"status":"in_progress","planRevision":1,"nodeId":"qa","nodeStatus":"in_progress"}}
+{"id":"ssh-panel","version":8,"type":"task.node","at":"2026-12-16T04:29:33.594Z","change":{"status":"in_progress","planRevision":1,"nodeId":"qa","nodeStatus":"completed"}}
+{"id":"ssh-panel","version":9,"type":"task.describe","at":"2026-12-16T04:29:33.696Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-panel","version":10,"type":"task.result","at":"2026-12-16T04:29:33.807Z","change":{"status":"in_progress","planRevision":1,"targetId":"panel"}}
+{"id":"ssh-panel","version":11,"type":"task.result","at":"2026-12-16T04:29:33.907Z","change":{"status":"in_progress","planRevision":1,"targetId":"safe"}}
+{"id":"ssh-panel","version":12,"type":"task.note","at":"2026-12-16T04:29:34.009Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-panel","version":13,"type":"task.assess","at":"2026-12-16T04:29:34.127Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-panel","version":14,"type":"task.block","at":"2026-12-16T04:37:38.831Z","change":{"status":"blocked","planRevision":1}}

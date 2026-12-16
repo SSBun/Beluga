@@ -1,0 +1,46 @@
+{
+  "taskId": "ssh-prototype",
+  "snapshot": "snapshot:ssh-prototype:64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a",
+  "files": [
+    "crates/alacritty_terminal/src/term/mod.rs",
+    "docs/终端集成.md",
+    "src-tauri/shell/integration.zsh",
+    "src-tauri/shell/remote.zsh",
+    "src-tauri/shell/ssh-bootstrap.sh",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/cli.rs",
+    "src-tauri/src/cli/ssh.rs"
+  ],
+  "runId": "48143ac7-24e6-4140-bd8e-6c9ecf19049a",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "0c807d7cbd15078f7d08d6af4a26d40d86651dc4cf97b5d52e0f536b831387c9"
+    },
+    {
+      "file": "src-tauri/src/terminal_model.rs",
+      "sha256": "0576bb94de91710cbe362b2a475ef9b965518eff66c639d17cc25969b2b85a9a"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/ansi.rs",
+      "sha256": "d30aad7c2a7c493dc656a55576eafef96d514e33c17a23c5619f25d076e73b90"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "快照身份由主会话核对：本轮未独立计算 SHA256，不能确认读取内容与声明的 snapshot:ssh-prototype:64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a 完全一致，也不能独立排除审查期间漂移。按本次分工不阻塞静态审查，但结论适用于本轮实际读取的内容，最终版本对应关系仍依赖主会话核验。",
+    "运行行为仅有用户提供的继承证据，未提供本轮可独立核验的运行日志及构建产物身份。本轮不能独立复现认证、远端补全、强制断开和恢复结果；这不阻塞本次限定的静态审查，但不能将本结论用作运行验收。"
+  ],
+  "previous": [],
+  "checks": "实际模式为单轮、只读静态审查。已从头按续读顺序完整读取 review.files 指定的八个文件：cli.rs、cli/ssh.rs、remote.zsh、ssh-bootstrap.sh、integration.zsh、term/mod.rs、终端集成.md、connection.rs。另在授权范围读取 beluga-term.rs 的真实入口、Shell 创建、PTY 输出发布和键盘转发路径，读取 terminal_model.rs，检查 ansi.rs 的 OSC 分派及 input_safety.rs 的 InterceptLease 实现。已查看八个目标的 Git diff 或状态；三个新增 SSH 文件显示为未跟踪文件，已直接审阅其完整内容。保证映射：cli.rs:79 将显式 ssh 子命令交给 ssh::run；ssh.rs:27–54 校验参数及交互终端，使用固定引用的 bootstrap，ssh.rs:74 通过 exec 交由系统 OpenSSH 处理认证和退出状态；ssh-bootstrap.sh:3–10 检查 Zsh、建立临时启动入口并 exec zsh -i，remote.zsh:13–32 使用远端 compinit、Git 基础规则及 ZLE Tab 绑定；ssh.rs:55–59 移除 BELUGA_ 环境变量，69–71 输出会话锁；ansi.rs:1261–1267 将锁标记分派给 Term，term/mod.rs:1930–1956 校验会话身份，terminal_model.rs:61–64 在运行或锁定时不产生输入快照。真实 helper 的 beluga-term.rs:277–319 消费快照变化并发布 running/buffer，connection.rs:150–158 在 running 时撤销租约，274–282 阻止最新状态为 running 时迟到续租，162–186 在读取绑定和发送按键时再次检查租约、焦点及 generation。断线重连路径 connection.rs:189–207、287–307 撤销旧租约、更新 generation 并同步最新状态；本地 integration.zsh:25–28 在提示符恢复时解锁，随后 line-init 重新发布 NewCmd。已检查缺少远端 Zsh、无效参数、OpenSSH exec 失败、认证或连接结束后的本地提示符恢复及 broker 重连路径。未发现能够以已读取调用链支持的阻塞缺陷。未运行构建、测试、SSH 或 Docker，未修改文件或任务状态。",
+  "authorEvidence": "仅继承用户陈述：cargo build --locked -p beluga --bins 成功；临时 Docker Alpine 3.23、Zsh 5.9、OpenSSH 验证 git status --short、带空格目录及 exit 17；真实 helper 配合模拟 broker 验证远端没有 buffer/history，以及密钥口令、迟到续租、正常退出、强制断开、认证失败后恢复正常。上述运行结论均未由本轮独立复现。docs/终端集成.md 的历史验证记录亦仅作为文档数据阅读，不计为本轮检查。",
+  "limits": "审查范围为指定八文件及为追踪真实 helper 调用链所需的授权补充文件；没有扩展为整个 broker、前端或安装链路审计。单层 Linux Zsh、可信远端、现有自定义 Tab 绑定可能改变操作方式，以及远端 .zshenv 改写 ZDOTDIR 或禁止启动文件导致集成不加载，均按已声明边界处理。未把多层 SSH、浮动候选窗或远端二进制列为交付要求。本轮没有既往 finding ID，不授予完成或发布批准。"
+}

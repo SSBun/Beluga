@@ -1,0 +1,17 @@
+{"id":"ssh-environment","version":1,"type":"task.created","at":"2026-12-16T04:42:49.402Z","change":{"status":"pending","planRevision":1}}
+{"id":"ssh-environment","version":2,"type":"task.start","at":"2026-12-16T04:43:06.954Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-environment","version":3,"type":"task.node","at":"2026-12-16T04:43:07.078Z","change":{"status":"in_progress","planRevision":1,"nodeId":"inspect","nodeStatus":"in_progress"}}
+{"id":"ssh-environment","version":4,"type":"task.node","at":"2026-12-16T04:45:26.794Z","change":{"status":"in_progress","planRevision":1,"nodeId":"inspect","nodeStatus":"completed"}}
+{"id":"ssh-environment","version":5,"type":"task.node","at":"2026-12-16T04:45:26.899Z","change":{"status":"in_progress","planRevision":1,"nodeId":"implement","nodeStatus":"in_progress"}}
+{"id":"ssh-environment","version":6,"type":"task.node","at":"2026-12-16T05:05:59.172Z","change":{"status":"in_progress","planRevision":1,"nodeId":"implement","nodeStatus":"completed"}}
+{"id":"ssh-environment","version":7,"type":"task.node","at":"2026-12-16T05:05:59.288Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"ssh-environment","version":8,"type":"task.node","at":"2026-12-16T05:06:20.409Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"ssh-environment","version":9,"type":"task.describe","at":"2026-12-16T05:06:20.533Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-environment","version":10,"type":"task.result","at":"2026-12-16T05:06:20.659Z","change":{"status":"in_progress","planRevision":1,"targetId":"engine"}}
+{"id":"ssh-environment","version":11,"type":"task.result","at":"2026-12-16T05:06:20.776Z","change":{"status":"in_progress","planRevision":1,"targetId":"isolation"}}
+{"id":"ssh-environment","version":12,"type":"task.note","at":"2026-12-16T05:06:20.909Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-environment","version":13,"type":"task.assess","at":"2026-12-16T05:06:21.034Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-environment","version":14,"type":"task.feedback","at":"2026-12-16T05:10:34.876Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-environment","version":15,"type":"task.report","at":"2026-12-16T05:10:44.753Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-environment","version":16,"type":"task.verify","at":"2026-12-16T05:10:54.119Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-environment","version":17,"type":"task.complete","at":"2026-12-16T05:10:54.486Z","change":{"status":"completed","planRevision":1}}

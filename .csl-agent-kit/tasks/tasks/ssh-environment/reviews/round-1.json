@@ -1,0 +1,81 @@
+{
+  "taskId": "ssh-environment",
+  "snapshot": "snapshot:ssh-environment:6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c",
+  "files": [
+    "docs/终端集成.md",
+    "packages/autocomplete-parser/src/environment.ts",
+    "packages/autocomplete-parser/src/parseArguments.ts",
+    "packages/autocomplete/src/components/RemotePanel.tsx",
+    "packages/autocomplete/src/remoteEnvironment.ts",
+    "src-tauri/shell/remote-panel.zsh",
+    "src-tauri/shell/remote.zsh",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/app/extensions.rs",
+    "src-tauri/src/app/ssh_environment.rs",
+    "src-tauri/src/cli/ssh.rs"
+  ],
+  "runId": "1396182f-df80-4d71-a0f3-4691355cec64",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/terminal_model.rs",
+      "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/connection.rs",
+      "sha256": "c3c7b31fce820999cb1fe986f4a205194de6f9f945a2e20fc076143a0b397e2a"
+    },
+    {
+      "file": "src-tauri/shell/ssh-bootstrap.sh",
+      "sha256": "1c01af1f5d60670575bc6d4720bb4613d002316035e80dc463f181dbe6a1bada"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/mod.rs",
+      "sha256": "3bcbe73d5a4b3c0dc6b00e0b37d059f618bb8bd064da462a53ce9fc059e15c6e"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "e0d2bbf3f41601beea5df6f2de2019c9e3bb6c458acc17b8545f98dff8b9ae80"
+    },
+    {
+      "file": "packages/autocomplete-parser/src/loadHelpers.ts",
+      "sha256": "79ce22219ccddf78836336f9f8645c522323ccf5be6bed8ebad4ab4898a17f09"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/ansi.rs",
+      "sha256": "c34be3e2db0a46fab07673c8223cdfb0a08fc1c636b310f014489ed2fb8545a5"
+    },
+    {
+      "file": "src-tauri/shell/integration.zsh",
+      "sha256": "93aca57be6f627e0bf59ac0fc90a4ac9d3573ac70e6d5ec7ce136a76fc20ab65"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    },
+    {
+      "file": "packages/autocomplete/src/App.tsx",
+      "sha256": "762ad919e750e7a7c64d7fc9b62daf1a5e20e41cb52fa86d074c1cbd654448fa"
+    },
+    {
+      "file": "src-tauri/src/app/specs.rs",
+      "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+    },
+    {
+      "file": "src-tauri/src/cli.rs",
+      "sha256": "a99d05566f5fdc2021822391dac86c70b1b817629b21d395a83e0f26f2895b87"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Snapshot identity: reviewed the host-supplied snapshot snapshot:ssh-environment:6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c. The available tools did not independently recompute its fingerprint. No drift was demonstrated; this limits independent identity verification but does not block the static conclusions.",
+    "Runtime coverage: the supplied Rex/OpenSSH and simulated-broker PTY observations were not independently repeated, and no executable logs or build identities accompanied them. They support the reported scenarios only; they do not establish behavior for every remote configuration or terminal plugin. This does not block the static review."
+  ],
+  "previous": [],
+  "checks": "Performed one read-only static review. Read all 11 review.files from their beginnings through EOF, following every continuation. Inspected available Git diffs and relevant dependency ranges. Traced CLI dispatch through src-tauri/src/cli.rs:79 and cli/ssh.rs; bounded broker setup, single-use socket authentication, channel revocation and response filtering in app/ssh_environment.rs; explicit command authorization and enabled global-only extension selection in app/extensions.rs:133; bundled-only resolution in environment.ts:55 and loadHelpers.ts, backed by app/specs.rs's fixed manifest; and remoteCompletions at parseArguments.ts:751, which uses the shared state machine without entering the local generateSpec/loadSpec execution loop. Traced remote directory enumeration, candidate filtering, fallback widgets and ZLE insertion in remote-panel.zsh. Traced OSC parsing and lock/unlock handling in ansi.rs and term/mod.rs, TerminalModel snapshot suppression, beluga-term publication, connection lease revocation and reconnect behavior, broker running/frame transitions, active-session positioning guards, frontend frame delivery and RemotePanel rendering. Checked local prompt recovery through integration.zsh:28. Findings: none. No tests, builds, shell execution or mutations were performed.",
+  "authorEvidence": "Considered only the user-supplied runtime account: real Rex with Linux Alpine Docker and OpenSSH exercised docker container ls --all, seven CLI families, explicitly authorized production while excluding hiddencli, a directory containing spaces, and local recovery; the multiwindow run required Rex to be explicitly frontmost. A real PTY with a simulated broker reportedly passed raw Tab, normal and forced exit, and authentication-failure recovery. These are inherited observations, not checks performed in this review. Also examined docs/终端集成.md, distinguishing its SSH commitments and stated limitations from older terminal-integration verification records.",
+  "limits": "The assessed-file coverage is complete through EOF. Additional dependencies were inspected for the relevant entry points and consumers rather than audited in full. Bundled spec module contents and the implementation of the imported shared conversion helpers were outside the supplied file grants, so their internals were not independently audited. No project tests were run. The conclusions concern the supplied static implementation and its documented prototype scope, including simple trailing input, remote native-completion fallback, and single-layer SSH; they do not grant completion approval."
+}
