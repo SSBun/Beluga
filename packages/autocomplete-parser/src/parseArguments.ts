@@ -21,9 +21,10 @@ import {
   Command,
   substituteAlias,
 } from "@beluga/shell-parser";
+import { localEnvironment, sshEnvironment, type RemoteExtension } from "./environment.js";
+export type { CompletionEnvironment, RemoteExtension } from "./environment.js";
 import {
   getSpecPath,
-  loadSubcommandCached,
   serializeSpecLocation,
 } from "./loadSpec.js";
 import {
@@ -745,6 +746,41 @@ export const getResultFromState = (
   };
 };
 
+// Consume only completed grammar tokens. The remote shell owns the unfinished
+// word and all filesystem enumeration. Never enter the local execution loop.
+export async function remoteCompletions(words: string[], extension?: RemoteExtension) {
+  const [command, ...tokens] = words;
+  const spec = await sshEnvironment.load(command, extension);
+  if (!spec) return;
+  let state = getInitialState(spec);
+  for (const word of tokens) state = updateState(state, word);
+  const { completionObj, currentArg, suggestionFlags, passedOptions } = getResultFromState(state);
+  const items = new Map<string, { type: "subcommand" | "option" | "arg"; description?: string }>();
+  const add = (name: string, type: "subcommand" | "option" | "arg", description?: string) => {
+    if (/^[a-zA-Z0-9_./:@+-]{1,90}$/.test(name) && items.size < 512) items.set(name, { type, description });
+  };
+  if (suggestionFlags & SuggestionFlag.Subcommands) {
+    for (const [name, sub] of Object.entries(completionObj.subcommands)) {
+      if (!sub.hidden) add(name, "subcommand", sub.description);
+    }
+  }
+  for (const item of currentArg?.suggestions ?? []) {
+    if (typeof item === "string") add(item, "arg");
+    else if (!item.hidden) for (const name of makeArray(item.name ?? [])) add(name, "arg", item.description);
+  }
+  if (suggestionFlags & SuggestionFlag.Options) {
+    for (const [name, option] of Object.entries({ ...completionObj.persistentOptions, ...completionObj.options })) {
+      if (!option.hidden && (option.isRepeatable || !passedOptions.includes(option))) add(name, "option", option.description);
+    }
+  }
+  // Built-in directory navigation uses a custom generator in some Fig specs.
+  // Map that capability explicitly without evaluating any generator on macOS.
+  const generators = currentArg?.generators ?? [];
+  const source = generators.includes(filepaths) ? "files" : generators.includes(folders) ||
+    (currentArg && ["cd", "pushd"].includes(command)) ? "folders" : "none";
+  return { items, source };
+}
+
 export const initialParserState = getResultFromState(
   getInitialState({
     name: [""],
@@ -846,7 +882,7 @@ const parseArgumentsCached = async (
     try {
       spec = await withTimeout(
         5000,
-        loadSubcommandCached(specPath, context, localLogger),
+        localEnvironment.load(specPath, context, localLogger),
       );
     } catch (error) {
       // Keep disabled commands and errors in existing specifications authoritative.
@@ -1156,7 +1192,7 @@ export const parseArguments = async (
       } else {
         specPath = { name: "dotslash", type: SpecLocationSource.GLOBAL };
       }
-      spec = await loadSubcommandCached(specPath, context, localLogger);
+      spec = await localEnvironment.load(specPath, context, localLogger);
     }
     return getResultFromState(getInitialState(spec, tokens[0].text, specPath));
   }
