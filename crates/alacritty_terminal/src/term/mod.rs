@@ -811,6 +811,10 @@ impl<T> Term<T> {
     where
         T: EventListener,
     {
+        // Ignore legacy unscoped prompt markers from remote programs, too.
+        if self.shell_state.osc_lock {
+            return;
+        }
         if let Some(remote_session_id) = session_id {
             if remote_session_id.is_empty() {
                 // fallback for old shell integrations

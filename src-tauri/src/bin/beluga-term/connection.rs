@@ -273,7 +273,11 @@ impl Connection {
                     }
                     Some("intercept") => {
                         let mut state = self.state.lock();
-                        if state.focus != Some(false) {
+                        // A late frontend heartbeat must not rearm Tab during SSH,
+                        // password entry or any other foreground command.
+                        if state.focus != Some(false)
+                            && state.latest.as_ref().is_some_and(|event| event["kind"] == "buffer")
+                        {
                             state.lease.renew(value["value"].clone(), Instant::now());
                         }
                     }
