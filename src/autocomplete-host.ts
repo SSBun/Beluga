@@ -29,6 +29,10 @@ await listen<{ kind: string; value: unknown }>("autocomplete-notification", ({ p
     if (receiver) receiver(message); else pending.push(message);
   }
 });
+// Display-only. Keep SSH labels out of the local edit-buffer and parser APIs.
+await listen<string | null>("ssh-panel", ({ payload }) => {
+  window.dispatchEvent(new CustomEvent("beluga:ssh-panel", { detail: payload }));
+});
 await listen("cli-help-changed", () => void loadHelp());
 await listen("extensions-changed", async () => {
   await loadHelp();

@@ -58,6 +58,18 @@ impl TerminalModel {
             .mode()
             .contains(alacritty_terminal::term::TermMode::FOCUS_IN_OUT)
     }
+    fn grid(&self) -> Option<CursorGrid> {
+        Some(CursorGrid {
+            column: self.term.grid().cursor.point.column.0.try_into().ok()?,
+            row: self.term.grid().cursor.point.line.0.try_into().ok()?,
+            columns: self.cols,
+            rows: self.rows,
+        })
+    }
+    pub fn remote_panel(&self) -> Option<(String, CursorGrid)> {
+        let frame = self.term.shell_state().remote_panel.as_ref()?;
+        Some((frame.clone(), self.grid()?))
+    }
     pub fn snapshot(&self) -> Option<BufferSnapshot> {
         if self.term.shell_state().preexec || self.term.shell_state().osc_lock {
             return None;
@@ -68,12 +80,7 @@ impl TerminalModel {
         Some(BufferSnapshot {
             buffer: value.buffer,
             cursor,
-            grid: CursorGrid {
-                column: self.term.grid().cursor.point.column.0.try_into().ok()?,
-                row: self.term.grid().cursor.point.line.0.try_into().ok()?,
-                columns: self.cols,
-                rows: self.rows,
-            },
+            grid: self.grid()?,
             cwd: self
                 .term
                 .shell_state()

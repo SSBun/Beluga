@@ -521,6 +521,8 @@ pub trait Handler {
     /// Beluga Log Osc
     fn log(&mut self, _: &str) {}
 
+    fn remote_panel(&mut self, _: &str) {}
+
     /// Beluga OSCLock Osc
     fn osc_lock(&mut self, _: &str) {}
 
@@ -1257,6 +1259,9 @@ where
                                     b"NewCmd" => match str::from_utf8(&val[1..]) {
                                         Ok(s) => self.handler.new_cmd(s),
                                         Err(err) => error!("Error decoding NewCmd: {err}"),
+                                    },
+                                    b"RemotePanel" => {
+                                        self.handler.remote_panel(str::from_utf8(&val[1..]).unwrap_or_default());
                                     },
                                     b"OSCLock" => match str::from_utf8(&val[1..]) {
                                         Ok(s) => self.handler.osc_lock(s),

@@ -35,6 +35,7 @@ struct Session {
     buffer: String,
     cursor: u64,
     running: bool,
+    remote_panel: Option<String>,
     snippet_ready: bool,
     restored: bool,
     grid: Option<crate::terminal_model::CursorGrid>,
@@ -223,6 +224,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 buffer: buffer.clone(),
                                 cursor: value["cursor"].as_u64().unwrap_or(0),
                                 running: false,
+                                remote_panel: None,
                                 snippet_ready: value["snippetReady"] == true,
                                 restored,
                                 grid: serde_json::from_value(value["grid"].clone()).ok(),
@@ -331,8 +333,22 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             let _ = writer.send(&json!({"command":command}));
                         }
                     }
+                    Some("remotePanel") => {
+                        // The session stays running: no local parser, history or input lease.
+                        let mut sessions = state.sessions.lock();
+                        if let Some(session) = sessions.get_mut(id).filter(|s| s.running && Arc::ptr_eq(&s.writer, &writer)) {
+                            session.remote_panel = None;
+                            if let Ok((frame, grid)) = serde_json::from_value::<(String, crate::terminal_model::CursorGrid)>(value["panel"].clone()) {
+                                if valid_remote_panel(&frame) {
+                                    session.grid = Some(grid);
+                                    session.remote_panel = Some(frame);
+                                }
+                            }
+                        }
+                    }
                     Some("running") => {
                         if let Some(session) = state.sessions.lock().get_mut(id) {
+                            session.remote_panel = None;
                             session.running = true;
                         }
                         let session = state.sessions.lock().get(id).cloned();
@@ -716,7 +732,23 @@ async fn open_terminal(
     .map_err(|e| e.to_string())?
 }
 
+fn valid_remote_panel(frame: &str) -> bool {
+    let mut parts = frame.split('|');
+    let Some(index) = parts.next().and_then(|s| s.parse::<usize>().ok()) else { return false };
+    let Some(kind) = parts.next() else { return false };
+    if !matches!(kind, "git" | "command" | "option" | "path")
+        && !(kind.len() == 17 && kind.starts_with('s') && kind[1..].bytes().all(|b| b.is_ascii_hexdigit())) { return false; }
+    let count = parts.clone().count();
+    (1..=7).contains(&count) && (1..=count).contains(&index) && parts.all(|s| {
+        (1..=90).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"_./~:@+ -".contains(&b))
+    })
+}
+
 fn session_caret(state: &Store, id: &str) -> Option<Rect> {
+    panel_caret(state, id, false)
+}
+
+fn panel_caret(state: &Store, id: &str, remote: bool) -> Option<Rect> {
     if state.active.lock().as_deref() != Some(id) {
         return None;
     }
@@ -730,7 +762,7 @@ fn session_caret(state: &Store, id: &str) -> Option<Rect> {
     if same_terminal > 1 && state.focused.lock().get(id) != Some(&true) {
         return None;
     }
-    if session.running || state.focused.lock().get(id) == Some(&false) {
+    if session.running != remote || (remote && session.remote_panel.is_none()) || state.focused.lock().get(id) == Some(&false) {
         return None;
     }
     crate::platform::caret_for(session.context["terminal"].as_str()?, session.grid)
@@ -989,6 +1021,10 @@ async fn dispatch(
                     .get(id)
                     .cloned()
                     .ok_or("终端会话已关闭")?;
+                // A local heartbeat can arrive after SSH took ownership of this pane.
+                if session.running || state.active.lock().as_deref() != Some(id) {
+                    return Ok(json!({"success":true}));
+                }
                 let mut configured = value.clone();
                 let settings = state.settings.lock();
                 configured["keybindingOverrides"] = Value::Object(
@@ -1023,13 +1059,15 @@ async fn dispatch(
                 state.panel_visible.store(false, Ordering::SeqCst);
                 return Ok(json!({"positionWindowResponse":{"isAbove":false,"isClipped":false}}));
             }
-            if value["dryrun"].as_bool() != Some(true) {
+            let remote = value["remoteSession"].as_str();
+            if remote.is_none() && value["dryrun"].as_bool() != Some(true) {
                 *state.panel_request.lock() = value.clone();
             }
             let active_id = state.active.lock().clone();
             let Some(caret) = active_id
                 .as_deref()
-                .and_then(|id| session_caret(&state, id))
+                .filter(|id| remote.is_none_or(|expected| expected == *id))
+                .and_then(|id| panel_caret(&state, id, remote.is_some()))
             else {
                 let _ = panel.hide();
                 return Err("无法取得终端光标位置；请核对辅助功能权限".into());
@@ -1184,6 +1222,7 @@ pub fn run() {
             std::thread::spawn(move ||broker(handle,listener));
             let handle=app.handle().clone();
             tauri::async_runtime::spawn(async move {
+                let mut last_remote = None;
                 loop {
                     tokio::time::sleep(Duration::from_millis(80)).await;
                     let state=handle.state::<Store>();
@@ -1198,6 +1237,24 @@ pub fn run() {
                     let allowed=state.enabled() && fresh && session.is_some() && has_focus;
                     let available=allowed && wants;
                     let Some(panel)=handle.get_webview_window("autocomplete") else {break};
+                    let active = state.active.lock().clone();
+                    let remote = active.and_then(|id| {
+                        let frame = state.sessions.lock().get(&id)?.remote_panel.clone()?;
+                        (state.enabled() && crate::platform::trusted()).then_some((id, frame))
+                    });
+                    if remote != last_remote {
+                        let _ = handle.emit_to("autocomplete", "ssh-panel", remote.as_ref().map(|(_, frame)| frame));
+                        last_remote = remote.clone();
+                    }
+                    if let Some((id, frame)) = remote {
+                        let rows = frame.split('|').count() - 2;
+                        let request = json!({"positionWindowRequest":{"remoteSession":id,"size":{"width":360,"height":rows * 28 + 58}}});
+                        if dispatch(&handle, &panel, &request).await.is_err() {
+                            let _ = panel.hide();
+                            state.panel_visible.store(false, Ordering::SeqCst);
+                        }
+                        continue;
+                    }
                     if available && frame.get("size").is_some() {
                         if dispatch(&handle,&panel,&json!({"positionWindowRequest":frame})).await.is_err() {
                             let _=panel.hide(); state.panel_visible.store(false,Ordering::SeqCst);

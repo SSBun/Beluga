@@ -213,6 +213,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     command.env("BELUGA_INTEGRATION_ZDOTDIR", &zdot);
     command.env("BELUGA_ACTIVE", "1");
     command.env("BELUGA_ORIGINAL_ZDOTDIR", original);
+    command.env("BELUGA_SSH_PANEL", "1");
     command.env("BELUGA_SESSION_ID", &id);
     let shortcuts = history::shortcuts(&dir);
     command.env("BELUGA_SEARCH_KEY", &shortcuts.history);
@@ -260,6 +261,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut buffer = [0u8; 8192];
             let mut stdout = std::io::stdout();
             let mut previous = None;
+            let mut remote = None;
             let mut previous_command = String::new();
             loop {
                 let count = match reader.read(&mut buffer) {
@@ -274,10 +276,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 };
                 let _ = stdout.write_all(&buffer[..count]);
                 let _ = stdout.flush();
-                let current = {
+                let (current, panel) = {
                     let mut m = model.lock();
                     m.feed(&buffer[..count]);
-                    m.snapshot()
+                    (m.snapshot(), m.remote_panel())
                 };
                 // The alternate screen belongs to the picker, never to command history.
                 if search_marker.exists() {
@@ -317,6 +319,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         }
                     }
                     previous = current;
+                }
+                if panel != remote {
+                    remote = panel;
+                    socket.publish(json!({"kind":"remotePanel","sessionId":id,"panel":remote}));
                 }
             }
         });

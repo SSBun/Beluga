@@ -43,6 +43,7 @@ import {
 } from "./hooks/helpers";
 
 import Suggestion from "./components/Suggestion";
+import { RemotePanel, useRemoteFrame } from "./components/RemotePanel";
 import Description, { DescriptionPosition } from "./components/Description";
 import { setFontFamily, setFontSize, setTheme } from "./beluga/themes";
 import { Documentation, commandPath, hasDocumentation, DOC_GAP } from "./components/Documentation";
@@ -113,6 +114,7 @@ function App() {
     [SETTINGS.DEV_MODE_NPM]: devMode,
   } = settings;
 
+  const remoteFrame = useRemoteFrame();
   const modern = isModernScheme(settings[SETTINGS.SCHEME]);
   const [docsCollapsed, setDocsCollapsed] = useState(false);
   const selected = suggestions[selectedIndex];
@@ -431,6 +433,7 @@ function App() {
 
   const { ref: autocompleteWindowRef } = useDynamicResizeObserver({ onResize });
 
+  if (remoteFrame) return <RemotePanel frame={remoteFrame} modern={modern} />;
   if (isHidden) {
     return <div ref={autocompleteWindowRef} id="autocompleteWindow" />;
   }

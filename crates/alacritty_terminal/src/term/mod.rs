@@ -219,6 +219,8 @@ pub struct ShellState {
     pub shell_log_level: Option<String>,
     /// OSC Lock
     pub osc_lock: bool,
+    /// Display-only SSH candidates. Never treat these as a shell buffer.
+    pub remote_panel: Option<String>,
 }
 
 impl ShellState {
@@ -1926,6 +1928,12 @@ impl<T: EventListener> Handler for Term<T> {
         self.event_proxy.log_level_event(Some(shell_log_level));
     }
 
+    fn remote_panel(&mut self, frame: &str) {
+        if self.shell_state.osc_lock {
+            self.shell_state.remote_panel = (frame.len() <= 680 && frame.contains('|') && frame.bytes().all(|b| b.is_ascii_alphanumeric() || b"|_./~:@+ -".contains(&b))).then(|| frame.to_owned());
+        }
+    }
+
     #[inline]
     fn osc_lock(&mut self, session_id: &str) {
         if let Some(local_session_id) = &self.shell_state.local_context.session_id {
@@ -1953,6 +1961,7 @@ impl<T: EventListener> Handler for Term<T> {
             }
         }
 
+        self.shell_state.remote_panel = None;
         self.shell_state.osc_lock = false;
     }
 }
