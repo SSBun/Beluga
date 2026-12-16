@@ -99,6 +99,7 @@ export function SnippetSettings({ directories, historyDraft, consumeDraft }: {
     const stored = await invoke<Snippet[]>("snippets", {
       action: "save",
       items: next,
+      expected: items,
     });
     setItems(stored);
     setDraft(undefined);

@@ -210,6 +210,7 @@ pub(super) fn snippets(
     window: tauri::WebviewWindow,
     action: String,
     items: Option<Vec<Snippet>>,
+    expected: Option<Value>,
 ) -> Result<Value, String> {
     if window.label() != "main" {
         return Err("Settings window required".into());
@@ -224,6 +225,7 @@ pub(super) fn snippets(
             validate(&next)?;
             let data = json!(next);
             let mut cache = repository.0.lock();
+            if expected.as_ref() != Some(&json!(cache.as_deref())) { return Err("Stale snippet revision".into()); }
             write_json(state.dir.join("snippets.json"), &data)?;
             *cache = Some(Arc::new(next));
             drop(cache);

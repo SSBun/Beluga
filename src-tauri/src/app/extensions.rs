@@ -234,6 +234,7 @@ pub(super) fn extensions(
     app: tauri::AppHandle,
     action: String,
     data: Option<Value>,
+    expected: Option<Value>,
 ) -> Result<Value, String> {
     let state = app.state::<Store>();
     let repo = &state.extensions;
@@ -272,6 +273,7 @@ pub(super) fn extensions(
                 return Err("extInvalid".into());
             }
             let mut cache = repo.0.lock();
+            if expected.as_ref() != Some(&json!(cache.as_deref())) { return Err("extStorage".into()); }
             write_json(state.dir.join("extensions.json"), &normalized).map_err(|_| "extStorage")?;
             *cache = Some(Arc::new(items));
             drop(cache);

@@ -123,6 +123,7 @@ pub(super) fn history_settings(
     window: tauri::WebviewWindow,
     action: String,
     data: Value,
+    expected: Option<Value>,
 ) -> Result<Value, String> {
     if window.label() != "main" {
         return Err("Settings window required".into());
@@ -132,6 +133,9 @@ pub(super) fn history_settings(
     if action == "shortcuts" || action == "saveShortcuts" {
         use crate::shortcuts::Shortcuts;
         if action == "saveShortcuts" {
+            if expected != Some(json!(Shortcuts::from_options(&h.options))) {
+                return Err("Stale shortcut revision".into());
+            }
             let keys: Shortcuts = serde_json::from_value(data).map_err(|e| e.to_string())?;
             if !keys.valid() || !h.options.is_object() {
                 return Err("Invalid shortcuts or history settings".into());

@@ -233,7 +233,7 @@ export function ExtensionSettings({ directories }: { directories: string[] }) {
     }
   }
   async function save(next: Entry[]) {
-    setEntries(await request<Entry[]>("save", next));
+    setEntries(await invoke<Entry[]>("extensions", { action: "save", data: next, expected: entries }));
     edit();
   }
   const feedback = error && (

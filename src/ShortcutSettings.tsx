@@ -43,7 +43,7 @@ export function ShortcutSettings() {
     setPending(true);
     setError("");
     try {
-      setBindings(await invoke<Bindings>("history_settings", { action: "saveShortcuts", data }));
+      setBindings(await invoke<Bindings>("history_settings", { action: "saveShortcuts", data, expected: bindings }));
     } catch (reason) {
       setError(String(reason));
     } finally {
