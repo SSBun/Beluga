@@ -31,7 +31,7 @@ struct Rule {
 }
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Extension {
+pub(super) struct Extension {
     enabled: bool,
     project: String,
     directory: bool,
@@ -87,7 +87,7 @@ impl Rule {
                 .all(|r| names.insert(&r.name) && r.valid(depth + 1, count))
     }
 }
-fn validate(items: &[Extension]) -> Result<(), String> {
+pub(super) fn validate(items: &[Extension]) -> Result<(), String> {
     let mut keys = HashSet::new();
     let mut count = 0;
     for item in items {
@@ -112,9 +112,9 @@ fn validate(items: &[Extension]) -> Result<(), String> {
 }
 
 #[derive(Default)]
-pub(super) struct Repository(Mutex<Option<Arc<Vec<Extension>>>>);
+pub(super) struct Repository(pub(super) Mutex<Option<Arc<Vec<Extension>>>>);
 impl Repository {
-    fn read(&self, dir: &Path) -> Result<Arc<Vec<Extension>>, String> {
+    pub(super) fn read(&self, dir: &Path) -> Result<Arc<Vec<Extension>>, String> {
         let mut cache = self.0.lock();
         if let Some(items) = &*cache {
             return Ok(items.clone());

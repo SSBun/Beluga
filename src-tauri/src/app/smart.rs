@@ -14,7 +14,7 @@ pub(super) mod search;
 #[derive(Clone)]
 pub(super) struct History {
     path: PathBuf,
-    options: Value,
+    pub(super) options: Value,
     private: bool,
     revision: u64,
 }

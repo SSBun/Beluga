@@ -25,9 +25,9 @@ pub(super) struct Snippet {
 }
 
 #[derive(Default)]
-pub(super) struct Repository(Mutex<Option<Arc<Vec<Snippet>>>>);
+pub(super) struct Repository(pub(super) Mutex<Option<Arc<Vec<Snippet>>>>);
 
-fn validate(items: &[Snippet]) -> Result<(), String> {
+pub(super) fn validate(items: &[Snippet]) -> Result<(), String> {
     if items.len() > 1000 {
         return Err("A maximum of 1,000 snippets is supported.".into());
     }
@@ -88,7 +88,7 @@ fn validate(items: &[Snippet]) -> Result<(), String> {
 }
 
 impl Repository {
-    fn read(&self, dir: &Path) -> Result<Arc<Vec<Snippet>>, String> {
+    pub(super) fn read(&self, dir: &Path) -> Result<Arc<Vec<Snippet>>, String> {
         let mut cache = self.0.lock();
         if let Some(items) = cache.as_ref() {
             return Ok(items.clone());

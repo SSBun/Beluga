@@ -17,6 +17,7 @@ use std::{
     },
     time::{Duration, Instant},
 };
+mod sync;
 mod smart;
 mod extensions;
 mod snippets;
@@ -1166,10 +1167,11 @@ pub fn run() {
             }
         })
         .manage(Store { extensions:Default::default(), usage:usage::Usage::open(&dir), snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_documentation_preview, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![sync::device_sync, extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_documentation_preview, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;
+            sync::start(app.handle().clone());
             let handle = app.handle().clone();
             tauri::async_runtime::spawn_blocking(move || {
                 let state = handle.state::<Store>();

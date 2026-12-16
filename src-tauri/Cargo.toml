@@ -21,6 +21,10 @@ path = "src/bin/beluga-term.rs"
 tauri-build = { version = "~2.7.6", features = [] }
 
 [dependencies]
+ring = "0.17"
+base64 = "0.22"
+security-framework = "3"
+rfd = { version = "0.16", default-features = false }
 chrono = "0.4"
 glob = "0.3"
 regex = "1"
