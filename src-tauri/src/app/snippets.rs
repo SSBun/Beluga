@@ -109,6 +109,10 @@ impl Repository {
         cwd: &Path,
         input: &str,
     ) -> Result<Vec<Value>, String> {
+        self.scoped(dir, cwd, input, 30)
+    }
+
+    pub(super) fn scoped(&self, dir: &Path, cwd: &Path, input: &str, limit: usize) -> Result<Vec<Value>, String> {
         let mut selected = BTreeMap::new();
         let items = self.read(dir)?;
         for item in items.iter() {
@@ -126,12 +130,16 @@ impl Repository {
         }
         let mut rows = selected
             .into_values()
-            .take(30)
+            .take(limit)
             .map(|(_, s)| json!({"name":s.trigger,"title":s.name,"template":s.template}))
             .collect::<Vec<_>>();
         rows.sort_by_key(|r| r["name"] != input);
         Ok(rows)
     }
+}
+
+pub(super) fn expand_for_palette(template: &str, cwd: &Path) -> Result<String, String> {
+    template::expand(template, Some(cwd))
 }
 
 #[tauri::command]
@@ -188,9 +196,11 @@ pub(super) async fn apply_snippet(
     {
         return Err("Terminal changed".into());
     }
-    super::send(
+    state.usage.send(
+        &session,
         &latest,
         json!({"kind":"snippet","expectedBuffer":input,"payload":payload}),
+        Some("snippet"),
     )
 }
 

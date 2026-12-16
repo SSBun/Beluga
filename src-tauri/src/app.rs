@@ -18,7 +18,13 @@ use std::{
     time::{Duration, Instant},
 };
 mod smart;
+mod extensions;
 mod snippets;
+mod specs;
+mod manual;
+mod examples;
+mod cli_help;
+mod usage;
 use tauri::{Emitter, Manager};
 
 #[derive(Clone)]
@@ -29,9 +35,12 @@ struct Session {
     cursor: u64,
     running: bool,
     snippet_ready: bool,
+    restored: bool,
     grid: Option<crate::terminal_model::CursorGrid>,
 }
 struct Store {
+    usage: usage::Usage,
+    extensions: extensions::Repository,
     snippets: snippets::Repository,
     history: Mutex<smart::History>,
     dir: PathBuf,
@@ -100,7 +109,7 @@ fn notify(app: &tauri::AppHandle, kind: &str, value: Value) {
         json!({"kind":kind,"value":value}),
     );
 }
-fn data_dir() -> PathBuf {
+pub(crate) fn data_dir() -> PathBuf {
     application_data_dir(Path::new(&std::env::var_os("HOME").expect("HOME is required")))
 }
 fn read_json(path: PathBuf) -> Value {
@@ -157,6 +166,22 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                     }
                     break;
                 }
+                if session_id.is_none() && value["kind"] == "historySearch" {
+                    let mut reply = smart::search::request(&app, &value)
+                        .unwrap_or_else(|_| json!({"error":"unavailable"}));
+                    let language = get_app_language(app.clone());
+                    if value["language"] != language {
+                        if let Ok(mut labels) = crate::language::catalog(&language) {
+                            if let Some(entries) = labels.as_object_mut() {
+                                entries.retain(|key, _| key.starts_with("historyPicker"));
+                            }
+                            reply["labels"] = labels;
+                            reply["language"] = json!(language);
+                        }
+                    }
+                    let _ = writer.send(&reply);
+                    break;
+                }
                 let Some(id) = value["sessionId"].as_str() else {
                     break;
                 };
@@ -166,6 +191,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                 session_id = Some(id.into());
                 let state = app.state::<Store>();
                 match value["kind"].as_str() {
+                    Some("inserted") => state.usage.confirm(id, &value),
                     Some("buffer") => {
                         registered = true;
                         let mut context = value["context"].clone();
@@ -176,12 +202,19 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 base.extend(extra.clone());
                             }
                         }
+                        let replay = value["restored"] == true;
                         let buffer = value["buffer"].as_str().unwrap_or("").to_owned();
-                        let changed = state.sessions.lock().get(id).is_none_or(|old| {
+                        let already_active = state.active.lock().as_deref() == Some(id);
+                        let mut sessions = state.sessions.lock();
+                        let previous = sessions.get(id);
+                        // A pane without a focus report waits for a live edit. Its first
+                        // edit still carries the full prompt into a fresh frontend.
+                        let restored = replay || (!already_active && previous.is_some_and(|s| s.restored && !s.running));
+                        let changed = previous.is_none_or(|old| {
                             old.context["currentWorkingDirectory"]
                                 != context["currentWorkingDirectory"]
                         });
-                        state.sessions.lock().insert(
+                        sessions.insert(
                             id.into(),
                             Session {
                                 writer: writer.clone(),
@@ -190,25 +223,29 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 cursor: value["cursor"].as_u64().unwrap_or(0),
                                 running: false,
                                 snippet_ready: value["snippetReady"] == true,
+                                restored,
                                 grid: serde_json::from_value(value["grid"].clone()).ok(),
                             },
                         );
-                        let same_terminal = state
-                            .sessions
-                            .lock()
-                            .values()
+                        let same_terminal = sessions.values()
                             .filter(|s| s.context["terminal"] == context["terminal"])
                             .count();
+                        drop(sessions);
                         let focus_report = state.focused.lock().get(id).copied();
-                        let is_active = focus_report != Some(false)
-                            && (state.active.lock().as_deref() == Some(id)
-                                || (focus_report.is_none()
-                                    && same_terminal == 1
-                                    && crate::platform::focused_terminal_program()
-                                        == context["terminal"].as_str()));
-                        if is_active {
+                        // Only the single-session fallback may claim focus from a buffer.
+                        // A late edit from an explicitly focused pane must not reclaim it.
+                        let is_active = if focus_report == Some(false) {
+                            false
+                        } else if state.active.lock().as_deref() == Some(id) {
+                            true
+                        } else if focus_report.is_none() && !replay && same_terminal == 1
+                            && crate::platform::focused_terminal_program() == context["terminal"].as_str()
+                        {
                             *state.active.lock() = Some(id.into());
-                        }
+                            true
+                        } else {
+                            false
+                        };
                         if changed && state.enabled() && is_active {
                             notify(
                                 &app,
@@ -225,7 +262,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             notify(
                                 &app,
                                 "editBufferNotification",
-                                json!({"sessionId":id,"buffer":buffer,"cursor":value["cursor"],"context":context}),
+                                json!({"sessionId":id,"buffer":buffer,"cursor":value["cursor"],"context":context,"restored":restored}),
                             );
                         }
                         let _ = app.emit_to("main", "sessions-changed", ());
@@ -239,15 +276,21 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             if let Some(session) = session { let _ = send(&session, json!({"kind":"intercept","value":disabled_intercepts(&json!({}))})); }
                         }
                         if focused {
-                            *state.active.lock() = Some(id.into());
-                            replay_current_buffer(&app);
-                        } else if state.active.lock().as_deref() == Some(id) {
-                            *state.active.lock() = None;
+                            let previous = state.active.lock().replace(id.into());
+                            replay_current_buffer(&app, previous.as_deref() != Some(id));
+                        } else if state.active.lock().take_if(|active| active == id).is_some() {
                             state.panel_visible.store(false, Ordering::SeqCst);
                             if let Some(panel) = app.get_webview_window("autocomplete") {
                                 let _ = panel.hide();
                             }
                         }
+                    }
+                    Some("prediction") if !registered => {
+                        let command = value["started"].as_str().and_then(|started| {
+                            smart::prediction::suggest(&state, id, started, value["predictionCwd"].as_str())
+                        });
+                        let _ = writer.send(&json!({"command":command}));
+                        break;
                     }
                     Some("context") => {
                         state
@@ -258,7 +301,18 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             if let Ok(db) =
                                 rusqlite::Connection::open(state.dir.join("history.sqlite"))
                             {
-                                let _=db.execute("UPDATE history SET exit_code=?1 WHERE rowid=(SELECT max(rowid) FROM history WHERE session_id=?2 AND exit_code IS NULL)",rusqlite::params![code,id]);
+                                let started = value["started"].as_str().filter(|s| !s.is_empty());
+                                let duration = started.and_then(|_| value["durationMs"].as_i64());
+                                let enabled = state.enabled();
+                                let history = state.history.lock();
+                                let previous = value["previous"].as_str().filter(|_| enabled && started.is_some() && history.predicts());
+                                let feedback = previous.and_then(|_| value["feedback"].as_i64()).filter(|v| matches!(v, -1 | 1));
+                                let _ = db.execute(
+                                    "UPDATE history SET exit_code=?1, duration_ms=?4, prediction_prev=?5, prediction_feedback=?6 WHERE rowid=(
+                                        SELECT max(rowid) FROM history WHERE session_id=?2
+                                        AND exit_code IS NULL AND execution_start IS ?3)",
+                                    rusqlite::params![code, id, started, duration, previous, feedback],
+                                );
                             }
                         }
                         if let Some(session) = state.sessions.lock().get_mut(id) {
@@ -268,6 +322,12 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             ) {
                                 base.extend(extra.clone());
                             }
+                        }
+                        if value["previous"].is_string() {
+                            let command = value["started"].as_str().and_then(|started| {
+                                smart::prediction::suggest(&state, id, started, value["predictionCwd"].as_str())
+                            });
+                            let _ = writer.send(&json!({"command":command}));
                         }
                     }
                     Some("running") => {
@@ -310,8 +370,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                 state.focused.lock().remove(&id);
                 state.contexts.lock().remove(&id);
                 state.sessions.lock().remove(&id);
-                if state.active.lock().as_deref() == Some(&id) {
-                    *state.active.lock() = None;
+                if state.active.lock().take_if(|active| active == &id).is_some() {
                     if let Some(panel) = app.get_webview_window("autocomplete") {
                         let _ = panel.hide();
                     }
@@ -339,23 +398,23 @@ fn ensure_main(window: &tauri::WebviewWindow) -> Result<(), String> {
 #[tauri::command]
 async fn app_status(app: tauri::AppHandle) -> Value {
     let state = app.state::<Store>();
-    json!({"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
+    let documentation = state.settings.lock()["autocomplete.documentation"] != false;
+    json!({"documentation":documentation,"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
 }
 
-pub(crate) fn update_auto_check(app: &tauri::AppHandle) -> bool {
-    let state = app.state::<Store>();
-    let settings = state.settings.lock();
-    settings.get("updates.autoCheck").map_or(true, |value| value.as_bool() == Some(true))
+pub(crate) fn auto_update(app: &tauri::AppHandle) -> bool {
+    // Consent to check for updates is not consent to install them.
+    app.state::<Store>().settings.lock()["updates.autoUpdate"] == true
 }
 
-pub(crate) fn save_update_auto_check(app: &tauri::AppHandle, enabled: bool) -> Result<(), String> {
+pub(crate) fn save_auto_update(app: &tauri::AppHandle, enabled: bool) -> Result<(), String> {
     let state = app.state::<Store>();
     let mut settings = state.settings.lock();
     if !settings.is_object() {
         return Err("Invalid settings file; update preference was not saved".into());
     }
     let mut next = settings.clone();
-    next["updates.autoCheck"] = json!(enabled);
+    next["updates.autoUpdate"] = json!(enabled);
     write_json(state.dir.join("settings.json"), &next)?;
     *settings = next;
     Ok(())
@@ -382,31 +441,42 @@ fn set_completion_scheme(
     if !matches!(scheme.as_str(), "classic" | "modern") {
         return Err("Unsupported completion scheme".into());
     }
-    let state = app.state::<Store>();
-    {
-        let mut settings = state.settings.lock();
-        if !settings.is_object() {
-            return Err("Invalid settings file; completion scheme was not saved".into());
-        }
-        let mut next = settings.clone();
-        next["autocomplete.scheme"] = json!(scheme);
-        write_json(state.dir.join("settings.json"), &next)?;
-        *settings = next;
-        notify(
-            &app,
-            "settingsChangedNotification",
-            json!({"jsonBlob":settings.to_string()}),
-        );
-    }
+    save_panel_preference(&app, "autocomplete.scheme", json!(scheme))?;
     let _ = app.emit_to("main", "completion-scheme-changed", ());
     Ok(())
 }
 
 #[tauri::command]
-fn get_app_language(app: tauri::AppHandle) -> Option<String> {
+fn set_documentation_preview(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    enabled: bool,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    save_panel_preference(&app, "autocomplete.documentation", json!(enabled))
+}
+
+fn save_panel_preference(app: &tauri::AppHandle, key: &str, value: Value) -> Result<(), String> {
+    let state = app.state::<Store>();
+    let mut settings = state.settings.lock();
+    if !settings.is_object() {
+        return Err("Invalid settings file; panel preference was not saved".into());
+    }
+    let mut next = settings.clone();
+    next[key] = value;
+    write_json(state.dir.join("settings.json"), &next)?;
+    *settings = next;
+    notify(app, "settingsChangedNotification", json!({"jsonBlob":settings.to_string()}));
+    Ok(())
+}
+
+#[tauri::command]
+fn get_app_language(app: tauri::AppHandle) -> String {
     app.state::<Store>().settings.lock()["ui.language"]
         .as_str()
-        .map(str::to_owned)
+        .filter(|language| crate::language::supported(language))
+        .unwrap_or("en")
+        .to_owned()
 }
 
 #[tauri::command]
@@ -489,7 +559,7 @@ fn set_completion_enabled(
             json!({"buffer":"","cursor":0}),
         );
     } else {
-        replay_current_buffer(&app);
+        replay_current_buffer(&app, false);
     }
     for label in ["main", crate::status_menu::LABEL] {
         let _ = app.emit_to(label, "control-state-changed", ());
@@ -665,7 +735,7 @@ fn session_caret(state: &Store, id: &str) -> Option<Rect> {
     crate::platform::caret_for(session.context["terminal"].as_str()?, session.grid)
 }
 
-fn replay_current_buffer(app: &tauri::AppHandle) {
+fn replay_current_buffer(app: &tauri::AppHandle, switched_session: bool) {
     let state = app.state::<Store>();
     if !state.enabled() {
         return;
@@ -681,7 +751,7 @@ fn replay_current_buffer(app: &tauri::AppHandle) {
             notify(
                 app,
                 "editBufferNotification",
-                json!({"sessionId":id,"buffer":session.buffer,"cursor":session.cursor,"context":session.context}),
+                json!({"sessionId":id,"buffer":session.buffer,"cursor":session.cursor,"context":session.context,"restored":switched_session || session.restored}),
             );
         }
     }
@@ -692,51 +762,22 @@ fn candidate_ready(app: tauri::AppHandle) {
     app.state::<Store>()
         .candidate_ready
         .store(true, Ordering::SeqCst);
-    replay_current_buffer(&app);
+    replay_current_buffer(&app, false);
 }
 
 #[tauri::command]
-async fn load_spec(app: tauri::AppHandle, path: String) -> Result<String, String> {
-    if path.contains("..")
-        || path.starts_with('/')
-        || !path
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || "-_./@".contains(c))
-        || !(path.ends_with(".js") || path.ends_with(".json"))
-    {
-        return Err("无效的补全规格路径".into());
+async fn manual_excerpt(window: tauri::WebviewWindow, page: String, option: Option<String>) -> Option<String> {
+    if window.label() != "autocomplete" || window.state::<Store>().settings.lock()["autocomplete.documentation"] == false {
+        return None;
     }
-    let base = app.state::<Store>().dir.join("specs");
-    let local = base.join(&path);
-    if let Ok(text) = std::fs::read_to_string(&local) {
-        return Ok(text);
-    }
-    let response = reqwest::Client::builder()
-        .timeout(Duration::from_secs(20))
-        .redirect(reqwest::redirect::Policy::none())
-        .build()
-        .map_err(|e| e.to_string())?
-        .get(format!("https://specs.q.us-east-1.amazonaws.com/{path}"))
-        .send()
+    manual::lookup(page, option).await
+}
+
+#[tauri::command]
+async fn load_spec(path: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || specs::read(&path))
         .await
-        .map_err(|e| e.to_string())?
-        .error_for_status()
-        .map_err(|e| e.to_string())?;
-    if response
-        .content_length()
-        .is_some_and(|size| size > 8_000_000)
-    {
-        return Err("补全规格过大".into());
-    }
-    let text = response.text().await.map_err(|e| e.to_string())?;
-    if text.len() > 8_000_000 {
-        return Err("补全规格过大".into());
-    }
-    if let Some(parent) = local.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-    }
-    std::fs::write(local, &text).map_err(|e| e.to_string())?;
-    Ok(text)
+        .map_err(|error| error.to_string())?
 }
 
 fn file_path(value: &Value) -> Result<PathBuf, String> {
@@ -930,9 +971,11 @@ async fn dispatch(
             if session.running {
                 return Err("命令执行期间拒绝补全插入".into());
             }
-            send(
+            state.usage.send(
+                value["terminalSessionId"].as_str().ok_or("Missing session")?,
                 &session,
                 json!({"kind":"insert","text":value["text"].as_str().or(value["update"]["insertion"].as_str()).unwrap_or(""),"expectedBuffer":value["update"]["insertionBuffer"]}),
+                value["update"]["completionSource"].as_str(),
             )?;
             Ok(json!({"success":true}))
         }
@@ -1122,8 +1165,8 @@ pub fn run() {
                 if let tauri::WindowEvent::CloseRequested {api,..}=event { api.prevent_close(); let _=window.hide(); }
             }
         })
-        .manage(Store { snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, get_completion_scheme, set_completion_scheme, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_update_auto_check, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .manage(Store { extensions:Default::default(), usage:usage::Usage::open(&dir), snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
+        .invoke_handler(tauri::generate_handler![extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_documentation_preview, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;
@@ -1174,6 +1217,8 @@ pub fn run() {
             tauri::RunEvent::ExitRequested { .. } => release_input(&app.state::<Store>()),
             tauri::RunEvent::Exit => {
                 release_input(&app.state::<Store>());
+                app.state::<Store>().usage.flush();
+                crate::updater::on_quit(app);
                 crate::status_menu::shutdown();
                 let _ = std::fs::remove_file(&socket);
             }

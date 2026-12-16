@@ -8,6 +8,7 @@ export enum SETTINGS {
 
   // Style settings
   SCHEME = "autocomplete.scheme",
+  DOCUMENTATION = "autocomplete.documentation",
   WIDTH = "autocomplete.width",
   HEIGHT = "autocomplete.height",
   THEME = "autocomplete.theme",

@@ -170,6 +170,7 @@ message TextUpdate {
   optional bool immediate = 4;
   // client buffer at the time of the insertion request (prior to insertion)
   optional string insertion_buffer = 5;
+  optional string completion_source = 6;
 }
 
 message InsertTextRequest {
@@ -664,6 +665,7 @@ message EditBufferChangedNotification {
   optional int32 cursor = 2;
   optional string buffer = 3;
   optional beluga.common.ShellContext context = 4;
+  optional bool restored = 5;
 }
 
 message SettingsChangedNotification {

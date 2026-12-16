@@ -1,0 +1,22 @@
+{
+  "name": "zola",
+  "subcommands": [
+    { "name": "init", "options": [{ "name": "--force" }] },
+    {
+      "name": "build",
+      "options": [
+        { "name": "--drafts" },
+        { "name": "--output-dir", "source": "folders" }
+      ]
+    },
+    {
+      "name": "serve",
+      "options": [
+        { "name": "--drafts" },
+        { "name": "--port", "suggestions": ["1111", "8080"] },
+        { "name": "--open" }
+      ]
+    },
+    { "name": "check" }
+  ]
+}

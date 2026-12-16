@@ -1,0 +1,24 @@
+b2bf0c context  '' 
+60c91d context  '' 
+60c91d buffer  '' /private/tmp/bgr-229ov_nq
+b2bf0c buffer  '' /private/tmp/bgr-229ov_nq
+pty [(None, False, 298), (None, False, 298)]
+b2bf0c focus True '' 
+60c91d focus False '' 
+pty [(None, False, 0), (None, False, 0)]
+pty [(None, False, 0), (None, False, 0)]
+pty [(None, True, 344), (None, True, 338)]
+pty [(None, False, 6), (None, False, 6)]
+60c91d focus True '' 
+60c91d buffer  'ls b' /
+b2bf0c focus False '' 
+b2bf0c buffer  'ls a' /tmp
+pty [(None, False, 0), (None, False, 0)]
+60c91d buffer  'ls bz' /
+pty [(None, False, 0), (None, False, 1)]
+pty [(None, False, 0), (None, False, 0)]
+b2bf0c focus False '' 
+b2bf0c buffer  'ls a' /tmp
+60c91d focus True '' 
+60c91d buffer  'ls bz' /
+pty [(None, False, 0), (None, False, 0)]

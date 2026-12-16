@@ -32,7 +32,7 @@
 .snippet-example { margin-top: 7px; color: var(--muted); }
 .snippet-example code { color: #d4d4da; }
 .snippets kbd { padding: 2px 6px; border-radius: 4px; color: #85c3ff; background: rgb(30 140 255 / 14%); }
-.snippets .setting-section > h2 { margin: 0 0 9px 12px; font-size: 12px; }
+.settings-content .snippets .setting-section > h2 { margin: 0 0 9px 12px; }
 .snippets .setting-row { gap: 10px; }
 .snippets .setting-row > :not(.snippet-copy) { flex-shrink: 0; }
 .snippet-copy { flex: 1; min-width: 0; border: 0; padding: 0; color: inherit; background: none; text-align: left; }

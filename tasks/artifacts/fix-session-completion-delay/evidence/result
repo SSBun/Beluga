@@ -1,0 +1,42 @@
+home /tmp/brx-reyliy9r
+initial window:01a25496-f91a-7a7b-b11d-cc2a30b8889b
+app 70248 None True
+('9c3d73', 'helper', 'context', None, None, None, None, None)
+('9c3d73', 'helper', 'buffer', None, '', 0, '/private/tmp/brx-reyliy9r/cli', None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('9c3d73', 'helper', 'buffer', None, 'l', 1, '/private/tmp/brx-reyliy9r/cli', None)
+('9c3d73', 'helper', 'buffer', None, 'ls', 2, '/private/tmp/brx-reyliy9r/cli', None)
+('9c3d73', 'helper', 'buffer', None, 'ls ', 3, '/private/tmp/brx-reyliy9r/cli', None)
+('None', 'app', 'intercept', None, None, None, None, True)
+A new [(0.04, True)]
+('9c3d73', 'helper', 'focus', False, None, None, None, None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('fa2def', 'helper', 'context', None, None, None, None, None)
+('fa2def', 'helper', 'buffer', None, '', 0, '/private/tmp/brx-reyliy9r/cli', None)
+('fa2def', 'helper', 'buffer', None, 'c', 1, '/private/tmp/brx-reyliy9r/cli', None)
+('fa2def', 'helper', 'buffer', None, 'cd', 2, '/private/tmp/brx-reyliy9r/cli', None)
+('fa2def', 'helper', 'buffer', None, 'cd ', 3, '/private/tmp/brx-reyliy9r/cli', None)
+B new [(0.03, False)]
+('9c3d73', 'helper', 'focus', True, None, None, None, None)('fa2def', 'helper', 'focus', False, None, None, None, None)
+
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+A return [(0.03, True)]
+('9c3d73', 'helper', 'focus', False, None, None, None, None)('fa2def', 'helper', 'focus', True, None, None, None, None)
+
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+('None', 'app', 'intercept', None, None, None, None, False)
+B return [(0.03, False)]
+('fa2def', 'helper', 'buffer', None, 'cd L', 4, '/private/tmp/brx-reyliy9r/cli', None)
+('None', 'app', 'intercept', None, None, None, None, True)
+B after key [(0.07, True)]
+('fa2def', 'helper', 'focus', False, None, None, None, None)
+('9c3d73', 'helper', 'focus', True, None, None, None, None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+('None', 'app', 'intercept', None, None, None, None, False)
+A again [(0.02, False)]
+('9c3d73', 'helper', 'buffer', None, 'ls -', 4, '/private/tmp/brx-reyliy9r/cli', None)
+('None', 'app', 'intercept', None, None, None, None, True)
+A after key [(0.03, True)]

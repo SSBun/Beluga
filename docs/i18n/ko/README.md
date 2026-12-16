@@ -65,13 +65,13 @@ beluga doctor --fix
 | 설정 | `~/Library/Application Support/Beluga/settings.json` |
 | 실행 상태 | `~/Library/Application Support/Beluga/state.json` |
 | 앱 명령 기록 | `~/Library/Application Support/Beluga/history.sqlite` |
-| 사양 캐시 | `~/Library/Application Support/Beluga/specs/` |
+| 완성 사양 | Beluga에 내장되며 앱과 함께 업데이트됩니다 |
 
 Bundle ID는 `com.ssbun.beluga`, 터미널 helper는 `beluga-term`입니다.
 
 ## 지원 범위와 검증
 
-설정과 앱 세션 기록을 로컬에 저장합니다. 없는 명령 사양은 HTTPS로 가져오므로 완전한 오프라인 앱이 아닙니다. 사양은 명령을 실행할 수 있으니 신뢰할 수 있는 사양만 사용하세요.
+설정과 세션 기록은 이 Mac에 저장됩니다. [Fig 완성 사양](../../../public/licenses/fig-autocomplete.txt)은 처음부터 오프라인으로 불러옵니다. 동적 제안은 네트워크에 연결하는 로컬 도구를 실행할 수 있습니다. 신뢰할 수 있는 사용자 지정 사양만 사용하세요.
 
 Beluga는 개발 중입니다. 네이티브 통합은 macOS, 로컬 zsh, 위의 네 터미널을 대상으로 하며 최소 macOS 버전은 독립적으로 검증하지 않았습니다. Rex는 Beluga가 실행되는 컴퓨터의 로컬 세션만 지원합니다. SSH, tmux, screen, 다른 셸, Linux, Windows는 이 네이티브 경로의 범위 밖입니다. AI 채팅, AWS 계정 로그인, 원격 측정, 이전 InputMethodKit 확장은 이 앱으로 이식하지 않았습니다.
 

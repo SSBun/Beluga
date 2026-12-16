@@ -1,0 +1,11 @@
+{
+  "name": "just",
+  "options": [
+    { "name": "--list" },
+    { "name": "--summary" },
+    { "name": "--dry-run" },
+    { "name": "--justfile", "source": "files" },
+    { "name": "--working-directory", "source": "folders" },
+    { "name": "--color", "suggestions": ["auto", "always", "never"] }
+  ]
+}

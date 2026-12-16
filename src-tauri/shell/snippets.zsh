@@ -83,11 +83,22 @@ function _beluga_field_delete() {
 
 function _beluga_insert_snippet() {
   emulate -L zsh
-  local payload="$BELUGA_INTEGRATION_ZDOTDIR/snippet-input" expected text final ordering pos len seq
+  local payload="$BELUGA_INTEGRATION_ZDOTDIR/snippet-input" expected
   [[ -f $payload ]] || return 0
-  _beluga_pos=() _beluga_len=() _beluga_order=()
   {
     IFS= read -r expected || return 1
+    if [[ $BUFFER == "$expected" && $CURSOR == ${#BUFFER} ]]; then
+      _beluga_apply_fields
+    fi
+  } < "$payload"
+  : >| "$payload"
+}
+
+function _beluga_apply_fields() {
+  emulate -L zsh
+  local text final ordering pos len seq
+  _beluga_pos=() _beluga_len=() _beluga_order=()
+  {
     IFS= read -r text || return 1
     read -r final ordering || return 1
     [[ $final == <-> && $ordering == <-> ]] || return 1
@@ -96,9 +107,8 @@ function _beluga_insert_snippet() {
       [[ $pos == <-> && $len == <-> && $seq == <-> ]] || return 1
       _beluga_pos+=($pos) _beluga_len+=($len) _beluga_order+=($seq)
     done
-  } < "$payload"
-  : >| "$payload"
-  [[ $BUFFER == "$expected" && $CURSOR == ${#BUFFER} ]] || return 0
+  }
+  REGION_ACTIVE=0
   BUFFER=$text
   CURSOR=$final
   (( ${#_beluga_pos} )) || return 0

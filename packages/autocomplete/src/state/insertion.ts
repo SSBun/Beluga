@@ -79,9 +79,14 @@ const sendTextToTerminal = (
 
   if (!isSnippet(item)) logger.info(`inserting: ${finalStringToInsert}`);
 
+  const completionSource = !isFullCompletion || item.type === "auto-execute" ? undefined
+    : isSnippet(item) ? "snippet"
+    : item.type === "history" ? "history"
+    : item.type === "file" || item.type === "folder" || "projectFile" in item ? "file"
+    : "command";
   Shell.insert(
     finalStringToInsert,
-    { insertionBuffer: buffer },
+    { insertionBuffer: buffer, completionSource },
     state.terminalState.shellContext?.sessionId,
   );
   return {

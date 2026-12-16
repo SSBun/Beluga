@@ -5,6 +5,7 @@ import { ErrorFeedback, useLanguage } from "./i18n";
 type Options = {
   record: boolean;
   smart: boolean;
+  predict: boolean;
   private: boolean;
   days: number;
   exclude: string;
@@ -14,8 +15,7 @@ const request = (action: string, data: unknown = null) =>
   invoke<Options>("history_settings", { action, data });
 
 export function HistorySettings() {
-  const { t, language } = useLanguage();
-  const zh = language === "zh-CN";
+  const { t } = useLanguage();
   const [options, setOptions] = useState<Options>();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -46,16 +46,18 @@ export function HistorySettings() {
       setPending(false);
     }
   }
-  const toggle = (key: "record" | "smart" | "private", title: string) =>
+  const toggle = (key: "record" | "smart" | "private" | "predict", title: string, description: string) =>
     options && (
       <div className="setting-row">
         <div className="setting-copy">
           <h3>{title}</h3>
+          <p id={`history-${key}-description`}>{description}</p>
         </div>
         <button
           className={`switch ${options[key] ? "is-on" : ""}`}
           role="switch"
           aria-label={title}
+          aria-describedby={`history-${key}-description`}
           aria-checked={options[key]}
           disabled={pending}
           onClick={() =>
@@ -72,38 +74,45 @@ export function HistorySettings() {
     );
   return (
     <section className="history-settings">
-      <h2>{zh ? "智能历史" : "Smart History"}</h2>
       {error && <ErrorFeedback error={error} />}
       {options && (
         <div className="setting-group">
           {toggle(
             "record",
-            zh ? "在本机记录命令" : "Record commands on this Mac",
+            t("recordCommands"),
+            t("recordDescription"),
           )}
           {toggle(
             "smart",
-            zh
-              ? "根据历史记录推荐和排序"
-              : "Suggest and rank commands from history",
+            t("rankHistory"),
+            t("rankDescription"),
           )}
+          {toggle("predict", t("predictNext"), t("predictHint"))}
+          <div className="setting-row">
+            <div className="setting-copy"><p>{t("predictResetHint")}</p></div>
+            <div className="row-actions">
+              <button className="button" disabled={pending}
+                onClick={() => confirm === "prediction" ? void run("resetPrediction") : setConfirm("prediction")}>
+                {t(confirm === "prediction" ? "predictConfirm" : "predictReset")}
+              </button>
+              {confirm === "prediction" && <button className="text-button" disabled={pending} onClick={() => setConfirm(undefined)}>{t("cancel")}</button>}
+            </div>
+          </div>
           {toggle(
             "private",
-            zh
-              ? "隐私模式（直到 Beluga 重启）"
-              : "Private mode until Beluga restarts",
+            t("privateMode"),
+            t("privateDescription"),
           )}
           <div className="setting-row">
             <div className="setting-copy">
-              <h3>{zh ? "保留期限" : "Retention"}</h3>
+              <h3>{t("retention")}</h3>
               <p>
-                {zh
-                  ? "到期的记录将被删除。只影响 Beluga，不改变 Shell 自身的历史。"
-                  : "Expired entries are deleted. Your shell\u2019s own history is unaffected."}
+                {t("retentionDescription")}
               </p>
             </div>
             <select
               className="language-select"
-              aria-label={zh ? "保留期限" : "Retention"}
+              aria-label={t("retention")}
               disabled={pending}
               value={options.days}
               onChange={(e) => {
@@ -116,10 +125,8 @@ export function HistorySettings() {
               {[0, 7, 30, 90, 365].map((days) => (
                 <option key={days} value={days}>
                   {days
-                    ? `${days} ${zh ? "天" : "days"}`
-                    : zh
-                      ? "永久"
-                      : "Forever"}
+                    ? t("historyDays", { days })
+                    : t("forever")}
                 </option>
               ))}
             </select>
@@ -137,15 +144,13 @@ export function HistorySettings() {
                   })
                 }
               >
-                {zh
-                  ? `删除 ${confirm.slice(5)} 天前的记录`
-                  : `Delete entries older than ${confirm.slice(5)} days`}
+                {t("deleteOlder", { days: confirm.slice(5) })}
               </button>
               <button
                 className="text-button"
                 onClick={() => setConfirm(undefined)}
               >
-                {zh ? "取消" : "Cancel"}
+                {t("cancel")}
               </button>
             </div>
           )}
@@ -163,14 +168,10 @@ export function HistorySettings() {
           >
             <div className="setting-copy">
               <label htmlFor="exclude">
-                {zh
-                  ? "排除包含以下文本的命令，每行一条"
-                  : "Exclude commands containing any of these strings, one per line"}
+                {t("excludeCommands")}
               </label>
               <p>
-                {zh
-                  ? "自动过滤常见密钥和密码格式，无法保证识别全部敏感信息。"
-                  : "Common key and password patterns are filtered. Some secrets may go undetected."}
+                {t("excludeDescription")}
               </p>
               <textarea
                 id="exclude"
@@ -181,7 +182,7 @@ export function HistorySettings() {
               />
             </div>
             <button className="button" disabled={pending}>
-              {zh ? "保存" : "Save"}
+              {t("save")}
             </button>
           </form>
           <details
@@ -193,9 +194,7 @@ export function HistorySettings() {
             }}
           >
             <summary>
-              {zh
-                ? "管理本地历史（最近 100 条）"
-                : "Manage local history (latest 100)"}
+              {t("manageHistory")}
             </summary>
             {options.recent.map((cmd) => (
               <div className="setting-row" key={cmd}>
@@ -207,7 +206,7 @@ export function HistorySettings() {
                   disabled={pending}
                   onClick={() => void run("delete", cmd)}
                 >
-                  {zh ? "删除" : "Delete"}
+                  {t("delete")}
                 </button>
               </div>
             ))}
@@ -219,24 +218,24 @@ export function HistorySettings() {
               }
             >
               {confirm === "clear"
-                ? zh
-                  ? "确认清空全部记录"
-                  : "Confirm deletion of all entries"
-                : zh
-                  ? "清空全部记录"
-                  : "Clear all history"}
+                ? t("confirmClear")
+                : t("clearHistory")}
             </button>
             {confirm === "clear" && (
               <button
                 className="text-button"
                 onClick={() => setConfirm(undefined)}
               >
-                {zh ? "取消" : "Cancel"}
+                {t("cancel")}
               </button>
             )}
           </details>
         </div>
       )}
+      <div className="history-note">
+        <p>{t("historyExample")}</p>
+        <p>{t("privacyNote")}</p>
+      </div>
     </section>
   );
 }

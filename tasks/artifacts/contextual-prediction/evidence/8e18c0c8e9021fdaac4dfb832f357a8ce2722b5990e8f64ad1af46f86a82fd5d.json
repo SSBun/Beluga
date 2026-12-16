@@ -1,0 +1,147 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "contextual-prediction",
+  "files": [
+    {
+      "path": "docs/功能与验证.md",
+      "sha256": "62d58b4461ea64b2e0e0659dd0c75ecfa09bb984c1d759bfba2959b521351e2c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/预测基准.md",
+      "sha256": "199353eaa2a0359ddf8b1b885c93b8299aab8cec51fe523a6b7ab3c8585f052c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "scripts/benchmark-prediction.py",
+      "sha256": "2a3dbdb06eece042a78c40d355a7a7e869a79447a5e1c99c005a443d383807f5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "4a30e435df117c26d21bbc0054f212e652db434742a8d919ebb5aa66e4a7c700",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a6f078b5987e6b97e3524a6c94dd01cf7d2251dc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a6f078b5987e6b97e3524a6c94dd01cf7d2251dc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "31b0cad1b969df6d65361e6a48977b2a5b6b8ed85784c2e39c8f2f30c683dec7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2f68fb12c4a8a28439a0eb81a1291e675c3ccebe"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2f68fb12c4a8a28439a0eb81a1291e675c3ccebe",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app/smart.rs",
+      "sha256": "26edb23b68d177b267c3ede66f78cf0223db7f3c5bffa0ad1522a2a084fe73e9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5e2255155d80e89e605cd8e1e877567fe47c416f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5e2255155d80e89e605cd8e1e877567fe47c416f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app/smart/prediction.rs",
+      "sha256": "24baaf3e39c563e32d150e97b1eaeb69307f62cb26a2e0f99ab5956c0aaa40ad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "6ba8d083bfed39d0152eb1422fff411c529452258ed2be4573599e98f45ea0ba",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "22db4fe6234857221c4b7b96da2039ba263c0c47"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "22db4fe6234857221c4b7b96da2039ba263c0c47",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/contextual-prediction/evidence/base-repeat.jsonl",
+      "sha256": "9e44d1726205e5b7f2e0fc302044790c821dcaefd8e538f7bcd04a88a6129469",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/contextual-prediction/evidence/baseline.jsonl",
+      "sha256": "84cd9eb225fbcf9f4ad1fb1e9701c3013241a383e53048531c1be15a34c71506",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/contextual-prediction/evidence/context.jsonl",
+      "sha256": "f51c7164c1e4fdfba65ca9c4f98f613e14c047e9dfb65d2b11cbfaeacf19636f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/contextual-prediction/evidence/new-repeat.jsonl",
+      "sha256": "f17321e8a8dd439d55ca6d275cc3bac9ca0ee247bfa3f6271c80f976596140a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

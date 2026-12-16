@@ -1,0 +1,14 @@
+# Review round 03
+
+- Schema: task-review-report/v1
+- Task: record-shortcuts
+- Round: 03
+- Snapshot: snapshot:tasks/artifacts/record-shortcuts/evidence/8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1.json#8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1
+- Task fingerprint: 5ff44d04672504a7dc482ab33e7653d0c84e01aa6ffe6e64ef6c7fe6aa255e9b
+- Outcome: incomplete
+- Mode: independent subagent
+- Run: 8d0c63a9-1edd-4bd8-9c98-f6b4169d5387
+
+## Reviewer feedback
+
+{"taskId":"record-shortcuts","snapshot":"snapshot:tasks/artifacts/record-shortcuts/evidence/8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1.json#8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"5ff44d04672504a7dc482ab33e7653d0c84e01aa6ffe6e64ef6c7fe6aa255e9b","files":["docs/功能与验证.md","src-tauri/shell/integration.zsh","src-tauri/src/bin/beluga-term.rs","src-tauri/src/shortcuts.rs","src/ShortcutSettings.tsx","src/locales/de.json","src/locales/en.json","src/locales/es.json","src/locales/fr.json","src/locales/ja.json","src/locales/ko.json","src/locales/pt.json","src/locales/ru.json","src/locales/zh-CN.json","src/locales/zh-TW.json","src/style.css"],"runId":"8d0c63a9-1edd-4bd8-9c98-f6b4169d5387","mode":"independent subagent","workspaceEvidence":[{"file":"src-tauri/src/app/smart.rs","sha256":"386f0dd2a24f409b76568a65861e41b43e39727394b3e58cf0d2d66fd71e0474"},{"file":"src-tauri/src/bin/beluga-term/history.rs","sha256":"cb8d3d59578971536e87217cc016353173c950e121281eaf6a99c075c69704f5"},{"file":"src/App.tsx","sha256":"18664e3c6ff3ab32d1a3296572b4a54ff582f2ad00da90a41621c6ed686cb4d9"},{"file":"src-tauri/src/input.rs","sha256":"8ce32fccfabfba614a311672c9ad370ba93613161a91c9f2b89616a9ce686a0f"}],"outcome":"incomplete","findings":[],"risks":["TR-2：record-shortcuts 的快照身份仍待宿主复验。当前工具不能计算内容指纹，也未提供本轮结束后的摘要比对结果，无法独立确认所读内容与 snapshot 8e8eb24f…、fingerprint 5ff44d04… 一致；阻塞快照身份验证。","安装版真实键盘尚未测试；模拟事件不能证明 macOS WebView 在德法布局下实际产生相同事件。此为已声明限制，不单独阻塞本次代码修复复核。"],"previous":["TR-1：已解决（代码层面）。src/ShortcutSettings.tsx:60 使用 event.key 提取字母，:63 保存后缀实际字母，:69 保存 Ctrl 实际字母；不再依赖 event.code。","TR-2：有实质进展，但未完成。已排除会自动变化的任务记录，委托说明登记前 check-evidence 为 verified；本轮最终身份仍由宿主复验。"],"checks":"只读复核；完整逐页读取 review.files 全部 16 个文件，并追踪 App.tsx:170 设置入口、smart.rs:132–145 保存校验、history.rs:20–25 配置读取及终端启动和 ZLE 绑定路径。核对前后端支持集合、重复绑定拒绝、off 和旧配置回退。Git 显示 ShortcutSettings.tsx 为未跟踪文件，因此空 diff 不构成身份依据。未运行测试，未修改文件。未发现有证据支持的阻塞代码问题。","authorEvidence":"继承委托中的观察：英德法模拟 QWERTZ y/KeyZ、AZERTY a/KeyQ 保存 Xy、A；离线构建、pnpm check/build 和六组真实 PTY 通过；登记前宿主 check-evidence verified。未获授权读取任务证据文件，未独立重跑上述验证。","limits":"完整读取了指定快照文件；额外授权文件仅检查相关调用范围。无法独立计算快照摘要，未验证安装版真实键盘，也未审查未授权任务记录。当前结果因 TR-2 身份证据缺口而不完整。"}

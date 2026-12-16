@@ -1,0 +1,13 @@
+.cli-help .setting-group { padding-block: 12px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.cli-help p { margin: 0 0 9px; color: #c2c2cb; }
+.cli-help p[role] { margin: 8px 0 0; }
+.cli-help p[role=alert] { color: #ff9999; }
+.cli-help-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cli-help-actions > :first-child { min-width: 0; flex: 1 1 180px; }
+.cli-help-actions input { font: 12px Menlo, monospace; color: inherit; padding: 7px; border: 1px solid #ffffff26; border-radius: 6px; background: #0002; }
+.cli-help-actions code { display: block; color: #c2c2cb; font-size: 11px; }
+.cli-help-entry { border-top: 1px solid #ffffff15; padding-top: 12px; margin-top: 12px; }
+.cli-help summary { margin: 5px 0; cursor: pointer; color: #70b1ff; }
+.cli-help-entry > details[open] { max-height: 340px; overflow: auto; }
+.cli-help-child { padding: 8px 4px 4px 10px; border-left: 1px solid #ffffff25; }
+.cli-help-child p { margin: 4px 0; }

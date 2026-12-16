@@ -1,0 +1,40 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "settings-heading-weight",
+  "files": [
+    {
+      "path": "src/snippets.css",
+      "sha256": "9870b79afb01758ac16573c7ca19ccfd86420a68ab3413e4e89d29b661d206f6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7b4e38cf358bb85c0af4a309c8d2a425407d0b3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7b4e38cf358bb85c0af4a309c8d2a425407d0b3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "52a04ccee67a3cc4aa82ac125d90a5d2a103fad66f75b69a8ef7bcc223ad7a54",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

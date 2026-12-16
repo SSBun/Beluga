@@ -225,7 +225,7 @@ fn a_disconnected_owner_cannot_launch_a_queued_generator() {
 }
 
 #[test]
-fn offline_shell_removes_only_beluga_hooks_and_restores_user_zdotdir() {
+fn offline_shell_keeps_reconnect_hooks_and_user_zdotdir() {
     use std::os::unix::fs::PermissionsExt;
     let fixture = Fixture::new();
     let helper = fixture.path("offline-helper");
@@ -234,13 +234,26 @@ fn offline_shell_removes_only_beluga_hooks_and_restores_user_zdotdir() {
     std::fs::write(fixture.path(".zshrc"), "").unwrap();
     let script = fixture.path("integration.zsh");
     std::fs::write(&script, include_str!("../shell/integration.zsh")).unwrap();
-    let command = format!("source {}; function user_hook() {{ :; }}; add-zsh-hook precmd user_hook; _beluga_precmd; (( $+functions[_beluga_precmd] == 0 )) || exit 2; (( $+functions[_beluga_preexec] == 0 )) || exit 3; (( ${{precmd_functions[(Ie)user_hook]}} > 0 )) || exit 4; [[ $ZDOTDIR == $EXPECTED_ZDOTDIR && $BELUGA_ACTIVE == 1 ]] || exit 5; print DETACHED", beluga::integrations::shell_quote(&script.to_string_lossy()));
+    let command = format!(
+        r#"source {}
+        function user_hook() {{ :; }}
+        add-zsh-hook precmd user_hook
+        _beluga_precmd
+        (( ${{precmd_functions[(Ie)_beluga_precmd]}} > 0 )) || exit 2
+        (( ${{preexec_functions[(Ie)_beluga_preexec]}} > 0 )) || exit 3
+        (( ${{precmd_functions[(Ie)user_hook]}} > 0 )) || exit 4
+        [[ $BELUGA_USER_ZDOTDIR == $EXPECTED_ZDOTDIR && $BELUGA_ACTIVE == 1 ]] || exit 5
+        [[ $ZDOTDIR == $BELUGA_INTEGRATION_ZDOTDIR ]] || exit 6
+        _beluga_line_init"#,
+        beluga::integrations::shell_quote(&script.to_string_lossy())
+    );
     let output = Command::new("/bin/zsh")
         .args(["-dfc", &command])
         .env("BELUGA_USER_ZDOTDIR", &fixture.0)
         .env("EXPECTED_ZDOTDIR", &fixture.0)
         .env("BELUGA_INTEGRATION_ZDOTDIR", fixture.path("integration"))
         .env("BELUGA_ACTIVE", "1")
+        .env("BELUGA_SESSION_ID", "offline")
         .env("BELUGA_BIN", helper)
         .output()
         .unwrap();
@@ -249,5 +262,5 @@ fn offline_shell_removes_only_beluga_hooks_and_restores_user_zdotdir() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(String::from_utf8_lossy(&output.stdout).contains("DETACHED"));
+    assert!(String::from_utf8_lossy(&output.stdout).contains("\x1b]697;NewCmd=offline\x07"));
 }

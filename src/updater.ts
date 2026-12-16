@@ -11,7 +11,7 @@ export type UpdateSnapshot = {
   notes: string | null;
   downloaded: number;
   total: number | null;
-  autoCheck: boolean;
+  autoUpdate: boolean;
   error: string | null;
   retry: "check" | "download" | "install";
 };

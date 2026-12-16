@@ -711,10 +711,10 @@ impl<T> Term<T> {
 
             if cell.c == '\0'
                 || cell.shell_flags.contains(ShellCellFlags::IN_PROMPT)
-                // ZLE can reuse the suggestion color for typed syntax. Keep the
-                // accepted prefix even if the terminal has not repainted it yet.
+                // This iterator reports the position after the cell. A cell ending
+                // at the cursor is part of the accepted ZLE input.
                 || (cell.shell_flags.contains(ShellCellFlags::IN_SUGGESTION)
-                    && (!zsh || cell.point >= cursor))
+                    && (!zsh || cell.point > cursor))
             {
                 padding = padding.saturating_add(1);
             } else if cell.c as u32 != u32::MAX {

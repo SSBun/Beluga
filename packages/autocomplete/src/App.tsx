@@ -45,8 +45,11 @@ import {
 import Suggestion from "./components/Suggestion";
 import Description, { DescriptionPosition } from "./components/Description";
 import { setFontFamily, setFontSize, setTheme } from "./beluga/themes";
+import { Documentation, commandPath, hasDocumentation, DOC_GAP } from "./components/Documentation";
+import { useDocumentationLayout } from "./hooks/documentation";
 import { isModernScheme, modernListWidth } from "./modern";
 import "./modern.css";
+import { useLanguage } from "../../../src/i18n";
 import { startInputLease } from "./hooks/inputLease";
 import LoadingIcon from "./components/LoadingIcon";
 
@@ -65,6 +68,7 @@ const getIconPath = (cwd: string): string => {
 };
 
 function App() {
+  const { t } = useLanguage();
   const store = useAutocompleteStore();
   useProviders(store, SETTINGS.DISABLE_HISTORY_LOADING);
   const {
@@ -73,7 +77,7 @@ function App() {
     selectedIndex,
     visibleState,
     terminalState: { buffer, cwd, shellContext },
-    parserResult: { searchTerm, currentArg },
+    parserResult: { searchTerm, currentArg, annotations },
     settings,
     setSettings,
     insertTextForItem,
@@ -110,6 +114,11 @@ function App() {
   } = settings;
 
   const modern = isModernScheme(settings[SETTINGS.SCHEME]);
+  const [docsCollapsed, setDocsCollapsed] = useState(false);
+  const selected = suggestions[selectedIndex];
+  const canPreview = settings[SETTINGS.DOCUMENTATION] !== false && !snippetError && hasDocumentation(selected);
+  const showDocs = canPreview && !docsCollapsed && visibleState === Visibility.VISIBLE && !isLoadingSuggestions;
+  useEffect(() => setDocsCollapsed(false), [visibleState, settings[SETTINGS.DOCUMENTATION], modern]);
   const [baseSize, setSize] = useState({
     fontSize: settingsFontSize as number | undefined,
     maxHeight: getMaxHeight(),
@@ -133,10 +142,11 @@ function App() {
         suggestions,
         `${fontSize}px ${typeof fontFamily === "string" && fontFamily ? fontFamily : "Monaco, Hack, monospace"}`,
         Math.min(widthLimit, screenWidth - 16),
+        t,
         baseSize.itemSize * 0.75 + 5 + fontSize * 0.375 + 8,
       ),
     };
-  }, [modern, baseSize, suggestions, settingsWidth, fontFamily]);
+  }, [modern, baseSize, suggestions, settingsWidth, fontFamily, t]);
 
   useEffect(() => {
     setSize((oldSize) => ({
@@ -191,6 +201,10 @@ function App() {
   // Effect hooks into Beluga autocomplete events, parser, async generator results, and keypresses.
   const toggleDescriptionPopout = () => {
     if (modern) return;
+    if (canPreview) {
+      setDocsCollapsed((collapsed) => !collapsed);
+      return;
+    }
     setWindowState((state) => ({
       // if we are bringing the description back to the suggestion list, set isAboveCursor to false.
       isAboveCursor: state.isDescriptionSeparate ? false : state.isAboveCursor,
@@ -309,11 +323,13 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedIndex, windowState.descriptionPosition]);
 
+  const { position: docPosition, stacked, listWidth, docWidth, docHeight, anchorX } =
+    useDocumentationLayout(showDocs, size.suggestionWidth, size.maxHeight, buffer, shellContext?.sessionId);
   useEffect(() => {
     let isMostRecentEffect = true;
 
     if (
-      !modern &&
+      !showDocs && !modern &&
       (windowState.isDescriptionSeparate ||
         Boolean(suggestions[selectedIndex]?.previewComponent))
     ) {
@@ -347,6 +363,7 @@ function App() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    showDocs,
     modern,
     size.suggestionWidth,
     size.maxHeight,
@@ -369,14 +386,18 @@ function App() {
           windowState.descriptionPosition === "left";
 
         const frame = {
-          height: height || 1,
-          width: width || 1,
-          anchorX: onLeft ? -POPOUT_WIDTH : 0,
+          height: isHidden ? 1 : height || 1,
+          width: isHidden ? 1 : width || 1,
+          anchorX: showDocs ? anchorX : onLeft ? -POPOUT_WIDTH : 0,
           offsetFromBaseline: -3,
         };
         logger.debug("Setting window position", { frame });
         WindowPosition.setFrame(frame)
           .then(({ isClipped, isAbove }) => {
+            if (showDocs) {
+              setWindowState((state) => state.isAboveCursor === !!isAbove ? state : { ...state, isAboveCursor: !!isAbove });
+              return;
+            }
             setWindowState((state) =>
               !modern &&
               (state.isDescriptionSeparate ||
@@ -397,6 +418,8 @@ function App() {
       },
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [
+        showDocs,
+        anchorX,
         modern,
         windowState.descriptionPosition,
         hasSpecialArgDescription,
@@ -405,10 +428,6 @@ function App() {
         suggestions[selectedIndex]?.previewComponent,
       ],
     );
-
-  useEffect(() => {
-    onResize({});
-  }, [onResize]);
 
   const { ref: autocompleteWindowRef } = useDynamicResizeObserver({ onResize });
 
@@ -423,7 +442,11 @@ function App() {
       ? windowState.descriptionPosition
       : "unknown";
 
-  const description = (
+  const preview = showDocs && (
+    <Documentation item={selected} path={commandPath(annotations)} position={docPosition}
+      width={docWidth} maxHeight={docHeight} />
+  );
+  const description = showDocs ? null : (
     <Description
       modern={modern}
       currentArg={currentArg}
@@ -450,9 +473,9 @@ function App() {
       }}
       className="m-1 space-y-1.5 rounded bg-amber-500 px-2.5 py-2 text-black"
     >
-      <div className="text-base font-bold">Developer mode enabled!</div>
+      <div className="text-base font-bold">{t("developerMode")}</div>
       <div className="text-sm">
-        Loading specs from disk. Disable with either
+        {t("devSpecs")}
       </div>
       <div className="ml-2 flex flex-col gap-1 text-xs">
         <div>
@@ -460,7 +483,7 @@ function App() {
           <code className="rounded-sm bg-zinc-700 p-0.5 text-zinc-200">
             Ctrl + C
           </code>{" "}
-          in the dev mode process
+          {t("devProcess")}
         </div>
         <div>
           {"• "}
@@ -471,7 +494,7 @@ function App() {
               Settings.set("autocomplete.developerModeNPM", false);
             }}
           >
-            Click to disable
+            {t("devDisable")}
           </button>
         </div>
       </div>
@@ -486,16 +509,18 @@ function App() {
     contents = (
       <>
         {windowState.isAboveCursor && devModeWarning}
-        <div className="flex flex-row gap-1.5 p-1">
+        <div className={`flex ${stacked ? "flex-col" : "flex-row"} p-1`}
+          style={{ gap: DOC_GAP, alignItems: windowState.isAboveCursor && !stacked ? "flex-end" : "flex-start" }}>
+          {docPosition === "left" && preview}
           {descriptionPosition === "left" && description}
           <div
             className="bg-main-bg relative flex flex-none flex-col items-stretch overflow-hidden rounded shadow-[0px_0px_3px_0px_rgb(85,_85,_85)]"
             style={
               hasSuggestions
                 ? {
-                    width: size.suggestionWidth,
-                    height: "100%",
-                    alignSelf: windowState.isAboveCursor
+                    width: listWidth,
+                    height: stacked ? undefined : "100%",
+                    alignSelf: windowState.isAboveCursor && !stacked
                       ? "flex-end"
                       : "flex-start",
                     maxHeight: size.maxHeight,
@@ -540,6 +565,7 @@ function App() {
             </div>
           </div>
           {descriptionPosition === "right" && description}
+          {docPosition !== "left" && preview}
         </div>
         {!windowState.isAboveCursor && devModeWarning}
       </>

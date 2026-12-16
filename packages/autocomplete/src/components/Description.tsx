@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../../src/i18n";
 import { useEffect, useCallback, useRef, useMemo } from "react";
 import { Suggestion, Arg } from "@beluga/shared/internal";
 import { getMaxHeight, POPOUT_WIDTH } from "../window";
@@ -25,6 +26,7 @@ const Description = ({
   position,
   height,
 }: DescriptionProps) => {
+  const { t } = useLanguage();
   const descriptionRef = useRef<HTMLDivElement>(null);
   const { settings } = useAutocompleteStore();
 
@@ -91,9 +93,23 @@ const Description = ({
   }, [currentArg]);
 
   const itemType = selectedItem?.type || "";
-  const itemDescription =
-    selectedItem?.description ||
-    (["file", "folder"].includes(itemType) ? itemType : "");
+  function describeItem() {
+    const text = selectedItem?.description;
+    if (itemType === "history") {
+      const uses = text?.match(/^History · (\d+)×$/);
+      if (uses) return t("historyUses", { count: uses[1] });
+      if (text === "past command") return t("pastCommand");
+    }
+    if (itemType === "auto-execute") {
+      if (text === "Enter the current directory") return t("enterDirectory");
+      if (text === "Enter the current argument") return t("enterArgument");
+      if (text === "Immediately execute") return t("executeNow");
+      if (text === "folder") return t("folder");
+    }
+    if ((itemType === "file" || itemType === "folder") && (!text || text === itemType)) return t(itemType);
+    return text || "";
+  }
+  const itemDescription = describeItem();
 
   let description = itemDescription.trim();
   let name = "";
@@ -113,14 +129,14 @@ const Description = ({
         style={{ minHeight: height, lineHeight: `${height}px` }}
       >
         <span className="modern-description-text" title={text}>
-          {text || "No description"}
+          {text || t("noDescription")}
         </span>
       </div>
     );
   }
 
   const emptyDescription = (
-    <span className="text-[#8c8c8c]">No description</span>
+    <span className="text-[#8c8c8c]">{t("noDescription")}</span>
   );
 
   if (!hasSuggestions || position === "unknown") {

@@ -1,0 +1,108 @@
+{
+  "schema": "task/v2",
+  "id": "extension-layout",
+  "title": "修复补全扩展布局并移动可信工具",
+  "version": 7,
+  "updatedAt": "2026-12-15T16:03:05.762Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:00:32.461Z",
+  "scope": "设置页布局和入口",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "编辑器滚动不遮挡，工具区仅在扩展列表显示，保留操作与多语言"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-15T16:00:41.547Z",
+  "results": {
+    "t1": "WebKit 940×690、760×540 中德切换与展开、滚动、JSON 编辑共 16 个视图，表单上沿与工具栏间隔 12px，无横向溢出，工具仅在列表显示。见 /tmp/bg-layout.6Yv9ce 两份日志。"
+  },
+  "childVersions": {},
+  "summary": "仅移动既有 CLI 设置组件，固定工具栏并独立滚动表单，修正规则提示。模拟接口布局检查，未执行真实 CLI 或单测。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部可逆的设置布局和组件位置调整，操作与存储逻辑未改，直接观察可验证，风险限于页面展示",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src/App.tsx",
+        "sha256": "fa9e221e52f6317ebfd1bb2ca94919e705dc1055d95ca4a0af05580f91a74647",
+        "git": "d9b43a714dd8015e8ab35cd25d2e51bf61971a6ab9c9200376e2c29d64d58fa5"
+      },
+      {
+        "file": "src/ExtensionSettings.tsx",
+        "sha256": "1bf892cfceca315e7b716068c2bbc8beedff4de05b7dbd6ba710250837d55511",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/extensions.css",
+        "sha256": "07ba8f1eb18c0405a0245a2ac0a1ad201b609651ab59d1d586aa0919771ba730",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "d652180ead2fd6a111a72029952b50c753ae6b7ddffa4b9341dc4251e8aa5b93",
+        "git": "da98d169d78729d465f821296e66610b109a9e1f4c5770b4592f65f4e4c02783"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "fcc7dbf82f0af0f4c18b91965a3a6bfcbec3743c24fa05972fbee8fa593abf5b",
+        "git": "92c2cf16bca6699208f26ac88dae7bd0f590499fea1072209cf8b12a3bbb3091"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "bb44189ae60e9f156019a8b5395782f314187822b7c6dba5f3e17dc41c7f6457",
+        "git": "42cd971f1e57b8183e7286c21d0101f3835016519c42620688bd2848a1b14d14"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "c5433125afeceda83d0ce151c587da882dcbe840dbcfed71322581c43715357e",
+        "git": "cab3261726421446875ea3220679882d6bc9d53acc60a222104d1809114706b2"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "21f19d7d389d67d7c736e2a2ea723c426fcdd81b5143441c262ca23e40a415b6",
+        "git": "2c4799236a9c68b16d55ca354ce9c05b910fa79a2a7c81e02b8f438cbcf0208c"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "aaebc39dc4c875cdba721b7ad34285b0da951aa4bd40f374623ca0ee0946f00a",
+        "git": "0a6b0895ee789e5c4465e96f0b3e247a523f982dfd8866e03106f7c775cfd201"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "3d613e1128d3fa2cbab81453f7870059fe543373cd5db45f57b08cf3de4a981f",
+        "git": "8f6d35fb4a020af874b8b76f39579a75af7d3f31a4b92ead85a43d0d44d1d9ce"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "ca64446a7772c709122fc2e4ef14b30a7ee34a2a0f5164829d12f728889875d4",
+        "git": "2d3f4120e902a353de82d0282767ac16aa3f8cd5f7db92e638cedc1d3b2d238d"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "3bd8e1ee001ee3c9dacd4de12c759e828aacf5cdfe6df4279257f9f5e6aee00c",
+        "git": "c24752ffa551774bb374cea74d34d69583cf22b3bb777ef34e29396a84013b33"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "0c0b08fbbed2873410f59935a5550984d61f65d449328dd39521bccb59fa63e6",
+        "git": "a914cdfee5f8a6dfa366fc41f7afd9e573161d3af20a03dfc8b3bcac020ac6a8"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "36f258b9ba4472ca8846b5d6916711221ceeb9d91bf30377ccd18932228da570",
+    "snapshot": "snapshot:extension-layout:36f258b9ba4472ca8846b5d6916711221ceeb9d91bf30377ccd18932228da570"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "pnpm check 十语言 338 条、Vite 构建、git diff --check 通过。原生 WebKit 模拟 Tauri 响应验证两尺寸及中德切换，通用页无可信工具。",
+    "at": "2026-12-15T16:03:05.363Z"
+  },
+  "completedAt": "2026-12-15T16:03:05.762Z"
+}

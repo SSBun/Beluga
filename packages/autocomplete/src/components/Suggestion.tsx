@@ -4,6 +4,7 @@ import fuzzysort from "@beluga/fuzzysort";
 import { Suggestion as SuggestionT } from "@beluga/shared/internal";
 import { makeArray } from "@beluga/shared/utils";
 import { getQueryTermForSuggestion } from "../suggestions/helpers";
+import { useLanguage } from "../../../../src/i18n";
 import { isSnippet } from "../providers";
 import SuggestionIcon from "./SuggestionIcon";
 import ModernIcon from "./ModernIcon";
@@ -286,6 +287,7 @@ const Suggestion = ({
   onClick,
   iconSize,
 }: SuggestionProps) => {
+  const { t } = useLanguage();
   const onSuggestionClick = useCallback(() => {
     onClick(suggestion);
   }, [onClick, suggestion]);
@@ -300,7 +302,7 @@ const Suggestion = ({
 
   if (modern) {
     const name = makeArray(suggestion.name || "")[0] || "";
-    const hint = modernSuggestionHint(suggestion);
+    const hint = modernSuggestionHint(suggestion, t);
     return (
       <div
         style={style}
@@ -320,7 +322,7 @@ const Suggestion = ({
             color: isActive ? "rgb(var(--selected-text-color))" : undefined,
           }}
         >
-          {isSnippet(suggestion) ? <span aria-label="Snippet">⚡</span> : <ModernIcon
+          {isSnippet(suggestion) ? <span aria-label={t("snippets")}>⚡</span> : <ModernIcon
             name={name}
             type={suggestion.type}
             active={isActive}

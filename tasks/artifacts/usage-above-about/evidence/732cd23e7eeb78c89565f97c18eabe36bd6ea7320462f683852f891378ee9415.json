@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "usage-above-about",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "d2635b44d1668177c5afc1b00390f6d292e4b339182b983bed3979c82596725c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "44cc2054c0f6db9b9182f22bc5363f3e12172738"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "44cc2054c0f6db9b9182f22bc5363f3e12172738",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -33,13 +33,15 @@ serde_json.workspace = true
 alacritty_terminal = { path = "../crates/alacritty_terminal" }
 portable-pty = "0.9"
 libc = "0.2"
-crossterm = "0.28"
+crossterm = { version = "0.28", features = ["use-dev-tty"] }
+unicode-width = "0.2"
 parking_lot = "0.12"
 uuid = { version = "1", features = ["v4"] }
 tokio = { version = "1", features = ["full"] }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+flate2 = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
 percent-encoding = "2.3"
+dispatch2 = "0.3"
 objc2 = "0.6"
 objc2-foundation = "0.3"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSAppearance", "NSButton", "NSColor", "NSControl", "NSEvent", "NSGraphics", "NSImage", "NSDraggingItem", "NSDraggingSession", "NSDragging", "NSPasteboard", "NSPanel", "NSResponder", "NSScreen", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSView", "NSVisualEffectView", "NSWindow", "objc2-quartz-core"] }

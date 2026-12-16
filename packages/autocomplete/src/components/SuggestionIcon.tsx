@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../../src/i18n";
 import React from "react";
 import {
   Suggestion,
@@ -13,29 +14,27 @@ type SuggestionIconProps = {
 };
 
 const transformIconUri = (icon: URL): URL => {
-  const fromSpecService = icon.protocol === "fig:";
-  if (icon.protocol !== "beluga:" && !fromSpecService) {
+  if (icon.protocol === "https:" || icon.protocol === "http:") {
+    return new URL("/fig-icons/command.png", window.location.href);
+  }
+  const fromFig = icon.protocol === "fig:";
+  if (icon.protocol !== "beluga:" && !fromFig) {
     return icon;
   }
 
   if (icon.hostname === "icon") {
     const type = icon.searchParams.get("type");
-    if (type) {
-      if (icons.includes(type)) {
-        return new URL(
-          `https://specs.q.us-east-1.amazonaws.com/icons/${type}.png`,
-        );
-      }
+    if (type && icons.includes(type)) {
+      return new URL(`/fig-icons/${type}.png`, window.location.href);
     }
   }
 
-  // 规格服务仍提供原格式的图标地址，渲染前统一交给 Beluga。
-  return fromSpecService
+  return fromFig
     ? new URL(`beluga://${icon.host || "path"}${icon.pathname}${icon.search}${icon.hash}`)
     : icon;
 };
 
-function renderIcon(icon: URL, height: string | number) {
+function renderIcon(icon: URL, height: string | number, t: ReturnType<typeof useLanguage>["t"]) {
   const isLocalProtocol = icon.protocol === "beluga:";
 
   const isTemplate = isLocalProtocol ? icon.host.endsWith("template") : false;
@@ -48,11 +47,7 @@ function renderIcon(icon: URL, height: string | number) {
     <div
       role="img"
       aria-label={
-        type
-          ? `Icon for ${type}`
-          : isTemplate
-            ? "Template icon"
-            : `Icon for ${icon.pathname}`
+        isTemplate && !type ? t("templateIcon") : t("iconFor", { type: type || icon.pathname })
       }
       className="grid overflow-hidden bg-contain bg-no-repeat"
       style={{
@@ -97,6 +92,7 @@ const SuggestionIcon = ({
   iconPath,
   style,
 }: SuggestionIconProps) => {
+  const { t } = useLanguage();
   const { icon, name, type } = suggestion;
   let img;
   let { height } = style;
@@ -121,7 +117,7 @@ const SuggestionIcon = ({
   if (!img && icon && typeof icon === "string") {
     try {
       const iconUri = new URL(icon);
-      img = renderIcon(transformIconUri(iconUri), height ?? 0);
+      img = renderIcon(transformIconUri(iconUri), height ?? 0, t);
     } catch (_err) {
       if (typeof height === "number") {
         height *= 0.8;
@@ -155,7 +151,7 @@ const SuggestionIcon = ({
       (type && srcMap[type] ? srcMap[type] : undefined) ??
       new URL(localProtocol("icon", "?type=box"));
 
-    img = renderIcon(src, height ?? 0);
+    img = renderIcon(src, height ?? 0, t);
   }
 
   return <div style={style}>{img}</div>;

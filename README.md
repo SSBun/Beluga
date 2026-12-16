@@ -65,13 +65,13 @@ beluga doctor --fix
 | Settings | `~/Library/Application Support/Beluga/settings.json` |
 | Runtime state | `~/Library/Application Support/Beluga/state.json` |
 | App command history | `~/Library/Application Support/Beluga/history.sqlite` |
-| Specification cache | `~/Library/Application Support/Beluga/specs/` |
+| Completion specifications | Built into Beluga and updated with the app |
 
 The bundle ID is `com.ssbun.beluga`; the terminal helper is `beluga-term`.
 
 ## Scope and verification
 
-Settings and app session history are saved locally. Missing command specifications are fetched over HTTPS, so the app is not fully offline. Specifications can execute commands: use only trusted specifications.
+Settings and session history stay on this Mac. [Fig specifications](public/licenses/fig-autocomplete.txt) load offline, even on first use. Dynamic suggestions can run local tools that access the network. Use only trusted custom specifications.
 
 Beluga is under active development. Its native integration covers macOS, local zsh and the four terminals above. The minimum macOS version has not been independently verified. Rex support is local to the machine running Beluga. SSH, tmux, screen, other shells, Linux and Windows are outside this native path. AI chat, AWS account login, telemetry and the old InputMethodKit extension were not migrated into this app.
 

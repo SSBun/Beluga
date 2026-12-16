@@ -3,7 +3,7 @@ import type { Suggestion } from "@beluga/shared/internal";
 import type { AutocompleteState } from "./state/types";
 
 type Candidate = { name: string; description: string; priority: number };
-type Source = "project" | "history" | "snippet";
+type Source = "extension" | "project" | "history" | "snippet";
 declare global {
   interface Window {
     smartCompletion?: {
@@ -31,18 +31,19 @@ interface CompletionProvider {
     signal: AbortSignal,
   ): Promise<Suggestion[]>;
 }
-function nativeProvider(id: "project" | "history"): CompletionProvider {
+function nativeProvider(id: "extension" | "project" | "history"): CompletionProvider {
   return {
     id,
     matches: ({ input, history }) =>
-      id === "project"
+      id === "extension" || (id === "project"
         ? input.includes(" ")
-        : history && input.trim().length > 0,
+        : history && input.trim().length > 0),
     async provideCompletions({ input, session }, signal) {
       const rows = await window.smartCompletion!.query(id, session, input);
       if (signal.aborted) return [];
       return rows.map((row) => ({
         ...row,
+        ...(id === "project" ? { projectFile: true } : {}),
         type: id === "history" ? "history" : "arg",
         insertValue: row.name,
       }));
@@ -88,6 +89,7 @@ const snippetProvider: CompletionProvider = {
 };
 const providers = [
   snippetProvider,
+  nativeProvider("extension"),
   nativeProvider("project"),
   nativeProvider("history"),
 ];
@@ -154,11 +156,13 @@ export function useProviders(
       }, 20);
     };
     refresh();
+    window.addEventListener("beluga-extensions-changed", refresh);
     window.addEventListener("beluga-snippets-changed", refresh);
     window.addEventListener("beluga-history-changed", refresh);
     return () => {
       clearTimeout(timer);
       controller?.abort();
+      window.removeEventListener("beluga-extensions-changed", refresh);
       window.removeEventListener("beluga-snippets-changed", refresh);
       window.removeEventListener("beluga-history-changed", refresh);
     };

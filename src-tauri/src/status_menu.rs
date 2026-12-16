@@ -57,7 +57,22 @@ pub fn status_menu_action(
 ) -> Result<(), String> {
     ensure_menu(&window)?;
     match action {
-        MenuAction::Settings => show_main(&app),
+        MenuAction::Settings => app
+            .run_on_main_thread({
+                let handle = app.clone();
+                move || {
+                    macos::hide();
+                    // Release the panel's key status before activating the main window.
+                    dispatch2::DispatchQueue::main().exec_async(move || {
+                        if let Some(window) = handle.get_webview_window("main") {
+                            if let Err(error) = macos::present_settings(&window) {
+                                eprintln!("Beluga 无法打开主窗口：{error}");
+                            }
+                        }
+                    });
+                }
+            })
+            .map_err(|e| e.to_string())?,
         MenuAction::Quit => app.exit(0),
         MenuAction::Hide => app
             .run_on_main_thread(macos::hide)

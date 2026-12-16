@@ -8,7 +8,7 @@ pub fn supported(language: &str) -> bool {
     )
 }
 
-pub fn sync_menu(app: &tauri::AppHandle, language: &str) -> Result<(), String> {
+pub(crate) fn catalog(language: &str) -> Result<Value, String> {
     let source = match language {
         "en" => include_str!("../../src/locales/en.json"),
         "zh-CN" => include_str!("../../src/locales/zh-CN.json"),
@@ -22,7 +22,11 @@ pub fn sync_menu(app: &tauri::AppHandle, language: &str) -> Result<(), String> {
         "ru" => include_str!("../../src/locales/ru.json"),
         _ => return Err("Unsupported application language".into()),
     };
-    let catalog: Value = serde_json::from_str(source).map_err(|e| e.to_string())?;
+    serde_json::from_str(source).map_err(|e| e.to_string())
+}
+
+pub fn sync_menu(app: &tauri::AppHandle, language: &str) -> Result<(), String> {
+    let catalog = catalog(language)?;
     let fallback: Value = serde_json::from_str(include_str!("../../src/locales/en.json"))
         .map_err(|e| e.to_string())?;
     let text = |key: &str| {

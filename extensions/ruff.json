@@ -1,0 +1,36 @@
+{
+  "name": "ruff",
+  "subcommands": [
+    {
+      "name": "check",
+      "source": "files",
+      "options": [
+        { "name": "--fix" },
+        { "name": "--watch" },
+        {
+          "name": "--output-format",
+          "suggestions": [
+            "concise",
+            "full",
+            "json",
+            "json-lines",
+            "junit",
+            "github"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "source": "files",
+      "options": [
+        { "name": "--check" },
+        { "name": "--diff" },
+        { "name": "--line-length" }
+      ]
+    },
+    { "name": "clean" },
+    { "name": "rule" },
+    { "name": "version" }
+  ]
+}

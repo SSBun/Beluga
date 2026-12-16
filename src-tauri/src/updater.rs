@@ -34,7 +34,7 @@ pub struct Snapshot {
     notes: Option<String>,
     downloaded: u64,
     total: Option<u64>,
-    auto_check: bool,
+    auto_update: bool,
     error: Option<String>,
     retry: &'static str,
 }
@@ -44,6 +44,8 @@ struct Inner {
     update: Option<Update>,
     bytes: Option<Arc<Vec<u8>>>,
     cancel: Option<oneshot::Sender<()>>,
+    background_download: bool,
+    quitting: bool,
 }
 
 pub struct UpdaterState {
@@ -125,7 +127,7 @@ pub fn update_status(
 }
 
 #[tauri::command]
-pub fn set_update_auto_check(
+pub fn set_auto_update(
     app: tauri::AppHandle,
     window: tauri::WebviewWindow,
     enabled: bool,
@@ -134,8 +136,16 @@ pub fn set_update_auto_check(
     let state = app.state::<UpdaterState>();
     let view = {
         let mut inner = state.inner.lock();
-        crate::app::save_update_auto_check(&app, enabled)?;
-        inner.view.auto_check = enabled;
+        if inner.quitting || inner.view.phase == Phase::Installing {
+            return Err("Installation is already in progress".into());
+        }
+        crate::app::save_auto_update(&app, enabled)?;
+        inner.view.auto_update = enabled;
+        if !enabled && inner.background_download {
+            if let Some(cancel) = inner.cancel.take() {
+                let _ = cancel.send(());
+            }
+        }
         inner.view.revision += 1;
         emit(&app, &inner.view);
         inner.view.clone()
@@ -174,20 +184,32 @@ pub async fn check_app_update(
 
 async fn check(app: &tauri::AppHandle, manual: bool) {
     let state = app.state::<UpdaterState>();
-    let Ok(_operation) = state.operation.try_lock() else {
-        return;
+    // A preference change during a manual check must see its result.
+    let _operation = if manual {
+        let Ok(guard) = state.operation.try_lock() else {
+            return;
+        };
+        guard
+    } else {
+        state.operation.lock().await
     };
-    {
+    let (phase, retry) = {
         let inner = state.inner.lock();
-        if !manual && !inner.view.auto_check {
+        if inner.quitting || (!manual && !inner.view.auto_update) {
             return;
         }
-        // Reopening the panel must not discard an available or downloaded update.
-        if matches!(inner.view.phase, Phase::Available | Phase::Ready)
-            || (inner.view.phase == Phase::Error && inner.view.retry != "check")
-        {
-            return;
+        (inner.view.phase, inner.view.retry)
+    };
+    if matches!(phase, Phase::Ready | Phase::Installing)
+        || (phase == Phase::Error && retry == "install")
+    {
+        return;
+    }
+    if phase == Phase::Available || (phase == Phase::Error && retry == "download") {
+        if !manual {
+            let _ = download(app.clone(), true).await;
         }
+        return;
     }
     if !configuration_ready(app) {
         if manual {
@@ -237,11 +259,8 @@ async fn check(app: &tauri::AppHandle, manual: bool) {
                 inner.view.notes = update.body.clone();
                 inner.update = Some(update);
             });
-            let should_show = !manual && state.inner.lock().view.auto_check;
-            if should_show {
-                if let Err(error) = show(app).await {
-                    eprintln!("Beluga update window: {error}");
-                }
+            if !manual {
+                let _ = download(app.clone(), true).await;
             }
         }
         Ok(None) => change(app, |inner| inner.view.phase = Phase::Current),
@@ -269,17 +288,25 @@ pub async fn download_app_update(
         .operation
         .try_lock()
         .map_err(|_| "An update operation is in progress")?;
+    download(app.clone(), false).await
+}
+
+// Both callers hold the operation lock through verification.
+async fn download(app: tauri::AppHandle, background: bool) -> Result<(), String> {
+    let state = app.state::<UpdaterState>();
     let (cancel, cancelled) = oneshot::channel();
     let update = {
-        let inner = state.inner.lock();
+        let mut inner = state.inner.lock();
+        if inner.quitting || (background && !inner.view.auto_update) {
+            return Ok(());
+        }
         if inner.view.phase != Phase::Available
             && !(inner.view.phase == Phase::Error && inner.view.retry == "download")
         {
             return Err("No update is available to download".into());
         }
-        inner.update.clone().ok_or("No update candidate")?
-    };
-    change(&app, |inner| {
+        let update = inner.update.clone().ok_or("No update candidate")?;
+        inner.background_download = background;
         inner.view.phase = Phase::Downloading;
         inner.view.downloaded = 0;
         inner.view.total = None;
@@ -287,7 +314,10 @@ pub async fn download_app_update(
         inner.view.retry = "download";
         inner.bytes = None;
         inner.cancel = Some(cancel);
-    });
+        inner.view.revision += 1;
+        emit(&app, &inner.view);
+        update
+    };
     let mut last_progress = Instant::now();
     let download = update.download(
         |chunk, total| {
@@ -314,8 +344,11 @@ pub async fn download_app_update(
         result = download => match result {
             Ok(bytes) => change(&app, |inner| {
                 // The plugin verifies the signature before returning these bytes.
+                if inner.cancel.take().is_none() || (background && !inner.view.auto_update) {
+                    inner.view.phase = Phase::Available;
+                    return;
+                }
                 inner.bytes = Some(Arc::new(bytes));
-                inner.cancel = None;
                 inner.view.phase = Phase::Ready;
             }),
             Err(error) => fail(&app, "download", error.to_string()),
@@ -348,41 +381,90 @@ pub async fn install_app_update(
         .try_lock()
         .map_err(|_| "An update operation is in progress")?;
     let (update, bytes) = {
-        let inner = state.inner.lock();
+        let mut inner = state.inner.lock();
+        if inner.quitting {
+            return Err("Application is quitting".into());
+        }
         if inner.view.phase != Phase::Ready
             && !(inner.view.phase == Phase::Error && inner.view.retry == "install")
         {
             return Err("The update is not ready to install".into());
         }
-        (
-            inner.update.clone().ok_or("No update candidate")?,
-            inner.bytes.clone().ok_or("No verified update package")?,
-        )
-    };
-    // Require a packaged app; the plugin reports permission or replacement failures.
-    let executable = std::env::current_exe().map_err(|error| error.to_string())?;
-    let bundle = executable
-        .parent()
-        .and_then(|path| path.parent())
-        .and_then(|path| path.parent());
-    if !bundle.is_some_and(|path| path.extension().is_some_and(|ext| ext == "app")) {
-        fail(
-            &app,
-            "install",
-            "Open the installed Beluga.app before installing an update".into(),
-        );
-        return Ok(());
-    }
-    change(&app, |inner| {
+        let package = verified_package(&inner)?;
         inner.view.phase = Phase::Installing;
         inner.view.error = None;
-    });
-    match tauri::async_runtime::spawn_blocking(move || update.install(bytes.as_slice())).await {
+        inner.view.revision += 1;
+        emit(&app, &inner.view);
+        package
+    };
+    match tauri::async_runtime::spawn_blocking(move || install(update, bytes, false)).await {
         Ok(Ok(())) => app.request_restart(),
-        Ok(Err(error)) => fail(&app, "install", error.to_string()),
+        Ok(Err(error)) => fail(&app, "install", error),
         Err(error) => fail(&app, "install", error.to_string()),
     }
     Ok(())
+}
+
+fn verified_package(inner: &Inner) -> Result<(Update, Arc<Vec<u8>>), String> {
+    Ok((
+        inner.update.clone().ok_or("No update candidate")?,
+        inner.bytes.clone().ok_or("No verified update package")?,
+    ))
+}
+
+fn install(update: Update, bytes: Arc<Vec<u8>>, silent: bool) -> Result<(), String> {
+    use std::os::unix::ffi::OsStrExt;
+    let executable = std::env::current_exe().map_err(|error| error.to_string())?;
+    let bundle = executable
+        .ancestors()
+        .nth(3)
+        .filter(|path| path.extension().is_some_and(|ext| ext == "app"))
+        .ok_or("Open the installed Beluga.app before installing an update")?;
+    if silent {
+        // Avoid starting the plugin's interactive administrator fallback on quit.
+        for path in [
+            bundle,
+            bundle.parent().ok_or("Missing installation directory")?,
+        ] {
+            let path =
+                std::ffi::CString::new(path.as_os_str().as_bytes()).map_err(|e| e.to_string())?;
+            // SAFETY: path is a valid NUL-terminated string for the duration of access.
+            if unsafe { libc::access(path.as_ptr(), libc::W_OK | libc::X_OK) } != 0 {
+                return Err(std::io::Error::last_os_error().to_string());
+            }
+        }
+    }
+    update
+        .install(bytes.as_slice())
+        .map_err(|error| error.to_string())
+}
+
+fn failure_marker() -> std::path::PathBuf {
+    crate::app::data_dir().join("update-install-failed")
+}
+
+// AppKit's terminate: can skip ExitRequested. Both it and app.exit() reach Exit.
+// Only use bytes already verified in memory. There is no event loop after this callback.
+pub fn on_quit(app: &tauri::AppHandle) {
+    let Some(state) = app.try_state::<UpdaterState>() else {
+        return;
+    };
+    let package = {
+        let mut inner = state.inner.lock();
+        inner.quitting = true;
+        if !inner.view.auto_update || inner.view.phase != Phase::Ready {
+            return;
+        }
+        let Ok(package) = verified_package(&inner) else {
+            return;
+        };
+        inner.view.phase = Phase::Installing;
+        package
+    };
+    if let Err(error) = install(package.0, package.1, true) {
+        eprintln!("Beluga automatic update: {error}");
+        let _ = std::fs::write(failure_marker(), app.package_info().version.to_string());
+    }
 }
 
 #[tauri::command]
@@ -392,24 +474,30 @@ pub fn close_update_panel(window: tauri::WebviewWindow) -> Result<(), String> {
 }
 
 pub fn setup(app: &tauri::AppHandle) -> tauri::Result<()> {
+    let failed = std::fs::read_to_string(failure_marker())
+        .ok()
+        .is_some_and(|version| version == app.package_info().version.to_string());
+    let _ = std::fs::remove_file(failure_marker());
     app.manage(UpdaterState {
         operation: AsyncMutex::new(()),
         inner: Mutex::new(Inner {
             view: Snapshot {
                 revision: 0,
-                phase: Phase::Idle,
+                phase: if failed { Phase::Error } else { Phase::Idle },
                 current_version: app.package_info().version.to_string(),
                 version: None,
                 notes: None,
                 downloaded: 0,
                 total: None,
-                auto_check: crate::app::update_auto_check(app),
-                error: None,
+                auto_update: crate::app::auto_update(app),
+                error: failed.then(|| "Automatic installation failed on the last quit".into()),
                 retry: "check",
             },
             update: None,
             bytes: None,
             cancel: None,
+            background_download: false,
+            quitting: false,
         }),
     });
     tauri::WebviewWindowBuilder::new(
@@ -420,14 +508,19 @@ pub fn setup(app: &tauri::AppHandle) -> tauri::Result<()> {
     .title("Beluga")
     .title_bar_style(tauri::TitleBarStyle::Overlay)
     .hidden_title(true)
-    .inner_size(492., 560.)
-    .min_inner_size(420., 420.)
+    .inner_size(400., 168.)
+    .resizable(false)
+    .maximizable(false)
+    .minimizable(false)
     .center()
     .visible(false)
     .build()?;
     let handle = app.clone();
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(Duration::from_secs(30)).await;
+        if failed {
+            tokio::time::sleep(Duration::from_secs(24 * 60 * 60)).await;
+        }
         loop {
             check(&handle, false).await;
             tokio::time::sleep(Duration::from_secs(24 * 60 * 60)).await;

@@ -75,8 +75,7 @@ define_class!(
             let y = (icon.origin.y - HEIGHT)
                 .clamp(area.origin.y, (area.origin.y + area.size.height - HEIGHT).max(area.origin.y));
             panel.setFrameOrigin(NSPoint::new(x, y));
-            #[allow(deprecated)]
-            NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
+            // Keep the current Space and application active until Settings is selected.
             panel.makeKeyAndOrderFront(None);
             let _ = app.emit_to(LABEL, "status-menu-opened", ());
         }
@@ -120,7 +119,7 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
     let panel: Retained<MenuPanel> = unsafe {
         msg_send![MenuPanel::alloc(mtm),
             initWithContentRect: bounds,
-            styleMask: NSWindowStyleMask::Borderless,
+            styleMask: NSWindowStyleMask::Borderless | NSWindowStyleMask::NonactivatingPanel,
             backing: NSBackingStoreType::Buffered,
             defer: false
         ]
@@ -131,8 +130,8 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
     panel.setBackgroundColor(Some(&NSColor::clearColor()));
     panel.setHasShadow(true);
     panel.setLevel(NSPopUpMenuWindowLevel);
-    panel.setBecomesKeyOnlyIfNeeded(true);
-    panel.setHidesOnDeactivate(true);
+    panel.setBecomesKeyOnlyIfNeeded(false);
+    panel.setHidesOnDeactivate(false);
     panel.setCollectionBehavior(
         NSWindowCollectionBehavior::CanJoinAllSpaces
             | NSWindowCollectionBehavior::FullScreenAuxiliary
@@ -170,8 +169,27 @@ pub fn install(app: tauri::AppHandle, webview: &NSView, mtm: MainThreadMarker) {
 }
 
 fn dismiss(panel: &MenuPanel) {
-    if panel.isKeyWindow() { panel.resignKeyWindow(); }
     panel.orderOut(None);
+}
+
+pub fn present_settings(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    let mtm = MainThreadMarker::new().expect("settings presentation on main queue");
+    // Tauri owns the NSWindow throughout this synchronous main-thread call.
+    let native = unsafe { &*window.ns_window()?.cast::<objc2_app_kit::NSWindow>() };
+    let previous = native.collectionBehavior();
+    let move_here = !native.isOnActiveSpace()
+        && !previous.contains(NSWindowCollectionBehavior::CanJoinAllSpaces);
+    if move_here {
+        native.setCollectionBehavior(previous | NSWindowCollectionBehavior::MoveToActiveSpace);
+    }
+    let app = NSApplication::sharedApplication(mtm);
+    if app.isHidden() { app.unhide(None); }
+    if native.isMiniaturized() { native.deminiaturize(None); }
+    #[allow(deprecated)]
+    app.activateIgnoringOtherApps(true);
+    native.makeKeyAndOrderFront(None);
+    if move_here { native.setCollectionBehavior(previous); }
+    Ok(())
 }
 
 pub fn hide() {

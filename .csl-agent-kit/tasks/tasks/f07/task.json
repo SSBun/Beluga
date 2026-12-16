@@ -1,0 +1,393 @@
+{
+  "schema": "task/v2",
+  "id": "f07",
+  "title": "F07 自定义补全扩展和独立设置页",
+  "version": 22,
+  "updatedAt": "2026-12-15T14:52:25.100Z",
+  "status": "completed",
+  "scope": "扩展规则从安装、编辑到当前终端补全的完整链路",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "独立十语言设置页管理 JSON、可视化编辑、导入导出、社区目录和项目范围"
+    },
+    {
+      "id": "t2",
+      "description": "静态与受限动态来源接入终端候选并验证插入、隔离和停用"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "results": {
+    "t1": "设置配置未受 TR-1 解析修改影响。独立页真实 WebKit 操作保存 just、开关、导出，输入文件由 WebKit File 事件模拟导入，6 个选项保留且未导入授权。中德同窗口切换及十语言校验通过，见 /tmp/bgf07.Uf5X1b/ui4.log 和 round.log。",
+    "t2": "TR-1 已修复，LoadLocalSpecError 对匹配的相对路径补全规则回退。最终 Rex 见 /tmp/bgf07.Uf5X1b/relative.log 和 faster.log，子命令、选项以及 ./mycli deploy --env production 和 bin/mycli deploy --env development 均捕获 app insert。早期慢速输入偶有未拦截 Tab。all.log 证明 Git 原有及自定义、项目优先、停用，permission.log 记录仅目录 aa quartz-dir，未授权 bb 得到 shell 公共前缀。解析器、Rust、pnpm check、Vite 均通过。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-15T14:31:37.152Z",
+      "kind": "summary",
+      "text": "自查已覆盖本地社区目录、编辑导出、项目优先和真实插入，动态来源限制为目录枚举，无脚本网络。未运行单元测试。未发布外部服务。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:35:14.111Z",
+      "kind": "reset",
+      "text": "首次独立审查因缺少内置规格证据未完成。补足已知命令拒绝扩展参数时的解析路径，实测后重审。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:42:10.042Z",
+      "kind": "summary",
+      "text": "首轮审查证据不全，已核实内置规格，并补上扩展语法合并与解析失败回退。自查包括授权、作用域和录入、导出再导入；不承诺按键时序。未运行单元测试。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:45:51.386Z",
+      "kind": "review",
+      "text": "确认 TR-1，相对路径本地规格缺失被早退，需为已启用的匹配扩展放行此错误。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:47:52.003Z",
+      "kind": "summary",
+      "text": "已逐项复查 TR-1 相对路径，仅匹配启用扩展时回退。独立 Rex 多轮命中，时序不稳限制保留。未跑单测。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:52:20.356Z",
+      "kind": "review",
+      "text": "复核 24 个 SHA256 均一致，TR-1 已通过相对路径缺失本地规格回退修复并有真实插入证据，复审未发现阻断项。",
+      "planRevision": 1
+    }
+  ],
+  "states": {},
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "taskId": "f07",
+      "snapshot": "snapshot:f07:39c1e283d61da071681875057312c2042cafc207e77b3d7b3deb197c1ec37644",
+      "model": "magpie/codex/gpt-6.1-sol:low",
+      "fingerprint": "39c1e283d61da071681875057312c2042cafc207e77b3d7b3deb197c1ec37644",
+      "files": [
+        "extensions/README.md",
+        "extensions/just.json",
+        "extensions/ruff.json",
+        "extensions/zola.json",
+        "packages/autocomplete-parser/src/parseArguments.ts",
+        "packages/autocomplete/src/providers.ts",
+        "packages/types/global.d.ts",
+        "src-tauri/src/app.rs",
+        "src-tauri/src/app/extensions.rs",
+        "src-tauri/src/app/smart.rs",
+        "src/App.tsx",
+        "src/ExtensionSettings.tsx",
+        "src/autocomplete-host.ts",
+        "src/extensions.css",
+        "src/locales/de.json",
+        "src/locales/en.json",
+        "src/locales/es.json",
+        "src/locales/fr.json",
+        "src/locales/ja.json",
+        "src/locales/ko.json",
+        "src/locales/pt.json",
+        "src/locales/ru.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json"
+      ],
+      "runId": "63583b87-63d9-48f6-8455-1bcf572e71a0",
+      "mode": "independent subagent",
+      "workspaceEvidence": [
+        {
+          "file": "packages/autocomplete/src/parser/hooks.ts",
+          "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+        },
+        {
+          "file": "packages/autocomplete/src/state/insertion.ts",
+          "sha256": "4449e7bfd073727ba4d309042b9f62897a5574f0e4de6cb82972f41992d7a88b"
+        },
+        {
+          "file": "packages/autocomplete/src/state/index.ts",
+          "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+        },
+        {
+          "file": "src-tauri/src/app/specs.rs",
+          "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+        },
+        {
+          "file": "src-tauri/specs/manifest.json",
+          "sha256": "91f37f70f81456cd6681d159ca71b52584bed7d1df8681da0ad72ce9de6afaa6"
+        },
+        {
+          "file": "packages/autocomplete/src/state/generators.ts",
+          "sha256": "8df557d2077478bc5b4235bca9f5d85181729eea02043976b9d9f24e9818c36f"
+        },
+        {
+          "file": "src-tauri/src/app/cli_help.rs",
+          "sha256": "3602b99efd9609f1b82415e6647f6588ff63019145e399ccf4b659c82736419f"
+        },
+        {
+          "file": "packages/autocomplete-parser/src/loadSpec.ts",
+          "sha256": "882e6f2178f4570cd89a150c740659e6134d8876056f124781dddc56a61318c9"
+        },
+        {
+          "file": "packages/autocomplete-parser/src/loadHelpers.ts",
+          "sha256": "79ce22219ccddf78836336f9f8645c522323ccf5be6bed8ebad4ab4898a17f09"
+        }
+      ],
+      "outcome": "findings",
+      "findings": [
+        "TR-1 | Severity: P2 | Location: packages/autocomplete-parser/src/parseArguments.ts:851-854 | Issue: 缺少本地规格时，解析回退排除了合法的相对路径扩展命令。保存并启用规则 {\"name\":\"./mycli\",\"subcommands\":[{\"name\":\"deploy\",\"options\":[{\"name\":\"--env\",\"suggestions\":[\"production\"]}]}]} 后，输入 ./mycli deploy --env pr，在没有旧式本地 JS 规格的正常场景下无法完成扩展解析；bin/mycli 同样受影响。Evidence: src-tauri/src/app/extensions.rs:41-45、72 接受名称中的点和斜杠，原生 candidates 在 169 行也按完整命令名匹配；loadSpec.ts:78-105 将这些命令定位为 LOCAL，153-162 调用 importSpecFromFile；loadHelpers.ts:36-43 在规格不存在时抛出 LoadLocalSpecError。但 parseArguments.ts:853-854 仅对 tokenText[0].startsWith(\"/\") 放行该错误，因此在 857 行合并扩展 grammar 之前退出。parser/hooks.ts:60-63 将异常交给 state/index.ts:514-521，恢复初始解析结果和隐藏状态，原生候选返回不能建立正确的当前参数解析上下文。Impact: 设置页允许保存的常见项目 CLI 调用形式不能正常提供参数补全，新增解析回退只覆盖裸命令和绝对路径命令。Suggested next step: 对已匹配启用扩展的 LOCAL 规格缺失统一提供 grammar 回退，保留禁用规格及实际规格加载错误的处理边界；核验 ./mycli 和 bin/mycli 从子命令、选项到值的完整接受插入路径。"
+      ],
+      "risks": [
+        "F07 已知规格冲突：本轮独立检查确认 grammar 合并与 UpdateStateError 回退位于当前解析入口，并核对 manifest.json:991 的 git.js 大小为 357412、SHA256 为 3659f96bb166adf6bdd57e04bea736551fd680f46e0cc3a538213d5478a3a632。本轮未自行解压 specs.bin 或重放终端插入；git status 与 git xship 的运行行为依据作者证据。此项不阻塞上述静态代码 finding 的验证，但限制对全部内置规格冲突场景的结论。",
+        "F07 Tab 时序稳定性：作者明确报告部分 Tab 时序不稳，未提供本轮可独立检查的完整事件日志，无法确定原因及影响范围；未作为已证实缺陷编号，不阻塞静态代码审查，交互稳定性仍待主会话核验。"
+      ],
+      "previous": [],
+      "checks": "实际模式为只读代码审查。按 review.files 对全部 24 个文件从首行顺序读取至末尾，包含十种语言文件、三个内置目录规则及 README；另读取所授予的解析 hooks、state/index、insertion、generators、specs.rs、cli_help.rs，并追踪 autocomplete-host → extensions scopes → parseArguments → loadSpec/loadHelpers，以及 providers → smart_candidates → Repository::candidates 和解析失败后的状态消费者。检查 parseArguments.ts、app.rs、smart.rs 的 Git diff 与相关文件状态，结束时重复检查解析 diff，所见改动保持一致。未运行测试、构建、宿主 CLI，未修改文件或任务状态。",
+      "authorEvidence": "仅继承用户提供的运行说明：主会话解压 manifest 指向的 git.js 并校验 SHA256、大小及 status/xship 内容；隔离 Rex 会话记录 git status、git xship --env production、mycli deploy --env development、项目优先的 xx local 四次 app insert，停用 yy 无插入；文件名补全的应用与 Shell 来源存在轮次差异；Tauri 设置保存 just、启用及导出，模拟接口 WebKit 重新导入与中德切换；pnpm check、两个 TS 项目、Rust 与 Vite 构建通过，未跑单元测试。这些运行结果未由本轮重现，也未提供相对路径 CLI 场景的覆盖证据。",
+      "limits": "范围仅限所供 snapshot:f07:39c1e283d61da071681875057312c2042cafc207e77b3d7b3deb197c1ec37644 中的 F07；共享文件其它任务改动未作独立审计。快照身份采用宿主提供的标识，未自行计算全量指纹；重复检查的关键解析 diff 未见漂移。manifest 仅读取开头及检索 git.js 条目，未完整读取或解压二进制规格集合。此前说明为 incomplete 且无 finding ID，当前 ledger 为空，因此没有既有 TR-ID 需要处置。TR-1 为代码路径证据，尚无本轮运行复现。"
+    },
+    {
+      "taskId": "f07",
+      "snapshot": "snapshot:f07:a02da9c7f9426a1b0b6d20dbd26e5c8eef0a8f3db32c43e0c34b266c509f5e2f",
+      "model": "magpie/codex/gpt-6.1-sol:low",
+      "fingerprint": "a02da9c7f9426a1b0b6d20dbd26e5c8eef0a8f3db32c43e0c34b266c509f5e2f",
+      "files": [
+        "extensions/README.md",
+        "extensions/just.json",
+        "extensions/ruff.json",
+        "extensions/zola.json",
+        "packages/autocomplete-parser/src/parseArguments.ts",
+        "packages/autocomplete/src/providers.ts",
+        "packages/types/global.d.ts",
+        "src-tauri/src/app.rs",
+        "src-tauri/src/app/extensions.rs",
+        "src-tauri/src/app/smart.rs",
+        "src/App.tsx",
+        "src/ExtensionSettings.tsx",
+        "src/autocomplete-host.ts",
+        "src/extensions.css",
+        "src/locales/de.json",
+        "src/locales/en.json",
+        "src/locales/es.json",
+        "src/locales/fr.json",
+        "src/locales/ja.json",
+        "src/locales/ko.json",
+        "src/locales/pt.json",
+        "src/locales/ru.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json"
+      ],
+      "runId": "9b45ff8d-aec8-46c3-b50e-1da57613079f",
+      "mode": "independent subagent",
+      "workspaceEvidence": [
+        {
+          "file": "packages/autocomplete-parser/src/loadSpec.ts",
+          "sha256": "882e6f2178f4570cd89a150c740659e6134d8876056f124781dddc56a61318c9"
+        },
+        {
+          "file": "packages/autocomplete-parser/src/loadHelpers.ts",
+          "sha256": "79ce22219ccddf78836336f9f8645c522323ccf5be6bed8ebad4ab4898a17f09"
+        },
+        {
+          "file": "packages/autocomplete/src/parser/hooks.ts",
+          "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+        },
+        {
+          "file": "packages/autocomplete/src/state/index.ts",
+          "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+        },
+        {
+          "file": "packages/autocomplete/src/state/insertion.ts",
+          "sha256": "4449e7bfd073727ba4d309042b9f62897a5574f0e4de6cb82972f41992d7a88b"
+        },
+        {
+          "file": "packages/autocomplete-parser/src/errors.ts",
+          "sha256": "730b5991e8de62a455e4aff28b5c03d960bfe5ccc3ff39c74d9839f5ca7ee01a"
+        }
+      ],
+      "outcome": "no blocking findings",
+      "findings": [],
+      "risks": [
+        "非阻断验证限制：本次未独立运行 Rex 或原生 WebKit，也未复现作者提及的偶发慢速输入未接收到 Tab。静态检查未证明该现象由 F07 引起；其频率、触发条件及对补全接受的影响仍不确定。",
+        "快照身份依赖主会话证据：采用主会话在版本 18 对 review.files 全部 24 文件逐个 SHA256 与 snapshot:f07:a02da9c7f9426a1b0b6d20dbd26e5c8eef0a8f3db32c43e0c34b266c509f5e2f 一致的核验结果。本次工具不能独立计算 SHA256；最终适用性以主会话承诺的结束后重核仍一致为条件，若发生漂移则需重新确认受影响范围。当前未观察到漂移，不阻断本次静态复审。"
+      ],
+      "previous": [
+        "TR-1：已解决。packages/autocomplete-parser/src/parseArguments.ts:853-860 将命中启用扩展的 LOCAL LoadLocalSpecError 纳入回退，不再要求命令以 / 开头，因此 ./mycli 和 bin/mycli 均可继续合并扩展 grammar。已核对 loadSpec.ts:78-105、153-162 与 loadHelpers.ts:31-44 的实际本地规格加载入口；DisabledSpecError、已有 JS 规格导入/解析错误不符合该回退条件。扩展 grammar 经 parseArguments.ts:774-788 建立子命令与选项参数上下文，当前搜索词经 providers.ts:172-221 合并候选，由 state/insertion.ts:26-91、179-258 计算补齐文本并绑定当前会话和预期 buffer，原生 app.rs:956-980 检查启用、聚焦和运行状态后发送插入。作者报告的四种相对路径调用捕获 app insert 与该路径一致；本次未独立重跑这些交互。"
+      ],
+      "checks": "实际模式为独立只读复审。已从第 1 行开始，逐文件按工具返回的 continuation 顺序读完 review.files 全部 24 文件：extensions/README.md、just.json、ruff.json、zola.json；packages/autocomplete-parser/src/parseArguments.ts；packages/autocomplete/src/providers.ts；packages/types/global.d.ts；src-tauri/src/app.rs、app/extensions.rs、app/smart.rs；src/App.tsx、ExtensionSettings.tsx、autocomplete-host.ts、extensions.css；以及 de、en、es、fr、ja、ko、pt、ru、zh-CN、zh-TW 十份语言 JSON。检查了相关 Git 工作区差异和状态，包括解析器的 staged 差异为空、扩展设置页与原生扩展仓库为未跟踪文件；未把未跟踪文件误作无实现。另读取 loadSpec.ts、loadHelpers.ts、errors.ts、parser/hooks.ts 及 state/index.ts、state/insertion.ts，追踪加载失败、解析错误恢复、候选合并、搜索词替换和原生插入边界。核对独立页面入口、JSON/可视化草稿与保存、项目作用域选择、启停事件刷新、导入默认停用与撤销权限、单规则导出、内置目录和动态目录授权。未发现有证据支持的新增阻断问题。未执行测试、构建、写入或任务状态操作。",
+      "authorEvidence": "继承且未独立重跑的证据来自本轮委托文本：主会话版本 18 的全部 24 文件 SHA256 一致性核验；作者在隔离 Rex 中对 ./mycli deploy、./mycli deploy --env、./mycli deploy --env production、bin/mycli deploy --env development 捕获 app insert；git status、git xship --env production、项目覆盖、动态目录和禁用实测；manifest 解压 git.js 哈希一致且无 xship；just 保存、开启和导出，以及模拟接口原生 WebKit 重新导入、中德切换；pnpm check、两个 TypeScript 项目、Rust 与 Vite 构建通过，未跑单元测试。未提供这些实测的原始日志或独立制品路径，因此以上仅列为作者/主会话报告，不作为本次执行结果。",
+      "limits": "复审覆盖完整 24 文件当前读取内容，且共享文件仅评估 F07 扩展功能相关路径，未扩展审计其他功能。原始需求采用本轮明确列出的独立扩展页、JSON、可视化编辑、项目作用域、启停、导入导出、内置社区目录、目录授权及补全范围，并结合 extensions/README.md 的格式约束。交互表现、系统文件选择器和实际终端按键传递依赖继承证据；本次结论为静态复审未发现阻断问题，不构成完成授权。结束后的完整快照重核由主会话执行。"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "跨 WebKit、规则解析、终端补全、权限及持久化，需独立检查",
+    "status": "passed",
+    "files": [
+      {
+        "file": "extensions/README.md",
+        "sha256": "d8bd0597fbd32f47b7a2efc6d359f5dc60fc5f0fb951f6058eef31a243fc1089",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "extensions/just.json",
+        "sha256": "d6d8027c2f83349e6ae030398a009c165cc56567b04320a575539a643de57dbf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "extensions/ruff.json",
+        "sha256": "69b4b135c30533751d640b7980c468ccd1986bad265a54415f7a2293e3acc567",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "extensions/zola.json",
+        "sha256": "7f313959be698b6d487040d0c41530d6e30f7f3b752d5d3102043e1227f8e2de",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/parseArguments.ts",
+        "sha256": "d1971dc438175af055861d13f1adf5c9acbbf8d0ab67f7d91202ce78dc54a351",
+        "git": "1173ae9a25bf7c7fe47311b0465bbd299fd7bd41be99a0a3a6505f2a40f846ed"
+      },
+      {
+        "file": "packages/autocomplete/src/providers.ts",
+        "sha256": "1f82c6d28ca426b979f1b2037adcf78b4141911c96d36ae466bcd24e33217c3b",
+        "git": "a8ef94cb6df290f9bd9ef112b186b5ad9e29463fade2d8dd2db435be0dd39f34"
+      },
+      {
+        "file": "packages/types/global.d.ts",
+        "sha256": "e06f8197f913004e40cc093f5c6cb13b5fa7ba1f2b416380ed2e288a1a18e000",
+        "git": "d4fb71ff6cccb259810f86d8fec5e76dc86efdd9601b8bbfc849cfbae5b84026"
+      },
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "73a536b24deed06adf1805e3467a03ba5bfa5eca51cd552440ea1abad1dad062",
+        "git": "8ead607ca6d9d24f7f201950739c2146803431e7797b1a55de96d25f58bf7505"
+      },
+      {
+        "file": "src-tauri/src/app/extensions.rs",
+        "sha256": "d2e6093e97a989d139f9f8111452ad66a683e24976d52041b6893208750c2528",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/app/smart.rs",
+        "sha256": "06397cc0a6a0a0a33fe7fe5b4e0a93a6b7b4bf393a407fb3229be887f6c5c0e1",
+        "git": "20b9b4d75db03af31a0eca27515d97dac8e79b30de8d179e29e598986e75617c"
+      },
+      {
+        "file": "src/App.tsx",
+        "sha256": "cc021d716a04fed9bd5543e7c2ddf4ce7e81a703f8ae1fb874863734ab69a5c4",
+        "git": "d9b43a714dd8015e8ab35cd25d2e51bf61971a6ab9c9200376e2c29d64d58fa5"
+      },
+      {
+        "file": "src/ExtensionSettings.tsx",
+        "sha256": "b3f29e308af18466cabe4177712f791f0ef57da6269d08cf2cee0c680fe84539",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/autocomplete-host.ts",
+        "sha256": "0796f9dcdeb71e4a2699422c735fc6c844f469cf625430b7105bb304f82980f5",
+        "git": "d72aa8c6df3608d8be41a0e94196e318bbe04edea0427cc918a8b442def51c7c"
+      },
+      {
+        "file": "src/extensions.css",
+        "sha256": "4d59971c4f29749359e5a1e3f9479bcd9beddd1a3f75c18bf92817f38520dcb3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "02fc50abdba39592e1b931c5b4d8a13d72e159187ce7dd44abdf6d3e81c5bafb",
+        "git": "da98d169d78729d465f821296e66610b109a9e1f4c5770b4592f65f4e4c02783"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "0101b7a94b7adde409eb02d3f573fc9b0ff1a6cd98c18d061f0a72902de4b49c",
+        "git": "92c2cf16bca6699208f26ac88dae7bd0f590499fea1072209cf8b12a3bbb3091"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "071da9ef52edd2752d94e4f6d755daed21a6ba4b6c1fbd8605ec43a1bca8488b",
+        "git": "42cd971f1e57b8183e7286c21d0101f3835016519c42620688bd2848a1b14d14"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "0d40a217e55e7fa576ab00bac78ccf73903c4628d2c0310fbefa96052a83f327",
+        "git": "cab3261726421446875ea3220679882d6bc9d53acc60a222104d1809114706b2"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "7ef83ee12848e8cf568fb3472e855fe783b1c301d5e23718b957d033db4b157c",
+        "git": "2c4799236a9c68b16d55ca354ce9c05b910fa79a2a7c81e02b8f438cbcf0208c"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "89c6fbb5f963472dc693807a81fd5cce63f4a2ebfe2060d2ba2bfba91bfefb87",
+        "git": "0a6b0895ee789e5c4465e96f0b3e247a523f982dfd8866e03106f7c775cfd201"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "9467b2ea1a17a96e12eadf68527498f95cefc39d8bbc437c99cd36bde4391923",
+        "git": "8f6d35fb4a020af874b8b76f39579a75af7d3f31a4b92ead85a43d0d44d1d9ce"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "18e86f5fe9cf76db232516cf259e836e0e1f16575faf8496a9d69415e02cdb71",
+        "git": "2d3f4120e902a353de82d0282767ac16aa3f8cd5f7db92e638cedc1d3b2d238d"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "7e915d807d848de9829b9475e1c7e52d76adccb7338b0ddbc1dd8e5917ad90db",
+        "git": "c24752ffa551774bb374cea74d34d69583cf22b3bb777ef34e29396a84013b33"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "53dee939e83f2fc17a76fab0a5eaf98589ba25454e432309bd1dfb0c00b83093",
+        "git": "a914cdfee5f8a6dfa366fc41f7afd9e573161d3af20a03dfc8b3bcac020ac6a8"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a02da9c7f9426a1b0b6d20dbd26e5c8eef0a8f3db32c43e0c34b266c509f5e2f",
+    "snapshot": "snapshot:f07:a02da9c7f9426a1b0b6d20dbd26e5c8eef0a8f3db32c43e0c34b266c509f5e2f",
+    "extra": [
+      {
+        "file": "packages/autocomplete-parser/src/loadSpec.ts",
+        "sha256": "882e6f2178f4570cd89a150c740659e6134d8876056f124781dddc56a61318c9"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/loadHelpers.ts",
+        "sha256": "79ce22219ccddf78836336f9f8645c522323ccf5be6bed8ebad4ab4898a17f09"
+      },
+      {
+        "file": "packages/autocomplete/src/parser/hooks.ts",
+        "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+      },
+      {
+        "file": "packages/autocomplete/src/state/index.ts",
+        "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+      },
+      {
+        "file": "packages/autocomplete/src/state/insertion.ts",
+        "sha256": "4449e7bfd073727ba4d309042b9f62897a5574f0e4de6cb82972f41992d7a88b"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/errors.ts",
+        "sha256": "730b5991e8de62a455e4aff28b5c03d960bfe5ccc3ff39c74d9839f5ca7ee01a"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复审后核对 24 文件哈希、pnpm check、补全 TS、Rust 构建与 git diff --check 通过。结合最终解析器构建和 Vite、Rex 相对路径插入与 WebKit 设置验证。部分 Tab 未拦截，未跑单测。",
+    "at": "2026-12-15T14:52:24.457Z"
+  },
+  "completedAt": "2026-12-15T14:52:25.100Z"
+}

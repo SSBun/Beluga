@@ -1,0 +1,48 @@
+.completion-doc {
+  flex: none;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  padding: 10px 12px;
+  border-radius: 5px;
+  color: rgb(var(--main-text-color));
+  background: rgb(var(--main-bg-color));
+  box-shadow: 0 0 3px rgb(85 85 85 / 85%);
+  line-height: 1.45;
+  font-size: var(--font-size);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.completion-doc header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-weight: 650;
+}
+.completion-doc code, .completion-doc header span {
+  font-family: var(--font-family, Monaco), monospace;
+  font-size: .95em;
+}
+.completion-doc header span, .completion-doc small {
+  opacity: .72;
+  font-weight: 500;
+}
+.completion-doc-usage {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: rgb(var(--main-text-color) / 7%);
+}
+.completion-doc small { font-size: .8em; }
+.completion-doc p { margin: 7px 0 0; white-space: pre-wrap; }
+.completion-doc-arg { border-top: 1px solid rgb(var(--description-border-color)); padding-top: 6px; }
+.completion-doc-arg code { font-weight: 600; }
+.autocomplete-modern .completion-doc { border-radius: 8px; padding: 9px 11px; }
+.autocomplete-modern .completion-doc-usage { background: rgb(var(--selected-bg-color) / 12%); }
+.completion-doc[data-position="bottom"] { padding-block: 7px; }

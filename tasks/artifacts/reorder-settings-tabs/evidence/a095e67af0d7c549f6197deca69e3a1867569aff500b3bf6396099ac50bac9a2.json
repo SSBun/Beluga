@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "reorder-settings-tabs",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "f47a5ed6f6861724e760ac537a215ec975c74639088b1dc11af0aa4e9d090cd0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "44cc2054c0f6db9b9182f22bc5363f3e12172738"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "44cc2054c0f6db9b9182f22bc5363f3e12172738",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

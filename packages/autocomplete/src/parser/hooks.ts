@@ -14,20 +14,6 @@ function usePrevious<T>(value: T) {
   return ref.current;
 }
 
-const isBufferDifferenceFromTyping = (
-  oldBuffer: string,
-  newBuffer: string,
-): boolean => {
-  // Determine whether the difference between two better states is likely from typing,
-  // as opposed to pasting text or scrolling through history.
-  if (!oldBuffer.startsWith(newBuffer) && !newBuffer.startsWith(oldBuffer)) {
-    return false;
-  }
-  // TODO: maybe play with this threshold? For now we will allow only a difference
-  // of one character to be considered typing.
-  return Math.abs(oldBuffer.length - newBuffer.length) < 2;
-};
-
 export const useParseArgumentsEffect = (
   setLoading: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
@@ -41,6 +27,13 @@ export const useParseArgumentsEffect = (
   );
   const context = useAutocompleteStore(shellContextSelector, shallow);
 
+  const change = useAutocompleteStore((state) => state.terminalState.bufferChange);
+  const [helpRevision, setHelpRevision] = React.useState(0);
+  useEffect(() => {
+    const refresh = () => setHelpRevision((value) => value + 1);
+    window.addEventListener("beluga-help-changed", refresh);
+    return () => window.removeEventListener("beluga-help-changed", refresh);
+  }, []);
   const oldCommand = usePrevious(command);
 
   useEffect(() => {
@@ -57,14 +50,12 @@ export const useParseArgumentsEffect = (
         setLoading(false);
 
         const hasBackspacedToNewToken =
+          change !== "restored" &&
+          tokens.length > 0 &&
           tokens.length < oldTokens.length &&
           oldTokens[tokens.length - 1].text === tokens[tokens.length - 1].text;
 
-        const text = command?.originalTree.text ?? "";
-        const oldText = oldCommand?.originalTree.text ?? "";
-        const largeBufferChange = !isBufferDifferenceFromTyping(text, oldText);
-
-        setParserResult(result, hasBackspacedToNewToken, largeBufferChange);
+        setParserResult(result, hasBackspacedToNewToken, change === "large");
       })
       .catch((err) => {
         if (!isMostRecentEffect) return;
@@ -75,5 +66,5 @@ export const useParseArgumentsEffect = (
     return () => {
       isMostRecentEffect = false;
     };
-  }, [command, setParserResult, onError, context, setVisibleState]);
+  }, [command, change, helpRevision, setParserResult, onError, context, setVisibleState]);
 };

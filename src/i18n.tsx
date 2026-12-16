@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import en from "./locales/en.json";
@@ -33,17 +33,7 @@ function isLanguage(value: unknown): value is Language {
   return languages.some(({ code }) => code === value);
 }
 
-export function systemLanguage(preferences: readonly string[]): Language {
-  for (const preference of preferences) {
-    const code = preference.toLowerCase().replaceAll("_", "-");
-    if (code === "zh" || code.startsWith("zh-")) {
-      return /(?:^|-)(?:hant|tw|hk|mo)(?:-|$)/.test(code) ? "zh-TW" : "zh-CN";
-    }
-    const base = code.split("-")[0];
-    if (isLanguage(base)) return base;
-  }
-  return "en";
-}
+const defaultLanguage: Language = "en";
 
 export function translate(language: Language, key: MessageKey, values: Message["values"] = {}): string {
   const template = catalogs[language]?.[key] || en[key];
@@ -51,6 +41,7 @@ export function translate(language: Language, key: MessageKey, values: Message["
 }
 
 type LanguageContext = {
+  t: (key: MessageKey, values?: Message["values"]) => string;
   language: Language;
   ready: boolean;
   saving: boolean;
@@ -60,7 +51,7 @@ type LanguageContext = {
 const Context = createContext<LanguageContext | null>(null);
 
 export function LanguageProvider({ children, mainWindow }: { children: React.ReactNode; mainWindow: boolean }) {
-  const [language, setLanguage] = useState<Language>(() => systemLanguage(navigator.languages));
+  const [language, setLanguage] = useState<Language>(defaultLanguage);
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [menuRevision, setMenuRevision] = useState(0);
@@ -77,7 +68,7 @@ export function LanguageProvider({ children, mainWindow }: { children: React.Rea
       try {
         const saved = await invoke<string | null>("get_app_language");
         if (active && current === revision.current) {
-          setLanguage(isLanguage(saved) ? saved : systemLanguage(navigator.languages));
+          setLanguage(isLanguage(saved) ? saved : defaultLanguage);
           setError(null);
         }
       } catch (cause) {
@@ -131,13 +122,14 @@ export function LanguageProvider({ children, mainWindow }: { children: React.Rea
     }
   }
 
-  return <Context.Provider value={{ language, ready, saving, error, changeLanguage }}>{children}</Context.Provider>;
+  const t = useCallback((key: MessageKey, values?: Message["values"]) => translate(language, key, values), [language]);
+  return <Context.Provider value={{ language, ready, saving, error, changeLanguage, t }}>{children}</Context.Provider>;
 }
 
 export function useLanguage() {
   const context = useContext(Context);
   if (!context) throw new Error("LanguageProvider is required");
-  return { ...context, t: (key: MessageKey, values?: Message["values"]) => translate(context.language, key, values) };
+  return context;
 }
 
 export function ErrorFeedback({ error }: { error: string }) {

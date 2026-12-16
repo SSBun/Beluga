@@ -1,0 +1,59 @@
+home /tmp/brx-znent334
+initial window:01a25496-f91a-7a7b-b11d-cc2a30b8889b
+app 58566 None True
+[OK]            Beluga service is responding.
+[OK]            The Beluga terminal helper is executable.
+[INFO]          Terminal integration is disabled. Enable it in Beluga if you want autocomplete.
+[OK]            Beluga has macOS Accessibility permission.
+
+No issues found.
+('d0c3de', 'helper', 'focus', True, None, None, None, None)
+('d0c3de', 'helper', 'context', None, None, None, None, None)
+('d0c3de', 'helper', 'buffer', None, '', 0, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('d0c3de', 'helper', 'buffer', None, 'l', 1, '/private/tmp/brx-znent334/cli', None)
+('d0c3de', 'helper', 'buffer', None, 'ls', 2, '/private/tmp/brx-znent334/cli', None)
+('d0c3de', 'helper', 'buffer', None, 'ls ', 3, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'intercept', None, None, None, None, True)
+A-new [(0.04, True)] true, AXTextArea
+('d0c3de', 'helper', 'focus', False, None, None, None, None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('012f64', 'helper', 'context', None, None, None, None, None)
+('012f64', 'helper', 'buffer', None, '', 0, '/private/tmp/brx-znent334/cli', None)
+('012f64', 'helper', 'focus', True, None, None, None, None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+('None', 'app', 'intercept', None, None, None, None, False)
+('012f64', 'helper', 'buffer', None, 'c', 1, '/private/tmp/brx-znent334/cli', None)
+('012f64', 'helper', 'buffer', None, 'cd', 2, '/private/tmp/brx-znent334/cli', None)
+('012f64', 'helper', 'buffer', None, 'cd ', 3, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'intercept', None, None, None, None, True)
+B-new [(0.03, True)] true, AXTextArea
+('012f64', 'helper', 'focus', False, None, None, None, None)('d0c3de', 'helper', 'focus', True, None, None, None, None)
+
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+A-switch [(0.02, True)] true, AXTextArea
+('d0c3de', 'helper', 'focus', False, None, None, None, None)('012f64', 'helper', 'focus', True, None, None, None, None)
+
+('None', 'app', 'intercept', None, None, None, None, False)
+('None', 'app', 'intercept', None, None, None, None, True)
+B-switch [(0.03, True)] true, AXTextArea
+('d0c3de', 'helper', 'buffer', None, 'ls -', 4, '/private/tmp/brx-znent334/cli', None)
+B-background [(0.03, True)] true, AXTextArea
+A b'> ls -\n'
+B b'> cd\n'
+('012f64', 'helper', 'key', None, None, None, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'insert', None, None, None, None, None)
+('012f64', 'helper', 'buffer', None, 'cd Library/', 11, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'intercept', None, None, None, None, False)
+after-tab b'> ls -\n' b'> cd Library/\n'
+('d0c3de', 'helper', 'focus', True, None, None, None, None)('012f64', 'helper', 'focus', False, None, None, None, None)
+
+('None', 'app', 'intercept', None, None, None, None, True)
+A-again [(0.03, False), (0.31, True)] true, AXTextArea
+('d0c3de', 'helper', 'buffer', None, '', 0, '/private/tmp/brx-znent334/cli', None)
+('None', 'app', 'intercept', None, None, None, None, False)
+('d0c3de', 'helper', 'buffer', None, 'git che', 7, '/private/tmp/brx-znent334/cli', None)
+paste [(0.04, False)] true, AXTextArea
+B b'> cd Library/\n'

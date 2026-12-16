@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "settings-overscroll",
+  "files": [
+    {
+      "path": "src/style.css",
+      "sha256": "753058990c985a3958d9345e492eb9bd459835ddf827bbdcc1a87615b8296a2e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

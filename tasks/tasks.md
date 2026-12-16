@@ -1,12 +1,62 @@
 # 任务索引
 
+- [Beluga Pro 购买与授权（功能路线图最后一项）](tasks/beluga-pro.md) — Pending (2026-12-15 21:37)
+
+- [录制和禁用终端快捷键](tasks/record-shortcuts.md) — Completed (2026-12-15 21:15)
+
+- [快捷键设置与命令面板单次组合键](tasks/terminal-shortcuts.md) — Completed (2026-12-15 19:44)
+
+- [F12 终端命令面板](tasks/command-palette.md) — Completed (2026-12-15 19:26)
+
+- [F11.2 上下文预测与基准测试](tasks/contextual-prediction.md) — Completed (2026-12-15 16:54)
+
+- [F11.1 本地下一条命令预测](tasks/next-command-prediction.md) — Completed (2026-12-15 16:44)
+
+- [加重设置分组标题](tasks/settings-heading-weight.md) — Completed (2026-12-15 15:50)
+
+- [解析自定义 CLI 子命令](tasks/cli-help-subcommands.md) — Completed (2026-12-15 13:43)
+
+- [关闭设置窗口越界回弹](tasks/settings-overscroll.md) — Completed (2026-12-15 10:16)
+
+- [F06.4 可信 CLI 帮助与补全](tasks/trusted-cli-help.md) — Completed (2026-12-15 10:25)
+
+- [F06.3 内置 TLDR 示例与复制](tasks/bundled-examples.md) — Completed (2026-12-15 01:57)
+
+- [将使用统计置于关于正上方](tasks/usage-above-about.md) — Completed (2026-12-15 01:52)
+
+- [F06.2 本地手册补充说明](tasks/local-man-preview.md) — Completed (2026-12-15 01:49)
+
+- [调整设置侧边栏顺序](tasks/reorder-settings-tabs.md) — Completed (2026-12-15 01:45)
+
+- [F06.1 离线命令与参数文档预览](tasks/completion-doc-preview.md) — Completed (2026-12-15 01:40)
+
+- [随版本内置补全规格并移除运行时 CDN 依赖](tasks/bundle-completion-specs.md) — Completed (2026-12-15 01:27)
+
+- [展示 Beluga 补全使用统计和节省输入量](tasks/usage-statistics.md) — Completed (2026-12-15 01:31)
+
+- [统一 Beluga 默认语言为英语](tasks/default-english.md) — Completed (2026-12-15 01:07)
+
+- [F05.2 高级历史搜索](tasks/advanced-history-search.md) — Completed (2026-12-15 00:58)
+
+- [F05.1 交互式历史搜索](tasks/interactive-history-search.md) — Completed (2026-12-15 00:45)
+
+- [固定授权引导浮窗高度并使用真实应用图标](tasks/fixed-permission-guide.md) — Completed (2026-12-15 00:31)
+
 - [提交本会话 Beluga 功能与任务记录](tasks/commit-session-features.md) — Completed (2026-12-15 00:27)
+
+- [精简更新卡片并增加可选自动更新](tasks/compact-update-card.md) — Completed (2026-12-15 00:22)
 
 - [F04.2 多占位符、动态变量与片段编辑器语法高亮](tasks/advanced-snippet-editor.md) — Completed (2026-12-14 23:54)
 
+- [补齐 Beluga 界面十种语言并规范新增文案](tasks/complete-settings-localization.md) — Completed (2026-12-14 23:50)
+
 - [优化命令片段设置页布局](tasks/improve-snippets-layout.md) — Completed (2026-12-14 23:15)
 
+- [补充智能历史控件说明](tasks/explain-smart-history-controls.md) — Completed (2026-12-14 23:07)
+
 - [实现 F04.1 基础命令片段](tasks/implement-basic-snippets.md) — Completed (2026-12-14 21:37)
+
+- [调整 Beluga 设置页分组和侧栏](tasks/reorganize-beluga-settings.md) — Completed (2026-12-14 20:03)
 
 - [过滤智能历史中的空白候选和无效输入](tasks/filter-invalid-smart-history.md) — Completed (2026-12-14 19:41)
 
@@ -14,13 +64,29 @@
 
 - [在终端设置显示各连接会话的状态](tasks/beluga-session-status.md) — Completed (2026-12-14 17:19)
 
+- [修复并测试 Rex 新建和切换会话后的补全显示](tasks/fix-session-completion-delay.md) — Blocked (2026-12-14 17:32)
+
+- [排查新建或切换终端会话后候选显示延迟](tasks/diagnose-session-completion-delay.md) — Completed (2026-12-14 17:07)
+
 - [实现 Beluga v0.4.0 智能补全](tasks/beluga-smart-completion.md) — Blocked (2026-12-14 17:30)
+
+- [单独提交 zsh 历史建议修复](tasks/commit-zsh-inline-suggestions.md) — Completed (2026-12-14 16:56)
 
 - [创建 Beluga 功能待办主题](tasks/create-feature-todo.md) — Completed (2026-12-14 15:53)
 
+- [排除未接受的 zsh 历史建议对补全的干扰](tasks/fix-zsh-inline-suggestions.md) — Completed (2026-12-14 15:54)
+
+- [排查 Rex 在 Beluga 子目录中 cd 候选未显示](tasks/diagnose-cd-subdirectory.md) — Completed (2026-12-14 15:42)
+
 - [核查 Beluga 分层与协议](tasks/explain-beluga-layers.md) — In Progress (2026-12-14 14:33)
 
-- [排除未接受的 zsh 历史建议对补全的干扰](tasks/fix-zsh-inline-suggestions.md) — Completed (2026-12-14 15:54)
+- [Beluga 重启后自动恢复已有终端的补全连接](tasks/reconnect-terminal-sessions.md) — Blocked (2026-12-14 14:49)
+
+- [排查 Rex 中 ls 补全面板未显示](tasks/diagnose-rex-ls-panel.md) — Completed (2026-12-14 14:27)
+
+- [修复状态菜单打开设置窗口时的前台焦点](tasks/fix-status-settings-focus.md) — Blocked (2026-12-14 10:58)
+
+- [推送 Beluga 的四个本地提交](tasks/push-grouped-beluga-commits.md) — Completed (2026-12-13 10:48)
 
 - [按关注点分别提交当前本地改动](tasks/group-current-local-commits.md) — Completed (2026-12-13 10:45)
 

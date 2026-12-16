@@ -45,7 +45,16 @@ declare global {
       sshContextString: string,
     ): void;
   }
+  interface BelugaHelpNode {
+    flags: { name: string[]; description: string; value: string | null; equals: boolean }[];
+    commands: (BelugaHelpNode & { name: string; description: string })[];
+  }
   interface Window {
+    belugaExtensionScopes?: [string, string, BelugaHelpNode][];
+    belugaHelp?: { revision: number; commands: Map<string, BelugaHelpNode> };
+    belugaExamples?: (page: string) => Promise<[string, string, string[]][]>;
+    belugaCopyExample?: (page: string, index: number) => Promise<void>;
+    belugaManual?: (page: string, option: string | null) => Promise<string | null>;
     belugaLoadSpec?: (path: string) => Promise<string>;
     globalTerminalSessionId: string | undefined;
     globalCWD: string;

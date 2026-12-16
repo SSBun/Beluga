@@ -1,0 +1,14 @@
+# Review round 04
+
+- Schema: task-review-report/v1
+- Task: record-shortcuts
+- Round: 04
+- Snapshot: snapshot:tasks/artifacts/record-shortcuts/evidence/8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1.json#8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1
+- Task fingerprint: 5ff44d04672504a7dc482ab33e7653d0c84e01aa6ffe6e64ef6c7fe6aa255e9b
+- Outcome: no blocking findings
+- Mode: independent subagent
+- Run: 7b43e3db-46ab-426b-9e57-42a8ae141a07
+
+## Reviewer feedback
+
+{"taskId":"record-shortcuts","snapshot":"snapshot:tasks/artifacts/record-shortcuts/evidence/8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1.json#8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"5ff44d04672504a7dc482ab33e7653d0c84e01aa6ffe6e64ef6c7fe6aa255e9b","files":["docs/功能与验证.md","src-tauri/shell/integration.zsh","src-tauri/src/bin/beluga-term.rs","src-tauri/src/shortcuts.rs","src/ShortcutSettings.tsx","src/locales/de.json","src/locales/en.json","src/locales/es.json","src/locales/fr.json","src/locales/ja.json","src/locales/ko.json","src/locales/pt.json","src/locales/ru.json","src/locales/zh-CN.json","src/locales/zh-TW.json","src/style.css"],"runId":"7b43e3db-46ab-426b-9e57-42a8ae141a07","mode":"independent subagent","workspaceEvidence":[{"file":"src-tauri/src/app/smart.rs","sha256":"386f0dd2a24f409b76568a65861e41b43e39727394b3e58cf0d2d66fd71e0474"},{"file":"src-tauri/src/bin/beluga-term/history.rs","sha256":"cb8d3d59578971536e87217cc016353173c950e121281eaf6a99c075c69704f5"},{"file":"src/App.tsx","sha256":"18664e3c6ff3ab32d1a3296572b4a54ff582f2ad00da90a41621c6ed686cb4d9"},{"file":"src-tauri/src/input.rs","sha256":"8ce32fccfabfba614a311672c9ad370ba93613161a91c9f2b89616a9ce686a0f"},{"file":"tasks/artifacts/record-shortcuts/evidence/8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1.json","sha256":"8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1"}],"outcome":"no blocking findings","findings":[],"risks":["安装版原生键盘事件及实际终端键盘尚未实测；jsdom 模拟不能证明 macOS WebView 与真实布局的端到端表现。此为已披露限制，不阻塞本次代码审查。"],"previous":["TR-1：已解决。src/ShortcutSettings.tsx:60 使用 event.key 提取实际字母，63–70 行分别编码前缀字母、Ctrl 字母及功能键，不再依赖物理键位 event.code；与后端编码一致。","TR-2：已解决。采用宿主独立 SHA-256 复验记录：全部 16 个文件及清单自身断言通过，输出 16/16 verified 8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1。本轮未自行计算摘要。"],"checks":"只读复核：完整逐页阅读 review.files 的 16 个文件及快照清单；检查相关 Git diff；追踪 ShortcutSettings 录制、禁用、恢复默认和冲突处理，经 app/smart.rs:132–153 校验与持久化、history.rs:20–25 读取、beluga-term.rs:217–220 注入环境，到 integration.zsh 的绑定和三个动作消费路径，并核对 input.rs 的字节路由。未运行测试，未修改文件。","authorEvidence":"继承交接所述离线构建、pnpm check/build、六组真实 PTY 通过，以及英德法中 jsdom 模拟 QWERTZ y/KeyZ、AZERTY a/KeyQ 保存 Xy、A 的结果；未取得这些检查的原始日志，因此不将其表述为本轮独立执行结果。另采用宿主明确提供的全量摘要复验记录。","limits":"本轮为只读代码复审，范围为 record-shortcuts 快照 8e8eb24f79335fab4f7f006fba464b89f41fe1e420bc2a41cc51ba94e62c06c1 及授权调用路径。未审计无关功能；未执行安装版交互或重新构建。快照登记及最终复验由宿主负责。"}

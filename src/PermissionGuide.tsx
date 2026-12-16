@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useLanguage, type MessageKey } from "./i18n";
-import whaleMark from "./assets/whale-mark.png";
+import appIcon from "./assets/app-icon.png";
 
 type GuideInfo = { granted: boolean; appPath?: string | null; error?: string | null };
 
@@ -53,15 +53,14 @@ export function PermissionGuide() {
     finally { if (mounted.current) setBusy(false); }
   }
   const granted = Boolean(info?.granted && !readError);
-  const image = info?.appPath ? `beluga://icon${info.appPath.split("/").map(encodeURIComponent).join("/")}` : undefined;
   return <main className="permission-guide">
     <header className="permission-guide-header" data-tauri-drag-region="deep"><h1>{t("guideTitle")}</h1></header>
     <div className="permission-guide-body">
       <div className={`permission-app-drag ${info?.appPath ? "" : "unavailable"} ${dragging ? "dragging" : ""}`} role="img" aria-label={t("dragLabel")} aria-busy={dragging}
         onPointerDown={pointerDown} onPointerMove={(event) => void pointerMove(event)} onPointerUp={() => { origin.current = undefined; }} onPointerCancel={() => { origin.current = undefined; }} onLostPointerCapture={() => { origin.current = undefined; }}>
-        {image ? <img src={image} alt="" draggable={false} /> : <img src={whaleMark} alt="" draggable={false} />}
+        <img src={appIcon} alt="" draggable={false} />
       </div>
-      <h2>Beluga.app</h2><p className="permission-guide-version">{t("guideVersion")}</p>
+      <h2>Beluga.app</h2>{info?.appPath && <p className="permission-guide-version">{t("guideVersion")}</p>}
       <ol className="permission-steps"><li>{t("guideStepOne")}</li><li>{t("guideStepTwo")}</li></ol>
       <p className={`permission-state ${granted ? "granted" : ""}`} role="status"><span className={`dot ${granted ? "ready" : ""}`} />{t(readError ?? (!info ? "checkingPermissions" : granted ? "permissionReady" : "waitingPermission"))}</p>
       <p className="permission-guide-note">{t("guideNote")}</p>

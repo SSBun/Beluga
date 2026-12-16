@@ -65,13 +65,13 @@ beluga doctor --fix
 | 設定 | `~/Library/Application Support/Beluga/settings.json` |
 | 執行狀態 | `~/Library/Application Support/Beluga/state.json` |
 | 應用程式指令歷史 | `~/Library/Application Support/Beluga/history.sqlite` |
-| 規格快取 | `~/Library/Application Support/Beluga/specs/` |
+| 補全規格 | 內建於 Beluga，隨應用程式版本更新 |
 
 Bundle ID 為 `com.ssbun.beluga`，終端機元件為 `beluga-term`。
 
 ## 支援範圍與驗證
 
-設定與應用程式工作階段歷史保存在本機。缺少的指令規格透過 HTTPS 下載，因此並非完全離線；規格可執行指令，應僅使用可信來源。
+設定與應用程式工作階段歷史保存在本機。[Fig 補全規格](../../../public/licenses/fig-autocomplete.txt) 首次使用即可離線載入。動態建議可能呼叫需要連網的本機工具。請只使用可信的自訂規格。
 
 專案仍在開發，原生整合適用於 macOS、本機 zsh 與上述四種終端機；最低 macOS 版本尚未獨立驗證。Rex 僅支援執行 Beluga 的本機工作階段。SSH、tmux、screen、其他 Shell、Linux 與 Windows 不在此原生入口範圍內。AI 聊天、AWS 帳號登入、遙測及舊 InputMethodKit 擴充尚未遷入此應用程式。
 

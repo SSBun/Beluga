@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { ErrorFeedback, useLanguage } from "./i18n";
+import { ErrorFeedback, useLanguage, type Message } from "./i18n";
 import { TemplateEditor } from "./TemplateEditor";
 import "./snippets.css";
 
@@ -22,17 +22,53 @@ const empty = (): Snippet => ({
 });
 const read = () => invoke<Snippet[]>("snippets", { action: "list" });
 
-export function SnippetSettings({ directories }: { directories: string[] }) {
-  const { t, language } = useLanguage();
-  const zh = language === "zh-CN";
+// Native validation errors are strings. Keep unknown diagnostics out of the primary message.
+function validationMessage(error: string): Message | undefined {
+  const duplicate = "Duplicate trigger in the same scope: ";
+  if (error.startsWith(duplicate)) {
+    return { key: "duplicateTrigger", values: { trigger: error.slice(duplicate.length) } };
+  }
+  switch (error) {
+    case "fileTooLarge":
+    case "invalidImport":
+      return { key: error };
+    case "A maximum of 1,000 snippets is supported.":
+      return { key: "snippetLimit" };
+    case "Check the snippet name and unique ID.":
+      return { key: "snippetIdentity" };
+    case "Use letters A–Z, numbers, dots, hyphens or underscores in triggers.":
+      return { key: "invalidTrigger" };
+    case "Choose an absolute project folder path.":
+      return { key: "absoluteProject" };
+    case "Use a single-line command with at most one ${0} cursor marker and no control characters.":
+      return { key: "invalidTemplate" };
+  }
+}
+
+export function SnippetSettings({ directories, historyDraft, consumeDraft }: {
+  directories: string[];
+  historyDraft?: { command: string };
+  consumeDraft: () => void;
+}) {
+  const { t } = useLanguage();
   const [items, setItems] = useState<Snippet[]>();
   const [draft, setDraft] = useState<Snippet>();
   const [filter, setFilter] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState<string>();
+  const [message, setMessage] = useState<Message>();
+  const validation = validationMessage(error);
   const [deleting, setDeleting] = useState("");
   const file = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!historyDraft || draft || busy) return;
+    const template = historyDraft.command;
+    setDraft({ ...empty(), name: Array.from(template).slice(0, 50).join(""), template });
+    setError("");
+    setMessage(undefined);
+    setDeleting("");
+    consumeDraft();
+  }, [historyDraft, draft, busy, consumeDraft]);
   useEffect(() => {
     let active = true;
     void read().then(
@@ -75,32 +111,20 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
     setMessage(undefined);
   }
   async function importFile(input: File) {
-    if (input.size > 16 * 1024 * 1024)
-      return setError(zh ? "文件不能超过 16 MB" : "File exceeds 16 MB.");
+    if (input.size > 16 * 1024 * 1024) return setError("fileTooLarge");
     const contents = await input.text();
     let data: unknown;
     try {
       data = JSON.parse(contents);
     } catch {
-      return setError(
-        zh
-          ? "请选择 JSON 片段数组"
-          : "Expected a JSON array of up to 1,000 snippets.",
-      );
+      return setError("invalidImport");
     }
-    if (!Array.isArray(data) || data.length > 1000)
-      return setError(
-        zh
-          ? "请选择 JSON 片段数组"
-          : "Expected a JSON array of up to 1,000 snippets.",
-      );
+    if (!Array.isArray(data) || data.length > 1000) return setError("invalidImport");
     // Imported records never overwrite an existing ID or execute during import.
     const additions = data.map((row) => ({ ...row, id: crypto.randomUUID() }));
     await save([...(items ?? []), ...additions]);
     setFilter("");
-    setMessage(
-      zh ? `已导入 ${data.length} 条片段` : `Imported ${data.length} snippets.`,
-    );
+    setMessage({ key: "importedCount", values: { count: data.length } });
   }
   const query = filter.trim().toLowerCase();
   const matches =
@@ -115,10 +139,13 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
   const editing = items?.some((s) => s.id === draft?.id);
   return (
     <section className="snippets">
-      {error && <ErrorFeedback error={error} />}
+      {historyDraft && draft && <p className="feedback" role="status">{t("historyDraftPending")}</p>}
+      {validation ? (
+        <p className="feedback error" role="alert">{t(validation.key, validation.values)}</p>
+      ) : error && <ErrorFeedback error={error} />}
       {message && (
         <p className="feedback" role="status">
-          {message}
+          {t(message.key, message.values)}
         </p>
       )}
       {!items ? (
@@ -144,27 +171,23 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
         >
           <h2>
             {editing
-              ? zh
-                ? "编辑片段"
-                : "Edit snippet"
-              : zh
-                ? "新建片段"
-                : "New snippet"}
+              ? t("editSnippet")
+              : t("newSnippet")}
           </h2>
           <fieldset className="setting-group" disabled={busy}>
             <label>
-              {zh ? "名称" : "Name"}
+              {t("snippetName")}
               <input
                 autoFocus
                 required
                 maxLength={128}
                 value={draft.name}
-                placeholder={zh ? "提交 Git 更改" : "Git commit"}
+                placeholder={t("snippetExample")}
                 onChange={(e) => setDraft({ ...draft, name: e.target.value })}
               />
             </label>
             <label>
-              {zh ? "触发词" : "Trigger"}
+              {t("trigger")}
               <input
                 required
                 maxLength={64}
@@ -178,13 +201,12 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                 }
               />
             </label>
-            <TemplateEditor
-              value={draft.template}
-              onChange={(template) => setDraft({ ...draft, template })}
-            />
-            <p>{t("templateHint")}</p>
+            <TemplateEditor value={draft.template} onChange={(template) => setDraft({ ...draft, template })} />
+            <p>
+              {t("templateHint")}
+            </p>
             <label>
-              {zh ? "作用域" : "Scope"}
+              {t("snippetScope")}
               <select
                 className="language-select"
                 value={draft.project === null ? "global" : "project"}
@@ -198,14 +220,14 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                   })
                 }
               >
-                <option value="global">{zh ? "全局" : "Global"}</option>
-                <option value="project">{zh ? "项目" : "Project"}</option>
+                <option value="global">{t("globalScope")}</option>
+                <option value="project">{t("projectScope")}</option>
               </select>
             </label>
             {draft.project !== null && (
               <>
                 <label>
-                  {zh ? "项目根目录" : "Project root"}
+                  {t("projectRoot")}
                   <input
                     list="snippet-folders"
                     required
@@ -222,9 +244,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                   ))}
                 </datalist>
                 <p>
-                  {zh
-                    ? "在该目录及子目录内优先使用此片段。"
-                    : "Takes priority in this folder and its subfolders."}
+                  {t("projectHint")}
                 </p>
               </>
             )}
@@ -246,10 +266,10 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
               className="button"
               onClick={() => edit()}
             >
-              {zh ? "取消" : "Cancel"}
+              {t("cancel")}
             </button>
             <button className="button accent" disabled={busy}>
-              {zh ? "保存" : "Save"}
+              {t("save")}
             </button>
           </div>
         </form>
@@ -263,8 +283,8 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
               </svg>
               <input
                 type="search"
-                aria-label={zh ? "搜索片段" : "Search snippets"}
-                placeholder={zh ? "搜索片段…" : "Search snippets\u2026"}
+                aria-label={t("searchSnippets")}
+                placeholder={t("searchPlaceholder")}
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
               />
@@ -274,7 +294,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
               disabled={busy}
               onClick={() => edit(empty())}
             >
-              {zh ? "＋ 新建片段" : "\uff0b New snippet"}
+              {t("addSnippet")}
             </button>
           </div>
           {!matches.length && (
@@ -291,23 +311,17 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
               </svg>
               <h2>
                 {query
-                  ? zh
-                    ? "没有匹配的片段"
-                    : "No matching snippets"
-                  : zh
-                    ? "还没有命令片段"
-                    : "No snippets yet"}
+                  ? t("noMatches")
+                  : t("noSnippets")}
               </h2>
               {query ? (
                 <button className="text-button" onClick={() => setFilter("")}>
-                  {zh ? "清除搜索" : "Clear search"}
+                  {t("clearSearch")}
                 </button>
               ) : (
                 <>
                   <p>
-                    {zh
-                      ? "将常用命令保存为片段，在终端输入触发词即可补全。"
-                      : "Save a command, then type its trigger in the terminal to complete it."}
+                    {t("snippetHint")}
                   </p>
                   <div className="snippet-example">
                     <kbd>gc</kbd>
@@ -321,7 +335,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
           {folders.map((folder) => (
             <section key={folder ?? "global"} className="setting-section">
               <h2 title={folder ?? undefined}>
-                {folder ?? (zh ? "全局" : "Global")}
+                {folder ?? (t("globalScope"))}
               </h2>
               <div className="setting-group">
                 {matches
@@ -346,7 +360,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                             className="text-button"
                             onClick={() => setDeleting("")}
                           >
-                            {zh ? "取消" : "Cancel"}
+                            {t("cancel")}
                           </button>
                           <button
                             className="button"
@@ -357,7 +371,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                               )
                             }
                           >
-                            {zh ? "确认删除" : "Confirm delete"}
+                            {t("confirmDelete")}
                           </button>
                         </>
                       ) : (
@@ -367,14 +381,14 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                             disabled={busy}
                             onClick={() => edit(s)}
                           >
-                            {zh ? "编辑" : "Edit"}
+                            {t("edit")}
                           </button>
                           <button
                             className="button"
                             disabled={busy}
                             onClick={() => setDeleting(s.id)}
                           >
-                            {zh ? "删除" : "Delete"}
+                            {t("delete")}
                           </button>
                           <button
                             className={`switch ${s.enabled ? "is-on" : ""}`}
@@ -405,19 +419,15 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
           ))}
           <section
             className="snippet-transfer"
-            aria-label={zh ? "导入与导出" : "Import and export"}
+            aria-label={t("transferTitle")}
           >
             <div>
-              <h2>{zh ? "导入与导出" : "Import and export"}</h2>
+              <h2>{t("transferTitle")}</h2>
               <p>
-                {zh
-                  ? "导入会追加片段，触发词冲突时整批取消。"
-                  : "Imports append snippets. Conflicting triggers cancel the entire import."}
+                {t("importHint")}
               </p>
               <p>
-                {zh
-                  ? "导出文件保存在下载目录，包含所有命令和项目路径。"
-                  : "Exports include all commands and project paths and are saved in Downloads."}
+                {t("exportHint")}
               </p>
             </div>
             <div className="snippet-actions">
@@ -437,7 +447,7 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                 disabled={busy}
                 onClick={() => file.current?.click()}
               >
-                {zh ? "导入 JSON" : "Import JSON"}
+                {t("importJson")}
               </button>
               <button
                 className="button"
@@ -447,11 +457,11 @@ export function SnippetSettings({ directories }: { directories: string[] }) {
                     const path = await invoke<string>("snippets", {
                       action: "export",
                     });
-                    setMessage((zh ? "已导出至 " : "Exported to ") + path);
+                    setMessage({ key: "exportedTo", values: { path } });
                   })
                 }
               >
-                {zh ? "导出 JSON" : "Export JSON"}
+                {t("exportJson")}
               </button>
             </div>
           </section>

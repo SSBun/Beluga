@@ -74,6 +74,7 @@ export function SchemeSettings() {
         aria-pressed={ready && scheme === value} disabled={!ready || saving}
         onClick={() => void select(value)}
       >
+        <span className="scheme-card-title">{value === "classic" ? "Classic" : "Modern"}<span className="scheme-choice" aria-hidden="true" /></span>
         <span className={`scheme-sample ${value}`} aria-hidden="true">
           <span className="scheme-sample-command">❯ open </span>
           <span className="scheme-sample-list">{examples.map((item, index) => <span className={`scheme-sample-row ${index === 0 ? "active" : ""}`} key={item.name}>
@@ -81,7 +82,6 @@ export function SchemeSettings() {
             <span>{item.name}</span>
           </span>)}</span>
         </span>
-        <span className="scheme-card-title">{value === "classic" ? "Classic" : "Modern"}<span className="scheme-choice" aria-hidden="true" /></span>
         <span className="scheme-card-description">{t(value === "classic" ? "schemeClassicDescription" : "schemeModernDescription")}</span>
       </button>)}
     </div>

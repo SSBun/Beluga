@@ -1,0 +1,14 @@
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 提供权限设置按钮，不用命令标签代替入口
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 开关调用原生控制并显示真实返回状态
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 保存失败时不假装关闭成功，并给出错误
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 从系统设置返回时立即重读实际权限，不将旧状态留在标签上
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 能够定位当前应用，方便重新添加正确版本
+ FAIL |controls-ui|  tests/controls.ui.test.tsx > 主窗口可操作入口 > 通用页移除终端连接入口
+ FAIL |controls-ui|  tests/settings.ui.test.tsx > 侧栏切换到真实终端管理页，并区分未安装应用
+ FAIL |controls-ui|  tests/settings.ui.test.tsx > 安装选中终端并以原生回读结果更新状态
+ FAIL |controls-ui|  tests/settings.ui.test.tsx > 安装失败时显示错误且不把终端标为已安装
+ FAIL |controls-ui|  tests/settings.ui.test.tsx > 权限和关于分类保留可操作入口
+ FAIL |controls-ui|  tests/settings.ui.test.tsx > 通用页不再提供终端连接或管理区域
+Error: LanguageProvider is required
+ Test Files  2 failed | 20 passed (22)
+      Tests  11 failed | 299 passed (310)

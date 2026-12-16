@@ -18,7 +18,7 @@ import {
   isInDevMode,
 } from "@beluga/api-bindings-wrappers";
 import {
-  importFromPublicCDN,
+  importBundledSpec,
   publicSpecExists,
   SpecFileImport,
   importSpecFromFile,
@@ -164,18 +164,10 @@ export const importSpecFromLocation = async (
     const { name, diffVersionedFile: versionFileName } = specLocation;
 
     if (await publicSpecExists(name)) {
-      // If we're here, importing was successful.
-      try {
-        const result = await importFromPublicCDN(
-          versionFileName ? `${name}/${versionFileName}` : name,
-        );
-
-        specFile = result;
-        resolvedLocation = { type: "public", name };
-      } catch (err) {
-        localLogger.error("Unable to load from CDN", err);
-        throw err;
-      }
+      specFile = await importBundledSpec(
+        versionFileName ? `${name}/${versionFileName}` : name,
+      );
+      resolvedLocation = { type: "public", name };
     } else {
       try {
         specFile = await importSpecFromFile(

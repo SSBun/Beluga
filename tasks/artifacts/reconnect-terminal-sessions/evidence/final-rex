@@ -1,0 +1,35 @@
+home /tmp/brx-j4i6a6_u
+initial window:01a25496-f91a-7a7b-b11d-cc2a30b8889b
+app 47255 None True
+QA block:01a2734e-9e5b-7164-9416-3c85761742f6
+('helper', 'context', None, None, None)
+('helper', 'buffer', None, '', None)
+('helper', 'focus', False, None, None)
+('app', 'intercept', None, None, False)
+('helper', 'focus', True, None, None)
+('helper', 'buffer', None, 'l', None)
+('helper', 'buffer', None, 'ls', None)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > ls
+
+windows ['14240 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 5
+('helper', 'focus', True, None, None)
+('helper', 'buffer', None, 'ls ', None)
+('app', 'intercept', None, None, False)
+app 48346 None True
+('app', 'intercept', None, None, True)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > ls
+
+windows ['14264 1 5 {\n    Height = 146;\n    Width = 326;\n    X = 280;\n    Y = 1448;\n}', '14263 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 4
+('helper', 'buffer', None, 'ls -', None)
+doctor [OK]            Beluga has macOS Accessibility permission.
+front true, AXTextArea
+terminal > ls -
+
+windows ['14264 1 5 {\n    Height = 146;\n    Width = 326;\n    X = 280;\n    Y = 1448;\n}', '14263 1 0 {\n    Height = 690;\n    Width = 940;\n    X = 1034;\n    Y = 273;\n}']
+broker 4

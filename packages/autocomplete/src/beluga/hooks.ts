@@ -11,6 +11,7 @@ import { AliasMap } from "@beluga/shell-parser";
 import { SettingsMap, updateSettings } from "@beluga/api-bindings-wrappers";
 import { clearSpecIndex } from "@beluga/autocomplete-parser";
 import { updateSelectSuggestionKeybindings } from "../actions";
+import { classifyBufferChange, type BufferChange } from "./buffer-change";
 import { generatorCache } from "../generators/helpers";
 
 // TODO: expose Subscription type from API binding library
@@ -21,6 +22,7 @@ type Subscription = Unwrap<
 
 export type TerminalState = {
   buffer: string;
+  bufferChange?: BufferChange;
   cursorLocation: number;
   cwd: string | null;
   processUserIsIn: string | null;
@@ -44,6 +46,7 @@ export const initialTerminalState: TerminalState = {
 export const useBelugaSubscriptionEffect = (
   getSubscription: () => Promise<Subscription> | undefined,
   deps?: React.DependencyList,
+  onReady?: () => void,
 ) => {
   useEffect(() => {
     let unsubscribe: () => void;
@@ -53,6 +56,7 @@ export const useBelugaSubscriptionEffect = (
     getSubscription()?.then((result) => {
       unsubscribe = result.unsubscribe;
       if (isStale) unsubscribe();
+      else onReady?.();
     });
     return () => {
       if (unsubscribe) unsubscribe();
@@ -128,6 +132,12 @@ export const useBelugaAutocomplete = (
         setTerminalState((terminalState) => ({
           ...terminalState,
           buffer,
+          bufferChange: classifyBufferChange(
+            terminalState.buffer,
+            buffer,
+            notification.restored,
+            terminalState.bufferChange,
+          ),
           cursorLocation,
           cwd,
           shellContext,
@@ -135,6 +145,7 @@ export const useBelugaAutocomplete = (
         return { unsubscribe: false };
       }),
     [],
+    () => window.dispatchEvent(new CustomEvent("beluga:buffer-ready")),
   );
 
   useBelugaSubscriptionEffect(

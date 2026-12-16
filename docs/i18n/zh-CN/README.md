@@ -65,13 +65,13 @@ beluga doctor --fix
 | 设置 | `~/Library/Application Support/Beluga/settings.json` |
 | 运行状态 | `~/Library/Application Support/Beluga/state.json` |
 | 应用命令历史 | `~/Library/Application Support/Beluga/history.sqlite` |
-| 规格缓存 | `~/Library/Application Support/Beluga/specs/` |
+| 补全规格 | 内置于 Beluga，随应用版本更新 |
 
 Bundle ID 为 `com.ssbun.beluga`，终端组件为 `beluga-term`。
 
 ## 支持范围与验证
 
-设置及应用会话历史保存在本机。缺少命令规格时通过 HTTPS 获取，因此不是完全离线应用。规格可执行命令，应仅使用可信来源。
+设置及应用会话历史保存在本机。[Fig 补全规格](../../../public/licenses/fig-autocomplete.txt) 首次使用即可离线加载。动态候选可能调用需要联网的本机工具。请只使用可信的自定义规格。
 
 项目仍在开发，原生接入面向 macOS、本地 zsh 和上述四种终端；最低 macOS 版本尚未独立验证。Rex 仅覆盖运行 Beluga 的本机会话。SSH、tmux、screen、其他 Shell、Linux 和 Windows 不在该原生入口支持范围。AI 聊天、AWS 账号登录、遥测和旧 InputMethodKit 扩展未迁入当前应用。
 

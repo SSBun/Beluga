@@ -1,0 +1,12 @@
+
+ RUN  v2.1.8 /Users/caishilin/Desktop/Beluga
+
+ ✓ |bridge| tests/completion-heartbeat.test.ts (5 tests) 7ms
+ ✓ |bridge| tests/session-completion.test.ts (3 tests) 3ms
+ ✓ |bridge| tests/bridge.test.ts (4 tests) 4ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  17:29:19
+   Duration  550ms (transform 69ms, setup 0ms, collect 183ms, tests 15ms, environment 0ms, prepare 236ms)
+

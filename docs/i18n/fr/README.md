@@ -65,13 +65,13 @@ beluga doctor --fix
 | Réglages | `~/Library/Application Support/Beluga/settings.json` |
 | État d’exécution | `~/Library/Application Support/Beluga/state.json` |
 | Historique des commandes de l’application | `~/Library/Application Support/Beluga/history.sqlite` |
-| Cache des spécifications | `~/Library/Application Support/Beluga/specs/` |
+| Spécifications de complétion | Intégrées à Beluga et mises à jour avec l’application |
 
 L’identifiant du bundle est `com.ssbun.beluga` et le helper terminal est `beluga-term`.
 
 ## Périmètre et vérification
 
-Les réglages et l’historique des sessions de l’application sont conservés localement. Les spécifications de commandes absentes sont téléchargées par HTTPS : le fonctionnement n’est pas entièrement hors ligne. Elles peuvent exécuter des commandes ; utilisez uniquement des sources fiables.
+Les réglages et l’historique des sessions restent sur ce Mac. Les [spécifications Fig](../../../public/licenses/fig-autocomplete.txt) se chargent hors ligne dès la première utilisation. Les suggestions dynamiques peuvent appeler des outils locaux qui accèdent au réseau. N’utilisez que des spécifications personnalisées fiables.
 
 Beluga est en développement actif. L’intégration native couvre macOS, zsh local et les quatre terminaux cités. La version minimale de macOS n’a pas été vérifiée indépendamment. Rex couvre uniquement les sessions de la machine exécutant Beluga. SSH, tmux, screen, les autres shells, Linux et Windows ne font pas partie de ce chemin natif. Le chat IA, la connexion au compte AWS, la télémétrie et l’ancienne extension InputMethodKit n’ont pas été portés dans cette application.
 

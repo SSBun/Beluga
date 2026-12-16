@@ -1,0 +1,225 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "reconnect-terminal-sessions",
+  "files": [
+    {
+      "path": "docs/功能与验证.md",
+      "sha256": "31e9a8ea0a1d04ea91606f4942408b99521b6946453f3f639398b9f6bcec0309",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/终端集成.md",
+      "sha256": "b1b0709b31a0f87d553421a302bb1bfc82bee3e7f0951aa547d763d85c295832",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "317b3a3c030f569f31f474ae368fd36c931b7de1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "317b3a3c030f569f31f474ae368fd36c931b7de1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/自动更新.md",
+      "sha256": "c06eb519ab7af53f27a32f47582faf1f8c7a8cccffb3b3ac9177644e3efaa982",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5ee399e19c99722121123438aecbaec81af5632"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5ee399e19c99722121123438aecbaec81af5632",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/beluga/hooks.ts",
+      "sha256": "b1239d700b5100f48dad6334cac976f4746baa12e12c8c32899b7c8dfbe30d37",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "07b2a9c0f33478dec27e9ebf1ec869fc9c372fd3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "07b2a9c0f33478dec27e9ebf1ec869fc9c372fd3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "b64a5c19f65a0fbcc2c5bdad72ab50b2c9f814d357c8f1ff4026c96a802a45b7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "919f533a2ce4c99120772971ede50965b638feb9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "919f533a2ce4c99120772971ede50965b638feb9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "proto/bridge.proto",
+      "sha256": "a5513a0306b496d210c3a30edbb1f5b3639e9d38a107da8e2cfd808170cf099e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7968eaa3ab296eb60f86f16fa3afa7437ebf25c5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7968eaa3ab296eb60f86f16fa3afa7437ebf25c5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "0d46d6409482884f076bd1985f72b223640b8063727417459c0ad144c14eed90",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "edc179f912158c5c8b7a1ee874280e8ce3794abd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "edc179f912158c5c8b7a1ee874280e8ce3794abd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "8a61aee4e1eafd8ff3460572762a17843be3dfb9e03129401c7496ad59eca8c9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4ce357a5c696c3d37891da84be9fc28cceccee72"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4ce357a5c696c3d37891da84be9fc28cceccee72",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "434c6117c71027cdea595a64e31727242d750eda1ddbe33d6f3d627bb79dd92d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "43b87d683ed242306022854e77ebe625aef23b5d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "43b87d683ed242306022854e77ebe625aef23b5d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/beluga-term/connection.rs",
+      "sha256": "5199237fa1584235717a8b64cf83d0261603f84d9e938fe4f95390e526dca68f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src-tauri/tests/input_safety.rs",
+      "sha256": "1a370a2355755cc5d32f29027e88c3a8916d6c7f0fcf48e209af3015a7e2fcba",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "372f378d083ee04beb8897a344fc68214fa2181f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "372f378d083ee04beb8897a344fc68214fa2181f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/autocomplete-host.ts",
+      "sha256": "7a2c7caa38c47d2bbe1c1a2093fd7dcadca7fe753f66fddcd15c1c76cad103c0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "261c4fa3efa0eea2fefa354761f85ea22af46501"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "261c4fa3efa0eea2fefa354761f85ea22af46501",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/reconnect-terminal-sessions/evidence/final-pty",
+      "sha256": "f7e978b0c61206eee0631ddc9149bef125626f95a870044d88910e1c46c5ff67",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/reconnect-terminal-sessions/evidence/final-rex",
+      "sha256": "0b2f4e96e22ae6edad51f99c6c83a0443de4022e3540e134b895afac1743b7b1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/reconnect-terminal-sessions/evidence/no-report",
+      "sha256": "eb9e6788a72fe21e8c4e79403b493d9fbdf92bd08db76dd8809bb16746d67238",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

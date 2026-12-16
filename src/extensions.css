@@ -1,0 +1,147 @@
+.navigation-icon.ext-icon {
+  background: #188c98;
+}
+.ext-page {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ext-page h2 {
+  font-size: 13px;
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+.ext-page p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.ext-page .setting-row,
+.ext-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ext-page .setting-copy {
+  flex: 1 1 115px;
+  overflow-wrap: anywhere;
+}
+.ext-page .setting-copy h3,
+.ext-json,
+.ext-glyph {
+  font-family: ui-monospace, monospace;
+}
+.ext-page + .cli-help {
+  margin: 22px 0 0;
+}
+.ext-page + .cli-help > h2 {
+  margin-left: 0;
+}
+.ext-grid select {
+  min-height: 30px;
+}
+.ext-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ext-form > .ext-bar,
+.ext-form > .feedback {
+  flex: none;
+}
+.ext-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+.ext-body > .ext-editor + .ext-editor {
+  margin-top: 12px;
+}
+.ext-bar {
+  padding: 6px 0;
+}
+.ext-bar h2 {
+  margin: 0;
+}
+.ext-bar > span {
+  flex: 1;
+}
+.ext-empty {
+  padding: 25px 12px;
+  text-align: center;
+}
+.ext-glyph {
+  background: #144347;
+  color: #84e0e7;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.ext-page .ext-danger {
+  color: #ff9690;
+}
+.ext-body > .ext-editor {
+  padding: 15px;
+}
+.ext-page label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 0;
+}
+.ext-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ext-page input:not([type="checkbox"]),
+.ext-page textarea,
+.ext-page select {
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  background: #18181b;
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  resize: vertical;
+  user-select: text;
+}
+.ext-page .ext-check {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+.ext-json {
+  height: 280px;
+  line-height: 1.5;
+}
+.ext-child {
+  padding: 8px 0 8px 12px;
+  border-left: 2px solid #29787e;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.ext-child summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.ext-child[open] > summary {
+  margin-bottom: 12px;
+}
+.ext-fields > .text-button {
+  margin: 4px 18px 4px 0;
+}

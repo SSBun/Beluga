@@ -7,12 +7,16 @@ use std::{
 };
 use tauri::{Emitter, Manager};
 pub(super) mod project;
+mod palette;
+pub(super) mod prediction;
+pub(super) mod search;
 
 #[derive(Clone)]
 pub(super) struct History {
     path: PathBuf,
     options: Value,
     private: bool,
+    revision: u64,
 }
 
 static SECRET: LazyLock<regex::Regex> = LazyLock::new(|| {
@@ -30,16 +34,40 @@ impl History {
             _ => Value::Null,
         };
         db.execute_batch("CREATE INDEX IF NOT EXISTS history_time ON history(start_time); CREATE TABLE IF NOT EXISTS history_choices(command TEXT PRIMARY KEY, uses INTEGER NOT NULL);").expect("history schema");
+        for (name, definition) in [
+            ("favorite", "INTEGER NOT NULL DEFAULT 0"),
+            ("duration_ms", "INTEGER"),
+            ("execution_start", "TEXT"),
+            ("prediction_prev", "TEXT"),
+            ("prediction_feedback", "INTEGER"),
+        ] {
+            let exists: bool = db.query_row(
+                "SELECT EXISTS(SELECT 1 FROM pragma_table_info('history') WHERE name=?1)",
+                [name], |row| row.get(0),
+            ).expect("history columns");
+            if !exists {
+                db.execute_batch(&format!("ALTER TABLE history ADD COLUMN {name} {definition}"))
+                    .expect("history migration");
+            }
+        }
+        db.execute_batch("CREATE INDEX IF NOT EXISTS palette_favorites ON history(favorite) WHERE favorite=1;
+            CREATE INDEX IF NOT EXISTS prediction_session ON history(session_id,execution_start);
+            CREATE INDEX IF NOT EXISTS prediction_source ON history(command) WHERE prediction_prev IS NOT NULL;
+            CREATE INDEX IF NOT EXISTS prediction_next ON history(session_id,prediction_prev) WHERE prediction_prev IS NOT NULL;").expect("prediction indexes");
         let history = Self {
             path,
             options,
             private: false,
+            revision: 0,
         };
         let _ = history.prune(db);
         history
     }
     pub(super) fn readable(&self) -> bool {
         !self.private && self.options["record"] == true && self.options["smart"] == true
+    }
+    pub(super) fn predicts(&self) -> bool {
+        self.readable() && self.options["predict"] != false
     }
     fn allowed(&self, command: &str) -> bool {
         !self.private
@@ -68,7 +96,10 @@ impl History {
             return Ok(());
         }
         let db = Connection::open(dir.join("history.sqlite"))?;
-        db.execute("INSERT INTO history(command,shell,session_id,cwd,start_time,exit_code) VALUES (?1,'zsh',?2,?3,unixepoch(),NULL)",params![cmd,id,event["cwd"].as_str().unwrap_or("")])?;
+        db.execute(
+            "INSERT INTO history(command,shell,session_id,cwd,start_time,execution_start) VALUES (?1,'zsh',?2,?3,unixepoch(),?4)",
+            params![cmd,id,event["cwd"].as_str().unwrap_or(""),event["started"].as_str().filter(|s| !s.is_empty())],
+        )?;
         self.prune(&db)
     }
     fn prune(&self, db: &Connection) -> rusqlite::Result<()> {
@@ -98,13 +129,34 @@ pub(super) fn history_settings(
     }
     let state = app.state::<Store>();
     let mut h = state.history.lock();
+    if action == "shortcuts" || action == "saveShortcuts" {
+        use crate::shortcuts::Shortcuts;
+        if action == "saveShortcuts" {
+            let keys: Shortcuts = serde_json::from_value(data).map_err(|e| e.to_string())?;
+            if !keys.valid() || !h.options.is_object() {
+                return Err("Invalid shortcuts or history settings".into());
+            }
+            let mut next = h.options.clone();
+            next["shortcut"] = json!(keys.history);
+            next["shortcuts"] = json!(keys);
+            write_json(h.path.clone(), &next)?;
+            h.options = next;
+        }
+        return Ok(json!(Shortcuts::from_options(&h.options)));
+    }
     let mut db = Connection::open(state.dir.join("history.sqlite")).map_err(|e| e.to_string())?;
     match action.as_str() {
         "save" => {
-            let next = json!({"smart":data["smart"]==true,"record":data["record"]==true,"days":data["days"].as_i64().unwrap_or(0).clamp(0,3650),"exclude":data["exclude"].as_str().unwrap_or("")});
+            let keys = crate::shortcuts::Shortcuts::from_options(&h.options);
+            let next = json!({"predict":data["predict"] != false,"shortcut":keys.history,"shortcuts":keys,"smart":data["smart"]==true,"record":data["record"]==true,"days":data["days"].as_i64().unwrap_or(0).clamp(0,3650),"exclude":data["exclude"].as_str().unwrap_or("")});
             write_json(h.path.clone(), &next)?;
             h.options = next;
             h.private = data["private"] == true;
+            state.usage.private(h.private);
+        }
+        "resetPrediction" => {
+            db.execute("UPDATE history SET prediction_prev=NULL, prediction_feedback=NULL WHERE prediction_prev IS NOT NULL", [])
+                .map_err(|e| e.to_string())?;
         }
         "clear" | "delete" => {
             let tx = db.transaction().map_err(|e| e.to_string())?;
@@ -127,6 +179,7 @@ pub(super) fn history_settings(
         _ => return Err("Unknown action".into()),
     }
     if !matches!(action.as_str(), "read" | "list") {
+        h.revision = h.revision.wrapping_add(1);
         let _ = app.emit("history-changed", ());
     }
     if action == "save" {
@@ -153,7 +206,7 @@ pub(super) fn history_settings(
         }
     }
     Ok(
-        json!({"record":h.options["record"]==true,"smart":h.options["smart"]==true,"days":h.days(),"exclude":h.options["exclude"].as_str().unwrap_or(""),"private":h.private,"recent":recent}),
+        json!({"predict":h.options["predict"] != false,"shortcut":h.options["shortcut"].as_str().unwrap_or("R"),"record":h.options["record"]==true,"smart":h.options["smart"]==true,"days":h.days(),"exclude":h.options["exclude"].as_str().unwrap_or(""),"private":h.private,"recent":recent}),
     )
 }
 
@@ -221,6 +274,10 @@ pub(super) async fn smart_candidates(
             .collect());
     }
     tauri::async_runtime::spawn_blocking(move || {
+        if source == "extension" {
+            let state = app.state::<Store>();
+            return state.extensions.candidates(&state.dir, &cwd, &input);
+        }
         if source == "project" {
             return Ok(project::items(&cwd, &input));
         }

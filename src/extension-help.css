@@ -1,0 +1,86 @@
+.ext-help-button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  background: #ffffff0d;
+  color: inherit;
+  font-weight: 600;
+}
+.ext-help-button:hover {
+  background: #ffffff20;
+}
+.ext-help {
+  background: #242427;
+  color: inherit;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  padding: 0;
+  width: min(560px, 92vw);
+  max-height: calc(100vh - 64px);
+  box-shadow: 0 18px 60px #0007;
+}
+.ext-help[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ext-help::backdrop {
+  background: #0006;
+}
+.ext-help header,
+.ext-help footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+}
+.ext-help header {
+  border-bottom: 1px solid var(--line);
+}
+.ext-help footer {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.ext-help header h2 {
+  font-size: 15px;
+}
+.ext-help article {
+  overflow: auto;
+  overscroll-behavior: none;
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  user-select: text;
+}
+.ext-help ol {
+  margin: 0;
+  padding-left: 21px;
+}
+.ext-help li + li {
+  margin-top: 8px;
+}
+.ext-help li::marker {
+  color: #76bcff;
+  font-weight: 600;
+}
+.ext-help h3 {
+  font-size: 13px;
+  margin: 16px 0 6px;
+}
+.ext-help article p {
+  color: #c7c7cf;
+  margin: 0 0 10px;
+}
+.ext-help article textarea {
+  display: block;
+  height: 175px;
+  resize: none;
+  overscroll-behavior: none;
+  font:
+    12px/1.55 ui-monospace,
+    monospace;
+  padding: 10px;
+}

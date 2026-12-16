@@ -3,6 +3,7 @@ import logger from "loglevel";
 import ReactDOM from "react-dom/client";
 import { State } from "@beluga/api-bindings-wrappers";
 import { preloadSpecs } from "@beluga/autocomplete-parser";
+import { LanguageProvider } from "../../../src/i18n";
 import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary";
 
@@ -34,7 +35,9 @@ setTimeout(() => {
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      <LanguageProvider mainWindow={false}>
+        <App />
+      </LanguageProvider>
     </ErrorBoundary>
   </React.StrictMode>,
 );

@@ -65,13 +65,13 @@ beluga doctor --fix
 | 設定 | `~/Library/Application Support/Beluga/settings.json` |
 | 実行状態 | `~/Library/Application Support/Beluga/state.json` |
 | アプリのコマンド履歴 | `~/Library/Application Support/Beluga/history.sqlite` |
-| 仕様キャッシュ | `~/Library/Application Support/Beluga/specs/` |
+| 補完仕様 | Beluga に内蔵され、アプリとともに更新されます |
 
 Bundle ID は `com.ssbun.beluga`、ターミナル helper は `beluga-term` です。
 
 ## 対応範囲と検証
 
-設定とアプリのセッション履歴はローカルに保存します。未取得のコマンド仕様は HTTPS でダウンロードするため、完全なオフライン動作ではありません。仕様はコマンドを実行できるので、信頼できるものだけを使用してください。
+設定とセッション履歴はローカルに保存されます。[Fig の補完仕様](../../../public/licenses/fig-autocomplete.txt) は初回からオフラインで読み込めます。動的な候補の生成時には、ネットワークに接続するローカルツールを実行することがあります。信頼できるカスタム仕様のみを使用してください。
 
 Beluga は開発中です。ネイティブ統合は macOS、ローカル zsh、上記4種類のターミナルが対象です。macOS の最低バージョンは独立検証していません。Rex は Beluga を実行するマシン内のセッションのみが対象です。SSH、tmux、screen、その他のシェル、Linux、Windows はこの統合の対象外です。AI チャット、AWS アカウントログイン、テレメトリー、旧 InputMethodKit 拡張は移植していません。
 

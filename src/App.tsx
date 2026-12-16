@@ -3,25 +3,32 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
 import { UpdateSettings } from "./UpdatePanel";
-import { HistorySettings } from "./HistorySettings";
-import { SnippetSettings } from "./SnippetSettings";
 import { SchemeSettings } from "./SchemeSettings";
+import { UsageStats } from "./UsageStats";
+import { ShortcutSettings } from "./ShortcutSettings";
+import { HistorySettings } from "./HistorySettings";
+import { ExtensionSettings } from "./ExtensionSettings";
+import { SnippetSettings } from "./SnippetSettings";
 import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
-type Page = "general" | "scheme" | "snippets" | "terminals" | "permissions" | "about";
+type Page = "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "permissions" | "developer" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
-  version: string; enabled: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
+  version: string; enabled: boolean; documentation: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
   sessions: { id: string; cwd: string; running: boolean; terminal?: string }[];
 };
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
   { id: "general", name: "general", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m-2-5h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3l-2-2 2-4 3 1 3-1z", color: "gray" },
-  { id: "scheme", name: "scheme", icon: "M4 4h16v16H4zM4 9h16M9 9v11", color: "purple" },
+  { id: "history", name: "smartHistory", icon: "M3 4v6h6M3.5 10a9 9 0 1 1 2 8M12 7v5l3 2", color: "orange" },
+  { id: "shortcuts", name: "shortcuts", icon: "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.5M10 9h.5M14 9h.5M18 9h.5M6 12h.5M10 12h.5M14 12h.5M18 12h.5M8 15h8", color: "indigo" },
   { id: "snippets", name: "snippets", icon: "M14 2 4 14h7l-1 8 10-12h-7z", color: "blue" },
+  { id: "extensions", name: "extTitle", icon: "M4 4h6a3 3 0 1 1 6 0h4v6a3 3 0 1 0 0 6v4H4v-5a3 3 0 1 0 0-6z", color: "ext-icon" },
   { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
   { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
+  { id: "developer", name: "developer", icon: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16", color: "indigo" },
+  { id: "usage", name: "usageTitle", icon: "M5 20v-6m7 6V4m7 16V9", color: "usage-icon" },
   { id: "about", name: "about", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
 ];
 function Row({ title, description, children }: { title: string; description?: string; children?: React.ReactNode }) {
@@ -54,6 +61,14 @@ export function App() {
     await Promise.all([refreshTerminals(), refreshCli]);
   }, [refreshTerminals]);
   const [page, setPage] = useState<Page>("general");
+  const [historyDraft, setHistoryDraft] = useState<{ command: string }>();
+  useEffect(() => {
+    const subscription = listen<string>("history-snippet-draft", ({ payload }) => {
+      setHistoryDraft({ command: payload });
+      setPage("snippets");
+    });
+    return () => { void subscription.then((off) => off()).catch(() => {}); };
+  }, []);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState<Message | null>(null);
@@ -78,9 +93,10 @@ export function App() {
     };
   }, [refresh]);
   useEffect(() => {
-    if (page !== "terminals") return;
+    if (page !== "terminals" && page !== "developer") return;
     let active = true;
-    const update = () => { if (active) void refreshTerminalSettings().catch((e) => { if (active) setError(String(e)); }); };
+    const load = page === "developer" ? refreshTerminals : refreshTerminalSettings;
+    const update = () => { if (active) void load().catch((e) => { if (active) setError(String(e)); }); };
     const subscription = listen("control-state-changed", update);
     update();
     window.addEventListener("focus", update);
@@ -92,7 +108,7 @@ export function App() {
       document.removeEventListener("visibilitychange", visible);
       void subscription.then((off) => off()).catch(() => {});
     };
-  }, [page, refreshTerminalSettings]);
+  }, [page, refreshTerminals, refreshTerminalSettings]);
   async function action(name: string, operation: () => Promise<unknown>, message?: Message) {
     if (busy) return;
     setBusy(name); setError(""); setNotice(null); setNoticePage(page);
@@ -130,17 +146,31 @@ export function App() {
     </aside>
     <main className="settings-main">
       <header className="page-header" data-tauri-drag-region="deep"><h1>{t(pages.find((item) => item.id === page)!.name)}</h1></header>
-      <div className="settings-content" id="settings-content">
+      <div className="settings-content" id="settings-content" key={page}>
         {page === "general" && <>
           <div className="application-summary"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><div><h2>Beluga</h2><p>{t("summary")}</p></div><span className="phase">{phase}</span></div>
           <Group title={t("language")}><Row title={t("language")} description={t("languageDescription")}><select className="language-select" aria-label={t("language")} value={language} disabled={!languageReady || languageSaving} onChange={(event) => void changeLanguage(event.target.value as Language)}>{languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}</select></Row></Group>
           <Group title={t("completion")}><Row title={t("autocomplete")} description={t("completionDescription")}><button className={`switch ${status?.enabled ? "is-on" : ""}`} role="switch" aria-label={t("autocomplete")} aria-checked={Boolean(status?.enabled)} disabled={!status || busy !== null} onClick={() => void toggle()}><span /></button></Row>
+            <Row title={t("docPreview")} description={t("docPreviewHint")}>
+              <button className={`switch ${status?.documentation ? "is-on" : ""}`}
+                role="switch" aria-label={t("docPreview")} aria-checked={Boolean(status?.documentation)}
+                disabled={!status || busy !== null}
+                onClick={() => void action("documentation", () => invoke("set_documentation_preview", { enabled: !status?.documentation }))}>
+                <span />
+              </button>
+            </Row>
             <Row title={t("engine")}><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{t(status?.candidateReady ? "ready" : "loading")}</span></Row>
           </Group>
-          <HistorySettings />
+          <section className="setting-section scheme-section" aria-labelledby="scheme-title">
+            <h2 id="scheme-title">{t("scheme")}</h2>
+            <SchemeSettings />
+          </section>
         </>}
-        {page === "scheme" && <SchemeSettings />}
-        {page === "snippets" && <SnippetSettings directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
+        {page === "usage" && <UsageStats />}
+        {page === "shortcuts" && <ShortcutSettings />}
+        {page === "history" && <HistorySettings />}
+        {page === "snippets" && <SnippetSettings historyDraft={historyDraft} consumeDraft={() => setHistoryDraft(undefined)} directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
+        {page === "extensions" && <ExtensionSettings directories={status?.sessions.map(s => s.cwd).filter(Boolean) ?? []} />}
         {page === "terminals" && <>
           <p className="page-description">{t("terminalsDescription")}</p>
           <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {
@@ -152,20 +182,25 @@ export function App() {
               <div className="row-actions"><button className="button" data-action="open-terminal" disabled={!terminal.appInstalled || busy !== null} onClick={() => void open(terminal)}>{t("open")}</button><button className={`button ${terminal.integrated ? "" : "accent"}`} data-action="configure-terminal" disabled={busy !== null || !terminal.appInstalled || !status?.terminalAvailable} onClick={() => void configure(terminal)}>{t(busy === `configure:${terminal.id}` ? "processing" : terminal.integrated ? "removeSupport" : "installSupport")}</button></div>
             </div>;
           })}{!terminals.length && <Row title={t("detectingTerminals")} description={t("detectingDescription")} />}</Group>
-          <Group title={t("connectedSessions", { count: status?.sessions.length ?? 0 })}>
-            {status?.sessions.slice().sort((a, b) => a.id.localeCompare(b.id)).map((session) => {
-              const name = terminals.find(({ program }) => program === session.terminal)?.name || session.terminal || "zsh";
-              return <Row key={session.id} title={`${name} · ${session.id.slice(0, 8)}`} description={session.cwd}>
-                <span className="status-label"><span className="dot ready" />{t(session.running ? "processing" : "ready")}</span>
-              </Row>;
-            })}
-          </Group>
           <p className="section-note">{t("terminalNote")}</p>
           <Group title={t("commandLine")}><Row title={t("commandLine")} description={t("commandLineDescription")}>
             <button className="button" data-action="install-cli" disabled={busy !== null || !status?.terminalAvailable || cliInstalled !== false} onClick={() => void installCli()}>{t(cliLabel)}</button>
           </Row></Group>
           <button className="text-button" disabled={busy !== null} onClick={() => void action("refresh-terminals", refreshTerminalSettings)}>{t("detectAgain")}</button>
         </>}
+        {page === "developer" && <Group title={status ? t("connectedSessions", { count: status.sessions.length }) : t("loading")}>
+          {status?.sessions.slice().sort((a, b) => a.id.localeCompare(b.id)).map((session) => {
+            const name = terminals.find(({ program }) => program === session.terminal)?.name || session.terminal || "zsh";
+            return <div className="setting-row session-row" key={session.id}>
+              <div className="setting-copy">
+                <h3>{name} <code title={session.id}>{session.id.slice(0, 8)}</code></h3>
+                <p>{session.cwd}</p>
+              </div>
+              <span className="status-label"><span className={`dot ${session.running ? "" : "ready"}`} />{t(session.running ? "processing" : "ready")}</span>
+            </div>;
+          })}
+          {status?.sessions.length === 0 && <Row title={t("noSessions")} />}
+        </Group>}
         {page === "permissions" && <><p className="page-description">{t("permissionsDescription")}</p><Group title={t("systemPermissions")}>{permissionRow}<Row title={t("checkPermissions")} description={t("checkPermissionsDescription")}><button className="button" disabled={busy !== null} onClick={() => void action("check-permissions", refresh, { key: "permissionsChecked" })}>{t(busy === "check-permissions" ? "checking" : "checkAgain")}</button></Row></Group><Group title={t("permissionRecovery")}><Row title={t("showApp")} description={t("showAppDescription")}><button className="button" data-action="reveal-app" disabled={busy !== null} onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group><p className="section-note">{t("permissionNote")}</p></>}
         {page === "about" && <><div className="about-heading"><img className="brand-mark large" src={appIcon} alt="" draggable={false} /><h2>Beluga</h2><p>{t("tagline")}</p><span className="status-label">{t("version", { version: status?.version ?? "—" })}</span><GitHubStarLink /></div><Group title={t("appInformation")}><UpdateSettings /><Row title={t("appLocation")}><button className="button" onClick={() => void reveal()}>{t("showFinder")}</button></Row></Group></>}
         {notice && noticePage === page && <p className="feedback" role="status">{t(notice.key, notice.values)}</p>}

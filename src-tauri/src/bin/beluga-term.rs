@@ -1,5 +1,12 @@
 use beluga::input::{binding_bytes, Binding, InputAction, InputRouter};
-use beluga::input_safety::{connect_bounded, read_message, wait_ready, BoundedSocket, InterceptLease, Notifications, PtyInput, PtyQueue, IO_BUDGET};
+#[path = "beluga-term/history.rs"]
+mod history;
+#[path = "beluga-term/connection.rs"]
+mod connection;
+#[path = "beluga-term/rex.rs"]
+mod rex;
+use connection::Connection;
+use beluga::input_safety::{connect_bounded, wait_ready, BoundedSocket, Notifications, PtyInput, PtyQueue, IO_BUDGET};
 use beluga::terminal_guard::TtyGuardian;
 use beluga::integrations::application_data_dir;
 use beluga::terminal_model::TerminalModel;
@@ -8,7 +15,7 @@ use parking_lot::Mutex;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
 use serde_json::{json, Value};
 use std::{
-    io::{BufReader, Read, Write, IsTerminal},
+    io::{Read, Write, IsTerminal},
     path::{Path, PathBuf},
     os::unix::process::CommandExt,
     sync::{Arc, atomic::{AtomicBool, Ordering}},
@@ -23,7 +30,6 @@ struct InputClosed(Arc<AtomicBool>);
 impl Drop for InputClosed {
     fn drop(&mut self) { self.0.store(true, Ordering::Release); }
 }
-fn send(socket: &Notifications, value: Value) -> bool { socket.send(value) }
 fn configured_bindings(p: &Value) -> Vec<Binding> {
     let enabled = p["interceptBoundKeystrokes"].as_bool() == Some(true);
     let global = p["interceptGlobalKeystrokes"].as_bool() == Some(true);
@@ -115,13 +121,42 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("Beluga 本地 zsh 集成：支持 Terminal.app、iTerm2、Ghostty 和 Rex。可在应用的终端集成面板安装自动接入支持。");
         return Ok(());
     }
-    if std::env::args().any(|arg| arg == "--context") {
+    match std::env::args().nth(1).as_deref() {
+        Some("--history-search") => return history::run(false),
+        Some("--palette") => return history::run(true),
+        _ => (),
+    }
+    let prediction = std::env::args().nth(1).as_deref() == Some("--prediction");
+    if prediction || std::env::args().any(|arg| arg == "--context") {
         let mut aliases = String::new();
-        std::io::stdin().read_to_string(&mut aliases)?;
+        if !prediction { std::io::stdin().read_to_string(&mut aliases)?; }
         let home = PathBuf::from(std::env::var_os("HOME").ok_or("缺少 HOME")?);
         let dir = application_data_dir(&home);
-        let socket = BoundedSocket::new(connect_bounded(&dir.join("broker.sock"), IO_BUDGET)?);
-        socket.send(&json!({"kind":"context","sessionId":std::env::var("BELUGA_SESSION_ID")?,"exitCode":std::env::args().nth(2).and_then(|v|v.parse::<i32>().ok()),"context":{"alias":aliases,"environmentVariables":std::env::vars().map(|(key,value)|json!({"key":key,"value":value})).collect::<Vec<_>>()}}))?;
+        let stream = connect_bounded(&dir.join("broker.sock"), IO_BUDGET)?;
+        stream.set_read_timeout(Some(IO_BUDGET))?;
+        let socket = BoundedSocket::new(stream.try_clone()?);
+        let session = std::env::var("BELUGA_SESSION_ID")?;
+        let previous = std::env::args().nth(5);
+        let cwd = std::env::current_dir().ok();
+        if prediction {
+            socket.send(&json!({"kind":"prediction","sessionId":session,"started":std::env::args().nth(2),"predictionCwd":cwd}))?;
+        } else {
+            socket.send(&json!({
+                "kind":"context", "sessionId":session, "previous":previous, "predictionCwd":cwd,
+                "feedback":std::env::args().nth(6).and_then(|v|v.parse::<i8>().ok()),
+                "started":std::env::args().nth(3),
+                "durationMs":std::env::args().nth(4).and_then(|v|v.parse::<u64>().ok()),
+                "exitCode":std::env::args().nth(2).and_then(|v|v.parse::<i32>().ok()),
+                "context":{"alias":aliases,"environmentVariables":std::env::vars().map(|(key,value)|json!({"key":key,"value":value})).collect::<Vec<_>>()}
+            }))?;
+        }
+        if prediction || previous.is_some() {
+            if let Some(reply) = beluga::input_safety::read_message(&mut std::io::BufReader::new(stream))? {
+                if let Some(cmd) = reply["command"].as_str().filter(|s| !s.chars().any(char::is_control)) {
+                    print!("{cmd}");
+                }
+            }
+        }
         return Ok(());
     }
     if !std::io::stdin().is_terminal() || !std::io::stdout().is_terminal() {
@@ -133,7 +168,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Ok(stream) => stream,
         Err(error) => return Err(regular_shell(&error).into()),
     };
-    let socket = Notifications::new(stream.try_clone()?);
+    let socket = Arc::new(Connection::new(Notifications::new(stream.try_clone()?)));
     // Do not spawn the integrated shell or enable raw mode without a ready guardian.
     let guardian = match TtyGuardian::spawn() {
         Ok(guardian) => guardian,
@@ -179,6 +214,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     command.env("BELUGA_ACTIVE", "1");
     command.env("BELUGA_ORIGINAL_ZDOTDIR", original);
     command.env("BELUGA_SESSION_ID", &id);
+    let shortcuts = history::shortcuts(&dir);
+    command.env("BELUGA_SEARCH_KEY", &shortcuts.history);
+    command.env("BELUGA_PALETTE_KEY", &shortcuts.palette);
+    command.env("BELUGA_PREDICTION_KEY", &shortcuts.prediction);
     command.env("BELUGA_BIN", std::env::current_exe()?);
     command.env("Q_TERM_DISABLED", "1");
     command.env("TERM", "xterm-256color");
@@ -189,9 +228,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let master_fd = master.lock().as_raw_fd().ok_or("PTY descriptor unavailable")?;
     let writer = Arc::new(PtyQueue::new(PtyInput::from_master(master_fd)?));
     let model = Arc::new(Mutex::new(TerminalModel::new(&id, cols, rows)));
-    let properties = Arc::new(Mutex::new(InterceptLease::default()));
     let input_closed = Arc::new(AtomicBool::new(false));
-    let focus_released = Arc::new(AtomicBool::new(false));
     let context = Arc::new(Mutex::new(
         json!({"sessionId":id,"shellPath":"/bin/zsh","processName":"zsh","terminal":std::env::var("TERM_PROGRAM").unwrap_or_default(),"currentWorkingDirectory":std::env::current_dir()?.to_string_lossy(),"environmentVariables":std::env::vars().filter(|(k,_)|["PATH","HOME","SHELL","LANG","TERM"].contains(&k.as_str())).map(|(key,value)|json!({"key":key,"value":value})).collect::<Vec<_>>()}),
     ));
@@ -199,14 +236,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let raw = RawMode { _guardian: guardian };
     print!("\x1b[?1004h");
     std::io::stdout().flush()?;
+    if std::env::var("TERM_PROGRAM").as_deref() == Ok("rex") {
+        let socket = socket.clone();
+        let id = id.clone();
+        std::thread::spawn(move || {
+            if let Some(focused) = rex::initial_focus() {
+                socket.initial_focus(&id, focused);
+            }
+        });
+    }
     {
         let model = model.clone();
         let socket = socket.clone();
         let id = id.clone();
         let context = context.clone();
         let input_closed = input_closed.clone();
-        let focus_released = focus_released.clone();
         let field_marker = zdot.join("snippet-active");
+        let search_marker = zdot.join("history-active");
+        let started_file = zdot.join("history-start");
+        let mut searching = false;
         std::thread::spawn(move || {
             let _closed = InputClosed(input_closed);
             let mut buffer = [0u8; 8192];
@@ -214,14 +262,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut previous = None;
             let mut previous_command = String::new();
             loop {
-                if !socket.alive() && !focus_released.load(Ordering::Acquire) {
-                    // Undo only our own focus-reporting mode. A child application
-                    // that requested focus reports retains its terminal protocol.
-                    if !model.lock().focus_reporting() {
-                        if stdout.write_all(b"\x1b[?1004l").and_then(|_| stdout.flush()).is_err() { break; }
-                    }
-                    focus_released.store(true, Ordering::Release);
-                }
                 let count = match reader.read(&mut buffer) {
                     Ok(0) => break,
                     Ok(count) => count,
@@ -234,13 +274,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 };
                 let _ = stdout.write_all(&buffer[..count]);
                 let _ = stdout.flush();
-                let current = if focus_released.load(Ordering::Acquire) { None } else {
+                let current = {
                     let mut m = model.lock();
                     m.feed(&buffer[..count]);
-                    if socket.alive() { m.snapshot() } else { None }
+                    m.snapshot()
                 };
+                // The alternate screen belongs to the picker, never to command history.
+                if search_marker.exists() {
+                    if !searching {
+                        socket.publish(json!({"kind":"running","sessionId":id}));
+                        searching = true;
+                    }
+                    continue;
+                }
+                if searching {
+                    previous = None;
+                    previous_command.clear();
+                    searching = false;
+                }
                 if current != previous {
-                    if !socket.alive() { previous = current; continue; }
                     if let Some(snapshot) = &current {
                         if previous.is_none() {
                             let _ = stdout.write_all(b"\x1b[?1004h");
@@ -249,21 +301,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         if let Some(cwd) = &snapshot.cwd {
                             context.lock()["currentWorkingDirectory"] = json!(cwd);
                         }
+                        socket.confirm_insertion(&id, &snapshot.buffer);
                         previous_command = snapshot.buffer.clone();
                         // ZLE owns editing until the final tab stop. Keep the panel hidden.
                         let editing = field_marker.metadata().is_ok_and(|m|m.len()>0);
                         let (buffer,cursor) = if editing { ("", 0) } else { (snapshot.buffer.as_str(),snapshot.cursor) };
-                        send(
-                            &socket,
+                        socket.publish(
                             json!({"kind":"buffer","sessionId":id,"buffer":buffer,"cursor":cursor,"grid":snapshot.grid,"context":*context.lock(),"snippetReady":true}),
                         );
                     } else {
-                        send(&socket, json!({"kind":"running","sessionId":id}));
+                        socket.publish(json!({"kind":"running","sessionId":id}));
                         if !previous_command.trim().is_empty() {
-                            send(
-                                &socket,
-                                json!({"kind":"history","sessionId":id,"command":previous_command,"cwd":context.lock()["currentWorkingDirectory"]}),
-                            );
+                            let started = std::fs::read_to_string(&started_file).ok();
+                            socket.publish(json!({"kind":"history","sessionId":id,"command":previous_command,"started":started,"cwd":context.lock()["currentWorkingDirectory"]}));
                         }
                     }
                     previous = current;
@@ -274,60 +324,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     {
         let model = model.clone();
         let writer = writer.clone();
-        let properties = properties.clone();
         let socket = socket.clone();
-        let snippet_dir = zdot.clone();
-        std::thread::spawn(move || {
-            let mut reader = BufReader::new(stream);
-            while let Ok(Some(value)) = read_message(&mut reader) {
-                match value["kind"].as_str() {
-                    Some("passthrough") => {
-                        let bytes = value["bytes"]
-                            .as_array()
-                            .into_iter()
-                            .flatten()
-                            .filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok()))
-                            .collect::<Vec<_>>();
-                        if !writer.enqueue(&bytes) { properties.lock().revoke(); socket.close(); }
-                    }
-                    Some("insert" | "snippet") => {
-                        let snapshot = model.lock().snapshot();
-                        if let Some(snapshot) = snapshot {
-                            if value["expectedBuffer"]
-                                .as_str()
-                                .is_some_and(|expected| expected != snapshot.buffer)
-                            {
-                                continue;
-                            }
-                            if value["kind"] == "snippet" {
-                            let Some(payload) = value["payload"].as_str() else {continue};
-                            let dir = &snippet_dir;
-                            if snapshot.cursor != snapshot.buffer.encode_utf16().count() || snapshot.buffer.contains(['\n','\r']) {continue}
-                            let tmp = dir.join("snippet.tmp");
-                            if std::fs::write(&tmp,format!("{}\n{payload}",snapshot.buffer)).and_then(|_|std::fs::rename(tmp,dir.join("snippet-input"))).is_err(){continue}
-                            // Only the private widget key goes through the PTY, never the template.
-                            if !writer.enqueue(b"\x1b[697;42~") { properties.lock().revoke(); socket.close(); }
-                        } else if let Some(text) = value["text"].as_str() {
-                                if !writer.enqueue(text.as_bytes()) { properties.lock().revoke(); socket.close(); }
-                            }
-                        }
-                    }
-                    Some("intercept") => {
-                        properties.lock().renew(value["value"].clone(), Instant::now());
-                    }
-                    _ => {}
-                }
-            }
-            properties.lock().revoke();
-            socket.close();
-        });
+        let stopped = input_closed.clone();
+        let path = dir.join("broker.sock");
+        let id = id.clone();
+        std::thread::spawn(move || socket.run(stream, &path, &id, &model, &writer, &stopped));
     }
     {
         let field_marker = zdot.join("snippet-active");
+        let search_marker = zdot.join("history-active");
+        let shortcut_bytes: Vec<_> = shortcuts.keys().into_iter()
+            .filter(|key| *key != "off" && (key.len() == 1 || key.starts_with('X')))
+            .filter_map(|key| binding_bytes(&format!("ctrl+{}", &key[..1])))
+            .collect();
         let master = master.clone();
         let model = model.clone();
-        let properties = properties.clone();
         let writer = writer.clone();
+
         let socket = socket.clone();
         let context = context.clone();
         let id = id.clone();
@@ -344,16 +357,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if !pending_write.is_empty() {
                     if writer.enqueue(&pending_write) { pending_write.clear(); }
                     else {
-                        if let Some(mut lease) = properties.try_lock() { lease.revoke(); }
+                        socket.revoke();
                         std::thread::sleep(Duration::from_millis(10));
                         continue;
                     }
                 }
-                let bindings = if socket.alive() {
-                    properties.try_lock_for(Duration::from_millis(5))
-                        .and_then(|lease| lease.current(Instant::now()).map(configured_bindings))
-                        .unwrap_or_default()
-                } else { Vec::new() };
+                let (generation, bindings) = socket.bindings();
                 let mut poll = libc::pollfd {
                     fd: libc::STDIN_FILENO,
                     events: libc::POLLIN,
@@ -362,9 +371,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let ready = unsafe { libc::poll(&mut poll, 1, 30) };
                 if ready > 0 && poll.revents & (libc::POLLERR | libc::POLLHUP | libc::POLLNVAL) != 0 { break; }
                 if ready < 0 && std::io::Error::last_os_error().kind() != std::io::ErrorKind::Interrupted { break; }
-                if ready == 0 && focus_released.load(Ordering::Acquire) {
-                    pending_write.extend(router.detach());
-                }
                 let events = if ready > 0 && poll.revents & libc::POLLIN != 0 {
                     match input.read(&mut buffer) {
                         Ok(0) => break,
@@ -377,19 +383,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 for event in events {
                     match event {
                         InputAction::Focus(focused) => {
-                            send(
-                                &socket,
-                                json!({"kind":"focus","sessionId":id,"focused":focused}),
-                            );
+                            socket.focus(&id, focused);
                             if model.try_lock_for(Duration::from_millis(5)).is_some_and(|model| model.focus_reporting()) {
                                 pending_write.extend_from_slice(if focused { b"\x1b[I" } else { b"\x1b[O" });
                             }
                         }
                         InputAction::Forward(bytes) => pending_write.extend(bytes),
                         InputAction::Action(action, bytes) => {
-                            let leased = socket.alive() && properties.try_lock_for(Duration::from_millis(5))
-                                .is_some_and(|lease| lease.current(Instant::now()).is_some());
-                            if field_marker.metadata().is_ok_and(|m| m.len() > 0) || !leased || !send(&socket,
+                            if shortcut_bytes.contains(&bytes) || search_marker.exists()
+                                || field_marker.metadata().is_ok_and(|m|m.len()>0) || !socket.key(generation,
                                 json!({"kind":"key","sessionId":id,"action":action,"bytes":bytes,"keypress":{"appleKeyCode":if bytes==b"\t" {48} else {0}},"context":*context.lock()}),
                             ) {
                                 pending_write.extend(bytes);
@@ -406,7 +408,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             pixel_width: 0,
                             pixel_height: 0,
                         });
-                        if socket.alive() { model.lock().resize(cols, rows); }
+                        model.lock().resize(cols, rows);
                     }
                 }
             }
@@ -420,6 +422,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         std::thread::sleep(Duration::from_millis(20));
     };
+    input_closed.store(true, Ordering::Release);
     socket.close();
     drop(raw);
     let _ = std::fs::remove_dir_all(zdot);

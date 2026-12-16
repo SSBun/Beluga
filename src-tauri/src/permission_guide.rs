@@ -7,8 +7,8 @@ mod macos;
 use macos::current_drag_event;
 
 pub const LABEL: &str = "permission-guide";
-const WIDTH: f64 = 340.;
-const HEIGHT: f64 = 394.;
+const WIDTH: f64 = 380.;
+const HEIGHT: f64 = 410.;
 static DRAG_IN_PROGRESS: AtomicBool = AtomicBool::new(false);
 struct DragPermit;
 impl Drop for DragPermit {

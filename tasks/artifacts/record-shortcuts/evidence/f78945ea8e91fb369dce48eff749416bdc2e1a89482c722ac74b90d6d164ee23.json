@@ -1,0 +1,260 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "record-shortcuts",
+  "files": [
+    {
+      "path": "docs/功能与验证.md",
+      "sha256": "528ce1714a85c36073bb3aa89c4c1f97bcf504c77aa747ca5274b0a476cbc946",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "183a7b5c73b049d758bd1a8d68ae53ad38578837",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/shell/integration.zsh",
+      "sha256": "2830ac4c5303df1a81b19fecc2b5a5a2ea4f1695a9035352c50e5858c2558b2b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a6f078b5987e6b97e3524a6c94dd01cf7d2251dc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a6f078b5987e6b97e3524a6c94dd01cf7d2251dc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "0c807d7cbd15078f7d08d6af4a26d40d86651dc4cf97b5d52e0f536b831387c9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "22db4fe6234857221c4b7b96da2039ba263c0c47"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "22db4fe6234857221c4b7b96da2039ba263c0c47",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/shortcuts.rs",
+      "sha256": "62a741b41679d77799e346d3d89c4e821c51122e38f4a4760a78f2364c56c646",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/ShortcutSettings.tsx",
+      "sha256": "a6525893c6a1e4b57ef2c7bb1083889dd509f2f75a9242d85b8ec1b3f9868391",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/locales/de.json",
+      "sha256": "eacf28b2e5f0aed8b5a89de05617fb9e4c3304e26cc881428ed14d935e26e168",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f1e8191730e8e79c687e827950828b176c4708e9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f1e8191730e8e79c687e827950828b176c4708e9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/en.json",
+      "sha256": "a87f983b565ec3a1c7989e55fff9d607c03ebf5fd541d45e1a150fabd50a9c55",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "018da1fac129acd5b42be432bb27c632697a0d1c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "018da1fac129acd5b42be432bb27c632697a0d1c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/es.json",
+      "sha256": "a7fd3fd5ab2bdb2c3b3e33fb2f37dc00d1bf39ac05eabd8ff48be6b8acc688e6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6e033e1ee06983786694aa122d61518ea97a4727"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6e033e1ee06983786694aa122d61518ea97a4727",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/fr.json",
+      "sha256": "0abbaa5d8df238a90e61ca29d73972fcfb1bacdf09b620d8bc7cd433426deeeb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "317d432a2b5d501655cfb0de43b65173f460507b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "317d432a2b5d501655cfb0de43b65173f460507b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/ja.json",
+      "sha256": "30ffccdfe7d87920f0778effd8d3ab4f3ea6ae20d8a0e09fdeaffefee5f4cb86",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c70ed5aae6efa9663841be275d37dabaa2f10365"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c70ed5aae6efa9663841be275d37dabaa2f10365",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/ko.json",
+      "sha256": "8c45239f88245a8b844004eb7c5e91edebaa71ae550f860d9823b74ae9d56b85",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "60185f6b7e1eecc87be7a274993d99d41ffe2976"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "60185f6b7e1eecc87be7a274993d99d41ffe2976",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/pt.json",
+      "sha256": "cc648e0cf3506fdd3a7afb3be2285b8c786d90dad547a1af44846ce16cfcc510",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bb037492f5687b52cf1b0d4d9ecfe4c04fc6e5ef"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bb037492f5687b52cf1b0d4d9ecfe4c04fc6e5ef",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/ru.json",
+      "sha256": "f143db7a11b3239ca9ed4bfb43fe9f974d56601897c0cf6c519e02e526f9d1db",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "32b72e1a694a439ba98ea683b9ef5ec71b4a415a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "32b72e1a694a439ba98ea683b9ef5ec71b4a415a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/zh-CN.json",
+      "sha256": "a0727f6e5aea3224cc35f5f27d0a3e6e9e993bb5fed73518e1e6e20d5f25d539",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4d445844156a0a7989e54fab53be8ce9cc4ce732"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4d445844156a0a7989e54fab53be8ce9cc4ce732",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/locales/zh-TW.json",
+      "sha256": "534887df5f7e4d7b1e88d9f63cb3b1595600b7ae8b6fb6b9dce34927984e1b11",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4fda124e3f1f29e4a375262970ccb894e9892539"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4fda124e3f1f29e4a375262970ccb894e9892539",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "6359c0204929e7fead0d469c2c09d03cdfdb102b7c736fcd7f9ad7784ca8bbaa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "56bf8ca2a5e2c54bf07042f27eadc187dc042674",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

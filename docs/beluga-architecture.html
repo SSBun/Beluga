@@ -321,7 +321,7 @@ caretY     = textArea.y + row    × cellHeight</code></pre>
         <h3>规格怎样加载</h3>
         <ol>
           <li>Shell 解析器识别光标左侧的命令结构并处理别名。参数解析器根据命令名或脚本路径定位相应规格。</li>
-          <li>公开规格通过索引查找。<code>window.belugaLoadSpec</code> 将索引或 JS 文件路径交给 Rust。Rust 先读 <code>specs/</code>；缓存缺失时从 Amazon Q 的 HTTPS 端点获取并写入本地缓存。</li>
+          <li>公开规格通过内置索引查找。<code>window.belugaLoadSpec</code> 将索引或 JS 文件路径交给 Rust，Rust 按清单从程序内嵌的资源包解压对应文件。应用版本决定规格版本。</li>
           <li>本地脚本规格可从相关目录的 <code>.beluga/autocomplete/build/</code> 加载。规格也可以按 CLI 版本、子命令或参数加载其他规格。</li>
         </ol>
         <p class="refs"><a href="https://github.com/SSBun/Beluga/blob/2250f84/packages/shell-parser/src/command.ts">Shell 分词与别名</a><a href="https://github.com/SSBun/Beluga/blob/2250f84/packages/autocomplete-parser/src/loadSpec.ts">规格选择与加载</a><a href="https://github.com/SSBun/Beluga/blob/2250f84/src-tauri/src/app.rs#L640-L681">Rust 规格缓存</a></p>
@@ -331,7 +331,7 @@ caretY     = textArea.y + row    × cellHeight</code></pre>
           <li><strong>动态生成器。</strong> 规格可指定模板、脚本或自定义函数。脚本执行经 Tauri 进入本地进程，使用请求与会话提供的工作目录和环境。Rust 捕获输出并限制等待时间，超时会清理对应的进程组。文件路径、目录和本地工具返回的值都可作为候选。启用命令名补全时，首个 token 还可由 zsh 的命令表和别名生成候选。</li>
           <li><strong>历史记录。</strong> 引擎可以从 Shell 历史或配置的历史命令中提取候选。应用也单独维护 SQLite 会话历史。历史候选如何参与列表，由模式和当前上下文决定。</li>
         </ul>
-        <p>生成器可以配置触发条件、去抖和缓存，已过期的异步结果会被丢弃。状态层合并候选，按优先级和搜索词进行前缀或模糊匹配，并在较小的结果集内再去重。列表最后由 React 渲染。公开规格需要时才联网，规格代码可以触发本地命令执行。</p>
+        <p>生成器可以配置触发条件、去抖和缓存，已过期的异步结果会被丢弃。状态层合并候选，按优先级和搜索词进行前缀或模糊匹配，并在较小的结果集内再去重。列表最后由 React 渲染。公开规格离线加载，动态生成器可调用会联网的本地工具。</p>
         <p class="refs"><a href="https://github.com/SSBun/Beluga/blob/2250f84/packages/autocomplete/src/state/generators.ts">生成器触发与过期结果</a><a href="https://github.com/SSBun/Beluga/blob/2250f84/src-tauri/src/app.rs#L710-L772">命令执行与超时</a><a href="https://github.com/SSBun/Beluga/blob/2250f84/packages/autocomplete/src/history/index.ts#L234-L291">历史来源</a><a href="https://github.com/SSBun/Beluga/blob/2250f84/packages/autocomplete/src/state/index.ts#L98-L187">候选合并、过滤与排序</a></p>
       </section>
 
@@ -357,7 +357,7 @@ caretY     = textArea.y + row    × cellHeight</code></pre>
               <tr><td><code>settings.json</code>、<code>state.json</code></td><td>用户设置与引擎本地状态。Rust 通过临时文件替换保存。</td></tr>
               <tr><td><code>history.sqlite</code></td><td>应用会话历史，含命令、会话 ID、目录、时间和退出状态。候选 WebView 的 SQL 查询接口限定只读语句。</td></tr>
               <tr><td><code>integrations.json</code>、<code>shell/launch.zsh</code></td><td>启用终端列表及脚本。<code>backups/</code> 保存需要恢复的启动文件版本。</td></tr>
-              <tr><td><code>sessions/&lt;id&gt;/</code>、<code>specs/</code></td><td>代理的临时启动入口，以及公开补全规格的磁盘缓存。</td></tr>
+              <tr><td><code>sessions/&lt;id&gt;/</code></td><td>终端代理的临时启动入口和会话文件。</td></tr>
             </tbody>
           </table>
         </div>

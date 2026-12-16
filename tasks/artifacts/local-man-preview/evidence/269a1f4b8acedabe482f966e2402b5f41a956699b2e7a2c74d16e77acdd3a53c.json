@@ -1,0 +1,73 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "local-man-preview",
+  "files": [
+    {
+      "path": "packages/autocomplete/src/components/Documentation.tsx",
+      "sha256": "90ef7e844b20962acdd15d851624763fa715c254ef963ed2ba902a9a75a6ff56",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "packages/types/global.d.ts",
+      "sha256": "0061813f9e16ac358783a9a158a3fdca68f3c77e7b17feebac5ae396cb6e2688",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aa9d4e6df0294f5ced036238172f02c15a43804d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aa9d4e6df0294f5ced036238172f02c15a43804d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "sha256": "ad7a6908825fd7b9f2c5c31596c1536045e1fb2fb947850458138d9b9e93d752",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2f68fb12c4a8a28439a0eb81a1291e675c3ccebe"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2f68fb12c4a8a28439a0eb81a1291e675c3ccebe",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "src-tauri/src/app/manual.rs",
+      "sha256": "8af70bc8b5068042fa7f307cb0e15f5c5b54119337014222c9f6d2771dca58ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "src/autocomplete-host.ts",
+      "sha256": "764505b155d00dc9abfe547a0b381f2b00d507e78de2e7e85654aaaa474d5737",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "82e1fb2f133996f8cd7f0a82ade0ac9449ad2263"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "82e1fb2f133996f8cd7f0a82ade0ac9449ad2263",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

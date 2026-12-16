@@ -27,6 +27,8 @@ import {
   serializeSpecLocation,
 } from "./loadSpec.js";
 import {
+  LoadLocalSpecError,
+  MissingSpecError,
   ParseArgumentsError,
   ParsingHistoryError,
   UpdateStateError,
@@ -769,6 +771,23 @@ const getCacheKey = (
     context.currentProcess,
   ].join(",");
 
+function withCliHelp(name: string, node: BelugaHelpNode, spec?: Internal.Subcommand): Internal.Subcommand {
+  const options: Fig.Option[] = node.flags.filter(({ name }) =>
+    !name.some((key) => spec?.options[key] || spec?.persistentOptions[key]),
+  ).map(({ name, description, value, equals }) => ({
+    name, description, ...(value ? { args: { name: value }, requiresEquals: equals } : {}),
+  }));
+  const extra = convertSubcommand({ name, options, args: { isOptional: true, isVariadic: true } }, initializeDefault);
+  const subcommands = { ...spec?.subcommands };
+  for (const child of node.commands) {
+    const existing = Object.prototype.hasOwnProperty.call(subcommands, child.name) ? subcommands[child.name] : undefined;
+    const merged = withCliHelp(child.name, child, existing);
+    merged.description ||= child.description;
+    for (const alias of merged.name) subcommands[alias] = merged;
+  }
+  return { ...(spec ?? extra), subcommands, options: { ...extra.options, ...spec?.options } };
+}
+
 // Parse all arguments in tokenArray.
 const parseArgumentsCached = async (
   command: Command,
@@ -784,6 +803,15 @@ const parseArgumentsCached = async (
   let currentCommand = command;
   let tokens = currentCommand.tokens.slice(startIndex);
   const tokenText = tokens.map((token) => token.text);
+  const help = !isParsingHistory && !specLocations ? window.belugaHelp : undefined;
+  // Custom CLIs can lack a bundled spec. Keep parsing their arguments so
+  // the session-bound provider can contribute candidates for the current token.
+  const cwd = context.currentWorkingDirectory;
+  const extension = help && window.belugaExtensionScopes?.filter(([name, root]) =>
+    name === tokenText[0] && (!root || cwd === root || cwd?.startsWith(root === "/" ? root : `${root}/`)),
+  ).sort((a, b) => b[1].length - a[1].length)[0]?.[2];
+  const helpNode = help?.commands.get(tokenText[0]);
+  const cachePrefix = helpNode || extension ? `help:${help?.revision}:` : "";
 
   const locations = specLocations || [
     await getSpecPath(tokenText[0], context.currentWorkingDirectory),
@@ -792,7 +820,7 @@ const parseArgumentsCached = async (
 
   let cacheKey = "";
   for (let i = 0; i < locations.length; i += 1) {
-    cacheKey = getCacheKey(tokenText, context, locations[i]);
+    cacheKey = cachePrefix + getCacheKey(tokenText, context, locations[i]);
     if (
       !isInDevMode() &&
       (parseArgumentsCache.has(cacheKey) ||
@@ -815,10 +843,21 @@ const parseArgumentsCached = async (
       continue;
     }
 
-    spec = await withTimeout(
-      5000,
-      loadSubcommandCached(specPath, context, localLogger),
-    );
+    try {
+      spec = await withTimeout(
+        5000,
+        loadSubcommandCached(specPath, context, localLogger),
+      );
+    } catch (error) {
+      // Keep disabled commands and errors in existing specifications authoritative.
+      const missingLocal = error instanceof LoadLocalSpecError &&
+        specPath.type === SpecLocationSource.LOCAL && (extension || tokenText[0].startsWith("/"));
+      if ((!helpNode && !extension) || (!(error instanceof MissingSpecError) && !missingLocal)) {
+        throw error;
+      }
+    }
+    if (helpNode) spec = withCliHelp(tokenText[0], helpNode, spec);
+    if (extension) spec = withCliHelp(tokenText[0], extension, spec);
 
     if (!spec) {
       const path =
@@ -827,7 +866,7 @@ const parseArgumentsCached = async (
         `Failed to load spec ${specPath.name} from ${specPath.type} ${path}`,
       );
     } else {
-      cacheKey = getCacheKey(tokenText, context, specPath);
+      cacheKey = cachePrefix + getCacheKey(tokenText, context, specPath);
       break;
     }
   }
@@ -922,7 +961,19 @@ const parseArgumentsCached = async (
 
     const lastState = state;
 
-    state = updateState(state, token);
+    try {
+      state = updateState(state, token);
+    } catch (error) {
+      // A bundled spec may have exhausted its arguments before a custom
+      // subcommand or option. Keep the native spec and annotate that token
+      // without treating it as a built-in option, alias or generator input.
+      if (!extension || !(error instanceof UpdateStateError)) throw error;
+      state = {
+        ...state,
+        annotations: [...state.annotations, { type: TokenType.None, text: token }],
+      };
+      continue;
+    }
     localLogger.debug("Parser state update", { state });
 
     const { annotations } = state;

@@ -598,6 +598,8 @@ fn application_disconnect_preserves_the_running_command_and_existing_terminal() 
         .write_all(b"printf 'READY:%d\\n' \"$((6*7))\"\r")
         .unwrap();
     terminal_marker(&mut output, &mut pending, b"READY:42");
+    // The running command revokes the old lease. Issue a new one at the next prompt.
+    terminal_marker(&mut output, &mut pending, b"\x1b]697;NewCmd=");
     writeln!(broker, "{}", json!({"kind":"intercept","value":{"leaseMs":400,"interceptBoundKeystrokes":true,"actionList":{"actions":[{"identifier":"capture-test","defaultBindings":["ctrl+x"]}]}}})).unwrap();
     std::thread::sleep(Duration::from_millis(60));
     input.write_all(&[24]).unwrap();
@@ -615,13 +617,37 @@ fn application_disconnect_preserves_the_running_command_and_existing_terminal() 
     drop(broker);
     drop(listener);
     // The user's foreground command must retain its PTY and receive input after quit.
-    terminal_marker(&mut output, &mut pending, b"\x1b[?1004l");
-    input.write_all(b"\x18continue\r").unwrap();
+    // Focus tracking stays active so a pane switch during downtime is preserved.
+    input.write_all(b"\x1b[O\x18continue\r").unwrap();
     terminal_marker(&mut output, &mut pending, b"RAW:9");
     terminal_marker(&mut output, &mut pending, b"SURVIVED:42");
     input.write_all(b"printf 'HOOK:%d USER:%d\\n' \"${+functions[_beluga_precmd]}\" \"${precmd_functions[(Ie)user_hook]}\"\r").unwrap();
-    terminal_marker(&mut output, &mut pending, b"HOOK:0 USER:1");
-    input.write_all(b"exit\r").unwrap();
+    terminal_marker(&mut output, &mut pending, b"HOOK:1 USER:1");
+    input.write_all(b"cd /\r").unwrap();
+    terminal_marker(&mut output, &mut pending, b"\x1b]697;Dir=/\x07");
+    input.write_all(b"\x1b[Ils offline").unwrap();
+    terminal_marker(&mut output, &mut pending, b"ls offline");
+
+    std::fs::remove_file(data.join("broker.sock")).unwrap();
+    let listener = UnixListener::bind(data.join("broker.sock")).unwrap();
+    beluga::input_safety::wait_ready(
+        listener.as_raw_fd(),
+        libc::POLLIN,
+        Instant::now() + Duration::from_secs(6),
+    )
+    .unwrap();
+    let (stream, _) = listener.accept().unwrap();
+    stream.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+    let mut reader = BufReader::new(stream);
+    let focus = read_message(&mut reader).unwrap().unwrap();
+    assert_eq!(focus["kind"], "focus");
+    assert_eq!(focus["focused"], true);
+    let prompt = read_message(&mut reader).unwrap().unwrap();
+    assert_eq!(prompt["kind"], "buffer");
+    assert_eq!(prompt["sessionId"], focus["sessionId"]);
+    assert_eq!(prompt["context"]["currentWorkingDirectory"], "/");
+    assert_eq!(prompt["buffer"], "ls offline");
+    input.write_all(b"\x15exit\r").unwrap();
     finish(&mut helper);
     std::fs::remove_dir_all(home).unwrap();
 }

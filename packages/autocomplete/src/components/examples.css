@@ -1,0 +1,21 @@
+.doc-examples {
+  margin-top: 9px;
+  border-top: 1px solid rgb(var(--description-border-color));
+  padding-top: 6px;
+}
+.doc-examples button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  text-align: left;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  background: rgb(var(--main-text-color) / 7%);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.doc-examples button:hover { background: rgb(var(--selected-bg-color) / 16%); }
+.doc-examples code { flex: 1 1 125px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc-examples button span { margin-left: auto; font-size: .85em; font-weight: 600; }

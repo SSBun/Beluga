@@ -1,0 +1,108 @@
+{
+  "schema": "task/v2",
+  "id": "extension-help",
+  "title": "补全扩展帮助与可复制的 AI 生成指南",
+  "version": 7,
+  "updatedAt": "2026-12-15T16:24:23.457Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:20:27.356Z",
+  "scope": "扩展配置页与十语言指南",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户能从帮助入口查看配置和导入步骤，并复制含规则约束与实例的独立生成提示词。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-15T16:20:37.657Z",
+  "results": {
+    "t1": "原生 WebKit 760×540 模拟接口下列表和编辑器均可打开指南，复制载荷与全文一致，拒绝时选中 918/918，关闭后保留 just，热切换德文无横向溢出，示例可解析。见 /tmp/bg-layout.6Yv9ce/help.log。"
+  },
+  "childVersions": {},
+  "summary": "两处帮助入口复用单个组件，十语言提示词包含结构约束和示例，不发送数据。模拟剪贴板，未写真实系统剪贴板，未跑单测。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部可逆的指引界面和静态翻译，只有手动点击才复制预置文本，没有授权、存储或补全行为变更，成功与失败可直接观察。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src/ExtensionHelp.tsx",
+        "sha256": "da4b8eb2be968219e7fab2d5b930f0dfd5c2928c989da8dfa1465aca64403966",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/ExtensionSettings.tsx",
+        "sha256": "3ccaddac276b08b0b38ed25b7036c3b6bcc14307b5053b40adf27cbcd793f2b4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/extension-help.css",
+        "sha256": "ad9b313d4a0a67d0f37f292ec5dbd05ed9c1554ae8daafd07346f96fe2282f3b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "7808ff6c9d189edb628d0a23eea76fe8c135d9997a59624e91c27dd36c5d3de6",
+        "git": "da98d169d78729d465f821296e66610b109a9e1f4c5770b4592f65f4e4c02783"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "08af6b3a549a0facbf9a7577aaf78bc01c7d01c56fef9307d630ef21525f261e",
+        "git": "92c2cf16bca6699208f26ac88dae7bd0f590499fea1072209cf8b12a3bbb3091"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "e81eb013d209efbe516c89d5164eaa71b46eeba37b579bdda9e4d2d50e46d414",
+        "git": "42cd971f1e57b8183e7286c21d0101f3835016519c42620688bd2848a1b14d14"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "b4a3d7baf9e7148bfe3a48b874bdc8eff54ffb0d00217a42083457f3a187ffd4",
+        "git": "cab3261726421446875ea3220679882d6bc9d53acc60a222104d1809114706b2"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "7d3af683e2bb1fd1eae278d8dbe2e508631a961adabad7cd003a591c2c9249b3",
+        "git": "2c4799236a9c68b16d55ca354ce9c05b910fa79a2a7c81e02b8f438cbcf0208c"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "d20728c515465474b3843695e92297e213910324715bd180453ba733414c5c98",
+        "git": "0a6b0895ee789e5c4465e96f0b3e247a523f982dfd8866e03106f7c775cfd201"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "b8abd96a068a10fecbd2aebcc8c1ffd979dc698dd06792219deddb76689cf166",
+        "git": "8f6d35fb4a020af874b8b76f39579a75af7d3f31a4b92ead85a43d0d44d1d9ce"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "b1b786325b37c86f5d7504cdad922ea054a8ec72ebfcc1b5f58dd53c11f98a85",
+        "git": "2d3f4120e902a353de82d0282767ac16aa3f8cd5f7db92e638cedc1d3b2d238d"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "3fb08d2d8e0f66d6668ff24e3b0a0ffcda0459700c7fe84fb954cf91aaa4e3ea",
+        "git": "c24752ffa551774bb374cea74d34d69583cf22b3bb777ef34e29396a84013b33"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "e3ebec94b197f87b58a8c22b25eb97a3c96af36ff0eeb3378b540ade4182c088",
+        "git": "a914cdfee5f8a6dfa366fc41f7afd9e573161d3af20a03dfc8b3bcac020ac6a8"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "00289163d2cf33eaaac536f8e1444c248b4fdf4c1b8953292b9c402ace26ddb5",
+    "snapshot": "snapshot:extension-help:00289163d2cf33eaaac536f8e1444c248b4fdf4c1b8953292b9c402ace26ddb5"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "pnpm check 353 条十语言和 TS 校验通过，Vite 构建、差异检查及 WebKit 指引、复制、语言和草稿检查通过。",
+    "at": "2026-12-15T16:24:23.021Z"
+  },
+  "completedAt": "2026-12-15T16:24:23.457Z"
+}
