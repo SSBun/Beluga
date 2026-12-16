@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { ErrorFeedback, languages, useLanguage, type Language, type Message, type MessageKey } from "./i18n";
 import { UpdateSettings } from "./UpdatePanel";
 import { SchemeSettings } from "./SchemeSettings";
+import { SyncSettings } from "./SyncSettings";
 import { UsageStats } from "./UsageStats";
 import { ShortcutSettings } from "./ShortcutSettings";
 import { HistorySettings } from "./HistorySettings";
@@ -13,7 +14,7 @@ import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
 type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
-type Page = "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "permissions" | "developer" | "about";
+type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "permissions" | "developer" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
   version: string; enabled: boolean; documentation: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
@@ -28,6 +29,7 @@ const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
   { id: "terminals", name: "terminals", icon: "m5 7 5 5-5 5m8 0h6", color: "green" },
   { id: "permissions", name: "permissions", icon: "M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zm-4 9 3 3 5-6", color: "blue" },
   { id: "developer", name: "developer", icon: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16", color: "indigo" },
+  { id: "sync", name: "deviceSync", icon: "M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6", color: "blue" },
   { id: "usage", name: "usageTitle", icon: "M5 20v-6m7 6V4m7 16V9", color: "usage-icon" },
   { id: "about", name: "about", icon: "M12 11v6m0-10v1m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0", color: "purple" },
 ];
@@ -166,6 +168,7 @@ export function App() {
             <SchemeSettings />
           </section>
         </>}
+        {page === "sync" && <SyncSettings />}
         {page === "usage" && <UsageStats />}
         {page === "shortcuts" && <ShortcutSettings />}
         {page === "history" && <HistorySettings />}

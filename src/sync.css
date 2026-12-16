@@ -1,0 +1,60 @@
+.device-sync fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.device-sync .setting-row {
+  justify-content: space-between;
+}
+.device-sync .button {
+  max-width: 100%;
+  white-space: normal;
+}
+.device-sync .sync-editor {
+  padding-block: 14px;
+  overflow-wrap: anywhere;
+}
+.device-sync .sync-editor p,
+.device-sync [role="status"] {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.device-sync .sync-consent {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffca89;
+  margin-bottom: 12px;
+}
+.device-sync input:not([type="checkbox"]) {
+  width: 100%;
+  margin-top: 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 8px;
+  color: inherit;
+  background: #18181b;
+  font:
+    12px ui-monospace,
+    monospace;
+  user-select: text;
+}
+.device-sync [role="alert"] {
+  color: #ffb6ba;
+  font-size: 12px;
+}
+.device-sync pre {
+  flex: 1;
+  min-width: 0;
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 11px;
+  user-select: text;
+}
+.device-sync .setting-section > .row-actions,
+.device-sync .sync-editor > .row-actions {
+  max-width: 100%;
+}
