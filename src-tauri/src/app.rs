@@ -18,6 +18,7 @@ use std::{
     time::{Duration, Instant},
 };
 mod sync;
+mod ssh_environment;
 mod smart;
 mod extensions;
 mod snippets;
@@ -36,6 +37,7 @@ struct Session {
     cursor: u64,
     running: bool,
     remote_panel: Option<String>,
+    ssh_channel: Option<uuid::Uuid>,
     snippet_ready: bool,
     restored: bool,
     grid: Option<crate::terminal_model::CursorGrid>,
@@ -168,6 +170,11 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                     }
                     break;
                 }
+                if session_id.is_none() && value["kind"] == "sshOpen" {
+                    let reply = ssh_environment::open(&app, &value).unwrap_or(Value::Null);
+                    let _ = writer.send(&reply);
+                    break;
+                }
                 if session_id.is_none() && value["kind"] == "historySearch" {
                     let mut reply = smart::search::request(&app, &value)
                         .unwrap_or_else(|_| json!({"error":"unavailable"}));
@@ -225,6 +232,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 cursor: value["cursor"].as_u64().unwrap_or(0),
                                 running: false,
                                 remote_panel: None,
+                                ssh_channel: None,
                                 snippet_ready: value["snippetReady"] == true,
                                 restored,
                                 grid: serde_json::from_value(value["grid"].clone()).ok(),
@@ -893,6 +901,10 @@ async fn dispatch(
         .find(|(key, _)| key.as_str() != "id")
         .ok_or("缺少请求类型")?;
     match kind.as_str() {
+        "sshSpecResponse" => {
+            ssh_environment::reply(value);
+            Ok(json!({"success":true}))
+        }
         "getSettingsPropertyRequest" | "getLocalStateRequest" => {
             let is_settings = kind == "getSettingsPropertyRequest";
             let data = if is_settings {

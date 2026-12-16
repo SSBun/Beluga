@@ -130,6 +130,14 @@ impl Repository {
         Ok(items)
     }
 
+    pub(super) fn ssh_rule(&self, dir: &Path, command: &str) -> Option<Value> {
+        let items = self.read(dir).ok()?;
+        let item = items.iter().find(|entry| {
+            entry.enabled && entry.project.is_empty() && entry.rule.name == command
+        })?;
+        Some(json!({"rule": item.rule}))
+    }
+
     pub(super) fn candidates(
         &self,
         dir: &Path,

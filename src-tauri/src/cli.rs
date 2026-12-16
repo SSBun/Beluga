@@ -1,3 +1,5 @@
+mod ssh;
+
 use std::{
     env, fs,
     io::{self, IsTerminal, Write},
@@ -14,7 +16,7 @@ use crate::{
     service_status::{self, BrokerReply},
 };
 
-const HELP: &str = "Usage: beluga <command>\n\n  status         Check the local Beluga service.\n  doctor         Check the service and zsh integration.\n  doctor --fix   Repair Beluga's startup script and check again.\n  --help         Show this help.\n\nExit status: 0 if available or healthy, 1 if an issue remains, 2 for invalid usage.";
+const HELP: &str = "Usage: beluga <command>\n\n  status         Check the local Beluga service.\n  doctor         Check the service and zsh integration.\n  doctor --fix   Repair Beluga's startup script and check again.\n  ssh            Start a remote Zsh session. See beluga ssh --help.\n  --help         Show this help.\n\nSSH returns the OpenSSH exit status.\nExit status: 0 if available or healthy, 1 if an issue remains, 2 for invalid usage.";
 
 struct Output {
     writer: io::StdoutLock<'static>,
@@ -74,6 +76,12 @@ impl Output {
 pub fn run() -> u8 {
     let args: Vec<_> = env::args_os().skip(1).collect();
     let args: Vec<_> = args.iter().map(|arg| arg.to_str()).collect();
+    if let [Some("ssh"), rest @ ..] = args.as_slice() {
+        return ssh::run(rest).unwrap_or_else(|error| {
+            eprintln!("beluga ssh: {error}");
+            1
+        });
+    }
     let mut output = Output::new();
     let result = match args.as_slice() {
         [] | [Some("--help" | "-h" | "help")] => output.line(HELP).map(|_| 0),

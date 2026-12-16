@@ -21,8 +21,11 @@ function _beluga_preexec() {
   print -rn -- "$_beluga_started" >| "$BELUGA_INTEGRATION_ZDOTDIR/history-start"
   printf '\033]697;PreExec\007'
 }
+export BELUGA_SSH_LOCK=1
 function _beluga_precmd() {
   local result=$? started=${_beluga_started-} elapsed=''
+  # The local prompt is also the recovery point after SSH disconnects or is killed.
+  printf '\033]697;OSCUnlock=%s\007' "$BELUGA_SESSION_ID"
   unset _beluga_started
   if [[ -n $started && -n ${EPOCHREALTIME-} ]]; then
     local -i milliseconds=$(( (EPOCHREALTIME - started) * 1000 ))
