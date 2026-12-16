@@ -1,0 +1,7 @@
+{"id":"device-sync-plan","version":1,"type":"task.created","at":"2026-12-16T03:47:14.629Z","change":{"status":"pending","planRevision":1}}
+{"id":"device-sync-plan","version":2,"type":"task.start","at":"2026-12-16T03:47:23.959Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"device-sync-plan","version":3,"type":"task.result","at":"2026-12-16T03:47:58.939Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"device-sync-plan","version":4,"type":"task.note","at":"2026-12-16T03:47:59.011Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"device-sync-plan","version":5,"type":"task.assess","at":"2026-12-16T03:47:59.080Z","change":{"status":"in_review","planRevision":1}}
+{"id":"device-sync-plan","version":6,"type":"task.verify","at":"2026-12-16T03:47:59.160Z","change":{"status":"in_review","planRevision":1}}
+{"id":"device-sync-plan","version":7,"type":"task.complete","at":"2026-12-16T03:47:59.230Z","change":{"status":"completed","planRevision":1}}

@@ -1,0 +1,312 @@
+{
+  "taskId": "plaintext-sync",
+  "snapshot": "snapshot:plaintext-sync:0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9",
+  "files": [
+    "docs/多设备同步.md",
+    "src-tauri/examples/sync_benchmark.rs",
+    "src-tauri/src/app/sync.rs",
+    "src-tauri/src/app/sync/replica.rs",
+    "src/SyncSettings.tsx",
+    "src/locales/de.json",
+    "src/locales/en.json",
+    "src/locales/es.json",
+    "src/locales/fr.json",
+    "src/locales/ja.json",
+    "src/locales/ko.json",
+    "src/locales/pt.json",
+    "src/locales/ru.json",
+    "src/locales/zh-CN.json",
+    "src/locales/zh-TW.json",
+    "src/sync.css"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Plaintext creation and joining require explicit consent; encryption remains the default.",
+        "location": "src/SyncSettings.tsx:35; src/SyncSettings.tsx:181; src-tauri/src/app/sync.rs:179",
+        "observed": "The UI initializes plaintext and consent to false, displays a risk acknowledgment for both plaintext create and join, and disables submission until consent and category selection. The backend independently rejects plaintext requests without confirmed=true or with a supplied key. Missing plaintext selects the encrypted branch. Cancel resets consent and format. The settings component is mounted from src/App.tsx:172."
+      },
+      {
+        "requirement": "Plaintext operation does not access Keychain or require a recovery key.",
+        "location": "src-tauri/src/app/sync.rs:56; src-tauri/src/app/sync.rs:76; src-tauri/src/app/sync.rs:133; src-tauri/src/app/sync.rs:183",
+        "observed": "Plaintext setup constructs Storage::Plain and persists a directory UUID without entering set_generic_password. Subsequent runs select plaintext storage before secret lookup. Reveal rejects plaintext before get_generic_password, and disconnect short-circuits deletion for plaintext configurations. The UI omits key generation, key entry and reveal in plaintext mode. These are code observations; native Keychain behavior was not exercised."
+      },
+      {
+        "requirement": "Existing encrypted configuration remains encrypted, and formats cannot silently fall back or convert in place.",
+        "location": "src-tauri/src/app/sync.rs:21; src-tauri/src/app/sync.rs:170; src-tauri/src/app/sync/replica.rs:122",
+        "observed": "Missing plain_id deserializes as None and selects encrypted storage. Options updates preserve the existing folder, device and format; create/join reject an already connected configuration. Encrypted storage retains vault.v1, .enc files, ChaCha20-Poly1305 and filename-bound authentication. Decryption failures return errors without trying plaintext. Plaintext verification rejects encrypted markers, encrypted verification rejects plaintext markers, and plaintext configuration pins the marker UUID. Historical released-version fixtures were not supplied."
+      },
+      {
+        "requirement": "Both formats use shared merge, conflict, deletion and retry behavior.",
+        "location": "src-tauri/src/app/sync/replica.rs:251; src-tauri/src/app/sync/replica.rs:409; src-tauri/src/app/sync.rs:93; src-tauri/examples/sync_benchmark.rs:9",
+        "observed": "Storage changes serialization and filename extension while both modes use the same version-vector planner, tombstones, conflict tokens and duplicate-trigger resolution. Conflicted groups skip application and publication. Successful groups apply locally, checkpoint and publish; publication failure leaves a checkpoint that the next plan compares with the own replica and republishes. The benchmark invokes the same exercise for both formats and contains assertions for convergence, independent edits, deletion, conflicts and interrupted publication. Malformed JSON and mixed-marker cases fail before the affected group is applied."
+      },
+      {
+        "requirement": "Concurrent synchronization and local editing preserve committed local changes.",
+        "location": "src-tauri/src/app/sync.rs:244; src-tauri/src/app/sync.rs:271; src-tauri/src/app/sync/adapters.rs:95; src-tauri/src/app/snippets.rs:223; src-tauri/src/app/extensions.rs:268; src-tauri/src/app/smart.rs:132",
+        "observed": "Manual commands and automatic ticks hold MANAGER through the synchronous operation, so two manager callers cannot interleave inside a run; the async command awaits only outside that critical section. A local editor B can finish while sync A plans after capture. General settings and shortcuts then compare the captured values under their respective write locks and return changed if B modified them. Snippet and extension application additionally compares the full cached rows under the same mutex used by editor saves, rejecting a stale dependent write. Independent devices write distinct device files; a peer publication after A's scan is available on a subsequent pass."
+      },
+      {
+        "requirement": "Synchronization respects category selection and documented privacy boundaries.",
+        "location": "src-tauri/src/app/sync/adapters.rs:10; src-tauri/src/app/sync/adapters.rs:37; src-tauri/src/app/sync/adapters.rs:160; docs/多设备同步.md:18",
+        "observed": "Only the four recognized categories are accepted and selected categories are processed. General preferences use a three-field whitelist; shortcuts capture only shortcut configuration. Snippets and extensions select global rows, preserve project rows during application, and validate incoming identities and schemas before saving. History, statistics, prediction data and CLI trust are absent from captured values. Project/global snippet ID collisions preserve project content with a new local ID. The documentation explicitly warns that shared global content may itself contain secrets and that plaintext writers can forge changes."
+      },
+      {
+        "requirement": "Setup, errors, disconnect and localized disclosures expose the actual behavior.",
+        "location": "src-tauri/src/app/sync.rs:192; src-tauri/src/app/sync.rs:226; src/SyncSettings.tsx:246; src/locales/en.json:2; docs/多设备同步.md:3",
+        "observed": "Picker cancellation returns the existing status without connection persistence. Folder creation refuses an existing root, joining verifies its marker, and configuration persistence precedes installation into manager state. Errors are surfaced through command failure or status; manual synchronization provides retry. Disconnect persists an empty configuration while retaining local settings and shared files. All ten locale files contain plaintext format, risk, consent, disconnect and mismatch messages. Read all 16 listed deliverables from their beginnings through every continuation. Documentation discloses partial category commits, retained cloud history and unverified real-cloud transfer."
+      }
+    ],
+    "risks": [
+      "For Target plaintext-sync, native cloud transfer, folder-picker behavior and macOS Keychain integration remain unverified at runtime. The supplied mock and isolated benchmark evidence do not establish those integrations; this limits integration confidence without demonstrating a blocking defect.",
+      "For Target plaintext-sync compatibility, no historical release fixture or explicit supported-version matrix was supplied. Current-code handling of missing plain_id and the encrypted format was traced, but cross-version execution was not independently verified.",
+      "Snapshot identity is host-owned. This pass reviewed the supplied file contents and relied on the host's identity verification and owner's reported version-9 SHA256 matches; it did not independently compute hashes or establish a historical baseline from Git."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined the user-supplied evidence summary separately from code inspection: all 16 hashes reportedly match version 9; cargo sync_benchmark passed, including plaintext 1,000-object processing at 45.516166 ms and warm P50 19.983959 ms; pnpm check, pnpm build and offline locked Rust binary build passed. Mock IPC jsdom checks reportedly covered consent gating, absent plaintext key, Chinese-to-German switching, and encrypted create/disconnect. Read the benchmark implementation to assess its assertions and limits. No raw execution logs or native integration observations were supplied, and no tests were rerun during this read-only pass.",
+    "limits": "One read-only review pass over snapshot:plaintext-sync:0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9. Findings: none. Independently checked all 16 deliverables and relevant command registration, startup, adapters and local editor locking paths using file reads, searches and scoped Git inspection. No files or task state were changed. Runtime integration and historical-version execution coverage remain limited as stated in risks."
+  },
+  "runId": "ae0facdf-5b96-4c6f-bc9e-63029345d1db",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/app/sync/adapters.rs",
+      "sha256": "e4575be0354bf22c09984443664c958038213e816546324a8ae5d144ced49b55"
+    },
+    {
+      "file": "src-tauri/src/app.rs",
+      "sha256": "3c5fec217f29bd3311c5f3ec55ff4deeb867326686496380c1527e92cccdbf1c"
+    },
+    {
+      "file": "src-tauri/src/app/cli_help.rs",
+      "sha256": "3602b99efd9609f1b82415e6647f6588ff63019145e399ccf4b659c82736419f"
+    },
+    {
+      "file": "src-tauri/src/app/cli_help/parse.rs",
+      "sha256": "27847a0af5129667c4f03c5b20dc29193ef2a59bf18f8886304e421e2502340a"
+    },
+    {
+      "file": "src-tauri/src/app/examples.rs",
+      "sha256": "151e678d8364f8855cac4a6c8692d68f8f34d072269620d301a4156424ee9511"
+    },
+    {
+      "file": "src-tauri/src/app/extensions.rs",
+      "sha256": "3b7a5b32e73d27ad5b18398491f6dc3c5ab4948e387d3cd635a9fb2d97f84a76"
+    },
+    {
+      "file": "src-tauri/src/app/manual.rs",
+      "sha256": "8af70bc8b5068042fa7f307cb0e15f5c5b54119337014222c9f6d2771dca58ed"
+    },
+    {
+      "file": "src-tauri/src/app/smart.rs",
+      "sha256": "ee76e20dcbc3bad892d739951ea036812e49cca24380c3687559f6d554ec20ff"
+    },
+    {
+      "file": "src-tauri/src/app/smart/palette.rs",
+      "sha256": "10a2c883ef6b290684cece395cedfe6715cd1e7ddd57460d4b146b537d376ca1"
+    },
+    {
+      "file": "src-tauri/src/app/smart/prediction.rs",
+      "sha256": "56821f6425bb52ebb41697bb7e8a289cad310c744c6648acc10164dddf3057e2"
+    },
+    {
+      "file": "src-tauri/src/app/smart/project.rs",
+      "sha256": "015c6d98a11bdc2596622635a877be20e108b7581a7fef4c193df182a27b9630"
+    },
+    {
+      "file": "src-tauri/src/app/smart/search.rs",
+      "sha256": "a1b89d84cf6807036c456b570f8bb2000d328bd0a58a2c88b5254a08fd8ed548"
+    },
+    {
+      "file": "src-tauri/src/app/snippets.rs",
+      "sha256": "7f4f41ba53caad803b2c8f09c3186485d44113f59d60babe247f5becbdda0360"
+    },
+    {
+      "file": "src-tauri/src/app/snippets/template.rs",
+      "sha256": "5782bc2d480fdb52904be874c504ef398dae9523ea087e1a2428e4efb0867f29"
+    },
+    {
+      "file": "src-tauri/src/app/specs.rs",
+      "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+    },
+    {
+      "file": "src-tauri/src/app/ssh_environment.rs",
+      "sha256": "98be4cbc39178d3bac060b89d0610fd3d70ab4de9d52fa5c85e4ad25b9c44b25"
+    },
+    {
+      "file": "src-tauri/src/app/usage.rs",
+      "sha256": "a3e763a9ae463d764397dce63b865d8b1b96b89ac27e3573434693aca80ff391"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "e0d2bbf3f41601beea5df6f2de2019c9e3bb6c458acc17b8545f98dff8b9ae80"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/connection.rs",
+      "sha256": "c3c7b31fce820999cb1fe986f4a205194de6f9f945a2e20fc076143a0b397e2a"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/history.rs",
+      "sha256": "cb8d3d59578971536e87217cc016353173c950e121281eaf6a99c075c69704f5"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/rex.rs",
+      "sha256": "8b4201db51420dc4db7d19d7002c4089047d0c623cc592c7d1b08bebe1446fa8"
+    },
+    {
+      "file": "src-tauri/src/cli.rs",
+      "sha256": "a99d05566f5fdc2021822391dac86c70b1b817629b21d395a83e0f26f2895b87"
+    },
+    {
+      "file": "src-tauri/src/cli/ssh.rs",
+      "sha256": "a60666df1980c786e01b4b7f76eaf3d201183aa76cf865312cac9a3d3abaf23a"
+    },
+    {
+      "file": "src-tauri/src/cli_install.rs",
+      "sha256": "3fe50e5f1c8d150971b0ba7665aaf3188f5a97c7abad9eff5237ee3adfdcbe47"
+    },
+    {
+      "file": "src-tauri/src/geometry.rs",
+      "sha256": "a453df4e7de083c07bff1cb9df215740e36ba52e99e9869cbcf93ed583ed92c7"
+    },
+    {
+      "file": "src-tauri/src/input.rs",
+      "sha256": "8ce32fccfabfba614a311672c9ad370ba93613161a91c9f2b89616a9ce686a0f"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "src-tauri/src/integrations.rs",
+      "sha256": "01945b5480547021316c8e4a356a1cb344dea4552ba49b5d9b54617c48cc4f1f"
+    },
+    {
+      "file": "src-tauri/src/language.rs",
+      "sha256": "99c93d3bf225ce7355e88505007b59bf691bbc943fb01efefd4ba4f9881ed539"
+    },
+    {
+      "file": "src-tauri/src/lib.rs",
+      "sha256": "f26c37b09202e9ef6d0aaab108d486d420b9ca5d03163356fdeaa0b72c8d896d"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "sha256": "71a9a989d61eea5c9e36c8b89816934b8419be804f78418c865af927f4e42c9c"
+    },
+    {
+      "file": "src-tauri/src/permission_guide.rs",
+      "sha256": "91e203c35594a5d0f5d926bb8ae2405edbb1cfdeba4c2f1508d095695e00a162"
+    },
+    {
+      "file": "src-tauri/src/permission_guide/macos.rs",
+      "sha256": "c491ff2988a9e9fc400288891800247ad7e126ab43d63d74f6faf17cbeb94a2a"
+    },
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/process_guard.rs",
+      "sha256": "5c5e96ed4daee7b61923fb152043a436123c4843f908eb77fb148fa0e42695f9"
+    },
+    {
+      "file": "src-tauri/src/service_status.rs",
+      "sha256": "f83b9b6a1bbd0f442dae4a6c6ec9f3be3fbe2a03e93485477d68c92ea268218e"
+    },
+    {
+      "file": "src-tauri/src/shortcuts.rs",
+      "sha256": "62a741b41679d77799e346d3d89c4e821c51122e38f4a4760a78f2364c56c646"
+    },
+    {
+      "file": "src-tauri/src/status_menu.rs",
+      "sha256": "241ec18633938dd4c66e9a78e7c19efba6c84d4b8562dc5b2984baea9259dd01"
+    },
+    {
+      "file": "src-tauri/src/status_menu/macos.rs",
+      "sha256": "09ffb6d0b1e4ff3b6ec668d0272f310f949c6999201ed5a4ed94e663fc87a787"
+    },
+    {
+      "file": "src-tauri/src/terminal_guard.rs",
+      "sha256": "23cd3760009b23ae77f7a00baf35c454dccfe9f547ce5710f556b9e43dba9933"
+    },
+    {
+      "file": "src-tauri/src/terminal_model.rs",
+      "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+    },
+    {
+      "file": "src-tauri/src/updater.rs",
+      "sha256": "f7e33556354b7e4f7dd28e53b80e8ba9250f336387eccb3efc3605d89dbac029"
+    },
+    {
+      "file": "src/App.tsx",
+      "sha256": "2e7db3f8a65f0a7193c5e9138da4cd807fc57ac7083a8fa57026a17720ee6fcf"
+    },
+    {
+      "file": "src/CliHelpSettings.tsx",
+      "sha256": "deb0cd982d1b6e611520a159ab54689c69f32b64d8d7117ab9b99cd0a012f145"
+    },
+    {
+      "file": "src/ExtensionHelp.tsx",
+      "sha256": "da4b8eb2be968219e7fab2d5b930f0dfd5c2928c989da8dfa1465aca64403966"
+    },
+    {
+      "file": "src/ExtensionSettings.tsx",
+      "sha256": "d30d8410ad6df194980460550fc56c2c08d8204239b51d01dd7a6f3630f1b977"
+    },
+    {
+      "file": "src/GitHubStarLink.tsx",
+      "sha256": "9037f5c51559f4a0bbf72b39471ab81a2ce6702322e4e2e81b83232ad018f4f1"
+    },
+    {
+      "file": "src/HistorySettings.tsx",
+      "sha256": "d769b7cf779d17414dcc361a5ee317c688d49a4b979d6638b51d11ceb2c9f52e"
+    },
+    {
+      "file": "src/PermissionGuide.tsx",
+      "sha256": "1d4ede5f8f42a25011765ff4c6075b091ba7f071f33d8cb8665da7d8c73834ce"
+    },
+    {
+      "file": "src/SchemeSettings.tsx",
+      "sha256": "c984cc6a89e1c3ddd66e4197cb81b8051f420c6443be721425c418911af9f2f5"
+    },
+    {
+      "file": "src/ShortcutSettings.tsx",
+      "sha256": "ab8ee523e89a72b4145893d32e7e444a21654b84dc6c8d69e78dc095cfe4408b"
+    },
+    {
+      "file": "src/SnippetSettings.tsx",
+      "sha256": "7224d1d1c422ff20658810c896ce51407e79bb6b6198d21dee39fe83611e4f77"
+    },
+    {
+      "file": "src/StatusMenu.tsx",
+      "sha256": "0ba575ada757d5ae0d2e56b2cdcc80513c233f14985efc6fea07e8daead8d03c"
+    },
+    {
+      "file": "src/TemplateEditor.tsx",
+      "sha256": "36325198500f06909c6d548e3be1f64f7b6cf307c9dde47662c13b3f23b8d312"
+    },
+    {
+      "file": "src/UpdatePanel.tsx",
+      "sha256": "85e5bd4abcf7e829d406e94facb100a3091dbbc7f6b57ea864643c09899c2ad7"
+    },
+    {
+      "file": "src/UsageStats.tsx",
+      "sha256": "6ef0e8fb117160e31742c4eeba174578a26eb1e08d6c8e959d476822694e5d1b"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "For Target plaintext-sync, native cloud transfer, folder-picker behavior and macOS Keychain integration remain unverified at runtime. The supplied mock and isolated benchmark evidence do not establish those integrations; this limits integration confidence without demonstrating a blocking defect.",
+    "For Target plaintext-sync compatibility, no historical release fixture or explicit supported-version matrix was supplied. Current-code handling of missing plain_id and the encrypted format was traced, but cross-version execution was not independently verified.",
+    "Snapshot identity is host-owned. This pass reviewed the supplied file contents and relied on the host's identity verification and owner's reported version-9 SHA256 matches; it did not independently compute hashes or establish a historical baseline from Git."
+  ],
+  "previous": [],
+  "checks": "Plaintext creation and joining require explicit consent; encryption remains the default. (src/SyncSettings.tsx:35; src/SyncSettings.tsx:181; src-tauri/src/app/sync.rs:179): The UI initializes plaintext and consent to false, displays a risk acknowledgment for both plaintext create and join, and disables submission until consent and category selection. The backend independently rejects plaintext requests without confirmed=true or with a supplied key. Missing plaintext selects the encrypted branch. Cancel resets consent and format. The settings component is mounted from src/App.tsx:172.\nPlaintext operation does not access Keychain or require a recovery key. (src-tauri/src/app/sync.rs:56; src-tauri/src/app/sync.rs:76; src-tauri/src/app/sync.rs:133; src-tauri/src/app/sync.rs:183): Plaintext setup constructs Storage::Plain and persists a directory UUID without entering set_generic_password. Subsequent runs select plaintext storage before secret lookup. Reveal rejects plaintext before get_generic_password, and disconnect short-circuits deletion for plaintext configurations. The UI omits key generation, key entry and reveal in plaintext mode. These are code observations; native Keychain behavior was not exercised.\nExisting encrypted configuration remains encrypted, and formats cannot silently fall back or convert in place. (src-tauri/src/app/sync.rs:21; src-tauri/src/app/sync.rs:170; src-tauri/src/app/sync/replica.rs:122): Missing plain_id deserializes as None and selects encrypted storage. Options updates preserve the existing folder, device and format; create/join reject an already connected configuration. Encrypted storage retains vault.v1, .enc files, ChaCha20-Poly1305 and filename-bound authentication. Decryption failures return errors without trying plaintext. Plaintext verification rejects encrypted markers, encrypted verification rejects plaintext markers, and plaintext configuration pins the marker UUID. Historical released-version fixtures were not supplied.\nBoth formats use shared merge, conflict, deletion and retry behavior. (src-tauri/src/app/sync/replica.rs:251; src-tauri/src/app/sync/replica.rs:409; src-tauri/src/app/sync.rs:93; src-tauri/examples/sync_benchmark.rs:9): Storage changes serialization and filename extension while both modes use the same version-vector planner, tombstones, conflict tokens and duplicate-trigger resolution. Conflicted groups skip application and publication. Successful groups apply locally, checkpoint and publish; publication failure leaves a checkpoint that the next plan compares with the own replica and republishes. The benchmark invokes the same exercise for both formats and contains assertions for convergence, independent edits, deletion, conflicts and interrupted publication. Malformed JSON and mixed-marker cases fail before the affected group is applied.\nConcurrent synchronization and local editing preserve committed local changes. (src-tauri/src/app/sync.rs:244; src-tauri/src/app/sync.rs:271; src-tauri/src/app/sync/adapters.rs:95; src-tauri/src/app/snippets.rs:223; src-tauri/src/app/extensions.rs:268; src-tauri/src/app/smart.rs:132): Manual commands and automatic ticks hold MANAGER through the synchronous operation, so two manager callers cannot interleave inside a run; the async command awaits only outside that critical section. A local editor B can finish while sync A plans after capture. General settings and shortcuts then compare the captured values under their respective write locks and return changed if B modified them. Snippet and extension application additionally compares the full cached rows under the same mutex used by editor saves, rejecting a stale dependent write. Independent devices write distinct device files; a peer publication after A's scan is available on a subsequent pass.\nSynchronization respects category selection and documented privacy boundaries. (src-tauri/src/app/sync/adapters.rs:10; src-tauri/src/app/sync/adapters.rs:37; src-tauri/src/app/sync/adapters.rs:160; docs/多设备同步.md:18): Only the four recognized categories are accepted and selected categories are processed. General preferences use a three-field whitelist; shortcuts capture only shortcut configuration. Snippets and extensions select global rows, preserve project rows during application, and validate incoming identities and schemas before saving. History, statistics, prediction data and CLI trust are absent from captured values. Project/global snippet ID collisions preserve project content with a new local ID. The documentation explicitly warns that shared global content may itself contain secrets and that plaintext writers can forge changes.\nSetup, errors, disconnect and localized disclosures expose the actual behavior. (src-tauri/src/app/sync.rs:192; src-tauri/src/app/sync.rs:226; src/SyncSettings.tsx:246; src/locales/en.json:2; docs/多设备同步.md:3): Picker cancellation returns the existing status without connection persistence. Folder creation refuses an existing root, joining verifies its marker, and configuration persistence precedes installation into manager state. Errors are surfaced through command failure or status; manual synchronization provides retry. Disconnect persists an empty configuration while retaining local settings and shared files. All ten locale files contain plaintext format, risk, consent, disconnect and mismatch messages. Read all 16 listed deliverables from their beginnings through every continuation. Documentation discloses partial category commits, retained cloud history and unverified real-cloud transfer.",
+  "authorEvidence": "Examined the user-supplied evidence summary separately from code inspection: all 16 hashes reportedly match version 9; cargo sync_benchmark passed, including plaintext 1,000-object processing at 45.516166 ms and warm P50 19.983959 ms; pnpm check, pnpm build and offline locked Rust binary build passed. Mock IPC jsdom checks reportedly covered consent gating, absent plaintext key, Chinese-to-German switching, and encrypted create/disconnect. Read the benchmark implementation to assess its assertions and limits. No raw execution logs or native integration observations were supplied, and no tests were rerun during this read-only pass.",
+  "limits": "One read-only review pass over snapshot:plaintext-sync:0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9. Findings: none. Independently checked all 16 deliverables and relevant command registration, startup, adapters and local editor locking paths using file reads, searches and scoped Git inspection. No files or task state were changed. Runtime integration and historical-version execution coverage remain limited as stated in risks."
+}
