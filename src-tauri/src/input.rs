@@ -9,10 +9,30 @@ pub enum InputAction {
     Action(String, Vec<u8>),
     Focus(bool),
 }
+// The input thread and an asynchronous broker rejection can both discover
+// that a prefix must reach the PTY. Only one may deliver those bytes.
+#[derive(Clone)]
+pub struct PrefixDelivery {
+    len: usize,
+    delivered: std::sync::Arc<std::sync::Mutex<bool>>,
+}
+impl PrefixDelivery {
+    pub fn deliver(&self, send: impl FnOnce() -> bool) -> bool {
+        let mut sent = self.delivered.lock().unwrap_or_else(|e| e.into_inner());
+        if !*sent {
+            *sent = send();
+        }
+        *sent
+    }
+}
+
 #[derive(Default)]
 pub struct InputRouter {
     pending: Vec<u8>,
     pasting: bool,
+    // A poll timeout may have already delivered a prefix of ESC[200~.
+    paste_prefix: usize,
+    intercepted_prefix: Option<PrefixDelivery>,
     detached: bool,
 }
 const START: &[u8] = b"\x1b[200~";
@@ -41,8 +61,28 @@ impl InputRouter {
                 vec![InputAction::Forward(data.to_vec())]
             };
         }
+        let buffered = self.pending.len();
         self.pending.extend_from_slice(data);
         let mut result = Vec::new();
+        if self.paste_prefix != 0 {
+            let prefix = self.paste_prefix;
+            let rest = &START[prefix..];
+            if data.starts_with(rest) {
+                // Reconstruct a consumed Escape only once the marker is certain.
+                let first = self.prefix_offset(prefix);
+                forward(&mut result, START[first..].to_vec());
+                self.pending.drain(..buffered + rest.len());
+                self.pasting = true;
+            } else if rest.starts_with(data) {
+                self.paste_prefix += data.len();
+                if self.intercepted_prefix.is_none() {
+                    forward(&mut result, std::mem::take(&mut self.pending));
+                }
+                return result;
+            }
+            self.paste_prefix = 0;
+            self.intercepted_prefix = None;
+        }
         while !self.pending.is_empty() {
             if self.pasting {
                 if let Some(end) = self.pending.windows(END.len()).position(|part| part == END) {
@@ -105,12 +145,53 @@ impl InputRouter {
         }
         result
     }
+    pub fn prefix_delivery(&self) -> Option<PrefixDelivery> {
+        self.intercepted_prefix.clone()
+    }
+
+    fn prefix_offset(&mut self, forwarded: usize) -> usize {
+        let Some(delivery) = self.intercepted_prefix.take() else {
+            return forwarded;
+        };
+        let mut offset = delivery.len;
+        delivery.deliver(|| {
+            offset = 0;
+            true
+        });
+        offset
+    }
+
+    pub fn binding_forwarded(&mut self) {
+        self.intercepted_prefix = None;
+    }
+
+    pub fn in_paste(&self) -> bool {
+        self.pasting || self.paste_prefix != 0
+    }
+
     pub fn flush(&mut self, bindings: &[Binding]) -> Vec<InputAction> {
         if self.pasting || self.pending.is_empty() {
             return Vec::new();
         }
+        if self.paste_prefix != 0 {
+            // A second timeout must not emit a bare '[' after a consumed Esc.
+            // Deliver the complete prefix now and track only its remaining suffix.
+            self.pending.clear();
+            let offset = self.prefix_offset(0);
+            return vec![InputAction::Forward(
+                START[offset..self.paste_prefix].to_vec(),
+            )];
+        }
         let bytes = std::mem::take(&mut self.pending);
-        match bindings.iter().find(|binding| binding.bytes == bytes) {
+        let binding = bindings.iter().find(|binding| binding.bytes == bytes);
+        if START.starts_with(&bytes) {
+            self.paste_prefix = bytes.len();
+            self.intercepted_prefix = binding.map(|_| PrefixDelivery {
+                len: bytes.len(),
+                delivered: Default::default(),
+            });
+        }
+        match binding {
             Some(binding) => vec![InputAction::Action(binding.action.clone(), bytes)],
             None => vec![InputAction::Forward(bytes)],
         }

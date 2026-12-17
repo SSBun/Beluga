@@ -402,16 +402,16 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                     }
                     Some("key") => {
                         if state.enabled() && session_caret(&state, id).is_some() {
+                            if let Some(prefix) = value["prefixId"].as_u64() {
+                                let _ = writer.send(&json!({"kind":"prefixHandled","prefixId":prefix}));
+                            }
                             notify(
                                 &app,
                                 "keybindingPressedNotification",
                                 json!({"action":value["action"],"keypress":value["keypress"],"context":value["context"]}),
                             );
-                        } else if let Some(session) = state.sessions.lock().get(id) {
-                            let _ = send(
-                                session,
-                                json!({"kind":"passthrough","bytes":value["bytes"]}),
-                            );
+                        } else {
+                            let _ = writer.send(&json!({"kind":"passthrough","bytes":value["bytes"],"prefixId":value["prefixId"]}));
                         }
                     }
                     Some("history") => {

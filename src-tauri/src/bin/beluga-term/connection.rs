@@ -24,6 +24,8 @@ struct State {
     lease: InterceptLease,
     generation: u64,
     focus: Option<bool>,
+    prefixes: std::collections::HashMap<u64, beluga::input::PrefixDelivery>,
+    prefix_id: u64,
     pending: Option<PendingInsertion>,
     latest: Option<Value>,
 }
@@ -103,6 +105,8 @@ impl Connection {
                 lease: InterceptLease::default(),
                 generation: 0,
                 focus: None,
+                prefixes: Default::default(),
+                prefix_id: 0,
                 pending: None,
                 latest: None,
             }),
@@ -175,21 +179,29 @@ impl Connection {
         (state.generation, bindings)
     }
 
-    pub fn key(&self, generation: u64, event: Value) -> bool {
-        self.state
-            .try_lock_for(Duration::from_millis(5))
-            .is_some_and(|state| {
-                state.generation == generation
-                    && state.focus != Some(false)
-                    && state.lease.current(Instant::now()).is_some()
-                    && state.socket.send(event)
-            })
+    pub fn key(&self, generation: u64, prefix: Option<beluga::input::PrefixDelivery>, mut event: Value) -> bool {
+        let Some(mut state) = self.state.try_lock_for(Duration::from_millis(5)) else { return false; };
+        if state.generation != generation || state.focus == Some(false) || state.lease.current(Instant::now()).is_none() {
+            return false;
+        }
+        if let Some(delivery) = prefix {
+            if state.prefixes.len() >= 16 { return false; }
+            state.prefix_id = state.prefix_id.wrapping_add(1);
+            let id = state.prefix_id;
+            event["prefixId"] = json!(id);
+            if !state.socket.send(event) { return false; }
+            state.prefixes.insert(id, delivery);
+            true
+        } else {
+            state.socket.send(event)
+        }
     }
 
     fn restore(&self, socket: Notifications, id: &str) {
         let mut state = self.state.lock();
         state.pending = None;
         state.generation += 1;
+        state.prefixes.clear();
         state.lease.revoke();
         state.socket = socket;
         if let Some(focused) = state.focus {
@@ -223,6 +235,7 @@ impl Connection {
                 if stopped.load(Ordering::Acquire) || !self.state.lock().socket.alive() {
                     break;
                 }
+                let prefix = value["prefixId"].as_u64().and_then(|id| self.state.lock().prefixes.remove(&id));
                 // Late completion responses cannot act as keys in the history picker.
                 if search_marker.as_ref().is_some_and(|marker| marker.exists())
                     && matches!(value["kind"].as_str(), Some("passthrough" | "insert" | "snippet"))
@@ -237,7 +250,15 @@ impl Connection {
                             .flatten()
                             .filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok()))
                             .collect::<Vec<_>>();
-                        if !writer.enqueue(&bytes) {
+                        let forward = || writer.enqueue(&bytes);
+                        let sent = if let Some(delivery) = prefix {
+                            delivery.deliver(forward)
+                        } else if value["prefixId"].is_u64() {
+                            continue;
+                        } else {
+                            forward()
+                        };
+                        if !sent {
                             break;
                         }
                     }
