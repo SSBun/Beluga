@@ -4,7 +4,6 @@
   "syncEncrypted": "Encrypted",
   "syncPlain": "Plaintext JSON",
   "syncPlainRisk": "Anyone who can read the folder can see your data. Anyone who can write to it can change or delete synced content. Use a trusted private folder.",
-  "syncPlainConfirm": "I understand and want to sync without encryption.",
   "syncPlainStop": "Disconnect this Mac? Local settings and plaintext files will remain.",
   "syncMismatch": "The folder or format does not match. Check the folder and select the original format.",
   "syncIntro": "Choose the same cloud folder on each Mac. Beluga encrypts your data in a subfolder named Beluga Sync. Your cloud app transfers the files.",

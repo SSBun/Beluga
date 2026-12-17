@@ -40,7 +40,6 @@ export function SyncSettings() {
     "create" | "join" | "reveal" | "disconnect"
   >();
   const [plain, setPlain] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -68,7 +67,6 @@ export function SyncSettings() {
   const { groups, auto } = config ?? options;
   function cancel() {
     setKey("");
-    setConfirmed(false);
     setPlain(false);
     setMode(undefined);
     setError("");
@@ -182,16 +180,7 @@ export function SyncSettings() {
               <div className="sync-editor">
                 {mode === "disconnect" ? (
                   <p>{t(plaintext ? "syncPlainStop" : "syncStopHint")}</p>
-                ) : plaintext ? (
-                  <label className="sync-consent">
-                    <input
-                      type="checkbox"
-                      checked={confirmed}
-                      onChange={(e) => setConfirmed(e.target.checked)}
-                    />
-                    {t("syncPlainConfirm")}
-                  </label>
-                ) : (
+                ) : plaintext ? null : (
                   <>
                     <label>
                       {t("syncKey")}
@@ -223,15 +212,12 @@ export function SyncSettings() {
                     mode !== "reveal" && (
                       <button
                         className="button"
-                        disabled={
-                          (plaintext ? !confirmed : !key.trim()) ||
-                          !groups.length
-                        }
+                        disabled={(!plaintext && !key.trim()) || !groups.length}
                         onClick={() =>
                           run(
                             mode,
                             plaintext
-                              ? { groups, auto, plaintext: true, confirmed }
+                              ? { groups, auto, plaintext: true }
                               : { groups, auto, key },
                           )
                         }

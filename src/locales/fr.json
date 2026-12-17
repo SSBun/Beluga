@@ -4,7 +4,6 @@
   "syncEncrypted": "Chiffré",
   "syncPlain": "JSON en clair",
   "syncPlainRisk": "Toute personne ayant accès au dossier en lecture peut voir les données. En écriture, elle peut les modifier ou les supprimer. Utilisez un dossier privé de confiance.",
-  "syncPlainConfirm": "Je comprends les risques et souhaite synchroniser sans chiffrement.",
   "syncPlainStop": "Déconnecter ce Mac ? Les réglages locaux et les fichiers en clair seront conservés.",
   "syncMismatch": "Dossier ou format incompatible. Vérifiez le dossier et sélectionnez le format d’origine.",
   "syncIntro": "Sélectionnez le même dossier cloud sur chaque Mac. Beluga chiffre les données dans le sous-dossier Beluga Sync. Votre application cloud transfère les fichiers.",

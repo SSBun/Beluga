@@ -4,7 +4,6 @@
   "syncEncrypted": "加密",
   "syncPlain": "明文 JSON",
   "syncPlainRisk": "能讀取資料夾的人可以看到同步內容，有寫入權限的人可以修改或刪除內容。請使用可信任的私人資料夾。",
-  "syncPlainConfirm": "我了解風險，選擇不加密同步。",
   "syncPlainStop": "中斷此 Mac 的連線？本機設定和明文檔案都會保留。",
   "syncMismatch": "資料夾或格式不符。請檢查資料夾並選擇原本的同步格式。",
   "syncIntro": "在每台 Mac 上選擇同一個雲端資料夾。Beluga 將資料加密儲存到 Beluga Sync 子資料夾，由雲端應用程式傳輸檔案。",

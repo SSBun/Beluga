@@ -21,14 +21,7 @@
   line-height: 1.5;
   color: var(--muted);
 }
-.device-sync .sync-consent {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: #ffca89;
-  margin-bottom: 12px;
-}
-.device-sync input:not([type="checkbox"]) {
+.device-sync input {
   width: 100%;
   margin-top: 9px;
   border-radius: 6px;

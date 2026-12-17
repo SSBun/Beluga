@@ -4,7 +4,6 @@
   "syncEncrypted": "Criptografado",
   "syncPlain": "JSON em texto simples",
   "syncPlainRisk": "Quem puder ler a pasta verá os dados. Quem puder gravar poderá alterá-los ou apagá-los. Use uma pasta privada confiável.",
-  "syncPlainConfirm": "Entendo os riscos e quero sincronizar sem criptografia.",
   "syncPlainStop": "Desconectar este Mac? Os ajustes locais e os arquivos em texto simples serão mantidos.",
   "syncMismatch": "A pasta ou o formato não corresponde. Verifique a pasta e escolha o formato original.",
   "syncIntro": "Escolha a mesma pasta na nuvem em cada Mac. O Beluga criptografa os dados na subpasta Beluga Sync. Seu aplicativo de nuvem transfere os arquivos.",

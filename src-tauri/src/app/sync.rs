@@ -177,7 +177,7 @@ impl ManagerState {
                         return Err("invalid");
                     }
                     let plain = data["plaintext"] == true;
-                    if plain && (data["confirmed"] != true || !data["key"].is_null()) {
+                    if plain && !data["key"].is_null() {
                         return Err("mode");
                     }
                     let key = if plain {

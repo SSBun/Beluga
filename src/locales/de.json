@@ -4,7 +4,6 @@
   "syncEncrypted": "Verschlüsselt",
   "syncPlain": "JSON im Klartext",
   "syncPlainRisk": "Wer den Ordner lesen kann, sieht deine Daten. Wer Schreibzugriff hat, kann sie ändern oder löschen. Verwende einen privaten, vertrauenswürdigen Ordner.",
-  "syncPlainConfirm": "Ich kenne die Risiken und möchte unverschlüsselt synchronisieren.",
   "syncPlainStop": "Diesen Mac trennen? Lokale Einstellungen und Klartextdateien bleiben erhalten.",
   "syncMismatch": "Ordner oder Format stimmen nicht überein. Prüfe den Ordner und wähle das ursprüngliche Format.",
   "syncIntro": "Wähle auf jedem Mac denselben Cloud-Ordner. Beluga verschlüsselt die Daten im Unterordner Beluga Sync. Deine Cloud-App überträgt die Dateien.",
