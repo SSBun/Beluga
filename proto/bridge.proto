@@ -666,6 +666,7 @@ message EditBufferChangedNotification {
   optional string buffer = 3;
   optional beluga.common.ShellContext context = 4;
   optional bool restored = 5;
+  optional bool typed_echo = 6;
 }
 
 message SettingsChangedNotification {

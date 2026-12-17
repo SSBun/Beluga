@@ -137,6 +137,7 @@ export const useBelugaAutocomplete = (
             buffer,
             notification.restored,
             terminalState.bufferChange,
+            notification.typedEcho,
           ),
           cursorLocation,
           cwd,

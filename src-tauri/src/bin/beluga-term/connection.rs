@@ -24,6 +24,7 @@ struct State {
     lease: InterceptLease,
     generation: u64,
     focus: Option<bool>,
+    echo: super::echo::Echo,
     prefixes: std::collections::HashMap<u64, beluga::input::PrefixDelivery>,
     prefix_id: u64,
     pending: Option<PendingInsertion>,
@@ -87,6 +88,7 @@ mod tests {
 
 impl State {
     fn set_focus(&mut self, id: &str, focused: bool) {
+        self.echo = Default::default();
         self.focus = Some(focused);
         if !focused {
             self.pending = None;
@@ -105,6 +107,7 @@ impl Connection {
                 lease: InterceptLease::default(),
                 generation: 0,
                 focus: None,
+                echo: Default::default(),
                 prefixes: Default::default(),
                 prefix_id: 0,
                 pending: None,
@@ -151,9 +154,26 @@ impl Connection {
     }
 
     // Serialize state changes with replay. Never retain key events or history.
-    pub fn publish(&self, event: Value) {
+    pub fn note_input(&self, bytes: &[u8]) {
+        // Echo hints are optional. Never stall delivery to the PTY for one.
+        let Some(mut state) = self.state.try_lock() else { return; };
+        if state.latest.as_ref().is_some_and(|event| event["kind"] == "buffer") {
+            state.echo.record(bytes);
+        }
+    }
+
+    pub fn publish(&self, mut event: Value) {
         let mut state = self.state.lock();
+        if event["kind"] == "buffer" {
+            let State { latest, echo, .. } = &mut *state;
+            if let (Some(before), Some(after)) = (latest.as_ref().and_then(|e| e["buffer"].as_str()), event["buffer"].as_str()) {
+                if echo.consume(before, after) {
+                    event["typedEcho"] = json!(true);
+                }
+            }
+        }
         if event["kind"] == "running" {
+            state.echo = Default::default();
             state.pending = None;
             state.lease.revoke();
         }
@@ -164,9 +184,10 @@ impl Connection {
     }
 
     pub fn bindings(&self) -> (u64, Vec<Binding>) {
-        let Some(state) = self.state.try_lock_for(Duration::from_millis(5)) else {
+        let Some(mut state) = self.state.try_lock_for(Duration::from_millis(5)) else {
             return (0, Vec::new());
         };
+        state.echo.expire();
         let bindings = if state.socket.alive() && state.focus != Some(false) {
             state
                 .lease
@@ -202,6 +223,7 @@ impl Connection {
         state.pending = None;
         state.generation += 1;
         state.prefixes.clear();
+        state.echo = Default::default();
         state.lease.revoke();
         state.socket = socket;
         if let Some(focused) = state.focus {
@@ -214,6 +236,7 @@ impl Connection {
             // let its cached prompt win the broker's single-session fallback.
             if event["kind"] == "buffer" {
                 event["restored"] = Value::Bool(true);
+                event["typedEcho"] = Value::Bool(false);
             }
             state.socket.send(event);
         }

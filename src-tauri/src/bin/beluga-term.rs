@@ -5,6 +5,8 @@ mod history;
 mod connection;
 #[path = "beluga-term/rex.rs"]
 mod rex;
+#[path = "beluga-term/echo.rs"]
+mod echo;
 use connection::Connection;
 use beluga::input_safety::{connect_bounded, wait_ready, BoundedSocket, Notifications, PtyInput, PtyQueue, IO_BUDGET};
 use beluga::terminal_guard::TtyGuardian;
@@ -380,7 +382,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let events = if ready > 0 && poll.revents & libc::POLLIN != 0 {
                     match input.read(&mut buffer) {
                         Ok(0) => break,
-                        Ok(count) => router.route(&buffer[..count], &bindings),
+                        Ok(count) => {
+                            let pasting = router.in_paste();
+                            let events = router.route(&buffer[..count], &bindings);
+                            match events.as_slice() {
+                                [InputAction::Forward(bytes)] if !pasting && !router.in_paste() && bytes == &buffer[..count] => socket.note_input(bytes),
+                                _ => socket.note_input(&[]),
+                            }
+                            events
+                        }
                         Err(_) => break,
                     }
                 } else {

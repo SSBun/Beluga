@@ -287,6 +287,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         } else {
                             false
                         };
+                        let typed = !replay && value["typedEcho"] == true;
                         if changed && state.enabled() && is_active {
                             notify(
                                 &app,
@@ -303,7 +304,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             notify(
                                 &app,
                                 "editBufferNotification",
-                                json!({"sessionId":id,"buffer":buffer,"cursor":value["cursor"],"context":context,"restored":restored}),
+                                json!({"sessionId":id,"buffer":buffer,"cursor":value["cursor"],"context":context,"restored":restored,"typedEcho":typed}),
                             );
                         }
                         let _ = app.emit_to("main", "sessions-changed", ());

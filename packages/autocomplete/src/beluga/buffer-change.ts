@@ -7,8 +7,10 @@ export function classifyBufferChange(
   next: string,
   restored: boolean | undefined,
   lastChange?: BufferChange,
+  typedEcho = false,
 ): BufferChange {
   if (restored) return "restored";
+  if (typedEcho && previous !== next) return "typed";
   if (previous === next && lastChange === "large") return "large";
   const singleEdit =
     Math.abs(previous.length - next.length) < 2 &&
