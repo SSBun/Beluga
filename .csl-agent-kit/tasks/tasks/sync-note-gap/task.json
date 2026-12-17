@@ -1,0 +1,79 @@
+{
+  "schema": "task/v2",
+  "id": "sync-note-gap",
+  "title": "同步内容说明间距",
+  "version": 9,
+  "updatedAt": "2026-12-16T08:13:58.447Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:12:11.684Z",
+  "scope": "同步页面板下方说明",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明不再覆盖面板底边"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-16T08:12:29.735Z",
+  "results": {
+    "t1": "同步页面板相邻说明上边距由 -10px 改为 10px。jsdom 中德热切换 60/179 字计算均为 10px，无禁止换行。"
+  },
+  "childVersions": {},
+  "summary": "只修正同步页间距。未做原生截图。",
+  "review": {
+    "grade": "R2",
+    "reason": "保留已登记独立审查",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src/sync.css",
+        "sha256": "5a8529c6b1c66fa934de724619d24ddaea5d11adf78b68a4b7b5d397e9286889",
+        "git": "3dab462c0670d3a078771aa42d8bf9b947c68c578388a7089d738fde0acd414f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "51d9217550114c9a1440287d4dabb02d37b9a449c83def7349ceb8d85a363d13",
+    "snapshot": "snapshot:sync-note-gap:51d9217550114c9a1440287d4dabb02d37b9a449c83def7349ceb8d85a363d13",
+    "extra": [
+      {
+        "file": "src/SyncSettings.tsx",
+        "sha256": "3d3e16a428a85e30dc8ec4fa3bc70b99a06fe2c8c5994d767d8085140eafc37c"
+      },
+      {
+        "file": "src/style.css",
+        "sha256": "b07eee0d7fabadad04ea974cc714ce42825c26cb541437fbdd8f4427e62ae834"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T08:13:58.244Z",
+      "kind": "review",
+      "text": "相邻选择器匹配，计算值与独立审查一致。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "17086ef0-f9b0-46ac-b308-b0b80d7c8349",
+      "snapshot": "snapshot:sync-note-gap:51d9217550114c9a1440287d4dabb02d37b9a449c83def7349ceb8d85a363d13",
+      "outcome": "no blocking findings",
+      "archiveHash": "60489071377cb538f52b4188bebcf15441aa27c0641bfca156f4da9e379bf800"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "中德计算样式为 10px，pnpm check 通过，未实机截图。",
+    "at": "2026-12-16T08:13:58.353Z"
+  },
+  "completedAt": "2026-12-16T08:13:58.447Z"
+}

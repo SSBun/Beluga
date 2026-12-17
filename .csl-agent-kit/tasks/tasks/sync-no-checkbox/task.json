@@ -1,0 +1,154 @@
+{
+  "schema": "task/v2",
+  "id": "sync-no-checkbox",
+  "title": "移除明文同步确认框",
+  "version": 11,
+  "updatedAt": "2026-12-16T08:09:26.502Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:06:21.980Z",
+  "scope": "移除界面和 IPC 额外勾选要求",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "直接选择目录，保留格式校验"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "移除确认并检查"
+    }
+  ],
+  "startedAt": "2026-12-16T08:06:32.531Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:06:32.611Z",
+      "result": "删除确认框、IPC confirmed 条件、翻译与相关文档步骤。",
+      "finishedAt": "2026-12-16T08:07:34.941Z"
+    }
+  },
+  "results": {
+    "t1": "明文创建和加入模拟检查无输入框、按钮可用、请求无 confirmed 和 key。中德切换、pnpm check、cargo check、git diff --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "保留格式选择与顶部说明，取消额外勾选。未运行原生云盘。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核移除额外确认对明文选择的影响",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/多设备同步.md",
+        "sha256": "18bd9c3e0379ea6e4f8c1be75bfb51e8fbe4dc1b5f0bafa80b5e33f4ca78fd8b",
+        "git": "eef173d4f6da0a5aea50d74cdb46272c95b08927f45dda87b47a68e39e6733fb"
+      },
+      {
+        "file": "src-tauri/src/app/sync.rs",
+        "sha256": "e5ec0b998322ce3314439ba88f247e745bcb14039181488fd1cb176f895d64a1",
+        "git": "66791479aeec268c14b35defdb0594eb8387a6f3cde11c14b41fa821fdbe93d5"
+      },
+      {
+        "file": "src/SyncSettings.tsx",
+        "sha256": "3d3e16a428a85e30dc8ec4fa3bc70b99a06fe2c8c5994d767d8085140eafc37c",
+        "git": "4f1737272cc10bc209d14a40eace8a3bc49cf83ffd609fb289274e45ed749a2f"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "7ca279b1789617aaa1f34dc97ba366008616003487c01675bd8a69335a313bcc",
+        "git": "9acbe50bedc29730742a4577b58cb13d143d709e7bb7460da591ae768465c11a"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "e92c9f855a8bd1cab60383c254eea095d33f145803709ed5e98a67fe1ccc54c5",
+        "git": "29fcf45c8c3df41c83f7d9dcdc65e3f8ba59fec025d394964f9d0a1f6af87498"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "18f00002e0b5ec5f8e5fa882c1d905526e919aab4eed0a2144547cd172b53a54",
+        "git": "ebf437eddad9783a361215fb1ecaa7bd39f5cf6e6fd5cc54282a1d4e906ef629"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "548a4232314dbd7cf4e142a1592a0ce4737b5dd2f200b66a1143f966528bd89b",
+        "git": "6cf80cfd65210b7d140304223511195aaea7d2d3fa82f1e2505279ade47b09a3"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "b8ac9d9e34f53481016c7377324040f1077dd1dd3001c0b8e9a5f56a6245af18",
+        "git": "8d693ba6a7319802ca416fe91c062a8ed19c24ed9e9d3ff7a5981125cc8ee22d"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "e72fad6cad748e4a7172baf2845aa059f6bee9148828b26b8790e17f66576e3f",
+        "git": "6d29b4ae6816780cdd6c7147964d600e0453aff20bb975eb5f6d1f9689d2ac57"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "f8c965e5c6e565df13cee77645f58c18dba733f597b3c77da27fe96e341b1952",
+        "git": "ca3cd7d9e32160081a823158d972026efe52417638ea67efa34545a08c1e3549"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "e7f3c17cac1d77863165419cf5594b45812c24268be6eea3b966a01d11e8e46c",
+        "git": "ce788c35f025fb844c6cd4f8c0cec260a1c51962094a334c31848467e234d216"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "081b2a063a3d7c85f255b548a8b76f653a45f66dd14c44debca7cbe13e0f0d52",
+        "git": "83009ab2f802781874ba318ff0731c5568b95a4e092f6c13b90a5391736a6c66"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "f6b91a9b0ae27998edef817bb90298ec953725dcf4ea62714c6530b0b3008b30",
+        "git": "8d544f1451f1c6d224175a8fc0afbc2d0007cece88858f14d7d7751dc790d173"
+      },
+      {
+        "file": "src/sync.css",
+        "sha256": "c5dc70993fb586186c0e87f57ef54831410b79cd026eab0321a450d305a58aaf",
+        "git": "3dab462c0670d3a078771aa42d8bf9b947c68c578388a7089d738fde0acd414f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "be59089fade09cea6941f0d6b4a990cff5290b731471f27917c53efea6e87b8b",
+    "snapshot": "snapshot:sync-no-checkbox:be59089fade09cea6941f0d6b4a990cff5290b731471f27917c53efea6e87b8b",
+    "extra": [
+      {
+        "file": "src-tauri/src/app/sync/replica.rs",
+        "sha256": "6e26c3439637ec97d3861ad4e14cd49268f1c88ebec74a325808e16d90add5c1",
+        "git": "56a93405bf30eb2073e955522d1b96a5671b4ac2ce01f08208ae407df91abe67"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T08:09:25.626Z",
+      "kind": "review",
+      "text": "已复核两个入口与后端明文分支，默认加密未变。无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "4b19d00e-39f7-44f9-b61f-743f12ae879a",
+      "snapshot": "snapshot:sync-no-checkbox:be59089fade09cea6941f0d6b4a990cff5290b731471f27917c53efea6e87b8b",
+      "outcome": "no blocking findings",
+      "archiveHash": "d3095a1c196cc56f1c84152dc4a4e7ea8ccc50b7ae4e2b350be15691d7cfa979"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "模拟创建和加入无需勾选，保留顶部提示，十语言和 Rust 检查通过。未使用真实云盘。",
+    "at": "2026-12-16T08:09:26.061Z"
+  },
+  "completedAt": "2026-12-16T08:09:26.502Z"
+}
