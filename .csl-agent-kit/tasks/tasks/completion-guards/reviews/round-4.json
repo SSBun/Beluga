@@ -1,0 +1,116 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:9ddb22f1de1dd29e82ed606440c78f83cf0149c77691579c8f48116c3946c013",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "9ddb22f1de1dd29e82ed606440c78f83cf0149c77691579c8f48116c3946c013",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-2",
+        "requirement": "Severity: medium. Delayed bracketed-paste fragments must deliver every marker byte exactly once, including when an intercepted Escape is subsequently rejected.",
+        "location": "src-tauri/src/input.rs:53-56,144-158; src-tauri/src/bin/beluga-term.rs:408-415; src-tauri/src/app.rs:450-461; src-tauri/src/bin/beluga-term/connection.rs:283-292",
+        "trigger": "With a live Escape binding, deliver ESC and wait through the 30 ms poll timeout. Connection::key successfully queues the action, so binding_forwarded is not called. Before the broker handles that key, make session_caret unavailable, for example by switching the frontmost application. The broker rejects the key and returns its ESC bytes through passthrough. Then deliver '[' across another timeout followed by '200~payload\\t\\u001b[201~'.",
+        "impact": "The passthrough handler independently enqueues the original ESC, while the router still records that ESC as intercepted and reconstructs it when flushing or recognizing the paste marker. The PTY therefore receives an extra ESC before the bracketed-paste marker. The local rejection guard fixes the reported fragment sequence, but asynchronous broker rejection still violates exact byte preservation and introduces an unintended shell editing byte.",
+        "fix": "Coordinate broker rejection with router prefix ownership so the original Escape is delivered exactly once. The passthrough path must participate in that decision rather than independently writing bytes that the router may reconstruct. Verify the delayed-fragment sequence with a successfully queued key that the real broker subsequently rejects."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Rapid typing should remain classified as typing when terminal output batches several forwarded characters.",
+        "location": "src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/echo.rs:12-55; src-tauri/src/bin/beluga-term/connection.rs:156-184; packages/autocomplete/src/beluga/buffer-change.ts:12-18; packages/autocomplete/src/beluga/hooks.ts:126-145; proto/bridge.proto:663-670",
+        "observed": "Directly traced forwarded short printable input through bounded echo correlation, typedEcho publication, protobuf transport and frontend classification. Restored buffers take precedence over typedEcho. Paste routing, control input, expiration, running transitions and focus changes invalidate or bypass the hint. This supports the reported batched '-a' behavior; short unmarked paste remains explicitly indistinguishable."
+      },
+      {
+        "requirement": "Rex focus recovery must validate the selected pane and suppress stale query results.",
+        "location": "src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:88-99,262-281; src-tauri/src/app.rs:301-360",
+        "observed": "The helper queries the selected block in the active Rex window off the input thread. Probe replies require a matching helper epoch; broker acceptance requires the current probe ID, epoch, writer, live prompt, frontmost Rex application, no active session, a result younger than 500 ms and an unchanged global focus revision. Focus and running messages cancel the pending broker probe. Startup query results cannot overwrite a previously received live focus report."
+      },
+      {
+        "requirement": "TR-1: Delayed cleanup must not erase a replacement connection using the same session ID.",
+        "location": "src-tauri/src/app.rs:153-155,214-237,470-483",
+        "observed": "Registration, message dispatch and cleanup share a per-session ownership lock. Newer accepted connections replace the generation and close the obsolete writer. Older dispatch stops when it observes the newer generation, and older cleanup returns before removing session, focus or context state. Holding the ownership lock through cleanup also prevents replacement registration from interleaving with those removals."
+      },
+      {
+        "requirement": "TR-2: Preserve bracketed-paste markers across multiple fragment timeouts and rejection paths.",
+        "location": "src-tauri/src/input.rs:50-68,131-159; src-tauri/src/bin/beluga-term.rs:379-415; src-tauri/src/app.rs:450-461; src-tauri/src/bin/beluga-term/connection.rs:283-292",
+        "observed": "For local acceptance, the second timeout now emits the complete previously consumed prefix and tracks the remaining suffix. For local rejection, binding_forwarded clears intercepted_prefix after the original bytes are retained for PTY delivery. These guards address the prior missing-ESC sequence. Counterevidence: successful helper queueing is not final broker acceptance; broker passthrough bypasses the router and can duplicate the reconstructed Escape."
+      },
+      {
+        "requirement": "Disconnects, running commands and stale frontend leases must release interception and recover conservatively.",
+        "location": "src-tauri/src/input_safety.rs:19-47,204-293,442-463; src-tauri/src/bin/beluga-term/connection.rs:175-234,294-358; src-tauri/src/app.rs:1092-1155,1329-1370; packages/autocomplete/src/parser/hooks.ts:39-68",
+        "observed": "Socket failures close the transport; helper leases expire within 400 ms and frontend freshness within 1500 ms. Running and focus-loss transitions revoke helper interception. Reconnection increments generation, clears pending insertion and echo state, and marks replayed buffers restored. Insertion checks current prompt availability, focus and expected buffer when supplied. Parser effect cleanup suppresses obsolete promise results. These checks do not resolve the asynchronous Escape passthrough finding."
+      }
+    ],
+    "risks": [
+      "Target completion-guards: live Rex GUI and accessibility behavior were not exercised. Selected-pane querying and frontmost-application checks were inspected, but end-to-end GUI verification remains blocked by the supplied no-live-GUI limitation.",
+      "Target completion-guards: insertion replies validate expected buffer text but carry no expected cursor in the inspected transport path. Establishing whether a cursor-only move can cause a stale completion to edit the wrong position requires the insertion-producing caller, which is outside the supplied file grants; that scenario remains unverified."
+    ],
+    "previous": [
+      "TR-1: Resolved for the requested delayed-cleanup scenario. The shared ownership lock and generation check prevent obsolete cleanup from removing a replacement session.",
+      "TR-2: Substantive progress. The original multi-timeout missing-ESC path is guarded, including local rejection. The same exact-byte-preservation requirement remains open because asynchronous broker rejection can independently forward an Escape that the router reconstructs."
+    ],
+    "authorEvidence": "Examined the user-supplied observations: compiled router tracing with per-byte flushes and Escape acceptance/rejection, isolated real-zsh PTY simulation showing typedEcho=true for '-a', 90 ms split-paste behavior and suppression of a stale focus reply, plus successful builds, pnpm check and diff check. These are inherited observations, not checks rerun in this pass. The packet does not establish that the Escape rejection trace exercised successful helper queueing followed by broker-generated passthrough.",
+    "limits": "Read-only review of the supplied completion-guards snapshot; snapshot identity verification is delegated to the host. Read every listed file from its beginning through all continuations and inspected each file's available Git diff. Performed static entry-point, state-transition, cleanup and failure-path tracing. No tests or builds were run, no files or task state were changed, and no live GUI was available. Additional insertion callers were outside the granted scope."
+  },
+  "runId": "bc612c0b-f2c9-498f-9d2b-0fe9e55b37cb",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115",
+      "git": "77639473a61c9c3e252ced3ef5223e33b5164fd2a1bb1ceaf2fe13a0a8153225"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130",
+      "git": "bf30c951eef649f407b0ae1ed7d023ae821aaa84bc7f39339eb540ce1b01750c"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df",
+      "git": "d36c155a60a2ec4fd03507cb205b9933f6f736d5580e4473f45fc4f1e5f2c84f"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7",
+      "git": "5dfe4107e164e5093419a7d855d3140ab18123086d814ae41b3bc1a5f3dcb031"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e",
+      "git": "585e2df51adb295e2892687bca09dc2b953dc9c62b86ae49855ce8687f1774cd"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb",
+      "git": "6945aec5377b835fb8bc13a570dd483ee30e2705f15cfc92669646e2851594e0"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-2: Severity: medium. Delayed bracketed-paste fragments must deliver every marker byte exactly once, including when an intercepted Escape is subsequently rejected. at src-tauri/src/input.rs:53-56,144-158; src-tauri/src/bin/beluga-term.rs:408-415; src-tauri/src/app.rs:450-461; src-tauri/src/bin/beluga-term/connection.rs:283-292. With a live Escape binding, deliver ESC and wait through the 30 ms poll timeout. Connection::key successfully queues the action, so binding_forwarded is not called. Before the broker handles that key, make session_caret unavailable, for example by switching the frontmost application. The broker rejects the key and returns its ESC bytes through passthrough. Then deliver '[' across another timeout followed by '200~payload\\t\\u001b[201~'. → The passthrough handler independently enqueues the original ESC, while the router still records that ESC as intercepted and reconstructs it when flushing or recognizing the paste marker. The PTY therefore receives an extra ESC before the bracketed-paste marker. The local rejection guard fixes the reported fragment sequence, but asynchronous broker rejection still violates exact byte preservation and introduces an unintended shell editing byte.. Coordinate broker rejection with router prefix ownership so the original Escape is delivered exactly once. The passthrough path must participate in that decision rather than independently writing bytes that the router may reconstruct. Verify the delayed-fragment sequence with a successfully queued key that the real broker subsequently rejects."
+  ],
+  "risks": [
+    "Target completion-guards: live Rex GUI and accessibility behavior were not exercised. Selected-pane querying and frontmost-application checks were inspected, but end-to-end GUI verification remains blocked by the supplied no-live-GUI limitation.",
+    "Target completion-guards: insertion replies validate expected buffer text but carry no expected cursor in the inspected transport path. Establishing whether a cursor-only move can cause a stale completion to edit the wrong position requires the insertion-producing caller, which is outside the supplied file grants; that scenario remains unverified."
+  ],
+  "previous": [
+    "TR-1: Resolved for the requested delayed-cleanup scenario. The shared ownership lock and generation check prevent obsolete cleanup from removing a replacement session.",
+    "TR-2: Substantive progress. The original multi-timeout missing-ESC path is guarded, including local rejection. The same exact-byte-preservation requirement remains open because asynchronous broker rejection can independently forward an Escape that the router reconstructs."
+  ],
+  "checks": "Rapid typing should remain classified as typing when terminal output batches several forwarded characters. (src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/echo.rs:12-55; src-tauri/src/bin/beluga-term/connection.rs:156-184; packages/autocomplete/src/beluga/buffer-change.ts:12-18; packages/autocomplete/src/beluga/hooks.ts:126-145; proto/bridge.proto:663-670): Directly traced forwarded short printable input through bounded echo correlation, typedEcho publication, protobuf transport and frontend classification. Restored buffers take precedence over typedEcho. Paste routing, control input, expiration, running transitions and focus changes invalidate or bypass the hint. This supports the reported batched '-a' behavior; short unmarked paste remains explicitly indistinguishable.\nRex focus recovery must validate the selected pane and suppress stale query results. (src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:88-99,262-281; src-tauri/src/app.rs:301-360): The helper queries the selected block in the active Rex window off the input thread. Probe replies require a matching helper epoch; broker acceptance requires the current probe ID, epoch, writer, live prompt, frontmost Rex application, no active session, a result younger than 500 ms and an unchanged global focus revision. Focus and running messages cancel the pending broker probe. Startup query results cannot overwrite a previously received live focus report.\nTR-1: Delayed cleanup must not erase a replacement connection using the same session ID. (src-tauri/src/app.rs:153-155,214-237,470-483): Registration, message dispatch and cleanup share a per-session ownership lock. Newer accepted connections replace the generation and close the obsolete writer. Older dispatch stops when it observes the newer generation, and older cleanup returns before removing session, focus or context state. Holding the ownership lock through cleanup also prevents replacement registration from interleaving with those removals.\nTR-2: Preserve bracketed-paste markers across multiple fragment timeouts and rejection paths. (src-tauri/src/input.rs:50-68,131-159; src-tauri/src/bin/beluga-term.rs:379-415; src-tauri/src/app.rs:450-461; src-tauri/src/bin/beluga-term/connection.rs:283-292): For local acceptance, the second timeout now emits the complete previously consumed prefix and tracks the remaining suffix. For local rejection, binding_forwarded clears intercepted_prefix after the original bytes are retained for PTY delivery. These guards address the prior missing-ESC sequence. Counterevidence: successful helper queueing is not final broker acceptance; broker passthrough bypasses the router and can duplicate the reconstructed Escape.\nDisconnects, running commands and stale frontend leases must release interception and recover conservatively. (src-tauri/src/input_safety.rs:19-47,204-293,442-463; src-tauri/src/bin/beluga-term/connection.rs:175-234,294-358; src-tauri/src/app.rs:1092-1155,1329-1370; packages/autocomplete/src/parser/hooks.ts:39-68): Socket failures close the transport; helper leases expire within 400 ms and frontend freshness within 1500 ms. Running and focus-loss transitions revoke helper interception. Reconnection increments generation, clears pending insertion and echo state, and marks replayed buffers restored. Insertion checks current prompt availability, focus and expected buffer when supplied. Parser effect cleanup suppresses obsolete promise results. These checks do not resolve the asynchronous Escape passthrough finding.",
+  "authorEvidence": "Examined the user-supplied observations: compiled router tracing with per-byte flushes and Escape acceptance/rejection, isolated real-zsh PTY simulation showing typedEcho=true for '-a', 90 ms split-paste behavior and suppression of a stale focus reply, plus successful builds, pnpm check and diff check. These are inherited observations, not checks rerun in this pass. The packet does not establish that the Escape rejection trace exercised successful helper queueing followed by broker-generated passthrough.",
+  "limits": "Read-only review of the supplied completion-guards snapshot; snapshot identity verification is delegated to the host. Read every listed file from its beginning through all continuations and inspected each file's available Git diff. Performed static entry-point, state-transition, cleanup and failure-path tracing. No tests or builds were run, no files or task state were changed, and no live GUI was available. Additional insertion callers were outside the granted scope."
+}

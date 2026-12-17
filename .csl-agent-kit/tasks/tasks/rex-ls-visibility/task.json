@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "rex-ls-visibility",
+  "title": "Rex 补全显示排查",
+  "version": 7,
+  "updatedAt": "2026-12-16T08:57:53.915Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:56:53.054Z",
+  "scope": "只读分析截图与触发条件",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明原因范围和判别办法"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-16T08:57:02.465Z",
+  "results": {
+    "t1": "69a5a3d 工作树，doctor 正常，追踪 PTY 快照、焦点、输入分类和隐藏状态。缺截图当时事件。"
+  },
+  "childVersions": {},
+  "summary": "合并输入与焦点均可能，不能从截图唯一判定。",
+  "review": {
+    "grade": "R0",
+    "reason": "只读解释，无交付文件或变更。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "bd0d005369d71a2ac4f492a7b40699b99cec6bfd7abdc6ba3ab801cb99c28035",
+    "snapshot": "snapshot:rex-ls-visibility:bd0d005369d71a2ac4f492a7b40699b99cec6bfd7abdc6ba3ab801cb99c28035"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核缓冲区分类和 Rex 多会话条件，未操作用户终端。",
+    "at": "2026-12-16T08:57:53.845Z"
+  },
+  "completedAt": "2026-12-16T08:57:53.915Z"
+}

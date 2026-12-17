@@ -1,0 +1,119 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:a818cf35f3811e845fadafae1d4f917b7d60abf85de18274f5fdd41714a642da",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "a818cf35f3811e845fadafae1d4f917b7d60abf85de18274f5fdd41714a642da",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-2",
+        "requirement": "Bracketed paste must remain outside completion key interception when its markers arrive across separate reads.",
+        "location": "src-tauri/src/input.rs:68-69,112-119; src-tauri/src/bin/beluga-term.rs:379-397",
+        "trigger": "A bracketed paste start marker arrives as ESC[ followed by 200~ after an input poll times out (30 ms). route retains ESC[ as a possible START prefix, but the timeout calls flush, which forwards and removes that prefix. When the rest arrives, the router no longer recognizes the paste start. A Tab or another configured completion key in the subsequent payload is then routed as an Action.",
+        "impact": "Severity: medium. Paste content can invoke completion actions instead of reaching the shell verbatim. This also defeats the paste-state protection used by echo correlation. The failure follows directly from the timeout path; promptly delivered split markers remain protected.",
+        "fix": "Preserve partially recognized bracketed-paste markers across timeout flushing, or retain explicit marker-recognition state after forwarding a partial marker. Ensure delayed marker fragments and their payload cannot enter completion binding dispatch."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Rapid ordinary keyboard echo can coalesce without being classified as a large paste.",
+        "location": "src-tauri/src/bin/beluga-term.rs:385-391; src-tauri/src/bin/beluga-term/echo.rs:22-55; src-tauri/src/bin/beluga-term/connection.rs:155-184; packages/autocomplete/src/beluga/buffer-change.ts:12-18",
+        "observed": "Forwarded printable input is correlated with append-only buffer deltas and published as typedEcho. The hint reaches the frontend classifier through the broker, protocol field and subscription. Correlation is bounded by size and 250 ms, and resets on mismatches, focus changes, running transitions and reconnect. Restored classification takes precedence over typedEcho. Longer, nonprintable or unmatched input falls back to ordinary classification."
+      },
+      {
+        "requirement": "Bracketed paste bypasses completion bindings and typed-echo hints.",
+        "location": "src-tauri/src/input.rs:36-119; src-tauri/src/bin/beluga-term.rs:385-391",
+        "observed": "Recognized paste state forwards payload without binding dispatch, retains possible split end markers, and excludes paste reads from echo recording. Counterevidence: timeout flush discards a partial start marker before recognition, enabling the concrete TR-2 path."
+      },
+      {
+        "requirement": "Missing Rex focus reports can recover without allowing delayed replies to supersede newer focus.",
+        "location": "src-tauri/src/app.rs:301-367; src-tauri/src/bin/beluga-term/connection.rs:262-281; src-tauri/src/bin/beluga-term/rex.rs:11-47",
+        "observed": "Recovery requires a typed echo, no active broker session, a Rex pane query, the frontmost Rex application, a current writer, a live nonempty prompt, a matching probe identifier and epoch, a reply within 500 ms, and an unchanged global focus revision. Real focus events clear pending probes; helper focus, running and reconnect transitions advance the epoch. Query failures leave focus unchanged and later eligible edits can retry after the throttle."
+      },
+      {
+        "requirement": "TR-1: delayed cleanup of an old registered connection must preserve replacement session and focus state.",
+        "location": "src-tauri/src/app.rs:153-169,214-237,470-483",
+        "observed": "Registration, subsequent dispatch and cleanup hold the same per-session ownership lock. Accepted connection generations determine ownership. After replacement registration, an older reader cannot dispatch, and its cleanup exits on the generation mismatch before removing session, focus, context or active state. If old cleanup wins the lock first, replacement registration follows it and reconstructs state. The previously reported interleaving is guarded."
+      },
+      {
+        "requirement": "Reconnect and unavailable completion transport must preserve shell input safety.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:187-237,294-358; src-tauri/src/bin/beluga-term.rs:364-415; src-tauri/src/input_safety.rs:246-293,364-464; src-tauri/src/app.rs:1092-1155,1333-1370",
+        "observed": "Reconnect revokes interception, clears pending insertion and echo state, advances generation and epoch, and replays buffers as restored with typedEcho false. Interception requires a live bounded lease; unsuccessful key dispatch forwards original bytes to the PTY queue. Insertions check prompt availability, expected buffer and explicit focus loss, while broker dispatch checks active caret and running state. Queue backpressure retains ordinary input for retry."
+      },
+      {
+        "requirement": "Asynchronous parsing must retain buffer-change classification and suppress superseded results.",
+        "location": "packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:306-400; src/autocomplete-host.ts:27-30,66-72",
+        "observed": "Classification occurs on buffer notification and persists in terminal state. Parser effects invalidate previous promises on cleanup, and large changes hide completion unless associated with insertion. Restored buffers bypass the backspace transition heuristic. Notification routing preserves the message payload, and initial replay waits for subscription readiness."
+      }
+    ],
+    "risks": [
+      "Live GUI behavior remains unverified for the completion-guards target, including actual Rex focus reporting and accessibility caret placement. Static checks are complete for the supplied paths, but simulated Rex/PT Y evidence does not establish those platform interactions.",
+      "Short unmarked paste remains indistinguishable from ordinary printable input under the accepted limitation."
+    ],
+    "previous": [
+      "TR-1: resolved by static inspection. The per-session ownership lock and generation check serialize replacement registration against delayed old dispatch and cleanup, preventing the previously reported replacement-state erasure."
+    ],
+    "authorEvidence": "Examined the supplied account of an isolated real zsh PTY with simulated broker and Rex: merged ls -a carried typedEcho=true, split bracketed paste was unmarked, and a delayed reply was suppressed after newer focus. The author also reports classifier checks, cargo build --locked --offline --bins, proto build, pnpm check/build and diff check passing, plus static reconnect ownership inspection. These are inherited observations; no logs or executable test artifacts were supplied, and no checks were rerun. The reported split-paste observation does not establish behavior when a start-marker fragment is separated by a poll timeout.",
+    "limits": "Read-only re-review of every supplied file from the beginning through all continuations, with Git diff inspection of the scoped files and static tracing of entry points, state transitions, consumers, timeout, retry and cleanup paths. No files or task state changed; no tests executed. Snapshot identity is verified by the host as specified. Finding TR-2 is supported by the current routing and timeout code rather than a newly executed reproduction."
+  },
+  "runId": "d9aed9ea-8b39-455a-a0ea-eca58273ee7d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115",
+      "git": "77639473a61c9c3e252ced3ef5223e33b5164fd2a1bb1ceaf2fe13a0a8153225"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130",
+      "git": "bf30c951eef649f407b0ae1ed7d023ae821aaa84bc7f39339eb540ce1b01750c"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df",
+      "git": "d36c155a60a2ec4fd03507cb205b9933f6f736d5580e4473f45fc4f1e5f2c84f"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7",
+      "git": "5dfe4107e164e5093419a7d855d3140ab18123086d814ae41b3bc1a5f3dcb031"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e",
+      "git": "585e2df51adb295e2892687bca09dc2b953dc9c62b86ae49855ce8687f1774cd"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb",
+      "git": "6945aec5377b835fb8bc13a570dd483ee30e2705f15cfc92669646e2851594e0"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-2: Bracketed paste must remain outside completion key interception when its markers arrive across separate reads. at src-tauri/src/input.rs:68-69,112-119; src-tauri/src/bin/beluga-term.rs:379-397. A bracketed paste start marker arrives as ESC[ followed by 200~ after an input poll times out (30 ms). route retains ESC[ as a possible START prefix, but the timeout calls flush, which forwards and removes that prefix. When the rest arrives, the router no longer recognizes the paste start. A Tab or another configured completion key in the subsequent payload is then routed as an Action. → Severity: medium. Paste content can invoke completion actions instead of reaching the shell verbatim. This also defeats the paste-state protection used by echo correlation. The failure follows directly from the timeout path; promptly delivered split markers remain protected.. Preserve partially recognized bracketed-paste markers across timeout flushing, or retain explicit marker-recognition state after forwarding a partial marker. Ensure delayed marker fragments and their payload cannot enter completion binding dispatch."
+  ],
+  "risks": [
+    "Live GUI behavior remains unverified for the completion-guards target, including actual Rex focus reporting and accessibility caret placement. Static checks are complete for the supplied paths, but simulated Rex/PT Y evidence does not establish those platform interactions.",
+    "Short unmarked paste remains indistinguishable from ordinary printable input under the accepted limitation."
+  ],
+  "previous": [
+    "TR-1: resolved by static inspection. The per-session ownership lock and generation check serialize replacement registration against delayed old dispatch and cleanup, preventing the previously reported replacement-state erasure."
+  ],
+  "checks": "Rapid ordinary keyboard echo can coalesce without being classified as a large paste. (src-tauri/src/bin/beluga-term.rs:385-391; src-tauri/src/bin/beluga-term/echo.rs:22-55; src-tauri/src/bin/beluga-term/connection.rs:155-184; packages/autocomplete/src/beluga/buffer-change.ts:12-18): Forwarded printable input is correlated with append-only buffer deltas and published as typedEcho. The hint reaches the frontend classifier through the broker, protocol field and subscription. Correlation is bounded by size and 250 ms, and resets on mismatches, focus changes, running transitions and reconnect. Restored classification takes precedence over typedEcho. Longer, nonprintable or unmatched input falls back to ordinary classification.\nBracketed paste bypasses completion bindings and typed-echo hints. (src-tauri/src/input.rs:36-119; src-tauri/src/bin/beluga-term.rs:385-391): Recognized paste state forwards payload without binding dispatch, retains possible split end markers, and excludes paste reads from echo recording. Counterevidence: timeout flush discards a partial start marker before recognition, enabling the concrete TR-2 path.\nMissing Rex focus reports can recover without allowing delayed replies to supersede newer focus. (src-tauri/src/app.rs:301-367; src-tauri/src/bin/beluga-term/connection.rs:262-281; src-tauri/src/bin/beluga-term/rex.rs:11-47): Recovery requires a typed echo, no active broker session, a Rex pane query, the frontmost Rex application, a current writer, a live nonempty prompt, a matching probe identifier and epoch, a reply within 500 ms, and an unchanged global focus revision. Real focus events clear pending probes; helper focus, running and reconnect transitions advance the epoch. Query failures leave focus unchanged and later eligible edits can retry after the throttle.\nTR-1: delayed cleanup of an old registered connection must preserve replacement session and focus state. (src-tauri/src/app.rs:153-169,214-237,470-483): Registration, subsequent dispatch and cleanup hold the same per-session ownership lock. Accepted connection generations determine ownership. After replacement registration, an older reader cannot dispatch, and its cleanup exits on the generation mismatch before removing session, focus, context or active state. If old cleanup wins the lock first, replacement registration follows it and reconstructs state. The previously reported interleaving is guarded.\nReconnect and unavailable completion transport must preserve shell input safety. (src-tauri/src/bin/beluga-term/connection.rs:187-237,294-358; src-tauri/src/bin/beluga-term.rs:364-415; src-tauri/src/input_safety.rs:246-293,364-464; src-tauri/src/app.rs:1092-1155,1333-1370): Reconnect revokes interception, clears pending insertion and echo state, advances generation and epoch, and replays buffers as restored with typedEcho false. Interception requires a live bounded lease; unsuccessful key dispatch forwards original bytes to the PTY queue. Insertions check prompt availability, expected buffer and explicit focus loss, while broker dispatch checks active caret and running state. Queue backpressure retains ordinary input for retry.\nAsynchronous parsing must retain buffer-change classification and suppress superseded results. (packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:306-400; src/autocomplete-host.ts:27-30,66-72): Classification occurs on buffer notification and persists in terminal state. Parser effects invalidate previous promises on cleanup, and large changes hide completion unless associated with insertion. Restored buffers bypass the backspace transition heuristic. Notification routing preserves the message payload, and initial replay waits for subscription readiness.",
+  "authorEvidence": "Examined the supplied account of an isolated real zsh PTY with simulated broker and Rex: merged ls -a carried typedEcho=true, split bracketed paste was unmarked, and a delayed reply was suppressed after newer focus. The author also reports classifier checks, cargo build --locked --offline --bins, proto build, pnpm check/build and diff check passing, plus static reconnect ownership inspection. These are inherited observations; no logs or executable test artifacts were supplied, and no checks were rerun. The reported split-paste observation does not establish behavior when a start-marker fragment is separated by a poll timeout.",
+  "limits": "Read-only re-review of every supplied file from the beginning through all continuations, with Git diff inspection of the scoped files and static tracing of entry points, state transitions, consumers, timeout, retry and cleanup paths. No files or task state changed; no tests executed. Snapshot identity is verified by the host as specified. Finding TR-2 is supported by the current routing and timeout code rather than a newly executed reproduction."
+}

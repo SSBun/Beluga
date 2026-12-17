@@ -1,0 +1,256 @@
+{
+  "schema": "task/v2",
+  "id": "completion-guards",
+  "title": "快速输入及 Rex 焦点保护",
+  "version": 43,
+  "updatedAt": "2026-12-16T10:04:23.166Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T09:19:48.712Z",
+  "scope": "输入分类、焦点恢复、隐藏诊断，保持会话隔离",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "快速输入和 Rex 焦点防护，保留粘贴抑制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "protect",
+      "description": "实现防护并验证"
+    }
+  ],
+  "startedAt": "2026-12-16T09:20:03.815Z",
+  "states": {
+    "protect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:20:03.887Z",
+      "result": "回显短队列，Rex 按需核对与过期保护，匿名诊断。",
+      "finishedAt": "2026-12-16T09:27:04.080Z"
+    }
+  },
+  "results": {
+    "t1": "TR-3 退回 Tab 通过同一 queue_input 记录版本，真实隔离 zsh PTY 返回 lsXYZOK，无 STALE。混合批次结果 lsxOK，慢回显 lsaxOK，片段中间插入 echo hellXo。焦点和粘贴复验、构建、zsh -n、pnpm check 通过。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 9,
+    "nextFinding": 4
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T09:29:49.115Z",
+      "kind": "review",
+      "text": "确认 TR-1。旧线程按 ID 无条件移除会话，重连后可能清除新注册状态。将按连接顺序串行校验同会话所有权。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:33:41.748Z",
+      "kind": "review",
+      "text": "确认 TR-1 已解决。TR-2：30ms flush 会丢弃开始标识的解析状态，需保留跨超时的前缀识别。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:37:44.757Z",
+      "kind": "review",
+      "text": "确认 TR-2 余项。已拦截 Escape 后，下一片段在再一次超时时不能直接跳过缺失前缀。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:41:12.948Z",
+      "kind": "review",
+      "text": "TR-2 发现异步拒绝会重复转发，需协调 ESC 的所有权。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:45:41.736Z",
+      "kind": "review",
+      "text": "TR-1 和 TR-2 已解决。确认 TR-3 原始输入入队与候选插入校验存在时间窗。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:50:08.235Z",
+      "kind": "review",
+      "text": "确认 TR-3 原子入队已生效，超时后部分回显不能作为整批确认。将独立跟踪原始可打印输入预期光标。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:53:35.570Z",
+      "kind": "review",
+      "text": "TR-3：确认控制字符批次不能用单次回显解除。准备由 ZLE 在处理输入之后检查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:00:54.722Z",
+      "kind": "review",
+      "text": "TR-3 复核确认剩余路径是 broker 退回按键直接入队，改用统一输入通道。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:04:22.588Z",
+      "kind": "review",
+      "text": "核对 TR-1 连接代际、TR-2 Esc 单次送达和 TR-3 统一输入校验，复核无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "35f077c0-f79d-48f5-ab1c-70f201ea2b87",
+      "snapshot": "snapshot:completion-guards:b26bd1c3104acffa4d0b7f22ad8e32e8df211c5f6b8d8b7f2862fbd7ae0bb015",
+      "outcome": "findings",
+      "archiveHash": "4870c15908f97f5f953fc5b4cb8046d9a1270fb380d349b6dba93c25af78a7ba"
+    },
+    {
+      "runId": "d9aed9ea-8b39-455a-a0ea-eca58273ee7d",
+      "snapshot": "snapshot:completion-guards:a818cf35f3811e845fadafae1d4f917b7d60abf85de18274f5fdd41714a642da",
+      "outcome": "findings",
+      "archiveHash": "d62cb65e2d4bb6a002b2b22ca72c002cc58a661309a089ba2437f663d4d6a216"
+    },
+    {
+      "runId": "27523752-d24a-477d-8e5a-a01b18843235",
+      "snapshot": "snapshot:completion-guards:187959eac8c43dfe506b1d07b09308c7a541c213e5320c24c4948c80e866340d",
+      "outcome": "findings",
+      "archiveHash": "f7a3a643ce7a0382408f9e528c6caa7e49887e3e4bdcf1ff3564d4fa258ce609"
+    },
+    {
+      "runId": "bc612c0b-f2c9-498f-9d2b-0fe9e55b37cb",
+      "snapshot": "snapshot:completion-guards:9ddb22f1de1dd29e82ed606440c78f83cf0149c77691579c8f48116c3946c013",
+      "outcome": "findings",
+      "archiveHash": "7dda44c13a3205dd68144fa7ab70e7d491cd8f5e2694f71a7439a08e25641838"
+    },
+    {
+      "runId": "27249ce9-7ce6-459b-944b-f14399922e68",
+      "snapshot": "snapshot:completion-guards:c82fb24f3aa6655a2786e434ea7d489d30b60a89e2f281087e6c49f76213ec8b",
+      "outcome": "findings",
+      "archiveHash": "6125b697ff92c32284c064d53c97bf6a117ebc7cb0dd8a6f5a57b5b3f0262d3f"
+    },
+    {
+      "runId": "91254d50-c0b9-436c-a7c5-3e991a249879",
+      "snapshot": "snapshot:completion-guards:b3a227fd6745f9e5a444c54a8383bbbeee0855cc10919be5f60f609d90e88d61",
+      "outcome": "findings",
+      "archiveHash": "e80874df2e3c7d91fd833d37a1a218c2ec1568fb0f04b8a24605fbc53b504e37"
+    },
+    {
+      "runId": "bfac03c6-31cb-4073-a4b0-56416eb6247e",
+      "snapshot": "snapshot:completion-guards:9f1c59e4cb1053831526586af5d26a2a1ca8bd919b30a1ddd01f55bcf3f988e4",
+      "outcome": "findings",
+      "archiveHash": "004032abde88256672afbb761925f4959cc8b5224ca953caf8b0e6b3ea81b676"
+    },
+    {
+      "runId": "812ad938-2c3f-43e1-920f-ea69286e8983",
+      "snapshot": "snapshot:completion-guards:2f6f2b0fdc5ba2255e6643804bf81b6db59ff8ff3809768f11a1b4b6fc7620dd",
+      "outcome": "findings",
+      "archiveHash": "ae4b65971b43def694ea4a19ad61a037977dafc1f61d3872120cd9baced454aa"
+    },
+    {
+      "runId": "a87bd698-4ffe-4e09-bcf4-e0bc65e3236c",
+      "snapshot": "snapshot:completion-guards:2880234b5c898a5e13e04742af9b4d3cf961fd6506e96e1d3df758c1c04f53a3",
+      "outcome": "no blocking findings",
+      "archiveHash": "c4472b5d899e2ad14686c412bb0ae4f1ff419020ca5f76c9a170c254ac047112"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "复核统一输入路径",
+    "status": "passed",
+    "files": [
+      {
+        "file": "packages/autocomplete/src/beluga/buffer-change.ts",
+        "sha256": "ae653518b71f56aea88f3a4077613a247a2ec35cfb1323830e23e0e5e0a13a90",
+        "git": "1b0c604603bc9f3a1083d12a1271262d6c9053ddafe4c4fe89073b280433bba3"
+      },
+      {
+        "file": "packages/autocomplete/src/beluga/hooks.ts",
+        "sha256": "b9846f7f927e3ec7f0bee76f496d1e2558607e280b271939e0848a053397a147",
+        "git": "77bf58911330324f135abce9b898af6fc33c4a55dc142760cab06c2705aa310b"
+      },
+      {
+        "file": "proto/bridge.proto",
+        "sha256": "71b5412831fb79dfc7f1b5da905271c6f80df5062e47e7056e415f242d869a21",
+        "git": "5a9e5e47e592553a27aa41bbae67e1cc97c446b9b32474b22466bee6e16ec06d"
+      },
+      {
+        "file": "src-tauri/shell/snippets.zsh",
+        "sha256": "024b313e42668f66c4773abd1e5d29555aa58a560c2dd69937522f67a7207488",
+        "git": "ccc85e087f8405af90e882d97d5c64c16b9a4cb9040edfe62f561d762c9c127b"
+      },
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "af5aeb0b9e413cfc4c4600805c8a2a746229e059192f5ddf5fd5a99a5bdc5ab2",
+        "git": "4a0c5fce4b06b531b13960ab27579bfec799362fdcd407b9cf6b2d3e40460480"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term.rs",
+        "sha256": "b02fd9f3e85f60cbb28d1bb4b0501f8a856b66a35434699be645a91ff58c4480",
+        "git": "cbbbaaeda1c79dd35049a756380928563e934e3efae19107a6d0892754754af6"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/connection.rs",
+        "sha256": "2a32ef43f968de44641bd00094ceef0dcd23693258460fe4c6f58df5733c2410",
+        "git": "a92868df5508b18aba5fe36cb5b682ef792cb6b9f6bcf11a60e3a9584a9eced2"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/echo.rs",
+        "sha256": "9ac6bba434e48903d484faad40d8c43ca44dbcfbcdd4fe005963b7fecf1bdae8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/rex.rs",
+        "sha256": "92e464f6db8fb4ce4e4b246f6bc35590a489b0b574fc616376c5233d04545fc5",
+        "git": "77406e58f13c281219215bdcc3a07d24bdd4c21f5802288fb135c8e46a0b2517"
+      },
+      {
+        "file": "src-tauri/src/input.rs",
+        "sha256": "55f943b19dd202348575de1f61048703dfb3390bc410096fdd24b4839a6a6b44",
+        "git": "7372459f6b4021e283cc9ec334531525e2e13b00ea538ed2fae7221425f1f11c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2880234b5c898a5e13e04742af9b4d3cf961fd6506e96e1d3df758c1c04f53a3",
+    "snapshot": "snapshot:completion-guards:2880234b5c898a5e13e04742af9b4d3cf961fd6506e96e1d3df758c1c04f53a3",
+    "extra": [
+      {
+        "file": "src-tauri/shell/integration.zsh",
+        "sha256": "93aca57be6f627e0bf59ac0fc90a4ac9d3573ac70e6d5ec7ce136a76fc20ab65"
+      },
+      {
+        "file": "src-tauri/src/platform.rs",
+        "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+      },
+      {
+        "file": "src-tauri/src/input_safety.rs",
+        "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+      },
+      {
+        "file": "packages/autocomplete/src/state/index.ts",
+        "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+      },
+      {
+        "file": "packages/autocomplete/src/state/insertion.ts",
+        "sha256": "4449e7bfd073727ba4d309042b9f62897a5574f0e4de6cb82972f41992d7a88b"
+      },
+      {
+        "file": "packages/autocomplete/src/parser/hooks.ts",
+        "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+      },
+      {
+        "file": "src/bridge-contract.ts",
+        "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e"
+      },
+      {
+        "file": "src/autocomplete-host.ts",
+        "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "快照哈希全部一致，Rust 与前端构建、pnpm check、zsh 语法、差异、隔离 PTY 验证通过。未验证真实 Rex GUI，未跑项目测试套件。",
+    "at": "2026-12-16T10:04:22.882Z"
+  },
+  "completedAt": "2026-12-16T10:04:23.166Z"
+}

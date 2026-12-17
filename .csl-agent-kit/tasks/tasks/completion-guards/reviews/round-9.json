@@ -1,0 +1,120 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:2880234b5c898a5e13e04742af9b4d3cf961fd6506e96e1d3df758c1c04f53a3",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2880234b5c898a5e13e04742af9b4d3cf961fd6506e96e1d3df758c1c04f53a3",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/shell/snippets.zsh",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Reject completion insertion while newer printable input remains only partially reflected in terminal output.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:174-228,370-442; src-tauri/src/bin/beluga-term.rs:281-317",
+        "observed": "Forwarding increments input_revision and records the cumulative expected cursor under the connection state lock. Publishing a partial redraw cannot clear awaiting_edit until its revision and cursor match the target. Insertion reads the revision before taking its snapshot and rechecks it while holding both model and state locks through enqueue. If caller B forwards input between caller A's snapshot and enqueue, A rejects the insertion. For partial 'ax', the redraw after 'a' does not acknowledge the queued 'x'."
+      },
+      {
+        "requirement": "Guard insertion after opaque edits, including 'a DEL x' and asynchronously rejected Tab.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:181-198,349-442; src-tauri/src/bin/beluga-term/echo.rs:15-30; src-tauri/shell/snippets.zsh:84-114",
+        "observed": "Broker passthrough now calls queue_input, including delivery through PrefixDelivery. Control bytes leave awaiting_edit set with no expected cursor, selecting the shell comparison path. The helper stages the expected buffer and cursor, then queues the private widget key. ZLE compares both against its actual line after earlier queued keys execute. A delayed Tab that changes 'ls' to 'lsXYZ' therefore prevents a completion expecting 'ls' from modifying the new text. The guarded payload also preserves the requested final cursor."
+      },
+      {
+        "requirement": "Delayed cleanup from an old broker connection must not delete its replacement session.",
+        "location": "src-tauri/src/app.rs:150-237,470-483",
+        "observed": "Registration, dispatch and cleanup share a per-session ownership mutex and monotonically assigned connection generation. If replacement B registers before old reader A cleans up, A observes a different generation and returns without deleting B's session. If A acquires ownership first, its cleanup completes before B registers. Replacement registration closes the obsolete writer before installing replacement state."
+      },
+      {
+        "requirement": "Deliver a delayed bracketed-paste prefix exactly once when asynchronous broker rejection races reconstruction.",
+        "location": "src-tauri/src/input.rs:12-26,64-95,148-197; src-tauri/src/bin/beluga-term/connection.rs:261-275,320-325,349-368; src-tauri/src/bin/beluga-term.rs:401-419",
+        "observed": "PrefixDelivery serializes the input thread's reconstruction claim with broker passthrough delivery. If rejection wins, reconstruction skips the already delivered prefix; if reconstruction wins, later rejection does not enqueue it again. Failed delivery does not mark the prefix delivered. Partial START markers retain paste state, and paste contents bypass binding recognition until END. The examined two-caller paths do not duplicate ESC."
+      },
+      {
+        "requirement": "Recognize merged rapid typing without classifying paste or replay as ordinary typing.",
+        "location": "src-tauri/src/bin/beluga-term/echo.rs:33-77; src-tauri/src/bin/beluga-term.rs:384-393; src-tauri/src/bin/beluga-term/connection.rs:212-240,293-300; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69",
+        "observed": "Echo correlation accepts bounded printable forwarded input and consumes only matching appended output. Paste routing clears the hint; stale hints expire; reconnect replay explicitly clears typedEcho. The frontend gives restored state precedence and uses typedEcho to recognize merged edits. Parser effect cleanup prevents an older asynchronous parse from applying after its effect becomes stale."
+      },
+      {
+        "requirement": "Recover missing Rex pane focus while suppressing stale focus replies.",
+        "location": "src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:140-150,328-347; src-tauri/src/app.rs:301-360",
+        "observed": "Startup focus applies only while no live focus event has been recorded. Recovery requires a typed edit, no active broker session, a matching probe ID and epoch, a current session writer, a foreground Rex application and a reply within 500ms. Focus events invalidate the broker revision, while helper focus changes and command transitions invalidate the helper epoch. A competing focus event therefore blocks the examined delayed-reply paths."
+      },
+      {
+        "requirement": "Handle missing or partial accessibility caret information without bypassing terminal identity checks.",
+        "location": "src-tauri/src/platform.rs:295-397; src-tauri/src/app.rs:846-868,1092-1116",
+        "observed": "Caret lookup verifies accessibility trust, frontmost terminal, process identity and text-area role. Missing range information or unavailable range bounds can use the terminal grid with AX position and size; explicitly invalid selection lengths return None. Failed caret lookup rejects insertion and causes intercepted keys to take the guarded passthrough path."
+      }
+    ],
+    "risks": [
+      "Target: live Rex focus and accessibility behavior. No live GUI evidence was supplied or collected, so actual macOS AX responses and pane-switch timing remain unverified. This limits platform validation but does not establish a blocking defect in the inspected paths.",
+      "Target: end-to-end insertion accounting and snippet generation. The implementations behind state.usage.send and the apply_snippet command are outside the supplied file grants. Their internal behavior was not independently verified; this pass checked the supplied dispatch boundary and helper-side insertion enforcement."
+    ],
+    "previous": [
+      "TR-1: Resolved for the described delayed-cleanup race. Per-session ownership remains locked through generation comparison and cleanup, preventing an obsolete reader from deleting replacement state.",
+      "TR-2: Resolved for the described duplicate paste ESC race. PrefixDelivery provides a shared delivery claim across reconstruction and asynchronous rejection.",
+      "TR-3: Resolved for the ledger's asynchronous Tab bypass. Passthrough now uses queue_input under the connection state lock, sets the opaque-input barrier, and forces ZLE buffer-and-cursor comparison before applying the edit."
+    ],
+    "authorEvidence": "Examined the owner's supplied narrative separately from code inspection. It reports isolated real-zsh PTY checks with a mock broker/Rex, delayed widgets, stale rejection and fresh acceptance for ax, a DEL x and asynchronously rejected Tab; snippet cursor editing; delayed paste prefix rejection on either side of reconstruction; merged typedEcho; and stale focus suppression. Builds, zsh -n, pnpm check and diff checks were reported passing. No raw logs or executable test artifacts were supplied, and these checks were not rerun.",
+    "limits": "Read-only re-review of all 18 supplied files from their beginnings through every read continuation. Independently inspected connection, broker and router diffs and traced queue ordering, lock boundaries, shell comparison, reconnect cleanup, error handling and retry paths. Findings: none. No files or task state were changed, and no tests were executed. Two broader searches were denied by the scope boundary; no evidence was inferred from those searches. Snapshot identity is delegated to the host as requested; this reviewer did not independently recompute the supplied fingerprint."
+  },
+  "runId": "a87bd698-4ffe-4e09-bcf4-e0bc65e3236c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/shell/integration.zsh",
+      "sha256": "93aca57be6f627e0bf59ac0fc90a4ac9d3573ac70e6d5ec7ce136a76fc20ab65"
+    },
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+    },
+    {
+      "file": "packages/autocomplete/src/state/insertion.ts",
+      "sha256": "4449e7bfd073727ba4d309042b9f62897a5574f0e4de6cb82972f41992d7a88b"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Target: live Rex focus and accessibility behavior. No live GUI evidence was supplied or collected, so actual macOS AX responses and pane-switch timing remain unverified. This limits platform validation but does not establish a blocking defect in the inspected paths.",
+    "Target: end-to-end insertion accounting and snippet generation. The implementations behind state.usage.send and the apply_snippet command are outside the supplied file grants. Their internal behavior was not independently verified; this pass checked the supplied dispatch boundary and helper-side insertion enforcement."
+  ],
+  "previous": [
+    "TR-1: Resolved for the described delayed-cleanup race. Per-session ownership remains locked through generation comparison and cleanup, preventing an obsolete reader from deleting replacement state.",
+    "TR-2: Resolved for the described duplicate paste ESC race. PrefixDelivery provides a shared delivery claim across reconstruction and asynchronous rejection.",
+    "TR-3: Resolved for the ledger's asynchronous Tab bypass. Passthrough now uses queue_input under the connection state lock, sets the opaque-input barrier, and forces ZLE buffer-and-cursor comparison before applying the edit."
+  ],
+  "checks": "Reject completion insertion while newer printable input remains only partially reflected in terminal output. (src-tauri/src/bin/beluga-term/connection.rs:174-228,370-442; src-tauri/src/bin/beluga-term.rs:281-317): Forwarding increments input_revision and records the cumulative expected cursor under the connection state lock. Publishing a partial redraw cannot clear awaiting_edit until its revision and cursor match the target. Insertion reads the revision before taking its snapshot and rechecks it while holding both model and state locks through enqueue. If caller B forwards input between caller A's snapshot and enqueue, A rejects the insertion. For partial 'ax', the redraw after 'a' does not acknowledge the queued 'x'.\nGuard insertion after opaque edits, including 'a DEL x' and asynchronously rejected Tab. (src-tauri/src/bin/beluga-term/connection.rs:181-198,349-442; src-tauri/src/bin/beluga-term/echo.rs:15-30; src-tauri/shell/snippets.zsh:84-114): Broker passthrough now calls queue_input, including delivery through PrefixDelivery. Control bytes leave awaiting_edit set with no expected cursor, selecting the shell comparison path. The helper stages the expected buffer and cursor, then queues the private widget key. ZLE compares both against its actual line after earlier queued keys execute. A delayed Tab that changes 'ls' to 'lsXYZ' therefore prevents a completion expecting 'ls' from modifying the new text. The guarded payload also preserves the requested final cursor.\nDelayed cleanup from an old broker connection must not delete its replacement session. (src-tauri/src/app.rs:150-237,470-483): Registration, dispatch and cleanup share a per-session ownership mutex and monotonically assigned connection generation. If replacement B registers before old reader A cleans up, A observes a different generation and returns without deleting B's session. If A acquires ownership first, its cleanup completes before B registers. Replacement registration closes the obsolete writer before installing replacement state.\nDeliver a delayed bracketed-paste prefix exactly once when asynchronous broker rejection races reconstruction. (src-tauri/src/input.rs:12-26,64-95,148-197; src-tauri/src/bin/beluga-term/connection.rs:261-275,320-325,349-368; src-tauri/src/bin/beluga-term.rs:401-419): PrefixDelivery serializes the input thread's reconstruction claim with broker passthrough delivery. If rejection wins, reconstruction skips the already delivered prefix; if reconstruction wins, later rejection does not enqueue it again. Failed delivery does not mark the prefix delivered. Partial START markers retain paste state, and paste contents bypass binding recognition until END. The examined two-caller paths do not duplicate ESC.\nRecognize merged rapid typing without classifying paste or replay as ordinary typing. (src-tauri/src/bin/beluga-term/echo.rs:33-77; src-tauri/src/bin/beluga-term.rs:384-393; src-tauri/src/bin/beluga-term/connection.rs:212-240,293-300; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69): Echo correlation accepts bounded printable forwarded input and consumes only matching appended output. Paste routing clears the hint; stale hints expire; reconnect replay explicitly clears typedEcho. The frontend gives restored state precedence and uses typedEcho to recognize merged edits. Parser effect cleanup prevents an older asynchronous parse from applying after its effect becomes stale.\nRecover missing Rex pane focus while suppressing stale focus replies. (src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:140-150,328-347; src-tauri/src/app.rs:301-360): Startup focus applies only while no live focus event has been recorded. Recovery requires a typed edit, no active broker session, a matching probe ID and epoch, a current session writer, a foreground Rex application and a reply within 500ms. Focus events invalidate the broker revision, while helper focus changes and command transitions invalidate the helper epoch. A competing focus event therefore blocks the examined delayed-reply paths.\nHandle missing or partial accessibility caret information without bypassing terminal identity checks. (src-tauri/src/platform.rs:295-397; src-tauri/src/app.rs:846-868,1092-1116): Caret lookup verifies accessibility trust, frontmost terminal, process identity and text-area role. Missing range information or unavailable range bounds can use the terminal grid with AX position and size; explicitly invalid selection lengths return None. Failed caret lookup rejects insertion and causes intercepted keys to take the guarded passthrough path.",
+  "authorEvidence": "Examined the owner's supplied narrative separately from code inspection. It reports isolated real-zsh PTY checks with a mock broker/Rex, delayed widgets, stale rejection and fresh acceptance for ax, a DEL x and asynchronously rejected Tab; snippet cursor editing; delayed paste prefix rejection on either side of reconstruction; merged typedEcho; and stale focus suppression. Builds, zsh -n, pnpm check and diff checks were reported passing. No raw logs or executable test artifacts were supplied, and these checks were not rerun.",
+  "limits": "Read-only re-review of all 18 supplied files from their beginnings through every read continuation. Independently inspected connection, broker and router diffs and traced queue ordering, lock boundaries, shell comparison, reconnect cleanup, error handling and retry paths. Findings: none. No files or task state were changed, and no tests were executed. Two broader searches were denied by the scope boundary; no evidence was inferred from those searches. Snapshot identity is delegated to the host as requested; this reviewer did not independently recompute the supplied fingerprint."
+}
