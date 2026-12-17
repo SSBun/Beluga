@@ -1,113 +1,212 @@
 <div align="center">
-  <img src="src/assets/app-icon.png" width="112" height="112" alt="Beluga">
+  <img src="src/assets/app-icon.png" width="96" height="96" alt="Beluga whale">
   <h1>Beluga</h1>
-  <p><strong>Context-aware terminal completion for macOS.</strong></p>
-  <p>See suggestions for commands, options, paths and history in a separate panel while using local zsh.</p>
+  <p><strong>IDE-style autocomplete for the Mac terminal you already use.</strong></p>
+  <p>Type a few letters to find a command, pick a branch, or complete a path. Press Tab to insert your choice and keep editing.</p>
   <p>
     <a href="https://github.com/SSBun/Beluga/actions/workflows/ci.yml"><img src="https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Beluga" alt="GitHub Release"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Download</a></strong> · <a href="docs/终端集成.md">Terminal guide</a> · <a href="https://github.com/SSBun/Beluga/issues">Report an issue</a></p>
+  <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Download for macOS</a></strong> · <a href="#first-completion">Quick start</a> · <a href="#remote-completion">SSH</a> · <a href="#custom-completions">Extensions</a> · <a href="#contributing">Contribute</a></p>
   <p><a href="README.md"><strong>English</strong></a> · <a href="docs/i18n/zh-CN/README.md">简体中文</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ru/README.md">Русский</a></p>
-  <p><small>The app and these READMEs support ten languages. Topic guides are currently in Simplified Chinese.</small></p>
+  <p><img src="docs/images/local.png" width="660" alt="Git suggestions for git sta with the usage and examples for git stage"></p>
+  <p><sub>Type <code>git sta</code> in Rex. Choose a command on the left and check its usage on the right.</sub></p>
 </div>
 
-<p align="center">
-  <img src="docs/images/settings-general.png" width="1000" alt="Beluga 0.2.5 settings: language selection and completion controls">
-</p>
+[Install](#first-completion) · [History and snippets](#pick-up-where-you-left-off) · [SSH](#remote-completion) · [Extensions](#custom-completions) · [Sync](#sync-across-macs) · [Statistics](#usage-statistics) · [Privacy](#privacy-permissions-and-updates) · [Troubleshooting](#check-your-connection)
 
-*Actual 0.2.5 settings, captured on 2026-12-10. This image does not certify terminal insertion or an A → B upgrade.*
+## Find a command from the first few letters
 
-## Download and first use
+Beluga is a macOS menu bar app. It shows suggestions next to your cursor in local Zsh sessions in **Terminal.app, iTerm2, Ghostty, and Rex**. Keep your prompt, colors, and terminal layout.
 
-[Download the latest release](https://github.com/SSBun/Beluga/releases/latest). Version **0.3.0**, macOS build **8**, provides ZIP installers for `aarch64` (Apple Silicon) and `x86_64` (Intel). Extract the ZIP and copy `Beluga.app` to Applications.
+| To do this | Try this |
+| --- | --- |
+| Find an option | Type `git status --` and read the description of each option. |
+| Switch branches | Type `git switch ` and choose a local branch in this repository. |
+| Run a project script | Type `pnpm run ` to see scripts from the project's `package.json`. |
+| Enter a nested directory | Type `cd ` and press Tab to complete one folder at a time. |
+| Find a command from last week | Press `Ctrl+R` and filter by project, date, or exit status. |
+| Add your team's CLI | Edit a rule in Extensions or import a JSON file. |
 
-**Ad-hoc signed; not notarized by Apple.** No paid Apple developer certificate is required. On first launch, macOS may require you to allow the app in System Settings → Privacy & Security. Accessibility permission may need to be granted again after an update. Version 0.2.0 has no updater key or endpoint; install a newer version manually once.
+> This guide covers the current source. Check [Releases](https://github.com/SSBun/Beluga/releases) for the features in each download. The v0.3.0 packages predate Smart History, custom extensions, SSH, and device sync. To try these features, [build from source](#build-from-source) with a revision that includes them.
 
-1. Open Beluga and select **Install support** for your terminal in **Terminal integrations**.
-2. In **Permissions**, open the macOS Accessibility settings and authorize the current app yourself. Use **Show in Finder** to locate it if an older entry remains.
-3. Enable automatic completion in **General**. Open a new local zsh terminal tab or window and enter a command to observe suggestions. Existing shells do not reconnect automatically.
+## First completion
 
-Installing support backs up and adds a Beluga-managed block at the top of `~/.zshenv`, and writes startup scripts in the app data directory. It does not change your default shell. Removing the last terminal integration removes only that block. See the [terminal guide](docs/终端集成.md) for recovery and manual-edit protection.
+Check **About This Mac** in the Apple menu. Download the ZIP for your processor from the Assets section of the [latest release](https://github.com/SSBun/Beluga/releases/latest).
 
-## What Beluga does
+| Mac | Filename ends in |
+| --- | --- |
+| Apple silicon (M series) | `_aarch64.zip` |
+| Intel | `_x86_64.zip` |
 
-Beluga helps you find commands and enter them with less typing.
+> **Before you install** — Beluga uses ad-hoc signing and has no Apple notarization. You may need to allow the app in Privacy & Security on first launch. Terminal support backs up your existing `~/.zshenv` and adds a managed startup block. Your default shell stays the same.
 
-- **Find what to type next**. See suggestions for commands and options as you type.
-- **Understand your choices**. Read short descriptions for commands and options in the suggestion panel.
-- **Skip long paths**. Pick matching files and folders from the suggestion list instead of typing each name in full.
-- **Keep using your terminal**. Use local zsh in Terminal.app, iTerm2, Ghostty or Rex.
-- **Make it comfortable**. Choose Classic or Modern, use the app in one of ten languages, and turn completion on or off from the menu bar.
+1. Extract the ZIP, move `Beluga.app` to Applications, and open it.
+2. In Terminal integration, find your terminal and select **Install support**.
+3. Open macOS Accessibility settings from Permissions and grant access to this copy of Beluga. In General, turn on autocomplete.
+4. Open a new Zsh tab. Type `git sta`, select `status`, and press Tab. You should see `git status` on the command line.
 
-[Try Beluga](https://github.com/SSBun/Beluga/releases/latest) in your next terminal session.
+<details>
+<summary>No suggestions? Want to remove terminal support?</summary>
 
-## Updates and common commands
+Check that Beluga is running and the active tab uses Zsh in a supported terminal. After an update, check that the current app has Accessibility permission.
 
-**Check for updates…** in the menu bar or About opens the Tauri updater. Notes are plain text. Downloads support progress, cancellation and retry; verified downloads install only after you select **Restart and update**. Automatic checks default to about 30 seconds after launch and every 24 hours, and can be disabled. Background errors or no-update results do not open a window. Network or manifest errors are reported instead of claiming that the app is current.
+If you installed the CLI in Terminal integration, run `beluga doctor` in a new tab. Removing the last integration removes Beluga's managed block. If you edited the startup file, read the [recovery guide](docs/终端集成.md) first.
 
-The fixed [update manifest](https://github.com/SSBun/Beluga/releases/latest/download/latest.json) and committed public key verify update archives and their signed version. This signature is separate from Apple notarization. Restarting interrupts completion; open a new terminal session afterward. See [updates and releases](docs/自动更新.md).
+</details>
 
-Install the `beluga` command from Terminal integrations, then open a new zsh session:
+## Look up usage as you type
 
-```sh
-beluga status
-beluga doctor
-beluga doctor --fix
+Select a command to see its usage next to the list. Toggle the documentation preview in General. Check an excerpt from a local `man` page or copy a [tldr-pages example](docs/内置命令示例.md) and adapt it. Coverage depends on the command and the manuals on your Mac.
+
+The app includes [Fig completion specs](docs/内置补全规格.md) and examples for offline use from the first launch. Dynamic suggestions can call local tools that use the network.
+
+### Suggestions for the current project
+
+Type `git ` to see commands you use in this directory higher in the list. Try `git add ` for files in your working tree. When you change projects, the command palette uses nearby `package.json` and lock files to suggest npm, pnpm, or Yarn scripts.
+
+Choose Classic or Modern in General and switch between ten interface languages. You can pause completion from the menu bar.
+
+## Pick up where you left off
+
+### Smart History and next-command prediction
+
+Remember a successful build from last week? Press `Ctrl+R`, then filter by current project, last seven days, and success. Press `Ctrl+F` to save a favorite or `Ctrl+T` to turn it into a snippet.
+
+If you often run `git commit` after `git add`, Beluga can predict that step from your local history, project, and the previous exit status. You decide when to run the inserted command. Reset predictions at any time without clearing history.
+
+### Command palette and shortcuts
+
+| Default key | Action in local Zsh |
+| --- | --- |
+| `Ctrl+G` | Search history, favorites, predictions, scripts, snippets, and registered CLI tools. |
+| `F2` | Cycle through sources in the palette. |
+| `Enter` / `Esc` | Insert the selection or return to your draft with the cursor in its original position. |
+| `Ctrl+R` | Search history. |
+| `Ctrl+X`, then `n` | Accept a prediction. |
+
+In Shortcuts, record, disable, or reset the bindings for the palette, history, and predictions. Changes apply to new sessions. Your custom Zsh bindings take precedence.
+
+### Reusable snippets with editable fields
+
+Create a snippet with the trigger `glog` and this template.
+
+```text
+git log --author="${1:Name}" --since="${2:1 week ago}" --oneline${0}
 ```
 
-`status` checks the local service. `doctor` checks the helper, shell startup and Accessibility state. `doctor --fix` backs up recognized generated scripts before repairing old app paths; unresolved items require manual action. The command is installed at `~/.local/bin/beluga`, with that directory added to zsh `PATH`. Exit status is 0 for success and 1 for a problem. Output is English; `NO_COLOR` or redirection disables colors.
+Type `glog` and accept the snippet. Edit the author, press Tab for the date range, or Shift+Tab to go back. `${0}` marks the final cursor position. Import and export snippets as JSON or limit a snippet to a project and its subdirectories.
 
-| Local data | Path |
-| --- | --- |
-| Settings | `~/Library/Application Support/Beluga/settings.json` |
-| Runtime state | `~/Library/Application Support/Beluga/state.json` |
-| App command history | `~/Library/Application Support/Beluga/history.sqlite` |
-| Completion specifications | Built into Beluga and updated with the app |
+## Remote completion
 
-The bundle ID is `com.ssbun.beluga`; the terminal helper is `beluga-term`.
-
-## Scope and verification
-
-Settings and session history stay on this Mac. [Fig specifications](public/licenses/fig-autocomplete.txt) load offline, even on first use. Dynamic suggestions can run local tools that access the network. Use only trusted custom specifications.
-
-Beluga is under active development. Its native integration covers macOS, local zsh and the four terminals above. The minimum macOS version has not been independently verified. Rex support is local to the machine running Beluga. SSH, tmux, screen, other shells, Linux and Windows are outside this native path. AI chat, AWS account login, telemetry and the old InputMethodKit extension were not migrated into this app.
-
-Missing Accessibility permission, unclear terminal focus, an executing command or an unavailable position can restrict suggestions and insertion. Installation or connection status alone does not prove that candidate positioning, selection and insertion work in every terminal.
-
-[0.2.5 CI](https://github.com/SSBun/Beluga/actions/runs/48502918542) and [release automation](https://github.com/SSBun/Beluga/actions/runs/48502926904) passed on both architectures on their first runs. Public archives, checksums, updater signatures, bundle versions and architectures were checked. The 0.2.5 settings window was also opened for the screenshot. Full candidate interaction, A → B installation/restart, settings retention and Accessibility continuity remain unverified. These documentation changes run no unit or project test suite. See [feature evidence](docs/功能与验证.md), [terminal verification](docs/终端集成.md) and [release boundaries](docs/自动更新.md).
-
-## Build and contribute
-
-Building requires macOS, Node.js 22, pnpm `9.11.0`, Rust `1.91` or newer, Xcode Command Line Tools and network access. Normal builds use committed icon assets; regenerating them additionally requires Xcode `actool` and the [brand workflow](assets/branding/README.md).
-
-From the repository root:
+Install the `beluga` CLI in Terminal integration, open a new tab, and turn on suggestions in SSH completion. Connect to a trusted Linux host.
 
 ```sh
+beluga ssh user@host
+```
+
+Type `docker lo` to find `logs`. To list all containers, try `docker container ls --al` and read what `--all` does.
+
+| `docker lo` | `docker container ls --al` |
+| :---: | :---: |
+| ![Docker subcommands including logs](docs/images/docker.png) | ![The --all option and its description](docs/images/nested2.png) |
+
+**Experimental** — Beluga uses built-in command and option definitions. Remote Zsh lists files and directories. Static suggestions do not confirm that a tool is installed. Use a single SSH hop with Unix socket forwarding. No remote service is required. Ordinary `ssh` stays unchanged. [Requirements and permissions](docs/终端集成.md#ssh-远程补全原型)
+
+Use `Ctrl+N` / `Ctrl+P` to select, Tab to insert, and `Ctrl+G` to dismiss. Remote bindings can affect these keys. The SSH switch applies to new connections.
+
+## Custom completions
+
+### Define rules visually or in JSON
+
+Suppose your team uses `mycli deploy --env` to select an environment. Save the following as JSON. In Extensions, import, review, and enable the rule. Type `mycli deploy --env pr` to see `production`.
+
+```json
+{
+  "name": "mycli",
+  "subcommands": [{
+    "name": "deploy",
+    "options": [{
+      "name": "--env",
+      "suggestions": ["development", "staging", "production"]
+    }]
+  }]
+}
+```
+
+Imported rules start disabled. They cannot run arbitrary scripts and need separate permission to list directories. Explore the [community examples](extensions/README.md).
+
+### Use existing tools
+
+- **Read local help** — In Extensions, enter the absolute path to a trusted CLI. Read and Refresh run the program with `--help` as your user. Completion uses the saved results. Register only programs you trust.
+- **Draft rules with AI** — Open help in Extensions and copy the prompt. Give your chosen assistant a sanitized help excerpt, then review its JSON before importing. Beluga does not upload the input for you.
+- **Share with an SSH session** — Custom rules stay local by default. Enable a global rule and run `beluga ssh --extension mycli user@host` to share its static suggestions for one connection. Project rules and local directory permissions stay on your Mac.
+
+<p align="center"><img src="docs/images/custom.png" width="360" alt="The production environment suggested for mycli over SSH"></p>
+
+## Sync across Macs
+
+Choose a folder managed by your cloud drive in Sync. Create the sync folder on one Mac and join it from the other. Encryption is the default format. Store the recovery key separately in a password manager. Your drive app transfers the files.
+
+- Sync language, completion style, documentation preferences, and shortcuts. Global snippets and extensions are separate opt-ins.
+- Sync now or check the folder every 30 seconds. Choose which version to keep if edits conflict.
+- History, project scopes, and CLI trust stay local. Use plaintext JSON only in a trusted private folder. Readers can see the contents and writers can change them.
+
+Sync is off by default. Cloud transfer between two physical Macs still needs end-to-end verification. Back up your settings first. [Sync guide](docs/多设备同步.md)
+
+## Usage statistics
+
+Do you accept more paths or history suggestions? Compare sources over 7 days, 30 days, or all time. See accepted completions, characters saved, and active days. The time estimate assumes four characters per second.
+
+<p align="center"><img src="docs/images/usage.png" width="580" alt="Daily completion counts and breakdown by source"><br><sub>Usage statistics with sample data.</sub></p>
+
+## Privacy, permissions, and updates
+
+| Feature | What happens |
+| --- | --- |
+| Accessibility | Beluga identifies the active terminal and positions the panel near the cursor. Missing permission or uncertain focus can limit suggestions and insertion. |
+| Smart History | When recording is on, commands and working directories stay on this Mac. Adjust retention, disable ranking, or clear history. Turning off recording keeps existing entries. |
+| Private mode | Pauses recording, history suggestions, and statistics and hides history until you turn it off or restart Beluga. Zsh may still record commands. |
+| Statistics | On by default. Local daily totals by source contain counts and character totals without command text or paths. Pause or clear them independently. |
+| Network | Dynamic tools, SSH, update checks, and your cloud drive may use the network. Version 0.3.0 also downloads missing completion specs. |
+
+Automatic updates are off by default. When enabled, Beluga checks, downloads, and verifies updates in the background. Installation waits until you quit normally. The new version starts the next time you open Beluga. Check manually from the menu bar or About. [Update guide](docs/自动更新.md)
+
+## Check your connection
+
+Compatible terminal helpers try to reconnect when Beluga restarts. See sessions, working directories, and running commands' status in Developer. Open a new tab to load a new helper or updated shell integration.
+
+| Command | Purpose |
+| --- | --- |
+| `beluga status` | Check the local service. |
+| `beluga doctor` | Check the helper, startup files, and Accessibility permission. |
+| `beluga doctor --fix` | Back up recognized generated scripts and try to repair old application paths. |
+
+## Contributing
+
+Start with a completion rule for a CLI you know. Include example input, expected suggestions, and the tool version. For [bug reports](https://github.com/SSBun/Beluga/issues), include your macOS, terminal, and Beluga versions. Remove accounts, keys, private paths, and command history from screenshots and logs.
+
+### Build from source
+
+Use macOS, Node.js 22, pnpm 9.11.0, Rust 1.91 or later, and Xcode Command Line Tools. The first dependency installation needs network access.
+
+```sh
+git clone https://github.com/SSBun/Beluga.git
+cd Beluga
 pnpm install --frozen-lockfile
 pnpm build
 cargo build -p beluga --bin beluga-term
 pnpm tauri dev
 ```
 
-`pnpm build` builds workspace dependencies and the frontend. Build `beluga-term` before native development. `pnpm dev` alone starts only the frontend. To package a local debug app:
+`pnpm dev` starts the frontend only. Run `pnpm build:app` for a local debug bundle. Before submitting changes, run `pnpm check` to check translations and TypeScript.
 
-```sh
-pnpm build:app
-open target/debug/bundle/macos/Beluga.app
-```
+Guides in Simplified Chinese · [Docs](docs/README.md) · [Terminal integration](docs/终端集成.md) · [Updates](docs/自动更新.md) · [Architecture and verification](docs/功能与验证.md)
 
-The helper is bundled in `Contents/Resources/bin/`. Local builds default to ad-hoc signing; an existing personal certificate can be selected with `BELUGA_SIGNING_IDENTITY`. This does not notarize or publish the app. `pnpm check` checks TypeScript; `pnpm build` does not replace a native build or interaction checks. Source pushes run CI; new version tags publish releases after version and CHANGELOG checks.
+## Acknowledgments and license
 
-Report reproducible issues through [GitHub Issues](https://github.com/SSBun/Beluga/issues), with app/macOS/terminal versions, signing and permission state, steps, expected and actual behavior. Remove private paths, accounts, keys and command history. Preserve upstream copyright notices when contributing.
+The completion engine comes from [Amazon Q Developer CLI v1.6.0](https://github.com/aws/amazon-q-developer-cli/tree/6d13844d6546a5c29e7e121450af1130eb189e7f). Thanks to the [Fig](https://github.com/withfig/autocomplete), [Alacritty](https://github.com/alacritty/alacritty), [Tauri](https://github.com/tauri-apps/tauri), and [tldr-pages](https://github.com/tldr-pages/tldr) communities.
 
-## Documentation and licensing
-
-- [Documentation index](docs/README.md): setup, troubleshooting and development.
-- [Terminal integrations](docs/终端集成.md): configuration, recovery and verification.
-- [Features and architecture](docs/功能与验证.md): implementation scope and evidence.
-- [Updates](docs/自动更新.md), [CHANGELOG](CHANGELOG.md), [brand sources](assets/branding/README.md).
-
-The engine comes from [Amazon Q Developer CLI v1.6.0, commit 6d13844](https://github.com/aws/amazon-q-developer-cli/tree/6d13844d6546a5c29e7e121450af1130eb189e7f). The project retains [MIT](LICENSE.MIT), [Apache-2.0](LICENSE.APACHE) and original notices; components follow their respective terms. `alacritty_terminal` retains Apache-2.0. Beluga does not use AWS branding. The user-provided whale artwork has no separate redistribution or trademark grant; code licenses do not grant additional brand rights. The [social cover](assets/branding/social-preview.png) has an [editable SVG](assets/branding/social-preview.svg).
+Project code is available under [MIT](LICENSE.MIT) or [Apache-2.0](LICENSE.APACHE). Third-party components and assets retain [their own terms](public/licenses/), including [CC BY 4.0](public/licenses/tldr.md) for tldr-pages examples. The code licenses grant no additional redistribution or trademark rights to the whale artwork.
