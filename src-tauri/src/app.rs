@@ -148,7 +148,12 @@ fn release_input(state: &Store) {
 }
 
 fn broker(app: tauri::AppHandle, listener: UnixListener) {
-    for incoming in listener.incoming() {
+    // Reconnects reuse a session ID. Serialize registration, dispatch and cleanup
+    // for that ID only. Accept order wins even if the older reader runs late.
+    let owners = Arc::new(Mutex::new(HashMap::<String, std::sync::Weak<Mutex<usize>>>::new()));
+    for (index, incoming) in listener.incoming().enumerate() {
+        let generation = index + 1;
+        let owners = owners.clone();
         let Ok(stream) = incoming else { break };
         let app = app.clone();
         std::thread::spawn(move || {
@@ -158,6 +163,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
             let writer = Arc::new(BoundedSocket::new(writer));
             let mut reader = BufReader::new(stream);
             let mut session_id: Option<String> = None;
+            let mut owner: Option<Arc<Mutex<usize>>> = None;
             let mut registered = false;
             while let Ok(Some(value)) = read_message(&mut reader) {
                 if session_id.is_none() && value["kind"].as_str() == Some(crate::service_status::STATUS_REQUEST) {
@@ -199,6 +205,30 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                 }
                 session_id = Some(id.into());
                 let state = app.state::<Store>();
+                if owner.is_none() && matches!(value["kind"].as_str(), Some("focus" | "buffer")) {
+                    let mut registry = owners.lock();
+                    registry.retain(|_, entry| entry.strong_count() != 0);
+                    let entry = registry.entry(id.to_owned()).or_default();
+                    let slot = entry.upgrade().unwrap_or_default();
+                    *entry = Arc::downgrade(&slot);
+                    owner = Some(slot);
+                }
+                let mut ownership = owner.as_ref().map(|slot| slot.lock());
+                if let Some(current) = ownership.as_deref_mut() {
+                    if *current > generation { break; }
+                    if *current != generation {
+                        if *current != 0 {
+                            // A new focus frame may precede its restored buffer. Never
+                            // replay or send an insertion through the obsolete writer.
+                            if let Some(old) = state.sessions.lock().remove(id) {
+                                old.writer.close();
+                            }
+                            state.focused.lock().remove(id);
+                            state.active.lock().take_if(|active| active == id);
+                        }
+                        *current = generation;
+                    }
+                }
                 match value["kind"].as_str() {
                     Some("inserted") => state.usage.confirm(id, &value),
                     Some("buffer") => {
@@ -391,6 +421,9 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                 }
             }
             if let Some(id) = session_id.filter(|_| registered) {
+                let Some(slot) = owner else { return; };
+                let ownership = slot.lock();
+                if *ownership != generation { return; }
                 let state = app.state::<Store>();
                 state.focused.lock().remove(&id);
                 state.contexts.lock().remove(&id);
