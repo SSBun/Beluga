@@ -7,6 +7,9 @@
 .device-sync .setting-row {
   justify-content: space-between;
 }
+.device-sync .setting-group + .section-note {
+  margin-top: 10px;
+}
 .device-sync .button {
   max-width: 100%;
   white-space: normal;
