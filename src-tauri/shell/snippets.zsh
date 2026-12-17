@@ -83,11 +83,11 @@ function _beluga_field_delete() {
 
 function _beluga_insert_snippet() {
   emulate -L zsh
-  local payload="$BELUGA_INTEGRATION_ZDOTDIR/snippet-input" expected
+  local payload="$BELUGA_INTEGRATION_ZDOTDIR/snippet-input" expected position
   [[ -f $payload ]] || return 0
   {
-    IFS= read -r expected || return 1
-    if [[ $BUFFER == "$expected" && $CURSOR == ${#BUFFER} ]]; then
+    IFS= read -r position && IFS= read -r expected || return 1
+    if [[ $position == <-> && $BUFFER == "$expected" && $CURSOR == $position ]]; then
       _beluga_apply_fields
     fi
   } < "$payload"

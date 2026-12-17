@@ -28,6 +28,9 @@ struct State {
     echo: super::echo::Echo,
     prefixes: std::collections::HashMap<u64, beluga::input::PrefixDelivery>,
     prefix_id: u64,
+    input_revision: u64,
+    awaiting_edit: bool,
+    expected_cursor: Option<u64>,
     pending: Option<PendingInsertion>,
     latest: Option<Value>,
 }
@@ -113,6 +116,9 @@ impl Connection {
                 echo: Default::default(),
                 prefixes: Default::default(),
                 prefix_id: 0,
+                input_revision: 0,
+                awaiting_edit: false,
+                expected_cursor: None,
                 pending: None,
                 latest: None,
             }),
@@ -165,7 +171,45 @@ impl Connection {
         }
     }
 
-    pub fn publish(&self, mut event: Value) {
+    // Serialize PTY queue writes with the final completion check. An edit can
+    // already be in the queue while the terminal model still shows the old line.
+    pub fn forward_input(&self, writer: &PtyQueue, bytes: &[u8]) -> bool {
+        let Some(mut state) = self.state.try_lock_for(Duration::from_millis(5)) else { return false; };
+        Self::queue_input(&mut state, writer, bytes)
+    }
+
+    fn queue_input(state: &mut State, writer: &PtyQueue, bytes: &[u8]) -> bool {
+        if !writer.enqueue(bytes) { return false; }
+        state.input_revision = state.input_revision.wrapping_add(1);
+        if !matches!(bytes, b"\x1b[I" | b"\x1b[O") {
+            let unresolved = state.awaiting_edit && state.expected_cursor.is_none();
+            state.awaiting_edit = state.latest.as_ref().is_some_and(|e| e["kind"] == "buffer");
+            // The UI hint expires independently. A partial redraw is not an
+            // acknowledgement of all printable input queued for this line.
+            // Track UTF-16 cursor units, never retain raw input for this guard.
+            let cursor = state.expected_cursor.or_else(|| state.latest.as_ref()?.get("cursor")?.as_u64());
+            state.expected_cursor = if state.awaiting_edit && !unresolved {
+                std::str::from_utf8(bytes).ok()
+                    .filter(|s| !s.chars().any(char::is_control))
+                    .and_then(|s| cursor?.checked_add(s.encode_utf16().count() as u64))
+            } else { None };
+        }
+        true
+    }
+
+    pub fn input_revision(&self) -> u64 {
+        self.state.lock().input_revision
+    }
+
+    pub fn publish_buffer(&self, event: Value, revision: u64) {
+        self.publish_at(event, Some(revision));
+    }
+
+    pub fn publish(&self, event: Value) {
+        self.publish_at(event, None);
+    }
+
+    fn publish_at(&self, mut event: Value, revision: Option<u64>) {
         let mut state = self.state.lock();
         if event["kind"] == "buffer" {
             let State { latest, echo, focus_epoch, .. } = &mut *state;
@@ -175,8 +219,17 @@ impl Connection {
                     event["focusEpoch"] = json!(*focus_epoch);
                 }
             }
+            if revision == Some(state.input_revision)
+                && state.expected_cursor.is_some_and(|target| event["cursor"].as_u64() == Some(target))
+                && state.latest.as_ref().is_none_or(|old| old["buffer"] != event["buffer"] || old["cursor"] != event["cursor"])
+            {
+                state.awaiting_edit = false;
+                state.expected_cursor = None;
+            }
         }
         if event["kind"] == "running" {
+            state.awaiting_edit = false;
+            state.expected_cursor = None;
             state.echo = Default::default();
             state.focus_epoch = state.focus_epoch.wrapping_add(1);
             state.pending = None;
@@ -300,7 +353,9 @@ impl Connection {
                             .flatten()
                             .filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok()))
                             .collect::<Vec<_>>();
-                        let forward = || writer.enqueue(&bytes);
+                        // Rejected shortcuts are raw input too. Keep the delivery
+                        // claim and the pending-edit barrier on the same queue path.
+                        let forward = || Self::queue_input(&mut self.state.lock(), writer, &bytes);
                         let sent = if let Some(delivery) = prefix {
                             delivery.deliver(forward)
                         } else if value["prefixId"].is_u64() {
@@ -313,6 +368,11 @@ impl Connection {
                         }
                     }
                     Some("insert" | "snippet") => {
+                        let (revision, check_in_shell) = {
+                            let state = self.state.lock();
+                            if !state.socket.alive() || state.focus == Some(false) { continue; }
+                            (state.input_revision, state.awaiting_edit && state.expected_cursor.is_none())
+                        };
                         let Some(snapshot) = model.lock().snapshot() else {
                             continue;
                         };
@@ -322,19 +382,58 @@ impl Connection {
                         {
                             continue;
                         }
+                        // For opaque input (e.g. a batch containing DEL), only ZLE
+                        // can compare the line after processing every earlier key.
+                        let position = snapshot.buffer.encode_utf16().take(snapshot.cursor)
+                            .filter(|unit| !(0xdc00..=0xdfff).contains(unit)).count();
+                        let guarded;
+                        let payload = if value["kind"] == "snippet" {
+                            if snapshot.cursor != snapshot.buffer.encode_utf16().count() { continue; }
+                            let Some(payload) = value["payload"].as_str() else { continue; };
+                            Some(payload)
+                        } else if check_in_shell {
+                            let Some(text) = value["text"].as_str() else { continue; };
+                            let Some(result) = super::echo::guarded_edit(&snapshot.buffer, position, text) else { continue; };
+                            guarded = result;
+                            Some(guarded.as_str())
+                        } else { None };
+                        let staged = if let Some(payload) = payload {
+                            let Some(dir) = path.parent().map(|base|base.join("sessions").join(id)) else {continue};
+                            if snapshot.buffer.contains(['\n','\r']) {continue}
+                            let target = dir.join("snippet-input");
+                            // The widget truncates its one-shot payload after consumption.
+                            if target.metadata().is_ok_and(|m| m.len() != 0) {continue}
+                            let tmp = dir.join("snippet.tmp");
+                            if std::fs::write(&tmp,format!("{position}\n{}\n{payload}",snapshot.buffer))
+                                .and_then(|_| std::fs::rename(&tmp, &target)).is_err() {
+                                let _ = std::fs::remove_file(tmp);
+                                continue;
+                            }
+                            Some(target)
+                        } else { None };
+                        // Never hold either lock across snippet file I/O. Keep both
+                        // through the nonblocking enqueue so input cannot overtake it.
+                        let model_guard = model.lock();
                         let mut state = self.state.lock();
-                        state.pending = None;
-                        if !state.socket.alive() || state.focus == Some(false) {
+                        if state.input_revision != revision || (state.awaiting_edit && !check_in_shell)
+                            || !state.socket.alive() || state.focus == Some(false)
+                            || !state.latest.as_ref().is_some_and(|e| e["kind"] == "buffer" && e["buffer"] == snapshot.buffer && e["cursor"] == snapshot.cursor)
+                            || model_guard.snapshot().as_ref() != Some(&snapshot)
+                        {
+                            drop(state);
+                            drop(model_guard);
+                            if let Some(file) = staged { let _ = std::fs::remove_file(file); }
                             continue;
                         }
-                        if value["kind"] == "snippet" {
-                            let Some(payload) = value["payload"].as_str() else {continue};
-                            let Some(dir) = path.parent().map(|base|base.join("sessions").join(id)) else {continue};
-                            if snapshot.cursor != snapshot.buffer.encode_utf16().count() || snapshot.buffer.contains(['\n','\r']) {continue}
-                            let tmp = dir.join("snippet.tmp");
-                            if std::fs::write(&tmp,format!("{}\n{payload}",snapshot.buffer)).and_then(|_|std::fs::rename(tmp,dir.join("snippet-input"))).is_err(){continue}
+                        state.pending = None;
+                        if let Some(file) = staged {
                             // Only the private widget key goes through the PTY, never the template.
-                            if !writer.enqueue(b"\x1b[697;42~") {break}
+                            if !writer.enqueue(b"\x1b[697;42~") {
+                                drop(state);
+                                drop(model_guard);
+                                let _ = std::fs::remove_file(file);
+                                break;
+                            }
                         } else if let Some(text) = value["text"].as_str() {
                             if !writer.enqueue(text.as_bytes()) {
                                 break;

@@ -278,6 +278,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 };
                 let _ = stdout.write_all(&buffer[..count]);
                 let _ = stdout.flush();
+                let revision = socket.input_revision();
                 let (current, panel) = {
                     let mut m = model.lock();
                     m.feed(&buffer[..count]);
@@ -310,8 +311,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         // ZLE owns editing until the final tab stop. Keep the panel hidden.
                         let editing = field_marker.metadata().is_ok_and(|m|m.len()>0);
                         let (buffer,cursor) = if editing { ("", 0) } else { (snapshot.buffer.as_str(),snapshot.cursor) };
-                        socket.publish(
+                        socket.publish_buffer(
                             json!({"kind":"buffer","sessionId":id,"buffer":buffer,"cursor":cursor,"grid":snapshot.grid,"context":*context.lock(),"snippetReady":true}),
+                            revision,
                         );
                     } else {
                         socket.publish(json!({"kind":"running","sessionId":id}));
@@ -363,7 +365,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             loop {
                 if !writer.alive() { return; }
                 if !pending_write.is_empty() {
-                    if writer.enqueue(&pending_write) { pending_write.clear(); }
+                    if socket.forward_input(&writer, &pending_write) { pending_write.clear(); }
                     else {
                         socket.revoke();
                         std::thread::sleep(Duration::from_millis(10));

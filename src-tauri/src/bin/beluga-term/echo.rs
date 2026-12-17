@@ -9,6 +9,27 @@ pub(super) struct Echo {
     started: Option<Instant>,
 }
 
+// Encode a normal edit for the existing ZLE compare-and-set
+// widget. Only the frontend's erase, literal text and cursor-left grammar
+// is supported. Never pass arbitrary control bytes to the shell.
+pub(super) fn guarded_edit(before: &str, position: usize, text: &str) -> Option<String> {
+    let literal = text.trim_start_matches('\u{8}');
+    let erase = text.len() - literal.len();
+    let body = literal.trim_end_matches("\x1b[D");
+    if body.chars().any(char::is_control) {
+        return None;
+    }
+    let keep = position.checked_sub(erase)?;
+    let line: String = before
+        .chars()
+        .take(keep)
+        .chain(body.chars())
+        .chain(before.chars().skip(position))
+        .collect();
+    let cursor = (keep + body.chars().count()).checked_sub((literal.len() - body.len()) / 3)?;
+    Some(format!("{line}\n{cursor} 0\n"))
+}
+
 impl Echo {
     pub fn expire(&mut self) {
         if self
