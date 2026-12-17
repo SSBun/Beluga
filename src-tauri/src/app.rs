@@ -148,12 +148,15 @@ fn release_input(state: &Store) {
 }
 
 fn broker(app: tauri::AppHandle, listener: UnixListener) {
+    let focus_revision = Arc::new(std::sync::atomic::AtomicU64::new(0));
+    let trace = std::env::var_os("BELUGA_COMPLETION_TRACE").is_some();
     // Reconnects reuse a session ID. Serialize registration, dispatch and cleanup
     // for that ID only. Accept order wins even if the older reader runs late.
     let owners = Arc::new(Mutex::new(HashMap::<String, std::sync::Weak<Mutex<usize>>>::new()));
     for (index, incoming) in listener.incoming().enumerate() {
         let generation = index + 1;
         let owners = owners.clone();
+        let focus_revision = focus_revision.clone();
         let Ok(stream) = incoming else { break };
         let app = app.clone();
         std::thread::spawn(move || {
@@ -165,6 +168,9 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
             let mut session_id: Option<String> = None;
             let mut owner: Option<Arc<Mutex<usize>>> = None;
             let mut registered = false;
+            let mut probe: Option<(Instant, u64, u64)> = None;
+            let mut probe_id = 0u64;
+            let mut last_probe: Option<Instant> = None;
             while let Ok(Some(value)) = read_message(&mut reader) {
                 if session_id.is_none() && value["kind"].as_str() == Some(crate::service_status::STATUS_REQUEST) {
                     let response = crate::service_status::BrokerReply::ServiceStatus {
@@ -288,6 +294,24 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             false
                         };
                         let typed = !replay && value["typedEcho"] == true;
+                        if trace && !buffer.is_empty() {
+                            let reason = if !state.enabled() { "disabled" } else if !is_active { "no-focus" } else { "forwarded" };
+                            eprintln!("Beluga completion: {reason} focus={focus_report:?} typed_echo={typed} restored={restored}");
+                        }
+                        // A buffer alone cannot claim focus. Ask Rex off the input path,
+                        // and only when no other pane owns the broker's focus.
+                        if !is_active && typed && state.enabled() && context["terminal"] == "rex"
+                            && last_probe.is_none_or(|t| t.elapsed() >= Duration::from_secs(1))
+                            && state.active.lock().is_none()
+                        {
+                            if let Some(epoch) = value["focusEpoch"].as_u64() {
+                                let now = Instant::now();
+                                last_probe = Some(now);
+                                probe = Some((now, epoch, focus_revision.load(Ordering::SeqCst)));
+                                probe_id = probe_id.wrapping_add(1);
+                                let _ = writer.send(&json!({"kind":"probeRexFocus","epoch":epoch,"probeId":probe_id}));
+                            }
+                        }
                         if changed && state.enabled() && is_active {
                             notify(
                                 &app,
@@ -309,7 +333,28 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         }
                         let _ = app.emit_to("main", "sessions-changed", ());
                     }
+                    Some("rexFocused") => {
+                        if value["probeId"].as_u64() != Some(probe_id) { continue; }
+                        let Some((start, epoch, revision)) = probe.take() else { continue; };
+                        if value["epoch"].as_u64() != Some(epoch) || !state.enabled()
+                            || crate::platform::focused_terminal_program() != Some("rex")
+                            || !state.sessions.lock().get(id).is_some_and(|s| !s.running && !s.buffer.is_empty() && s.context["terminal"] == "rex" && Arc::ptr_eq(&s.writer, &writer))
+                        { continue; }
+                        {
+                            let mut active = state.active.lock();
+                            if active.is_some() || start.elapsed() > Duration::from_millis(500)
+                                || focus_revision.compare_exchange(revision, revision.wrapping_add(1), Ordering::SeqCst, Ordering::SeqCst).is_err()
+                            { continue; }
+                            state.focused.lock().insert(id.into(), true);
+                            *active = Some(id.into());
+                        }
+                        let _ = writer.send(&json!({"kind":"rexFocusAccepted","epoch":epoch}));
+                        if trace { eprintln!("Beluga completion: recovered Rex focus"); }
+                        replay_current_buffer(&app, true);
+                    }
                     Some("focus") => {
+                        probe = None;
+                        focus_revision.fetch_add(1, Ordering::SeqCst);
                         registered = true;
                         let focused = value["focused"].as_bool() == Some(true);
                         state.focused.lock().insert(id.into(), focused);
@@ -386,6 +431,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                         }
                     }
                     Some("running") => {
+                        probe = None;
                         if let Some(session) = state.sessions.lock().get_mut(id) {
                             session.remote_panel = None;
                             session.running = true;

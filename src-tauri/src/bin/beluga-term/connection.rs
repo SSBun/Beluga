@@ -24,6 +24,7 @@ struct State {
     lease: InterceptLease,
     generation: u64,
     focus: Option<bool>,
+    focus_epoch: u64,
     echo: super::echo::Echo,
     prefixes: std::collections::HashMap<u64, beluga::input::PrefixDelivery>,
     prefix_id: u64,
@@ -88,6 +89,7 @@ mod tests {
 
 impl State {
     fn set_focus(&mut self, id: &str, focused: bool) {
+        self.focus_epoch = self.focus_epoch.wrapping_add(1);
         self.echo = Default::default();
         self.focus = Some(focused);
         if !focused {
@@ -107,6 +109,7 @@ impl Connection {
                 lease: InterceptLease::default(),
                 generation: 0,
                 focus: None,
+                focus_epoch: 0,
                 echo: Default::default(),
                 prefixes: Default::default(),
                 prefix_id: 0,
@@ -165,15 +168,17 @@ impl Connection {
     pub fn publish(&self, mut event: Value) {
         let mut state = self.state.lock();
         if event["kind"] == "buffer" {
-            let State { latest, echo, .. } = &mut *state;
+            let State { latest, echo, focus_epoch, .. } = &mut *state;
             if let (Some(before), Some(after)) = (latest.as_ref().and_then(|e| e["buffer"].as_str()), event["buffer"].as_str()) {
                 if echo.consume(before, after) {
                     event["typedEcho"] = json!(true);
+                    event["focusEpoch"] = json!(*focus_epoch);
                 }
             }
         }
         if event["kind"] == "running" {
             state.echo = Default::default();
+            state.focus_epoch = state.focus_epoch.wrapping_add(1);
             state.pending = None;
             state.lease.revoke();
         }
@@ -223,6 +228,7 @@ impl Connection {
         state.pending = None;
         state.generation += 1;
         state.prefixes.clear();
+        state.focus_epoch = state.focus_epoch.wrapping_add(1);
         state.echo = Default::default();
         state.lease.revoke();
         state.socket = socket;
@@ -243,7 +249,7 @@ impl Connection {
     }
 
     pub fn run(
-        &self,
+        self: &std::sync::Arc<Self>,
         mut stream: UnixStream,
         path: &Path,
         id: &str,
@@ -266,6 +272,27 @@ impl Connection {
                     continue;
                 }
                 match value["kind"].as_str() {
+                    Some("probeRexFocus") => {
+                        let Some(probe_id) = value["probeId"].as_u64() else { continue; };
+                        let Some(epoch) = value["epoch"].as_u64() else { continue; };
+                        if self.state.lock().focus_epoch != epoch || search_marker.as_ref().is_some_and(|p| p.exists()) { continue; }
+                        let connection = self.clone();
+                        let id = id.to_owned();
+                        let _ = std::thread::Builder::new().spawn(move || {
+                            if super::rex::selected_pane() != Some(true) { return; }
+                            let state = connection.state.lock();
+                            if state.focus_epoch == epoch {
+                                state.socket.send(json!({"kind":"rexFocused","sessionId":id,"epoch":epoch,"probeId":probe_id}));
+                            }
+                        });
+                    }
+                    Some("rexFocusAccepted") => {
+                        let mut state = self.state.lock();
+                        if value["epoch"].as_u64() == Some(state.focus_epoch) {
+                            state.focus = Some(true);
+                            state.focus_epoch = state.focus_epoch.wrapping_add(1);
+                        }
+                    }
                     Some("passthrough") => {
                         let bytes = value["bytes"]
                             .as_array()

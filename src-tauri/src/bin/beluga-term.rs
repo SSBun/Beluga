@@ -243,7 +243,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let socket = socket.clone();
         let id = id.clone();
         std::thread::spawn(move || {
-            if let Some(focused) = rex::initial_focus() {
+            if let Some(focused) = rex::selected_pane() {
                 socket.initial_focus(&id, focused);
             }
         });

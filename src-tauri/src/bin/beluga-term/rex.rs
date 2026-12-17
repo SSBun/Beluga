@@ -6,8 +6,9 @@ use std::{
 };
 
 // A new Rex pane can already be focused before DECSET 1004 is enabled.
-// Read the selected pane once, off the PTY threads. Never infer focus from text.
-pub(super) fn initial_focus() -> Option<bool> {
+// Query off the PTY threads at startup or on a broker-requested recheck.
+// This verifies the selected pane within this session, not the frontmost app.
+pub(super) fn selected_pane() -> Option<bool> {
     let block = env::var("REX_BLOCK").ok()?;
     let bin = PathBuf::from(env::var_os("REX_BIN_DIR")?);
     if !block.starts_with("block:")
