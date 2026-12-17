@@ -31,7 +31,7 @@ Beluga es una aplicación que se instala en la barra de menús de macOS. Abre Zs
 | Recuperar un comando de la semana pasada | Pulsa `Ctrl+R` y filtra por proyecto, fecha o resultado de la ejecución. |
 | Añadir autocompletado a una herramienta de tu equipo | Edita las reglas en «Extensiones» o importa un archivo JSON. |
 
-> Esta guía describe el código fuente actual. Consulta [Releases](https://github.com/SSBun/Beluga/releases) para saber qué incluye cada descarga. La versión v0.3.0 aún no incluye el historial inteligente, las extensiones personalizadas, SSH ni la sincronización entre dispositivos, entre otras novedades. Para probar todas las funciones de esta guía, [compila la aplicación](#ejecución-desde-el-código-fuente) a partir del código que incorpora estos cambios.
+> Esta guía describe el código fuente actual. Consulta [Releases](https://github.com/SSBun/Beluga/releases) para saber qué incluye cada descarga. La versión [v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) incluye historial inteligente, extensiones personalizadas, autocompletado experimental por SSH y sincronización entre dispositivos.
 
 ## Primeros pasos
 

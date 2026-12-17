@@ -30,7 +30,7 @@ Beluga is a macOS menu bar app. It shows suggestions next to your cursor in loca
 | Find a command from last week | Press `Ctrl+R` and filter by project, date, or exit status. |
 | Add your team's CLI | Edit a rule in Extensions or import a JSON file. |
 
-> This guide covers the current source. Check [Releases](https://github.com/SSBun/Beluga/releases) for the features in each download. The v0.3.0 packages predate Smart History, custom extensions, SSH, and device sync. To try these features, [build from source](#build-from-source) with a revision that includes them.
+> This guide covers the current source. Check [Releases](https://github.com/SSBun/Beluga/releases) for the features in each download. [Download v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) for Smart History, custom extensions, experimental SSH completion, and device sync.
 
 ## First completion
 
