@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "major-release",
+  "title": "发布 Beluga 主版本",
+  "version": 5,
+  "updatedAt": "2026-12-17T05:00:42.778Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-17T04:57:29.117Z",
+  "scope": "按仓库标准流程发布新的主版本并验证公开产物",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "release",
+      "description": "主版本发布、产物及更新验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "检查发布条件与准备版本"
+    },
+    {
+      "id": "publish",
+      "description": "执行发布与外部验证"
+    }
+  ],
+  "startedAt": "2026-12-17T04:57:45.829Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:57:45.899Z",
+      "result": "1.0.0 build 9，十语言发布说明链接和变更日志，检查和构建通过。2a3635a 已快进推送 main。",
+      "finishedAt": "2026-12-17T05:00:42.705Z"
+    },
+    "publish": {
+      "status": "in_progress",
+      "startedAt": "2026-12-17T05:00:42.778Z"
+    }
+  },
+  "results": {},
+  "childVersions": {}
+}

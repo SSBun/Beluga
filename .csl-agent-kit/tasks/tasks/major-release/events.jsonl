@@ -1,0 +1,5 @@
+{"id":"major-release","version":1,"type":"task.created","at":"2026-12-17T04:57:29.117Z","change":{"status":"pending","planRevision":1}}
+{"id":"major-release","version":2,"type":"task.start","at":"2026-12-17T04:57:45.829Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"major-release","version":3,"type":"task.node","at":"2026-12-17T04:57:45.899Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"in_progress"}}
+{"id":"major-release","version":4,"type":"task.node","at":"2026-12-17T05:00:42.705Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"completed"}}
+{"id":"major-release","version":5,"type":"task.node","at":"2026-12-17T05:00:42.778Z","change":{"status":"in_progress","planRevision":1,"nodeId":"publish","nodeStatus":"in_progress"}}
