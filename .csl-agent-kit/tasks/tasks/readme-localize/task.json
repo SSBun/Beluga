@@ -1,0 +1,344 @@
+{
+  "schema": "task/v2",
+  "id": "readme-localize",
+  "title": "同步完整功能版十语言 README",
+  "version": 21,
+  "updatedAt": "2026-12-16T14:26:03.471Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T14:13:23.618Z",
+  "scope": "根 README 与九个产品译本及相应资源",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "all",
+      "description": "完整功能、截图和导航十语一致，链接有效"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [
+    {
+      "provider": "csl_subagent",
+      "executionId": "7ed923e1-775f-4da0-9ac0-d314c12bc218",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "bf9c6656-c1c9-43f4-9589-1341c48cf2ee",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "27844dea-2a9d-4a66-9448-0af362f9c7e2",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "1792e809-494e-4499-b65b-356869a123bc",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "835094cb-72d5-43c0-9d7b-352f29aabfbc",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "12b398c6-1c53-471d-b4c4-9fca7d1dd522",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "2a8abdb2-c9ce-4ef4-83af-ea769baff3ff",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "f561d93a-301c-4f76-a88a-0ae9058caa7d",
+      "nodeId": "write",
+      "planRevision": 1
+    },
+    {
+      "provider": "csl_subagent",
+      "executionId": "c05de733-8787-4ea1-9207-08937e995e5c",
+      "nodeId": "write",
+      "planRevision": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "write",
+      "description": "同步产品首页与译本"
+    },
+    {
+      "id": "check",
+      "description": "核对十种语言、链接和渲染"
+    }
+  ],
+  "startedAt": "2026-12-16T14:13:23.702Z",
+  "states": {
+    "write": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:13:48.989Z",
+      "result": "十个产品首页同步 12 个章节，补充文档索引，修复旧锚点，复用五张正式图片，核对操作名称。",
+      "finishedAt": "2026-12-16T14:24:51.253Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:24:51.366Z",
+      "result": "检查 476 个本地引用与锚点，十语每份 12 节 6 表 4 个示例，WebKit 30 种布局无页面横溢。修复俄语 SSH 跳转。",
+      "finishedAt": "2026-12-16T14:26:01.951Z"
+    }
+  },
+  "results": {
+    "all": "十份产品首页共享 5 张图片，原有品牌和徽章保留。核对语言切换、命令块和 JSON，更新索引与旧引用。pnpm check 387×10，定向 git diff --check 通过。未推送，WebKit 未加载外部徽章，未运行测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc0",
+      "kind": "file",
+      "path": "README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc1",
+      "kind": "file",
+      "path": "docs/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc2",
+      "kind": "file",
+      "path": "docs/功能与验证.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc3",
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc4",
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc5",
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc6",
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc7",
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc8",
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc9",
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc10",
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc11",
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc12",
+      "kind": "file",
+      "path": "docs/images/local.png",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc13",
+      "kind": "file",
+      "path": "docs/images/custom.png",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc14",
+      "kind": "file",
+      "path": "docs/images/docker.png",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc15",
+      "kind": "file",
+      "path": "docs/images/nested2.png",
+      "targetIds": [
+        "all"
+      ]
+    },
+    {
+      "id": "doc16",
+      "kind": "file",
+      "path": "docs/images/usage.png",
+      "targetIds": [
+        "all"
+      ]
+    }
+  ],
+  "summary": "完整功能版十语言产品 README 与相关导航。未改变子包及历史快照。未发布。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅用户文档及截图资源，不改程序或发布配置。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "e1ffdc1c770d1a022e91a229c6eae7d1b4396c6253cb52c85dbb55a50ab3f171",
+        "git": "2c6eb78ba59fdfde464f7a95672ec0009d5381cad00066f140f8372735401a15"
+      },
+      {
+        "file": "docs/README.md",
+        "sha256": "d6a805710663a4b848061aee0d8055c69543b14211d8ab0f7a067c467ef397dc",
+        "git": "a14942729b79c780ede2e1675361884844b93e58653edf7d03d5555d62eaff32"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "219bbecccacf07e197b299c402d2c07053edd12396c2d203792d651f8c1ed56c",
+        "git": "e5df218d3ee89a69637df52ac0fee394a87c482e95e9e95ffd582f79fa2c74a1"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "0eccfce8f7ff5f3d9e1c74cf26b8560789788abba20de56367a5983d316a229f",
+        "git": "5c8908fd9b8eef092d26d7f4d57854b1ee67e71668c08606c1cfd9101d186580"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "8ebb4c05f594a11f6bc5061a47725325b3f4e9763e032dbf07b84d659e4b3f90",
+        "git": "c3bf48c8a81e6b1ced73494c89498116509276671c914d0ab3f517b81e7cf769"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "64a4b060f66a74850be709b06b8622ee0fb636f7b4a50d2408a6e925c7431c0e",
+        "git": "ade3c0129d0b36a7e9ee82c7a47a0ed590a33cd69dece485fc5aa9dd3bd7b3e1"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "9b1e9519e8776ba49702d26f60e29f1a14c385fa2cc81b01e22eb8bf9154c8c3",
+        "git": "15e802b643d2f0d181408c5f080ba03754b5649bf74dd8060496fdd123ea1f07"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "686e4d55012723e6ad0750267382676cc6aa36c64efb91f1cc799c76bb66ba04",
+        "git": "ed983afa5380d313c103e3546b23e92aa64a015a52b59cbb2a89999cd261b645"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "8511706f69740e7527be4102bd0451c932e389b85b6d73f4900fac66f93ee67c",
+        "git": "9858b417962d48e2e4cf4bf862acab8b569d6b2e015c40baac76d4ca1ca5b454"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "c7db4945997f334c9346afb4e8c250ebe929b7d6577181374740630e2a5aa3fb",
+        "git": "a0c08692404405492c6eae292c75ab02f99c63a2df707c542fb57eedbd576ae3"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "3d769718de05d693bcd1b8370a9939fc5678d0ca7ae519b19115fdafea42bd1e",
+        "git": "cf5e118b3ec778b9ad5fc234df9a6d6fb51243700f2160fd3847883322280976"
+      },
+      {
+        "file": "docs/images/custom.png",
+        "sha256": "8941a908c5ade60a533a80d45dd91b520b4477437f6a7eac89d40fae2a2dc0ad",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/images/docker.png",
+        "sha256": "6c8a8813984c28d1d8d56ada333a921564ce7a3ce17d1066531f2cc9ce55b124",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/images/local.png",
+        "sha256": "7e19b37256e0f844d8e1d907468694309d12fb71ee24cd429bcca7f1c2ed80fd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/images/nested2.png",
+        "sha256": "55d11ef04eb76ceaa0495bbd051abbc82a905fac2bf53f047a362e809854a9df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/images/usage.png",
+        "sha256": "2a6470411bea7d3e833edce8bcddff148edafeb4c338924b194f6a6090b25bf6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/功能与验证.md",
+        "sha256": "93254a5c8b381d55aa8faf0e44605a2e9a4f2c0a2e4c2138ccb235eff9b85402",
+        "git": "9f9ecf4ce59c0368ec53624f0d4889c2bcdfe7c9b8287bc6f148464897bcf53d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2a3be60fba43e7bf5a55884cd9dbf0684159256dc93b764b51317990a09e33df",
+    "snapshot": "snapshot:readme-localize:2a3be60fba43e7bf5a55884cd9dbf0684159256dc93b764b51317990a09e33df"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核实 17 项交付物，本地 GitHub 风格渲染，英语、德语和简中截图已检查。",
+    "at": "2026-12-16T14:26:02.934Z"
+  },
+  "completedAt": "2026-12-16T14:26:03.471Z"
+}

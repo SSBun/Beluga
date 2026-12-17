@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "readme-audit",
+  "title": "公开开源首页分析",
+  "version": 11,
+  "updatedAt": "2026-12-16T08:15:18.379Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:13:46.328Z",
+  "scope": "只读分析英文 README，对照热门 GitHub 项目并提出建议",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "audit",
+      "description": "按现状给出发布优先级和可参考首页结构"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "compare",
+      "description": "核实仓库与参考项目"
+    },
+    {
+      "id": "report",
+      "description": "归纳公开发布建议"
+    }
+  ],
+  "startedAt": "2026-12-16T08:13:46.404Z",
+  "states": {
+    "compare": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:14:12.587Z",
+      "result": "核对公开 main 804d0d2、v0.3.0 下载、HEAD 69a5a3d 及四个 GitHub README。确认设置截图、版本和许可证差异。",
+      "finishedAt": "2026-12-16T08:15:04.007Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:15:04.113Z",
+      "result": "按下载用户、权限与贡献者路径排列，附英文示例、项目对照和版本边界。",
+      "finishedAt": "2026-12-16T08:15:17.420Z"
+    }
+  },
+  "results": {
+    "audit": "README 第 18–31、47–80、82–113 行；GitHub API 核对 fzf、Starship、zsh-autosuggestions、Fig 及 Beluga 的公开版本和元数据，核对 v0.3.0 加载路径。未重新安装或做法律审计。"
+  },
+  "childVersions": {},
+  "summary": "建议首屏展示真实补全、简化首次体验、分开发布版与本地能力、完善信任和贡献说明。只分析，无产品改动。",
+  "review": {
+    "grade": "R0",
+    "reason": "只读分析与建议",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "516fb4472d2c89e3adc053e72c2b143e08ebf2548c2ec41e242c9e41ff46eb66",
+    "snapshot": "snapshot:readme-audit:516fb4472d2c89e3adc053e72c2b143e08ebf2548c2ec41e242c9e41ff46eb66"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "已对照本地与远程 README 和发布页，README 无工作区差异。",
+    "at": "2026-12-16T08:15:18.271Z"
+  },
+  "completedAt": "2026-12-16T08:15:18.379Z"
+}

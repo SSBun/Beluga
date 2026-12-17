@@ -1,0 +1,133 @@
+{
+  "schema": "task/v2",
+  "id": "readme-preview",
+  "title": "中文 README 预览",
+  "version": 12,
+  "updatedAt": "2026-12-16T09:01:16.338Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:58:31.163Z",
+  "scope": "独立中文草稿和可视预览，不替换正式文档",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "preview",
+      "description": "可查看中文首页效果并区分正式和开发功能"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "draft",
+      "description": "整理真实素材并撰写"
+    },
+    {
+      "id": "render",
+      "description": "渲染和核实链接与布局"
+    }
+  ],
+  "startedAt": "2026-12-16T08:58:31.248Z",
+  "states": {
+    "draft": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:58:55.257Z",
+      "result": "中文独立预览，复用三张 Rex 面板截图，分开 v0.3.0 和开发版。",
+      "finishedAt": "2026-12-16T09:00:15.346Z"
+    },
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:00:15.464Z",
+      "result": "WebKit 980 深浅色和 390 浅色，4 图均加载，无页面横溢，27 本地引用存在。",
+      "finishedAt": "2026-12-16T09:01:15.448Z"
+    }
+  },
+  "results": {
+    "preview": "中文 Markdown 与 GitHub 风格 HTML 及三张 Rex 面板截图齐备。WebKit 实测并目视首屏，未发布 GitHub。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "p0",
+      "kind": "file",
+      "path": "docs/preview/README.md",
+      "targetIds": [
+        "preview"
+      ]
+    },
+    {
+      "id": "p1",
+      "kind": "file",
+      "path": "docs/preview/docker.png",
+      "targetIds": [
+        "preview"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "file",
+      "path": "docs/preview/index.html",
+      "targetIds": [
+        "preview"
+      ]
+    },
+    {
+      "id": "p3",
+      "kind": "file",
+      "path": "docs/preview/local.png",
+      "targetIds": [
+        "preview"
+      ]
+    },
+    {
+      "id": "p4",
+      "kind": "file",
+      "path": "docs/preview/nested2.png",
+      "targetIds": [
+        "preview"
+      ]
+    }
+  ],
+  "summary": "中文单独预览，不覆盖正式十语文档。截图为开发版。未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅预览文档及本地渲染",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/preview/README.md",
+        "sha256": "327cb3dcb719df269268532d4bebb58ff77197d06c2cd47f517fd1b2c700c3d9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/docker.png",
+        "sha256": "6c8a8813984c28d1d8d56ada333a921564ce7a3ce17d1066531f2cc9ce55b124",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/index.html",
+        "sha256": "af5a153fa7a5258e1ac7a052652ce1665b9085a8d9b811a823c2c9e1646c3565",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/local.png",
+        "sha256": "7e19b37256e0f844d8e1d907468694309d12fb71ee24cd429bcca7f1c2ed80fd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/nested2.png",
+        "sha256": "55d11ef04eb76ceaa0495bbd051abbc82a905fac2bf53f047a362e809854a9df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1e037fb3a31e11a1c0eaf1b6f2d369701f3351300f1afe9186381fb93b58949a",
+    "snapshot": "snapshot:readme-preview:1e037fb3a31e11a1c0eaf1b6f2d369701f3351300f1afe9186381fb93b58949a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "27 本地引用、深浅色与窄屏、pnpm check 通过。",
+    "at": "2026-12-16T09:01:16.104Z"
+  },
+  "completedAt": "2026-12-16T09:01:16.338Z"
+}
