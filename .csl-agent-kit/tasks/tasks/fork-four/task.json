@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "fork-four",
+  "title": "使用 ghacker 创建四个 Beluga Fork",
+  "version": 11,
+  "updatedAt": "2026-12-17T06:09:21.412Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:07:14.211Z",
+  "scope": "已配置账户，公开 Fork SSBun/Beluga",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "forks",
+      "description": "四个不同账户的新 Fork 上游均为 SSBun/Beluga"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "select",
+      "description": "筛选可用账户"
+    },
+    {
+      "id": "fork",
+      "description": "逐一创建并核验"
+    }
+  ],
+  "startedAt": "2026-12-17T06:07:24.641Z",
+  "states": {
+    "select": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:07:24.715Z",
+      "result": "按配置顺序排除上游，前四个登录名存在且同名仓库返回 404，上游公开允许 Fork，原有 0 个 Fork。",
+      "finishedAt": "2026-12-17T06:07:51.285Z"
+    },
+    "fork": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:07:51.361Z",
+      "result": "GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。",
+      "finishedAt": "2026-12-17T06:09:21.044Z"
+    }
+  },
+  "results": {
+    "forks": "GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。"
+  },
+  "childVersions": {},
+  "summary": "ghacker CLI 参数错位，改用其内置 fork_repo，逐一验证身份。GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅远程 Fork，未改项目源码，API 直接核实",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "d139c4a5d1fdab0bc57c7e5741ba1c31e78e6da3151fd2cd667ed66f6f672437",
+    "snapshot": "snapshot:fork-four:d139c4a5d1fdab0bc57c7e5741ba1c31e78e6da3151fd2cd667ed66f6f672437"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。",
+    "at": "2026-12-17T06:09:21.342Z"
+  },
+  "completedAt": "2026-12-17T06:09:21.412Z"
+}

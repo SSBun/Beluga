@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "global-commit-rule",
+  "title": "全局规则：任务记录与功能一起提交",
+  "version": 7,
+  "updatedAt": "2026-12-19T10:12:02.965Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T10:11:39.398Z",
+  "scope": "用户级 Agent Rules",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "rule",
+      "description": "跨项目注入同一提交及发布前核查规则"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-19T10:11:45.520Z",
+  "results": {
+    "rule": "全局规则已原子写入。钩子 active，Beluga 与临时项目各注入一次，内置、用户、项目顺序正确。"
+  },
+  "childVersions": {},
+  "summary": "全局规则已原子写入。钩子 active，Beluga 与临时项目各注入一次，内置、用户、项目顺序正确。",
+  "review": {
+    "grade": "R0",
+    "reason": "单条用户偏好配置，直接核验加载结果",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "57d79632a7337709b9fd21e2fd63d4d1008ca4f9e9a73820f9f4724df78e1fbf",
+    "snapshot": "snapshot:global-commit-rule:57d79632a7337709b9fd21e2fd63d4d1008ca4f9e9a73820f9f4724df78e1fbf"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "全局规则已原子写入。钩子 active，Beluga 与临时项目各注入一次，内置、用户、项目顺序正确。",
+    "at": "2026-12-19T10:12:02.895Z"
+  },
+  "completedAt": "2026-12-19T10:12:02.965Z"
+}

@@ -1,0 +1,11 @@
+{"id":"fork-four","version":1,"type":"task.created","at":"2026-12-17T06:07:14.211Z","change":{"status":"pending","planRevision":1}}
+{"id":"fork-four","version":2,"type":"task.start","at":"2026-12-17T06:07:24.641Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"fork-four","version":3,"type":"task.node","at":"2026-12-17T06:07:24.715Z","change":{"status":"in_progress","planRevision":1,"nodeId":"select","nodeStatus":"in_progress"}}
+{"id":"fork-four","version":4,"type":"task.node","at":"2026-12-17T06:07:51.285Z","change":{"status":"in_progress","planRevision":1,"nodeId":"select","nodeStatus":"completed"}}
+{"id":"fork-four","version":5,"type":"task.node","at":"2026-12-17T06:07:51.361Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fork","nodeStatus":"in_progress"}}
+{"id":"fork-four","version":6,"type":"task.node","at":"2026-12-17T06:09:21.044Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fork","nodeStatus":"completed"}}
+{"id":"fork-four","version":7,"type":"task.result","at":"2026-12-17T06:09:21.119Z","change":{"status":"in_progress","planRevision":1,"targetId":"forks"}}
+{"id":"fork-four","version":8,"type":"task.note","at":"2026-12-17T06:09:21.190Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"fork-four","version":9,"type":"task.assess","at":"2026-12-17T06:09:21.268Z","change":{"status":"in_review","planRevision":1}}
+{"id":"fork-four","version":10,"type":"task.verify","at":"2026-12-17T06:09:21.342Z","change":{"status":"in_review","planRevision":1}}
+{"id":"fork-four","version":11,"type":"task.complete","at":"2026-12-17T06:09:21.412Z","change":{"status":"completed","planRevision":1}}

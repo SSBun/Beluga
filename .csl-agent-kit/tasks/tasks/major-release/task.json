@@ -2,13 +2,13 @@
   "schema": "task/v2",
   "id": "major-release",
   "title": "发布 Beluga 主版本",
-  "version": 5,
-  "updatedAt": "2026-12-17T05:00:42.778Z",
-  "status": "in_progress",
+  "version": 13,
+  "updatedAt": "2026-12-17T06:01:38.623Z",
+  "status": "completed",
   "createdAt": "2026-12-17T04:57:29.117Z",
   "scope": "按仓库标准流程发布新的主版本并验证公开产物",
   "intent": "execute",
-  "required": false,
+  "required": true,
   "targets": [
     {
       "id": "release",
@@ -36,10 +36,147 @@
       "finishedAt": "2026-12-17T05:00:42.705Z"
     },
     "publish": {
-      "status": "in_progress",
-      "startedAt": "2026-12-17T05:00:42.778Z"
+      "status": "completed",
+      "startedAt": "2026-12-17T05:00:42.778Z",
+      "result": "CI 49980125518 和发布 49983546330 成功，GitHub Latest v1.0.0，公开 11 个资产。",
+      "finishedAt": "2026-12-17T05:49:09.660Z"
     }
   },
-  "results": {},
-  "childVersions": {}
+  "results": {
+    "release": "2a3635a3d354f1f08d15e4a78a774079a6ccfeea 发布 v1.0.0 build 9，双架构 CI 与签名核验成功，API 非草稿非预发行。独立匿名下载固定清单，校验摘要、版本、说明及两个签名下载链接一致。"
+  },
+  "childVersions": {},
+  "summary": "https://github.com/SSBun/Beluga/releases/tag/v1.0.0 已发布。ad-hoc 未公证，未执行实机升级。",
+  "review": {
+    "grade": "R2",
+    "reason": "正式版本与公开发布",
+    "status": "passed",
+    "files": [
+      {
+        "file": "CHANGELOG.md",
+        "sha256": "35ccf94723034e320e6b850a6072f1cfb2999c9c505ee5541334dcfd492a91a9",
+        "git": "3bfc3e2a6644921fa6317fcc2300ce1b5f994dfe4157c423d2c336abb4a8ca2e"
+      },
+      {
+        "file": "Cargo.lock",
+        "sha256": "af521304eb12107305bbf10699206e9fe5df43abd82b63f64d7150a292142301",
+        "git": "429c03edf95d444ac231a9541c6f16ea91406a38b4dd663a0c98ad1c8987b2f9"
+      },
+      {
+        "file": "Cargo.toml",
+        "sha256": "f88f2089171bc6191c9464949d3bde611c7b5b95721391b21fe80196e41aef38",
+        "git": "e28e652ccfddfb724d6d01db3f9a1bea77d7b4bc604b1effff38851f12b40d53"
+      },
+      {
+        "file": "README.md",
+        "sha256": "94d0169eac53dda8b2363be9d360fd2359220f26b5fdc704c8b1d44f319cb0d9",
+        "git": "a7e91706bdd1f401729e1e45607e969e2da2c1c19aba7bf4fbc66fb505b831ed"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "0bd8cf1d96547595b310cd5c4ef45161dd404d2ececd270309332b5797ece612",
+        "git": "9b8dab5cb7656d74443be89dd7a8e9cc231338f4b6a67bdbed5f21071d920d4c"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "95544540003bfb530feac0dae99f87d203f24841e8ad67268879721e629a2d3e",
+        "git": "ffb28072b61cfa6d7b24322558f7a71ec689fb0779442e61128eef1471fdb04c"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "da970b681b1e847bc6f4d2553fd39976f63e0ef742d1dbef4059699fdcd13af0",
+        "git": "3246925742d6f71aade001db9b7eb71e39b8e8265142b267ee3dd3350bdd7817"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "ee6bc55d88c4a29c2616c7df8521d590494955f6f31069559bef1d9e3b5ed441",
+        "git": "08ba1dfe926ef21ae410c0b7cabde350ad4cc435be3e5cc51a2dc16566e81c2c"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "6952ece3251944ca2b9e66c87652a6a86fa793cdba161d9e6ec297792f659b5c",
+        "git": "b2c62d6e4775dd02a3f87e4aa5f3910db9aab9abb5b07c1039cd0fe0f3b230f7"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "e04bb5cd6a1b2256862cb95c6ff4c5e2a44499e19e53742d5cb8f39df31af80c",
+        "git": "5b1abca1e6176bb60d2802edf4f9cd4dc1fb11978b9a39d4299246cd88ba391b"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "73262ba9b1dc91df0544b4726c3e34e0056d9178b3d5f81064401abc78538ac9",
+        "git": "be544af8ee0fb8ef1573aa303745d7f85977dd6326eadce80d9168c118bec0ff"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "e1296e43b0c5d442aa9167aa354f7db48775839c4e8d7188aa562821dd6dad05",
+        "git": "59967e5f5da8ef41ee875323834b2ea709323b997201f66248f1d6f70d19ebed"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "ce99abfc2ad9b557a63bdc03e5819b3b8836ee4eac5dea279f3ca69fc9672b2f",
+        "git": "899f97ce41135169382e29d29d523e76b2c0f7d160682df33c6042af88303da3"
+      },
+      {
+        "file": "package.json",
+        "sha256": "2a529d5527eca6999c8b71fdddc5f727ca1a656eae07c290124ca79a370ccef1",
+        "git": "9841e5006783cf1b2d9fd557d1b9ad51b11737b7534890ed482118c0344a87a2"
+      },
+      {
+        "file": "src-tauri/tauri.conf.json",
+        "sha256": "b4adc8beda987313c1f93647d500fb750519ae7babce949d6e8fb9ea0abcf715",
+        "git": "172ea025e043a971a346768082d7dda051de7a1fca54b45085bf04c258838e2b"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072",
+    "snapshot": "snapshot:major-release:55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072",
+    "extra": [
+      {
+        "file": "scripts/release.mjs",
+        "sha256": "3eed66a11ac87c403b5a328c6710ccc1ab1018625e341efe4117963321f83999",
+        "git": "da2c59f784ac1feee744d6a7261e52dc04a7d02232b3a4064fdcd05470004f9f"
+      },
+      {
+        "file": ".github/workflows/release.yml",
+        "sha256": "ce997f0e6a6ecfb921e966edfe0b846c7756b3e95235984e2e49f1d13b8b88f4",
+        "git": "71d194cb4917e6a0aa06c818670a036f07cc1c45619b59d077007b002ffa53b3"
+      },
+      {
+        "file": "src-tauri/updater.pub",
+        "sha256": "f9df76d0d73403b46c6bbe87e130c2c4af40900bb9d82bf1937a7c791e4d529a",
+        "git": "c56a359b4a94f5ca7b9713222afb79dde0f7a76e497a22ed9c84f503bd445731"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T06:01:35.849Z",
+      "kind": "review",
+      "text": "核对全部 15 文件与标签 SHA256 一致，CI 和公开清单与审查结论一致。变更记录底部比较链接仍旧，不影响发布。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "26143dae-d6fa-41d6-bd22-689a952a2cae",
+      "snapshot": "snapshot:major-release:55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072",
+      "outcome": "no blocking findings",
+      "archiveHash": "2a9c8c6dabdb557cbf1b822f60a3ed188c74fb7755cab3f781c85be260760193"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "Latest v1.0.0，11 个文件，Apple Silicon 与 Intel CI 和发布均成功，公开清单摘要及签名链接一致。",
+    "at": "2026-12-17T06:01:38.099Z",
+    "limitations": [
+      "未实机升级或运行测试套件，未公证。"
+    ]
+  },
+  "completedAt": "2026-12-17T06:01:38.623Z"
 }
