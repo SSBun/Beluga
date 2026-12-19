@@ -140,7 +140,7 @@ function _bg_refresh() {
 function _bg_key() {
   emulate -L zsh
   local fallback=${_bg_original[$WIDGET]} value
-  if [[ $WIDGET == bg-close && ( -n $_bg_pending || $#_bg_choices -gt 0 ) ]]; then
+  if [[ ( $WIDGET == bg-close || $WIDGET == bg-escape ) && ( ( -n $_bg_pending && $_bg_pending != '-' && $BUFFER != $_bg_dismissed ) || $#_bg_choices -gt 0 ) ]]; then
     _bg_dismissed=$BUFFER
     _bg_choices=()
     _bg_draw
@@ -173,6 +173,9 @@ _bg_bind '^I' bg-accept complete-word
 _bg_bind '^N' bg-next down-line-or-history
 _bg_bind '^P' bg-prev up-line-or-history
 _bg_bind '^G' bg-close send-break
+# Keep custom widgets and let ZLE resolve longer Escape sequences first.
+_bg_bind '^[' bg-escape undefined-key
+_bg_bind '^[' bg-escape vi-cmd-mode
 if [[ ${_bg_socket-} == /tmp/beluga-????????????????????????????????.sock && -S $_bg_socket ]] && zmodload zsh/net/socket zsh/system 2>/dev/null && zsocket "$_bg_socket" 2>/dev/null; then
   _bg_fd=$REPLY
   command rm -f -- "$_bg_socket"

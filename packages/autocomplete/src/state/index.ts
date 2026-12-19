@@ -225,6 +225,7 @@ const updateSuggestions =
         const willBeVisible = updatedState.visibleState === Visibility.VISIBLE;
 
         if (
+          updatedState.visibleState === Visibility.DISMISSED ||
           updatedState.visibleState === Visibility.HIDDEN_UNTIL_KEYPRESS ||
           (willBeVisible === wasVisible && !suggestionsMayChange)
         ) {
@@ -369,6 +370,10 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
               visibleState = Visibility.HIDDEN_UNTIL_KEYPRESS;
             }
 
+            if (originalVisibleState === Visibility.DISMISSED) {
+              visibleState = Visibility.DISMISSED;
+            }
+
             const userFuzzySearchEnabled = hasNewArg
               ? getSetting<boolean>(SETTINGS.FUZZY_SEARCH, false)
               : state.userFuzzySearchEnabled;
@@ -505,6 +510,11 @@ export const useAutocompleteStore = createWithEqualityFn<AutocompleteState>(
                 aliases,
                 cursorLocation,
               );
+              if (state.visibleState === Visibility.DISMISSED &&
+                  (buffer !== state.terminalState.buffer ||
+                   shellContext?.sessionId !== state.terminalState.shellContext?.sessionId)) {
+                return { terminalState, command, visibleState: Visibility.HIDDEN_UNTIL_KEYPRESS };
+              }
               return { terminalState, command };
             } catch (err) {
               return error(`Failed to get token array: ${err}`);

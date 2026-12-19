@@ -13,10 +13,9 @@ export enum Visibility {
   // 3. A large buffer change (scrolling through history, or pasting text)
   // 4. An error occurs
   HIDDEN_UNTIL_KEYPRESS = "hidden_until_keypress",
-  // Hide until explicitly shown (or we enter a new line), can happen when:
-  // 1. The escape key is pressed
-  // 2. A keybinding to hide autocomplete is pressed
-  // 3. User enters a new token with onlyShowOnTab set
+  // Ignore delayed results until the user edits the buffer or changes sessions.
+  DISMISSED = "dismissed",
+  // Wait for an explicit show action, e.g. in onlyShowOnTab mode.
   HIDDEN_UNTIL_SHOWN = "hidden_until_shown",
   // User inserted full suggestion. Wait until text is rendered, then hide
   // until keypress (2 state updates).

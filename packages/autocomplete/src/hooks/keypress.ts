@@ -86,6 +86,16 @@ export const useAutocompleteKeypressCallback = (
       const { action, keypress, context: shellContext } = notification;
       logger.debug("Handling keypress", { notification, keypress, action });
 
+      if (action === AutocompleteAction.HIDE_AUTOCOMPLETE) {
+        // Dismiss even if an asynchronous refresh just removed the selection.
+        const current = useAutocompleteStore.getState();
+        if (shellContext?.sessionId === current.terminalState.shellContext?.sessionId &&
+            current.visibleState === Visibility.VISIBLE) {
+          current.setVisibleState(Visibility.DISMISSED);
+        }
+        return undefined;
+      }
+
       setTerminalState({ ...terminalState, shellContext });
 
       if (
@@ -143,9 +153,6 @@ export const useAutocompleteKeypressCallback = (
             break;
           }
           Shell.insert("\n", undefined, terminalState.shellContext?.sessionId);
-          break;
-        case AutocompleteAction.HIDE_AUTOCOMPLETE:
-          setVisibleState(Visibility.HIDDEN_UNTIL_SHOWN);
           break;
         case AutocompleteAction.SHOW_AUTOCOMPLETE:
           setVisibleState(Visibility.VISIBLE);

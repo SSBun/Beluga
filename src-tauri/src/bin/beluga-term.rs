@@ -409,7 +409,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         InputAction::Forward(bytes) => pending_write.extend(bytes),
                         InputAction::Action(action, bytes) => {
                             if shortcut_bytes.contains(&bytes) || search_marker.exists()
-                                || field_marker.metadata().is_ok_and(|m|m.len()>0) || !socket.key(generation, router.prefix_delivery(),
+                                || (action != "hideAutocomplete" && field_marker.metadata().is_ok_and(|m|m.len()>0))
+                                || !socket.key(generation, router.prefix_delivery(),
                                 json!({"kind":"key","sessionId":id,"action":action,"bytes":bytes,"keypress":{"appleKeyCode":if bytes==b"\t" {48} else {0}},"context":*context.lock()}),
                             ) {
                                 router.binding_forwarded();
