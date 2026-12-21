@@ -12,8 +12,8 @@
   <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>Descargar para macOS</strong></a> · <a href="#primeros-pasos">Primeros pasos</a> · <a href="#autocompletado-remoto">SSH</a> · <a href="#autocompletado-personalizado">Extensiones</a> · <a href="#cómo-contribuir">Guía de contribución</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="README.md"><strong>Español</strong></a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
   <p><small>La aplicación y los README están disponibles en diez idiomas. Las guías detalladas están actualmente en chino simplificado.</small></p>
-  <p><img src="../../images/local.png" width="660" alt="Al escribir git sta en Rex, a la izquierda aparecen stage, stash y status. A la derecha se muestran el uso del comando seleccionado y varios ejemplos."></p>
-  <p><sub>Escribe <code>git sta</code> en Rex, elige un comando a la izquierda y consulta su uso y ejemplos a la derecha.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga sugiere comandos de npm y muestra ejemplos de npm init y npm ci"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Ver la demostración del autocompletado de npm (11 segundos, 1080p)</a></p>
 </div>
 
 [Instalación](#primeros-pasos) · [Historial y fragmentos](#retoma-el-trabajo-donde-lo-dejaste) · [SSH](#autocompletado-remoto) · [Extensiones](#autocompletado-personalizado) · [Sincronización](#sincronización-entre-varios-mac) · [Estadísticas](#estadísticas-de-uso) · [Privacidad](#privacidad-permisos-y-actualizaciones) · [Solución de problemas](#comprueba-la-conexión-con-el-terminal)

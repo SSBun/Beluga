@@ -11,8 +11,8 @@
   </p>
   <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Für macOS herunterladen</a></strong> · <a href="#erste-vervollständigung">Schnellstart</a> · <a href="#vervollständigung-über-ssh">SSH</a> · <a href="#eigene-vervollständigungen">Erweiterungen</a> · <a href="#mitwirken">Mitwirken</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="README.md"><strong>Deutsch</strong></a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="Git-Vorschläge für git sta mit Hinweisen zur Verwendung und Beispielen für git stage"></p>
-  <p><sub>Geben Sie in Rex <code>git sta</code> ein. Wählen Sie links einen Befehl aus und lesen Sie rechts, wie Sie ihn verwenden.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga schlägt npm-Befehle vor und zeigt Beispiele für npm init und npm ci"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Demo zur Autovervollständigung für npm ansehen (11 Sekunden, 1080p)</a></p>
 </div>
 
 [Installation](#erste-vervollständigung) · [Verlauf und Snippets](#dort-weitermachen-wo-sie-aufgehört-haben) · [SSH](#vervollständigung-über-ssh) · [Erweiterungen](#eigene-vervollständigungen) · [Synchronisierung](#mehrere-macs-synchronisieren) · [Statistik](#nutzungsstatistik) · [Datenschutz](#datenschutz-berechtigungen-und-updates) · [Fehlersuche](#verbindung-prüfen)

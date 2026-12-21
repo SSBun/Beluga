@@ -1,0 +1,154 @@
+{
+  "schema": "task/v2",
+  "id": "readme-npm-video",
+  "title": "发布十种语言 README 的 npm 视频封面",
+  "version": 6,
+  "updatedAt": "2026-12-21T03:02:56.058Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-21T03:00:10.717Z",
+  "scope": "公开 npm 成片和动态封面，更新十种语言的项目 README 并推送 main",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "publish",
+      "description": "GitHub 上十个首屏均展示 npm 视频并可访问原片"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "media",
+      "description": "核对素材与各语言内容并制作封面"
+    },
+    {
+      "id": "push",
+      "description": "提交推送并核对公开资源"
+    }
+  ],
+  "startedAt": "2026-12-21T03:00:20.761Z",
+  "states": {
+    "media": {
+      "status": "completed",
+      "startedAt": "2026-12-21T03:00:20.842Z",
+      "result": "核对 npm 成片 22 个采样画面和元数据，演示专用终端无个人内容。原片逐字节一致，H264 650 帧 10.83 秒，WebP 1120×630 循环 10 秒。十个 README 图片及双链接检查、pnpm check 和差异检查通过。",
+      "finishedAt": "2026-12-21T03:02:55.690Z"
+    },
+    "push": {
+      "status": "in_progress",
+      "startedAt": "2026-12-21T03:02:55.813Z"
+    }
+  },
+  "results": {},
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc-0",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-1",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-2",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-3",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-4",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-5",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-6",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-7",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-8",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-9",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "doc-10",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/images/beluga-npm.mp4",
+      "change": "created"
+    },
+    {
+      "id": "doc-11",
+      "targetIds": [
+        "publish"
+      ],
+      "kind": "file",
+      "path": "docs/images/beluga-npm.webp",
+      "change": "created"
+    }
+  ]
+}

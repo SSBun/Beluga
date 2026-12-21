@@ -11,8 +11,8 @@
   </p>
   <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Скачать для macOS</a></strong> · <a href="#первое-автодополнение">Быстрый старт</a> · <a href="#автодополнение-по-ssh">SSH</a> · <a href="#свои-правила-автодополнения">Расширения</a> · <a href="#участие-в-разработке">Участие в разработке</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="README.md"><strong>Русский</strong></a></p>
-  <p><img src="../../images/local.png" width="660" alt="Подсказки Git для git sta, синтаксис и примеры использования git stage"></p>
-  <p><sub>Введите <code>git sta</code> в Rex. Выберите команду слева и посмотрите справа, как её использовать.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga предлагает команды npm и показывает примеры для npm init и npm ci"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Посмотреть, как работает автодополнение команд npm (11 секунд, 1080p)</a></p>
 </div>
 
 [Установка](#первое-автодополнение) · [История и сниппеты](#продолжайте-с-того-места-где-остановились) · [SSH](#автодополнение-по-ssh) · [Расширения](#свои-правила-автодополнения) · [Синхронизация](#синхронизация-между-компьютерами-mac) · [Статистика](#статистика-использования) · [Конфиденциальность](#конфиденциальность-разрешения-и-обновления) · [Устранение неполадок](#проверка-подключения)

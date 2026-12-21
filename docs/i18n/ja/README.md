@@ -11,8 +11,8 @@
   </p>
   <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>macOS 版をダウンロード</strong></a>　·　<a href="#setup">クイックスタート</a>　·　<a href="#ssh">SSH</a>　·　<a href="#extensions">拡張機能</a>　·　<a href="#contributing">開発に参加する</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="README.md"><strong>日本語</strong></a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="Rex で git sta と入力すると、左側に stage、stash、status が並び、右側に選択中のコマンドの使い方と例が表示されます"></p>
-  <p><sub>Rex で <code>git sta</code> と入力し、左側でコマンドを選ぶと、右側で使い方と例を確認できます。</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga が npm コマンドの候補と npm init、npm ci の使用例を表示する様子"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm コマンドの自動補完デモを見る（11 秒、1080p）</a></p>
 </div>
 
 [インストール](#setup) · [履歴とスニペット](#history) · [SSH](#ssh) · [拡張機能](#extensions) · [同期](#sync) · [統計](#stats) · [プライバシー](#privacy) · [トラブルシューティング](#troubleshooting)

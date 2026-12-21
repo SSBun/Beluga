@@ -11,8 +11,8 @@
   </p>
   <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>下載 macOS 版</strong></a>　·　<a href="#第一次補全">快速上手</a>　·　<a href="#遠端補全">SSH</a>　·　<a href="#自訂補全">擴充功能</a>　·　<a href="#參與開發">貢獻指南</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="README.md"><strong>繁體中文</strong></a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="在 Rex 輸入 git sta，左邊列出 stage、stash 和 status，右邊顯示選取指令的用法和範例"></p>
-  <p><sub>在 Rex 中輸入 <code>git sta</code>，左邊選指令，右邊看用法和範例。</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga 建議 npm 指令，並顯示 npm init 和 npm ci 的用法範例"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">觀看 npm 自動補全示範（11 秒，1080p）</a></p>
 </div>
 
 [安裝](#第一次補全) · [歷史與片段](#從上次停下的地方繼續) · [SSH](#遠端補全) · [擴充功能](#自訂補全) · [同步](#在多臺-mac-間同步) · [統計](#使用統計) · [隱私](#隱私權限與更新) · [排查問題](#檢查終端機連線)

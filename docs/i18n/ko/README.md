@@ -11,8 +11,8 @@
   </p>
   <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>macOS용 다운로드</strong></a> · <a href="#첫-자동-완성">빠른 시작</a> · <a href="#원격-자동-완성">SSH</a> · <a href="#사용자-지정-자동-완성">확장</a> · <a href="#개발에-참여하기">기여 가이드</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="README.md"><strong>한국어</strong></a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="Rex에서 git sta를 입력하면 왼쪽에 stage, stash, status가 나열되고 오른쪽에 선택한 명령어의 사용법과 예시가 표시됩니다."></p>
-  <p><sub>Rex에서 <code>git sta</code>를 입력하고 왼쪽에서 명령어를 선택하면 오른쪽에서 사용법과 예시를 확인할 수 있습니다.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga가 npm 명령어를 추천하고 npm init과 npm ci의 사용 예시를 보여 주는 화면"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm 명령어 자동 완성 데모 보기(11초, 1080p)</a></p>
 </div>
 
 [설치](#첫-자동-완성) · [기록과 스니펫](#지난-작업-이어서-하기) · [SSH](#원격-자동-완성) · [확장](#사용자-지정-자동-완성) · [동기화](#여러-mac에서-동기화하기) · [통계](#사용-통계) · [개인정보 보호](#개인정보-보호와-권한-및-업데이트) · [문제 해결](#터미널-연결-확인하기)

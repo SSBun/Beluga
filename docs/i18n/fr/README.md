@@ -11,8 +11,8 @@
   </p>
   <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Télécharger pour macOS</a></strong> · <a href="#première-complétion">Prise en main</a> · <a href="#complétion-à-distance">SSH</a> · <a href="#complétion-personnalisée">Extensions</a> · <a href="#contribuer-au-projet">Guide de contribution</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="README.md"><strong>Français</strong></a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="Dans Rex, après la saisie de git sta, les commandes stage, stash et status apparaissent à gauche, la syntaxe et les exemples de la commande sélectionnée à droite."></p>
-  <p><sub>Tapez <code>git sta</code> dans Rex, choisissez une commande à gauche et consultez sa syntaxe et des exemples à droite.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga propose des commandes npm et affiche des exemples pour npm init et npm ci"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Voir la démo de la saisie automatique avec npm (11 s, 1080p)</a></p>
 </div>
 
 [Installation](#première-complétion) · [Historique et extraits](#reprendre-là-où-vous-en-étiez) · [SSH](#complétion-à-distance) · [Extensions](#complétion-personnalisée) · [Synchronisation](#synchronisation-entre-plusieurs-mac) · [Statistiques](#statistiques-dutilisation) · [Confidentialité](#confidentialité-autorisations-et-mises-à-jour) · [Dépannage](#vérifier-la-connexion-au-terminal)

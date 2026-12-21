@@ -11,8 +11,8 @@
   </p>
   <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>Baixar para macOS</strong></a> · <a href="#primeiros-passos">Primeiros passos</a> · <a href="#autocompletar-via-ssh">SSH</a> · <a href="#sugestões-personalizadas">Extensões</a> · <a href="#como-contribuir">Como contribuir</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="README.md"><strong>Português (Brasil)</strong></a> · <a href="../ru/README.md">Русский</a></p>
-  <p><img src="../../images/local.png" width="660" alt="Ao digitar git sta no Rex, aparecem stage, stash e status à esquerda e instruções de uso e exemplos do comando selecionado à direita"></p>
-  <p><sub>Digite <code>git sta</code> no Rex, escolha o comando à esquerda e veja como usá-lo nos exemplos à direita.</sub></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="O Beluga sugere comandos npm e mostra exemplos de npm init e npm ci"></a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Veja o preenchimento automático de comandos npm em ação (11 segundos, 1080p)</a></p>
 </div>
 
 [Instalação](#primeiros-passos) · [Histórico e trechos](#continue-de-onde-parou) · [SSH](#autocompletar-via-ssh) · [Extensões](#sugestões-personalizadas) · [Sincronização](#sincronização-entre-macs) · [Estatísticas](#estatísticas-de-uso) · [Privacidade](#privacidade-permissões-e-atualizações) · [Solução de problemas](#verifique-a-conexão-com-o-terminal)

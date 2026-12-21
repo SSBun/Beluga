@@ -1,0 +1,6 @@
+{"id":"readme-npm-video","version":1,"type":"task.created","at":"2026-12-21T03:00:10.717Z","change":{"status":"pending","planRevision":1}}
+{"id":"readme-npm-video","version":2,"type":"task.start","at":"2026-12-21T03:00:20.761Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"readme-npm-video","version":3,"type":"task.node","at":"2026-12-21T03:00:20.842Z","change":{"status":"in_progress","planRevision":1,"nodeId":"media","nodeStatus":"in_progress"}}
+{"id":"readme-npm-video","version":4,"type":"task.node","at":"2026-12-21T03:02:55.690Z","change":{"status":"in_progress","planRevision":1,"nodeId":"media","nodeStatus":"completed"}}
+{"id":"readme-npm-video","version":5,"type":"task.node","at":"2026-12-21T03:02:55.813Z","change":{"status":"in_progress","planRevision":1,"nodeId":"push","nodeStatus":"in_progress"}}
+{"id":"readme-npm-video","version":6,"type":"task.describe","at":"2026-12-21T03:02:56.058Z","change":{"status":"in_progress","planRevision":1}}
