@@ -505,7 +505,8 @@ async fn app_status(app: tauri::AppHandle) -> Value {
     let state = app.state::<Store>();
     let ssh = ssh_panel_enabled(&state.settings.lock());
     let documentation = state.settings.lock()["autocomplete.documentation"] != false;
-    json!({"ssh":ssh,"documentation":documentation,"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
+    let accept_key = completion_accept_key(&state.settings.lock());
+    json!({"ssh":ssh,"documentation":documentation,"acceptKey":accept_key,"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
 }
 
 pub(crate) fn auto_update(app: &tauri::AppHandle) -> bool {
@@ -524,6 +525,14 @@ pub(crate) fn save_auto_update(app: &tauri::AppHandle, enabled: bool) -> Result<
     write_json(state.dir.join("settings.json"), &next)?;
     *settings = next;
     Ok(())
+}
+
+fn completion_accept_key(settings: &Value) -> &'static str {
+    if settings["autocomplete.acceptKey"].as_str() == Some("tab") {
+        "tab"
+    } else {
+        "enter"
+    }
 }
 
 #[tauri::command]
@@ -560,6 +569,19 @@ pub(crate) fn ssh_panel_enabled(settings: &Value) -> bool {
 fn set_ssh_panel(app: tauri::AppHandle, window: tauri::WebviewWindow, enabled: bool) -> Result<(), String> {
     ensure_main(&window)?;
     save_panel_preference(&app, "autocomplete.ssh", json!(enabled))
+}
+
+#[tauri::command]
+fn set_completion_accept_key(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    key: String,
+) -> Result<(), String> {
+    ensure_main(&window)?;
+    if !matches!(key.as_str(), "enter" | "tab") {
+        return Err("Unsupported completion accept key".into());
+    }
+    save_panel_preference(&app, "autocomplete.acceptKey", json!(key))
 }
 
 #[tauri::command]
@@ -1140,6 +1162,7 @@ async fn dispatch(
                         .collect(),
                 );
                 configured["onlyShowOnTab"] = settings["autocomplete.onlyShowOnTab"].clone();
+                configured["acceptKey"] = json!(completion_accept_key(&settings));
                 drop(settings);
                 *state.intercept_request.lock() = configured.clone();
                 *state.intercept_updated.lock() = Some(Instant::now());
@@ -1308,7 +1331,7 @@ pub fn run() {
             }
         })
         .manage(Store { extensions:Default::default(), usage:usage::Usage::open(&dir), snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![sync::device_sync, extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_documentation_preview, set_ssh_panel, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![sync::device_sync, extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_completion_accept_key, set_documentation_preview, set_ssh_panel, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;

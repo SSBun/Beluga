@@ -29,6 +29,7 @@ export enum SETTINGS {
 
   NAVIGATE_TO_HISTORY = "autocomplete.navigateToHistory",
   ONLY_SHOW_ON_TAB = "autocomplete.onlyShowOnTab",
+  ACCEPT_KEY = "autocomplete.acceptKey",
   ALWAYS_SHOW_DESCRIPTION = "autocomplete.alwaysShowDescription",
   HIDE_PREVIEW = "autocomplete.hidePreviewWindow",
   SCRIPT_TIMEOUT = "autocomplete.scriptTimeout",

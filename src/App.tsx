@@ -17,7 +17,7 @@ type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
 type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "ssh" | "permissions" | "developer" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
-  version: string; enabled: boolean; documentation: boolean; ssh: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
+  version: string; enabled: boolean; documentation: boolean; acceptKey: "enter" | "tab"; ssh: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
   sessions: { id: string; cwd: string; running: boolean; terminal?: string }[];
 };
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
@@ -161,6 +161,16 @@ export function App() {
                 onClick={() => void action("documentation", () => invoke("set_documentation_preview", { enabled: !status?.documentation }))}>
                 <span />
               </button>
+            </Row>
+            <Row title={t("acceptCompletion")} description={t("acceptCompletionDescription")}>
+              {(["enter", "tab"] as const).map((key) => <button
+                key={key} type="button" data-accept-key={key}
+                className={`button ${(status?.acceptKey === "tab" ? "tab" : "enter") === key ? "accent" : ""}`}
+                aria-pressed={(status?.acceptKey === "tab" ? "tab" : "enter") === key}
+                disabled={!status || busy !== null}
+                onClick={() => void action(`accept-key:${key}`, () => invoke("set_completion_accept_key", { key }))}>
+                {t(key === "enter" ? "acceptCompletionEnter" : "acceptCompletionTab")}
+              </button>)}
             </Row>
             <Row title={t("engine")}><span className="status-label"><span className={`dot ${status?.candidateReady ? "ready" : ""}`} />{t(status?.candidateReady ? "ready" : "loading")}</span></Row>
           </Group>

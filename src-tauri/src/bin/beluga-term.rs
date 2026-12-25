@@ -35,6 +35,7 @@ impl Drop for InputClosed {
 fn configured_bindings(p: &Value) -> Vec<Binding> {
     let enabled = p["interceptBoundKeystrokes"].as_bool() == Some(true);
     let global = p["interceptGlobalKeystrokes"].as_bool() == Some(true);
+    let accept_tab = p["acceptKey"].as_str() == Some("tab");
     let mut result = Vec::new();
     for action in p["actionList"]["actions"].as_array().into_iter().flatten() {
         let Some(identifier) = action["identifier"].as_str() else {
@@ -44,12 +45,33 @@ fn configured_bindings(p: &Value) -> Vec<Binding> {
         {
             continue;
         }
-        for binding in action["defaultBindings"]
+        let defaults: Vec<&str> = action["defaultBindings"]
             .as_array()
             .into_iter()
             .flatten()
             .filter_map(Value::as_str)
-        {
+            .collect();
+        let mut bindings = Vec::new();
+        for binding in defaults {
+            let adjusted = if accept_tab {
+                match (identifier, binding) {
+                    ("insertSelected", "enter") => Some("tab"),
+                    ("insertCommonPrefix", "tab") => None,
+                    (_, binding) => Some(binding),
+                }
+            } else {
+                Some(binding)
+            };
+            if let Some(binding) = adjusted {
+                if !bindings.contains(&binding) {
+                    bindings.push(binding);
+                }
+            }
+        }
+        if accept_tab && identifier == "hideAutocomplete" && !bindings.contains(&"enter") {
+            bindings.push("enter");
+        }
+        for binding in bindings {
             if p["keybindingOverrides"]
                 .get(format!("autocomplete.keybindings.{binding}"))
                 .is_some()
