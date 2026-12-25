@@ -1,0 +1,84 @@
+{
+  "schema": "task/v2",
+  "id": "beluga-replies",
+  "title": "回复 Beluga 首帖两条评论",
+  "version": 12,
+  "updatedAt": "2026-12-22T11:24:37.951Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T11:23:31.813Z",
+  "scope": "按批准原文分别回复",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "both",
+      "description": "验证两条回复"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "fabo",
+      "description": "回复 Kinzhixun"
+    },
+    {
+      "id": "chris",
+      "description": "回复 mrchrismast_"
+    }
+  ],
+  "startedAt": "2026-12-22T11:23:31.894Z",
+  "states": {
+    "fabo": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:23:48.257Z",
+      "result": "X 确认 2135335577214202209，原评论下可见",
+      "finishedAt": "2026-12-22T11:24:21.311Z"
+    },
+    "chris": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:24:21.395Z",
+      "result": "X 确认 2135335642032939137，评论下可见",
+      "finishedAt": "2026-12-22T11:24:37.298Z"
+    }
+  },
+  "results": {
+    "both": "两个独立评论页均显示发送成功、LyonSSBun 回复正文和对应链接。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "a",
+      "targetIds": [
+        "both"
+      ],
+      "kind": "url",
+      "url": "https://x.com/LyonSSBun/status/2135335577214202209",
+      "change": "published"
+    },
+    {
+      "id": "b",
+      "targetIds": [
+        "both"
+      ],
+      "kind": "url",
+      "url": "https://x.com/LyonSSBun/status/2135335642032939137",
+      "change": "published"
+    }
+  ],
+  "summary": "已按批准原文分别回复两位评论者。",
+  "required": false,
+  "review": {
+    "reason": "仅两条已批准的普通公开交流，可单独删除，未改动其他内容或权限，原评论页直接验证，无额外审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "0358a3f15d4d0e539dd7d887b60ee9fb9b7ed5aff3f72c1831d22e046f9b2eea",
+    "snapshot": "snapshot:beluga-replies:0358a3f15d4d0e539dd7d887b60ee9fb9b7ed5aff3f72c1831d22e046f9b2eea"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对两个发送回执和原评论下展示的账号与正文，链接不同且对应正确。",
+    "at": "2026-12-22T11:24:37.845Z"
+  },
+  "completedAt": "2026-12-22T11:24:37.951Z"
+}

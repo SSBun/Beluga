@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "promo-video",
+  "title": "PromoKit v0.5 真实 Git 补全宣传短片",
+  "version": 11,
+  "updatedAt": "2026-12-20T03:59:09.508Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T03:53:27.780Z",
+  "scope": "本地离线合成 1080p 静音视频与预览，不改变原素材",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "film",
+      "description": "可重复生成并解码，镜头和片尾可见"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "render",
+      "description": "复用静态设计，加入动态镜头和品牌片尾"
+    },
+    {
+      "id": "verify",
+      "description": "实录合成、抽帧、源文件和回归检查"
+    }
+  ],
+  "startedAt": "2026-12-20T03:53:41.706Z",
+  "states": {
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:53:41.781Z",
+      "result": "首轮真实视频成功生成 489 帧 8.15 秒 1080p60，抽帧可见选中项切换、收起及品牌片尾。",
+      "finishedAt": "2026-12-20T03:56:23.960Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:56:24.032Z",
+      "result": "film-3C889020-4C6E-4289-B2BC-D62B2DBAB283 成片完整解码 489 帧 8.15 秒 H264 1080p60。抽帧核实 Git 切换、Esc、品牌片尾，底色两点相同。四份原件 SHA256 不变，三个旧版 PNG 逐字节相同，缺失输入被拒绝。Swift 解析编译、bash -n、pnpm check、空白检查通过。",
+      "finishedAt": "2026-12-20T03:59:08.977Z"
+    }
+  },
+  "results": {
+    "film": "film-3C889020-4C6E-4289-B2BC-D62B2DBAB283 成片完整解码 489 帧 8.15 秒 H264 1080p60。抽帧核实 Git 切换、Esc、品牌片尾，底色两点相同。四份原件 SHA256 不变，三个旧版 PNG 逐字节相同，缺失输入被拒绝。Swift 解析编译、bash -n、pnpm check、空白检查通过。"
+  },
+  "childVersions": {},
+  "summary": "仅离线真实 Git 素材，静音，原录屏可变帧率，未发布。",
+  "review": {
+    "grade": "R1",
+    "reason": "隔离离线处理本地录屏，生成新文件，不改应用或原件，实测输出可直接核验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "tools/promo-demo/Compose.swift",
+        "sha256": "bb4400c0ebb5d4f35b7bd138f3f9ca49feafbb014f5fe3838fe334dae9d04f86",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/VIDEO.md",
+        "sha256": "3689bce47f25d582de422448be6569982c261f85a4fa5192f8f64b67d85ec73c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/render-video",
+        "sha256": "4b28961112887462f3431b9f8b21aabb55e4b20a26c269e770d47ffd66ce63d3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "fd48cee806608512ee21ad636924c3126d0a70626e8eb031ac86e3495eadcad9",
+    "snapshot": "snapshot:promo-video:fd48cee806608512ee21ad636924c3126d0a70626e8eb031ac86e3495eadcad9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "film-3C889020-4C6E-4289-B2BC-D62B2DBAB283 成片完整解码 489 帧 8.15 秒 H264 1080p60。抽帧核实 Git 切换、Esc、品牌片尾，底色两点相同。四份原件 SHA256 不变，三个旧版 PNG 逐字节相同，缺失输入被拒绝。Swift 解析编译、bash -n、pnpm check、空白检查通过。",
+    "at": "2026-12-20T03:59:09.344Z"
+  },
+  "completedAt": "2026-12-20T03:59:09.508Z"
+}

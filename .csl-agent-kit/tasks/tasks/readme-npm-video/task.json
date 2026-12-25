@@ -2,9 +2,9 @@
   "schema": "task/v2",
   "id": "readme-npm-video",
   "title": "发布十种语言 README 的 npm 视频封面",
-  "version": 6,
-  "updatedAt": "2026-12-21T03:02:56.058Z",
-  "status": "in_progress",
+  "version": 12,
+  "updatedAt": "2026-12-21T03:03:54.966Z",
+  "status": "completed",
   "createdAt": "2026-12-21T03:00:10.717Z",
   "scope": "公开 npm 成片和动态封面，更新十种语言的项目 README 并推送 main",
   "intent": "execute",
@@ -35,11 +35,15 @@
       "finishedAt": "2026-12-21T03:02:55.690Z"
     },
     "push": {
-      "status": "in_progress",
-      "startedAt": "2026-12-21T03:02:55.813Z"
+      "status": "completed",
+      "startedAt": "2026-12-21T03:02:55.813Z",
+      "result": "GitHub main 4d02fe22e02f58d9db52b9ed5cf55794994214e2 与本地相同。主页和九个译本的 GitHub HTML 均含解析后的 WebP 及 MP4 链接。公开下载均 HTTP 200 且逐字节一致。MP4 由 GitHub 以 application/octet-stream 提供，客户端可能下载。十页本地路径、WebP 循环时长、原片抽帧及 pnpm check 通过。",
+      "finishedAt": "2026-12-21T03:03:53.842Z"
     }
   },
-  "results": {},
+  "results": {
+    "publish": "GitHub main 4d02fe22e02f58d9db52b9ed5cf55794994214e2 与本地相同。主页和九个译本的 GitHub HTML 均含解析后的 WebP 及 MP4 链接。公开下载均 HTTP 200 且逐字节一致。MP4 由 GitHub 以 application/octet-stream 提供，客户端可能下载。十页本地路径、WebP 循环时长、原片抽帧及 pnpm check 通过。"
+  },
   "childVersions": {},
   "deliverables": [
     {
@@ -150,5 +154,82 @@
       "path": "docs/images/beluga-npm.webp",
       "change": "created"
     }
-  ]
+  ],
+  "summary": "仅发布 npm 视频、动态封面与十种语言 README 和关联任务记录。未改仓库设置。",
+  "required": false,
+  "review": {
+    "reason": "用户明确授权的局部文档和公开演示素材更新，内容已通过实录及抽帧核对，无私人信息、产品行为或权限变更。消费者限于 README 读者，显示与下载结果直接验证，可通过普通文档修正恢复，无现有独立审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "1dd4c50a4d08fc4f19c2ee604f2a5b68df5303ce3221914d2e1ed1257c180c08",
+        "git": "263e3e1a2c3fe12ed562b35bb91506c7718e52d00664a67bec621f3095e3858f"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "846ab985f87936a92522c6c909d7e39095e757e5a5fdbaf0ca1f18e7f599fe8d",
+        "git": "d00a9f36770602b4044460471bb61e34d39c85d20e1bd1b4d56a27a976cc7e01"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "0909a0592b1f3806a0ed3d0d783df6e62536554fbc9d8146f1ae71b2ed96d445",
+        "git": "8a98dc8492de621cf04a280c74e62ba465e7e3cecc210951a2dc1122ab754b1f"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "2a5dd528d4e91e590777ec9cd2de41a47528bb4bf93b8ba801a08271e4c06d88",
+        "git": "feacec300822e25e225608ce71b6995f08c941cffa557228148f49b2466ae0b8"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "e604d243e0f6d8e8add2895f23ac97cefb09f0f485d276ff6c9b828ccd2dfd21",
+        "git": "3f2c322f8879f9102cfda192ea6e746ff0cac24c487c292648a35ebbe7a47e49"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "6a7e36ffcba6f3299408f25b8bd3c0091fe67c83fdaa0a1f68913a43d91b6675",
+        "git": "13bb970f038e71b8c2e3f7bef2ac388242311aea9cd54015da09cf8d4640c72d"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "e832296b3008a9b29117b209bec4d51ebfd81f8ca231ddcdfec2bc090385118a",
+        "git": "b2c17d6341ca5c8974b2679ceedd7b73337b4e525b823c7c40b0228860121a11"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "bb7f960c40863b21ae0c08f899212fe129ad21a123f9aefc16ef4a28c80ac2fe",
+        "git": "520fa5af3f33aa5bab05c7e061562f8d75b02da1f1c54c7eb90ff4f0f63a8178"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "c34014763413acc92b4b2a6bd9696e5695a6302402da6c7d2ed5ec5841a16e2c",
+        "git": "a76d9887d481ab3f8eceadb0f8a4d95e9a57307b2a789d8996295ac0f42e2ec1"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "ba61dff36542b37db329aa32bc3ddbb9152ab0d27896d44b95609269fdd276bb",
+        "git": "aaf7ea74d066d64bf58cbb2b504dedce7aba8741b606c86168a9b07a86e64d55"
+      },
+      {
+        "file": "docs/images/beluga-npm.mp4",
+        "sha256": "ea36827f86cbf20fdda9b7b80cd3c7b213c8480202704e73d816f57935046735",
+        "git": "3a0c88ed4ffac8ba7b21e1e5aeaa3b1484f9196de6b0109b23fbe85cf7fb1353"
+      },
+      {
+        "file": "docs/images/beluga-npm.webp",
+        "sha256": "b61a34bebdd580a70496c6921a9e100143782d625ddbf8aaca6ba1a806ed1901",
+        "git": "a4116fa8660af463af66bd5a1157cb827c8da3e0574b58e637c31ff8a47e3e70"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8006b67a21211ce8ca48507463177388dd330a9dfdfeae330e9638c7fa0c7bed",
+    "snapshot": "snapshot:readme-npm-video:8006b67a21211ce8ca48507463177388dd330a9dfdfeae330e9638c7fa0c7bed"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "GitHub main 4d02fe22e02f58d9db52b9ed5cf55794994214e2 与本地相同。主页和九个译本的 GitHub HTML 均含解析后的 WebP 及 MP4 链接。公开下载均 HTTP 200 且逐字节一致。MP4 由 GitHub 以 application/octet-stream 提供，客户端可能下载。十页本地路径、WebP 循环时长、原片抽帧及 pnpm check 通过。",
+    "at": "2026-12-21T03:03:54.467Z"
+  },
+  "completedAt": "2026-12-21T03:03:54.966Z"
 }

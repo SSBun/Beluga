@@ -1,0 +1,13 @@
+{"id":"promo-git-record","version":1,"type":"task.created","at":"2026-12-20T03:07:19.947Z","change":{"status":"pending","planRevision":1}}
+{"id":"promo-git-record","version":2,"type":"task.start","at":"2026-12-20T03:07:32.986Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-git-record","version":3,"type":"task.node","at":"2026-12-20T03:07:33.122Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"in_progress"}}
+{"id":"promo-git-record","version":4,"type":"task.node","at":"2026-12-20T03:12:39.747Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"completed"}}
+{"id":"promo-git-record","version":5,"type":"task.node","at":"2026-12-20T03:12:39.825Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"promo-git-record","version":6,"type":"task.node","at":"2026-12-20T03:14:53.893Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"promo-git-record","version":7,"type":"task.result","at":"2026-12-20T03:14:53.973Z","change":{"status":"in_progress","planRevision":1,"targetId":"demo"}}
+{"id":"promo-git-record","version":8,"type":"task.note","at":"2026-12-20T03:14:54.060Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-git-record","version":9,"type":"task.assess","at":"2026-12-20T03:14:54.149Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-git-record","version":10,"type":"task.block","at":"2026-12-20T03:17:23.641Z","change":{"status":"blocked","planRevision":1}}
+{"id":"promo-git-record","version":11,"type":"task.start","at":"2026-12-20T03:47:42.024Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-git-record","version":12,"type":"task.assess","at":"2026-12-20T03:47:49.438Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-git-record","version":13,"type":"task.block","at":"2026-12-20T03:48:03.884Z","change":{"status":"blocked","planRevision":1}}

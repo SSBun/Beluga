@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "promo-cross-app",
+  "title": "PromoKit v0.2 跨进程采集",
+  "version": 11,
+  "updatedAt": "2026-12-20T02:55:12.513Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:49:11.693Z",
+  "scope": "隔离 Rex 和真实 Beluga 面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "capture",
+      "description": "实际双进程画面及读回验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "隔离窗口和采集逻辑"
+    },
+    {
+      "id": "record",
+      "description": "实录验证并回收演示会话"
+    }
+  ],
+  "startedAt": "2026-12-20T02:49:21.613Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:49:21.693Z",
+      "result": "真实 Rex 15180、隔离 Beluga 71414，首次 1920×1080 PNG 含候选及文档。",
+      "finishedAt": "2026-12-20T02:52:30.354Z"
+    },
+    "record": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:52:30.533Z",
+      "result": "现场核对 Rex PID 15180 窗口 56012、Beluga PID 71414 面板 56016，拒绝设置窗 56015。330D398D-7E03-4A6F-9D82-87D3627FEA9C 输出 PNG 和 MP4 1920×1080，ffprobe H264 5.7 秒 226 帧，抽帧和截图含候选及文档，片尾保留 git co 关闭面板。已回收演示会话、窗口和隔离实例，原有 Rex 会话 ID 集合一致，原 Beluga 健康。Swift 编译、模拟模式 4K、pnpm check 通过。",
+      "finishedAt": "2026-12-20T02:55:11.899Z"
+    }
+  },
+  "results": {
+    "capture": "现场核对 Rex PID 15180 窗口 56012、Beluga PID 71414 面板 56016，拒绝设置窗 56015。330D398D-7E03-4A6F-9D82-87D3627FEA9C 输出 PNG 和 MP4 1920×1080，ffprobe H264 5.7 秒 226 帧，抽帧和截图含候选及文档，片尾保留 git co 关闭面板。已回收演示会话、窗口和隔离实例，原有 Rex 会话 ID 集合一致，原 Beluga 健康。Swift 编译、模拟模式 4K、pnpm check 通过。"
+  },
+  "childVersions": {},
+  "summary": "限定双窗口和手动裁剪区域，无跨进程4K或60fps保证。",
+  "review": {
+    "grade": "R1",
+    "reason": "独立本机演示工具，显式限定两窗，核实输出及清理，未改应用和权限。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "tools/promo-demo/Demo.swift",
+        "sha256": "c6df5f7d676726eede69152bf66ca66687cf199245a18ff023bafc9f5095b34f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/README.md",
+        "sha256": "98186dcf230b37cf8714693fce3c36bc94a794d1455dbed75c30fe00a54b388d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0e2f29bb6ad783095d6aa2401c0d257fde91898ab3c47e8ea3282f5d3a3ef2a5",
+    "snapshot": "snapshot:promo-cross-app:0e2f29bb6ad783095d6aa2401c0d257fde91898ab3c47e8ea3282f5d3a3ef2a5"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "现场核对 Rex PID 15180 窗口 56012、Beluga PID 71414 面板 56016，拒绝设置窗 56015。330D398D-7E03-4A6F-9D82-87D3627FEA9C 输出 PNG 和 MP4 1920×1080，ffprobe H264 5.7 秒 226 帧，抽帧和截图含候选及文档，片尾保留 git co 关闭面板。已回收演示会话、窗口和隔离实例，原有 Rex 会话 ID 集合一致，原 Beluga 健康。Swift 编译、模拟模式 4K、pnpm check 通过。",
+    "at": "2026-12-20T02:55:12.379Z"
+  },
+  "completedAt": "2026-12-20T02:55:12.513Z"
+}

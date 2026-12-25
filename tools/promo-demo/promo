@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Record a dedicated Rex and Beluga session without sending global keyboard events."""
+
+import argparse
+import json
+import os
+import shutil
+import signal
+import subprocess as sp
+import sys
+import tempfile
+import time
+import uuid
+from contextlib import contextmanager
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+BIN = ROOT / 'target/debug'
+# Only fixed printable drafts are sent. Never accept a command from a recording manifest.
+SCENES = {'git-completion': ('git ', 'co'), 'npm-completion': ('npm ', 'in')}
+
+
+def run(*args, env=None, timeout=8):
+    return sp.check_output(args, env=env, text=True, timeout=timeout, cwd=ROOT).strip()
+
+
+def rex(*args):
+    return run('rex', '--autostart=false', *args)
+
+
+def wait_for(check, description, seconds=10):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        result = check()
+        if result:
+            return result
+        time.sleep(0.15)
+    raise RuntimeError(f'Timed out waiting for {description}')
+
+
+@contextmanager
+def child(*args, **options):
+    process = sp.Popen(args, stdin=sp.DEVNULL, **options)
+    try:
+        yield process
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=4)
+            except sp.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+
+def prepare(directory):
+    for tool in ('rex', 'ffprobe', 'ffmpeg', 'swiftc'):
+        if not shutil.which(tool):
+            raise RuntimeError(f'Missing {tool}')
+    for binary in ('Beluga', 'beluga-term'):
+        if not os.access(BIN / binary, os.X_OK):
+            raise RuntimeError('Build Beluga with cargo build -p beluga --bins first.')
+    server = run('lsof', '-nP', '-iTCP:1420', '-sTCP:LISTEN', '-t')
+    if not server.isdecimal() or f'n{ROOT}' not in run('lsof', '-a', '-p', server, '-d', 'cwd', '-Fn').splitlines():
+        raise RuntimeError('Expected the Beluga development server on port 1420.')
+    clients = [c for c in json.loads(rex('client', 'ls', '--json'))['clients']
+               if (c.get('info') or {}).get('kind') == 'app' and c['info'].get('name') == 'Rex'
+               and c['principal'].get('transport') == 'unix' and c['principal'].get('uid') == os.getuid()]
+    if len(clients) != 1:
+        raise RuntimeError('Expected exactly one local Rex client.')
+    demo = directory / 'demo'
+    run('swiftc', '-parse-as-library', '-O', '-target', f'{os.uname().machine}-apple-macos15.0',
+        HERE / 'Demo.swift', '-o', demo, timeout=90)
+    return demo, clients[0]
+
+
+class Session:
+    def __init__(self, directory, demo, client, pid):
+        self.home = directory
+        self.demo = demo
+        self.client = client['client_id']
+        suffix = '-' + uuid.uuid4().hex[:10]
+        self.label = 'promokit-capture' + suffix
+        self.env = dict(os.environ, PROMO_REX_PID=str(client['principal']['pid']),
+                        PROMO_BELUGA_PID=str(pid), PROMO_SUFFIX=suffix, PROMO_STAGING=str(directory))
+        self.session = self.block = self.window = None
+
+    def probe(self):
+        return json.loads(run(self.demo, '--probe', env=self.env))
+
+    def action(self, name, *args):
+        rex('-C', self.client, 'do', name, *args)
+
+    def owns_session(self):
+        info = json.loads(rex('session', 'inspect', self.session, '--json'))
+        windows = info['windows']
+        return (info['label'] == self.label and len(windows) == 1
+                and windows[0]['focused_block_id'] == self.block
+                and [b['block_id'] for layer in windows[0]['layers'] for b in layer['blocks']] == [self.block])
+
+    def terminal(self, command, *args):
+        if not self.owns_session():
+            raise RuntimeError('Demo pane changed. Stopping.')
+        return rex(command, '-s', self.session, '-b', self.block, *args)
+
+    def open(self):
+        before = {w['id'] for w in self.probe()['windows'] if w['rex']}
+        studio = self.home / 'studio'
+        studio.mkdir()
+        (self.home / '.zshrc').write_text(
+            "unset HISTFILE\nbindkey -e\nRPROMPT=''\nPROMPT=$'" + r'\n' * 9 +
+            "             %F{cyan}studio%f  ❯ '\nprint -rn -- $'\\e]2;PromoKit Demo\\a'\n")
+        info = json.loads(rex('new', self.label, '--window', 'PromoKit', '--cwd', studio,
+                              '--env', f'HOME={self.home}', '--env', f'ZDOTDIR={self.home}',
+                              '--env', 'TERM_PROGRAM=rex', '--shell=none', '--json', '--', BIN / 'beluga-term'))
+        self.session = info['session_id']
+        self.block = info['initial_windows'][0]['block_ids'][0]
+        wait_for(lambda: self.terminal('capture', '--trim').endswith('studio  ❯'), 'isolated prompt')
+        run('open', '-a', 'Rex')
+        wait_for(lambda: self.probe()['front'], 'Rex focus')
+        self.action('client.window.new')
+
+        def created():
+            state = self.probe()
+            windows = [w for w in state['windows'] if w['rex']]
+            if state['front'] and windows and {w['id'] for w in windows} - before == {windows[0]['id']}:
+                return windows[0]['id']
+
+        self.window = wait_for(created, 'a new native Rex window')
+        self.action('session.select', 'session_id=' + self.session)
+        wait_for(lambda: self.visible()[0], 'dedicated Rex window')
+
+    def visible(self):
+        state = self.probe()
+        windows = [w for w in state['windows'] if w['rex']]
+        if state['front'] and windows and windows[0]['id'] == self.window and windows[0]['demo']:
+            return windows[0], [w for w in state['windows'] if not w['rex']]
+        return None, []
+
+    def close(self):
+        if not self.session:
+            return
+        try:
+            if self.window and self.owns_session() and self.visible()[0]:
+                self.action('client.window.close')
+        finally:
+            ids = {s['session_id'] for s in json.loads(rex('ls', '--json'))['sessions']}
+            if self.session in ids:
+                if not self.owns_session():
+                    raise RuntimeError('Demo layout changed. Left session open: ' + self.session)
+                rex('kill', self.session)
+
+    def record(self, scenario):
+        prefix, suffix = SCENES[scenario]
+        self.terminal('send', prefix)
+        previous = None
+
+        def stable_panel():
+            nonlocal previous
+            _, panels = self.visible()
+            if len(panels) > 1:
+                raise RuntimeError('Ambiguous Beluga panel.')
+            candidate = panels[0] if panels else None
+            stable = candidate == previous
+            previous = candidate
+            return candidate if stable else None
+
+        panel = wait_for(stable_panel, 'stable Beluga suggestions')
+        frame = panel['bounds']
+        # Offset from the caret for the padded demo prompt on Rex's default grid.
+        crop = (int(frame['X']) - 184, int(frame['Y']) - 156, 960, 540)
+        print('Recording the dedicated Rex window. Leave it focused for five seconds.', flush=True)
+        log = self.home / 'capture.log'
+        with log.open('w') as output, child(self.demo, '--rex', str(self.window), str(panel['id']),
+                self.env['PROMO_BELUGA_PID'], *map(str, crop), env=self.env, stdout=output) as proc:
+            def ready():
+                text = log.read_text()
+                if proc.poll() is not None:
+                    raise RuntimeError(text)
+                return next((line.split()[1] for line in text.splitlines() if line.startswith('RECORDING ')), None)
+
+            folder = self.home / str(uuid.UUID(wait_for(ready, 'recording start')))
+            start = time.monotonic()
+            for offset, key in [(0.55, suffix[0]), (1.15, suffix[1]), (1.8, 'down'), (2.35, 'up'), (4.0, 'escape')]:
+                time.sleep(max(0, start + offset - time.monotonic()))
+                if proc.poll() is not None or time.monotonic() - start > offset + 0.4:
+                    elapsed = time.monotonic() - start
+                    raise RuntimeError(f'Interrupted before {key} at {elapsed:.2f}s, status={proc.poll()}. ' + log.read_text())
+                self.terminal('send-key', key)
+            if proc.wait(timeout=12):
+                raise RuntimeError(log.read_text())
+        terminal, panels = self.visible()
+        if not terminal or panels or not self.terminal('capture', '--trim').endswith('studio  ❯ ' + prefix + suffix):
+            raise RuntimeError('Expected the dismissed panel and intact demo draft.')
+        return folder
+
+
+def validate(folder, scenario):
+    video = folder / 'demo.mp4'
+    image = folder / 'completion.png'
+    def streams(path):
+        return json.loads(run('ffprobe', '-v', 'error', '-show_streams', '-of', 'json', path))['streams']
+
+    movie, = streams(video)
+    still, = streams(image)
+    size = (movie['width'], movie['height'])
+    if (movie['codec_name'] != 'h264' or still['codec_name'] != 'png' or size != (still['width'], still['height'])
+            or not 4.8 <= float(movie['duration']) <= 8 or int(movie['nb_frames']) < 5):
+        raise RuntimeError('Unexpected capture format or duration.')
+    # Normalize the sampling clock only for the contact sheet. Keep the original variable-rate movie.
+    duration = float(movie['duration'])
+    filters = 'setpts=PTS-STARTPTS,fps=10,scale=480:270'
+    raw = sp.check_output(['ffmpeg', '-v', 'error', '-xerror', '-i', video, '-vf', filters,
+                           '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], timeout=30)
+    stride = 480 * 270 * 3
+    if len(raw) < stride * 45 or len(raw) % stride:
+        raise RuntimeError('Missing preview samples.')
+    # The blue selection bar in the default Classic theme must move and then disappear.
+    def selection_row(frame):
+        rows = []
+        for y in range(270):
+            line = frame[y * 1440:(y + 1) * 1440]
+            rows.append(sum(b > 95 and b > r + 60 and b > g + 35
+                            for r, g, b in zip(line[::3], line[1::3], line[2::3])))
+        return rows.index(max(rows)) if max(rows) >= 45 else None
+
+    frames = [raw[i:i + stride] for i in range(0, len(raw), stride)]
+    rows = [selection_row(frame) for frame in frames]
+    png = sp.check_output(['ffmpeg', '-v', 'error', '-xerror', '-i', image, '-vf', 'scale=480:270',
+                           '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], timeout=15)
+    baseline = selection_row(png)
+    if rows[-1] is not None or baseline is None or rows[4] is None:
+        raise RuntimeError('Expected a visible selection and a clear final frame.')
+    moved = [i for i, row in enumerate(rows) if row is not None and row >= baseline + 6]
+    if not moved or not any(row is not None and abs(row - baseline) <= 3 for row in rows[moved[-1]+1:]):
+        raise RuntimeError('Could not confirm Down and Up in the recorded video.')
+    down = moved[len(moved) // 2]
+    indices = [4, max(6, down - 11), down - 5, down, len(frames) - 17, len(frames) - 1]
+    selected = [rows[i] for i in indices]
+    preview = b''.join(frames[i] for i in indices)
+    sp.run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pixel_format', 'rgb24', '-video_size', '480x270',
+            '-i', '-', '-vf', 'tile=2x3', '-frames:v', '1', folder / 'preview.jpg'],
+           input=preview, check=True, timeout=15)
+    report = dict(scenario=scenario, pixels=size, duration=duration, preview_selection_rows=selected,
+                  frames=int(movie['nb_frames']), fps=round(float(Fraction(movie['avg_frame_rate'])), 2),
+                  draft_preserved=True, panel_dismissed=True)
+    (folder / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps(report))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['record'])
+    parser.add_argument('scenario', choices=SCENES)
+    scenario = parser.parse_args().scenario
+    with tempfile.TemporaryDirectory(prefix='pk-', dir='/tmp') as temp:
+        home = Path(temp)
+        demo, client = prepare(home)
+        env = dict(os.environ, HOME=temp, CFFIXED_USER_HOME=temp)
+        with child(BIN / 'Beluga', cwd=home, env=env, stdout=sp.DEVNULL, stderr=sp.DEVNULL) as app:
+            wait_for((home / 'Library/Application Support/Beluga/broker.sock').is_socket, 'Beluga broker')
+            session = Session(home, demo, client, app.pid)
+            try:
+                session.open()
+                folder = session.record(scenario)
+            finally:
+                session.close()
+        validate(folder, scenario)
+        destination = Path.home() / 'Movies/PromoKit' / folder.name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(folder, destination)
+        print(destination)
+
+
+if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    try:
+        main()
+    except (OSError, ValueError, KeyError, RuntimeError, sp.SubprocessError, KeyboardInterrupt) as error:
+        sys.exit(f'Recording stopped: {str(error) or "interrupted"}')

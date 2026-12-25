@@ -1,0 +1,75 @@
+#!/bin/bash
+# Render one or more local PromoKit recordings independently.
+set -euo pipefail
+export LC_ALL=C
+if (( $# > 1 )); then
+    for recording in "$@"; do
+        "$0" "$recording"
+    done
+    exit 0
+fi
+if [[ $# != 1 || ! -d "$1" ]]; then
+    echo 'Usage: render-video recording-directory [recording-directory ...]' >&2
+    exit 2
+fi
+here=$(cd -- "$(dirname -- "$0")" && pwd -P)
+source_dir=$(cd -- "$1" && pwd -P)
+movie="$source_dir/demo.mp4"
+still="$source_dir/completion.png"
+for tool in swiftc ffmpeg ffprobe python3; do
+    command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
+done
+[[ -s "$movie" && -s "$still" ]] || { echo 'Expected demo.mp4 and completion.png.' >&2; exit 1; }
+scene=$(python3 - "$source_dir/report.json" <<'PY'
+import json, pathlib, sys
+report = pathlib.Path(sys.argv[1])
+# Early Git demos shipped without reports.
+scenario = json.loads(report.read_text()).get('scenario') if report.exists() else 'git-completion'
+if scenario not in ('git-completion', 'npm-completion'):
+    sys.exit('Unknown recording scenario.')
+print(scenario.removesuffix('-completion'))
+PY
+)
+frames=$(python3 - "$movie" <<'PY'
+import json, subprocess, sys
+streams = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', sys.argv[1]]))['streams']
+if len(streams) != 1 or (streams[0].get('width'), streams[0].get('height'), streams[0].get('codec_name')) != (1920, 1080, 'h264'):
+    sys.exit('Expected a silent 1920x1080 H.264 demo.')
+duration = float(streams[0].get('duration', 0))
+if not 4.8 <= duration <= 8:
+    sys.exit('Expected a 4.8 to 8 second recording.')
+print(round(duration * 60))
+PY
+)
+work=$(mktemp -d "$source_dir/.render.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+swiftc -O "$here/Compose.swift" -o "$work/compose"
+mkdir "$work/export"
+output="$work/export/beluga-$scene.mp4"
+# Stream raw frames between processes without writing an uncompressed movie.
+ffmpeg -nostdin -v error -xerror -i "$movie" -an -vf 'setpts=PTS-STARTPTS,fps=60,tpad=stop_mode=clone:stop=1' \
+    -frames:v "$frames" -pix_fmt rgb0 -f rawvideo - \
+    | "$work/compose" "$still" --frames "$frames" "$scene" \
+    | ffmpeg -nostdin -v error -xerror -f rawvideo -pixel_format rgb0 -video_size 1920x1080 -framerate 60 -i - \
+        -an -vf 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' -c:v libx264 -preset fast -crf 15 \
+        -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart "$output"
+# Decode all frames. A partial encode must never become a finished export.
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,nb_read_frames,duration,pix_fmt \
+    -of json "$output" > "$work/export/report.json"
+python3 - "$work/export/report.json" "$frames" "$scene" <<'PY'
+import json, sys
+with open(sys.argv[1]) as report:
+    stream, = json.load(report)['streams']
+if (stream['width'], stream['height'], stream['codec_name'], stream['pix_fmt'], stream['avg_frame_rate'], int(stream['nb_read_frames'])) != (1920, 1080, 'h264', 'yuv420p', '60/1', int(sys.argv[2]) + 324):
+    sys.exit('Export validation failed.')
+with open(sys.argv[1], 'w') as report:
+    json.dump(dict(scenario=sys.argv[3] + '-completion', streams=[stream]), report, indent=2)
+print(f"{sys.argv[3]}: {stream['nb_read_frames']} frames, {float(stream['duration']):.2f} s, 1080p60")
+PY
+ffmpeg -nostdin -v error -xerror -i "$output" -f null -
+ffmpeg -nostdin -v error -xerror -i "$output" -vf \
+    "select='eq(n,75)+eq(n,161)+eq(n,226)+eq(n,261)+eq(n,$((frames + 85)))+eq(n,$((frames + 240)))',scale=480:270,tile=2x3" \
+    -frames:v 1 "$work/export/preview.jpg"
+destination="$source_dir/film-$(uuidgen)"
+mv "$work/export" "$destination"
+printf '%s\n' "$destination"

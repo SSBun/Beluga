@@ -1,0 +1,12 @@
+{"id":"beluga-replies","version":1,"type":"task.created","at":"2026-12-22T11:23:31.813Z","change":{"status":"pending","planRevision":1}}
+{"id":"beluga-replies","version":2,"type":"task.start","at":"2026-12-22T11:23:31.894Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"beluga-replies","version":3,"type":"task.node","at":"2026-12-22T11:23:48.257Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fabo","nodeStatus":"in_progress"}}
+{"id":"beluga-replies","version":4,"type":"task.node","at":"2026-12-22T11:24:21.311Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fabo","nodeStatus":"completed"}}
+{"id":"beluga-replies","version":5,"type":"task.node","at":"2026-12-22T11:24:21.395Z","change":{"status":"in_progress","planRevision":1,"nodeId":"chris","nodeStatus":"in_progress"}}
+{"id":"beluga-replies","version":6,"type":"task.node","at":"2026-12-22T11:24:37.298Z","change":{"status":"in_progress","planRevision":1,"nodeId":"chris","nodeStatus":"completed"}}
+{"id":"beluga-replies","version":7,"type":"task.describe","at":"2026-12-22T11:24:37.406Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"beluga-replies","version":8,"type":"task.result","at":"2026-12-22T11:24:37.488Z","change":{"status":"in_progress","planRevision":1,"targetId":"both"}}
+{"id":"beluga-replies","version":9,"type":"task.note","at":"2026-12-22T11:24:37.604Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"beluga-replies","version":10,"type":"task.assess","at":"2026-12-22T11:24:37.721Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"beluga-replies","version":11,"type":"task.verify","at":"2026-12-22T11:24:37.845Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"beluga-replies","version":12,"type":"task.complete","at":"2026-12-22T11:24:37.951Z","change":{"status":"completed","planRevision":1}}
