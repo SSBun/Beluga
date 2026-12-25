@@ -19,7 +19,7 @@
 
 ## Befehle anhand der ersten Buchstaben finden
 
-Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Terminal.app, iTerm2, Ghostty und Rex** zeigt Beluga Vorschläge neben dem Cursor an. Ihre Eingabeaufforderung, die Farben und das Layout Ihres Terminals bleiben erhalten.
+Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Terminal.app, iTerm2, Ghostty, Kaku und Rex** zeigt Beluga Vorschläge neben dem Cursor an. Ihre Eingabeaufforderung, die Farben und das Layout Ihres Terminals bleiben erhalten.
 
 | Ziel | So geht’s |
 | --- | --- |

@@ -19,7 +19,7 @@
 
 ## 只记得开头，也能找到命令
 
-Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty 和 Rex** 里打开 Zsh，就能在光标旁看到补全建议。你可以继续使用自己的提示符、配色和终端布局。
+Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty、Kaku 和 Rex** 里打开 Zsh，就能在光标旁看到补全建议。你可以继续使用自己的提示符、配色和终端布局。
 
 | 想做什么 | 试试看 |
 | --- | --- |

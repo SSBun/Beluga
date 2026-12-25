@@ -19,7 +19,7 @@
 
 ## Quelques lettres suffisent pour retrouver une commande
 
-Beluga est une application qui se loge dans la barre des menus de macOS. Ouvrez Zsh dans **Terminal.app, iTerm2, Ghostty ou Rex** pour voir les suggestions de complétion près du curseur. Vous gardez votre invite de commande, vos couleurs et la disposition habituelle de votre terminal.
+Beluga est une application qui se loge dans la barre des menus de macOS. Ouvrez Zsh dans **Terminal.app, iTerm2, Ghostty, Kaku ou Rex** pour voir les suggestions de complétion près du curseur. Vous gardez votre invite de commande, vos couleurs et la disposition habituelle de votre terminal.
 
 | Vous souhaitez… | Essayez ceci |
 | --- | --- |

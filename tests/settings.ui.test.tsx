@@ -15,6 +15,7 @@ beforeEach(async () => {
     { id: "terminal", name: "Terminal.app", program: "Apple_Terminal", appInstalled: true, integrated: false },
     { id: "iterm2", name: "iTerm2", program: "iTerm.app", appInstalled: false, integrated: false },
     { id: "ghostty", name: "Ghostty", program: "ghostty", appInstalled: true, integrated: false },
+    { id: "kaku", name: "Kaku", program: "Kaku", appInstalled: true, integrated: false },
     { id: "rex", name: "Rex", program: "rex", appInstalled: true, integrated: false },
   ] };
   vi.mocked(invoke).mockReset().mockImplementation(async (command, args) => {
@@ -34,7 +35,7 @@ it("侧栏切换到真实终端管理页，并区分未安装应用", async () =
   await click('[data-page="terminals"]');
   expect(container.querySelector('[data-page="terminals"]')?.getAttribute("aria-current")).toBe("page");
   expect(container.querySelector("h1")?.textContent).toBe("终端集成");
-  expect(container.querySelectorAll("[data-terminal]")).toHaveLength(4);
+  expect(container.querySelectorAll("[data-terminal]")).toHaveLength(5);
   expect((container.querySelector('[data-terminal="iterm2"] [data-action="configure-terminal"]') as HTMLButtonElement).disabled).toBe(true);
 });
 it("安装选中终端并以原生回读结果更新状态", async () => {

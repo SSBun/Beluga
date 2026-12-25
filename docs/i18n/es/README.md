@@ -20,7 +20,7 @@
 
 ## Encuentra un comando aunque solo recuerdes cómo empieza
 
-Beluga es una aplicación que se instala en la barra de menús de macOS. Abre Zsh en **Terminal.app, iTerm2, Ghostty o Rex** para ver sugerencias junto al cursor. Puedes seguir usando tu indicador de comandos, tus colores y la distribución habitual del terminal.
+Beluga es una aplicación que se instala en la barra de menús de macOS. Abre Zsh en **Terminal.app, iTerm2, Ghostty, Kaku o Rex** para ver sugerencias junto al cursor. Puedes seguir usando tu indicador de comandos, tus colores y la distribución habitual del terminal.
 
 | ¿Qué quieres hacer? | Prueba lo siguiente |
 | --- | --- |

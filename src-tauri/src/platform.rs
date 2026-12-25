@@ -301,10 +301,10 @@ pub fn caret_for(program: &str, grid: Option<crate::terminal_model::CursorGrid>)
     if terminal != frontmost {
         return None;
     }
-    // Rex exposes the focused terminal pane on its application AX element.
+    // Rex and Kaku expose the focused terminal pane on their application AX element.
     let target = Owned(unsafe {
         match terminal {
-            Terminal::Rex => AXUIElementCreateApplication(frontmost_pid),
+            Terminal::Rex | Terminal::Kaku => AXUIElementCreateApplication(frontmost_pid),
             _ => AXUIElementCreateSystemWide(),
         }
     });

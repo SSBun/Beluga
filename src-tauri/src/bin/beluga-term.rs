@@ -142,7 +142,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     if std::env::args().any(|arg| arg == "--help") {
-        println!("Beluga 本地 zsh 集成：支持 Terminal.app、iTerm2、Ghostty 和 Rex。可在应用的终端集成面板安装自动接入支持。");
+        println!("Beluga 本地 zsh 集成：支持 Terminal.app、iTerm2、Ghostty、Kaku 和 Rex。可在应用的终端集成面板安装自动接入支持。");
         return Ok(());
     }
     match std::env::args().nth(1).as_deref() {

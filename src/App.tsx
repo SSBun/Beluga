@@ -13,7 +13,7 @@ import { SnippetSettings } from "./SnippetSettings";
 import { GitHubStarLink } from "./GitHubStarLink";
 import appIcon from "./assets/app-icon.png";
 
-type TerminalId = "terminal" | "iterm2" | "ghostty" | "rex";
+type TerminalId = "terminal" | "iterm2" | "ghostty" | "kaku" | "rex";
 type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" | "extensions" | "terminals" | "ssh" | "permissions" | "developer" | "about";
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {

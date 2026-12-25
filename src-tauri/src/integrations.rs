@@ -26,15 +26,23 @@ pub enum Terminal {
     Terminal,
     Iterm2,
     Ghostty,
+    Kaku,
     Rex,
 }
 impl Terminal {
-    pub const ALL: [Self; 4] = [Self::Terminal, Self::Iterm2, Self::Ghostty, Self::Rex];
+    pub const ALL: [Self; 5] = [
+        Self::Terminal,
+        Self::Iterm2,
+        Self::Ghostty,
+        Self::Kaku,
+        Self::Rex,
+    ];
     pub fn id(self) -> &'static str {
         match self {
             Self::Terminal => "terminal",
             Self::Iterm2 => "iterm2",
             Self::Ghostty => "ghostty",
+            Self::Kaku => "kaku",
             Self::Rex => "rex",
         }
     }
@@ -43,6 +51,7 @@ impl Terminal {
             Self::Terminal => "Terminal.app",
             Self::Iterm2 => "iTerm2",
             Self::Ghostty => "Ghostty",
+            Self::Kaku => "Kaku",
             Self::Rex => "Rex",
         }
     }
@@ -51,6 +60,7 @@ impl Terminal {
             Self::Terminal => "com.apple.Terminal",
             Self::Iterm2 => "com.googlecode.iterm2",
             Self::Ghostty => "com.mitchellh.ghostty",
+            Self::Kaku => "fun.tw93.kaku",
             Self::Rex => "com.superlogical.rex",
         }
     }
@@ -59,6 +69,7 @@ impl Terminal {
             Self::Terminal => "Apple_Terminal",
             Self::Iterm2 => "iTerm.app",
             Self::Ghostty => "ghostty",
+            Self::Kaku => "Kaku",
             Self::Rex => "rex",
         }
     }

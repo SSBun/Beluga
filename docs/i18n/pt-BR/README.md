@@ -19,7 +19,7 @@
 
 ## Encontre o comando mesmo que só se lembre do começo
 
-O Beluga é um aplicativo que fica na barra de menus do macOS. Abra o Zsh no **Terminal.app, iTerm2, Ghostty ou Rex** para ver sugestões ao lado do cursor. Você pode manter o prompt, as cores e a disposição das janelas do terminal como preferir.
+O Beluga é um aplicativo que fica na barra de menus do macOS. Abra o Zsh no **Terminal.app, iTerm2, Ghostty, Kaku ou Rex** para ver sugestões ao lado do cursor. Você pode manter o prompt, as cores e a disposição das janelas do terminal como preferir.
 
 | O que você quer fazer? | Experimente |
 | --- | --- |

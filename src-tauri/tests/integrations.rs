@@ -91,6 +91,7 @@ fn missing_execute_permission_does_not_install_a_broken_entry() {
 fn terminal_identity_is_explicit() {
     assert_eq!(Terminal::from_program("iTerm.app"), Some(Terminal::Iterm2));
     assert_eq!(Terminal::from_program("ghostty"), Some(Terminal::Ghostty));
+    assert_eq!(Terminal::from_program("Kaku"), Some(Terminal::Kaku));
     assert_eq!(
         Terminal::from_program("Apple_Terminal"),
         Some(Terminal::Terminal)

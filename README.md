@@ -19,7 +19,7 @@
 
 ## Find a command from the first few letters
 
-Beluga is a macOS menu bar app. It shows suggestions next to your cursor in local Zsh sessions in **Terminal.app, iTerm2, Ghostty, and Rex**. Keep your prompt, colors, and terminal layout.
+Beluga is a macOS menu bar app. It shows suggestions next to your cursor in local Zsh sessions in **Terminal.app, iTerm2, Ghostty, Kaku, and Rex**. Keep your prompt, colors, and terminal layout.
 
 | To do this | Try this |
 | --- | --- |
