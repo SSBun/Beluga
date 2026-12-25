@@ -30,7 +30,7 @@ Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty�
 | 找回上周运行过的命令 | 按 `Ctrl+R`，按项目、日期或执行结果筛选 |
 | 给团队工具加补全 | 在「补全扩展」里编辑规则，或导入一份 JSON |
 
-> 本文介绍当前源码。下载的安装包以 [Releases](https://github.com/SSBun/Beluga/releases) 为准。[v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) 包含智能历史、自定义扩展、实验性 SSH 补全和设备同步。
+> 本文介绍当前源码。下载的安装包以 [Releases](https://github.com/SSBun/Beluga/releases) 为准。[v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) 新增 Kaku 终端支持与 Tab／Enter 补全确认键设置，并包含智能历史、自定义扩展、实验性 SSH 补全和设备同步。
 
 ## 第一次补全
 

@@ -30,7 +30,7 @@ O Beluga é um aplicativo que fica na barra de menus do macOS. Abra o Zsh no **T
 | Recuperar um comando da semana passada | Pressione `Ctrl+R` e filtre por projeto, data ou resultado da execução |
 | Adicionar sugestões para uma ferramenta da equipe | Edite as regras em “Extensões” ou importe um arquivo JSON |
 
-> Este guia descreve o código-fonte atual. Consulte a página de [lançamentos](https://github.com/SSBun/Beluga/releases) para saber o que cada pacote inclui. A versão [v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) inclui histórico inteligente, extensões personalizadas, preenchimento automático experimental via SSH e sincronização entre dispositivos.
+> Este guia descreve o código-fonte atual. Consulte a página de [lançamentos](https://github.com/SSBun/Beluga/releases) para saber o que cada pacote inclui. A versão [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) inclui suporte ao Kaku, opção Tab／Enter para confirmar preenchimentos, histórico inteligente, extensões personalizadas, preenchimento automático experimental via SSH e sincronização entre dispositivos.
 
 ## Primeiros passos
 

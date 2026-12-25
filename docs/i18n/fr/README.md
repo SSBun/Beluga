@@ -30,7 +30,7 @@ Beluga est une application qui se loge dans la barre des menus de macOS. Ouvrez 
 | Retrouver une commande exécutée la semaine dernière | Appuyez sur `Ctrl+R` et filtrez les résultats par projet, par date ou par résultat d’exécution. |
 | Ajouter la complétion à un outil de votre équipe | Dans « Extensions », modifiez les règles ou importez un fichier JSON. |
 
-> Ce guide décrit l’état actuel du code source. Pour connaître les fonctionnalités des versions téléchargeables, consultez la [page des versions](https://github.com/SSBun/Beluga/releases). La version [v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) inclut l’historique intelligent, les extensions personnalisées, la complétion SSH expérimentale et la synchronisation entre appareils.
+> Ce guide décrit l’état actuel du code source. Pour connaître les fonctionnalités des versions téléchargeables, consultez la [page des versions](https://github.com/SSBun/Beluga/releases). La version [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) ajoute la prise en charge de Kaku et le choix Tab／Enter pour confirmer les complétions, avec l’historique intelligent, les extensions personnalisées, la complétion SSH expérimentale et la synchronisation entre appareils.
 
 ## Première complétion
 

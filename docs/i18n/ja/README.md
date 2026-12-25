@@ -30,7 +30,7 @@ Beluga は macOS のメニューバーに常駐するアプリです。**Termina
 | 先週実行したコマンドを探す | `Ctrl+R` を押し、プロジェクトや日付、実行結果で絞り込む |
 | チームのツールに補完機能を追加する | 「補完拡張」でルールを編集するか、JSON ファイルをインポートする |
 
-> この README では、現在のソースコードに含まれる機能を紹介しています。配布版の内容は [Releases](https://github.com/SSBun/Beluga/releases) でご確認ください。[v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) ではスマート履歴、カスタム拡張、実験的な SSH 補完、デバイス間同期を利用できます。
+> この README では、現在のソースコードに含まれる機能を紹介しています。配布版の内容は [Releases](https://github.com/SSBun/Beluga/releases) でご確認ください。[v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) では Kaku への対応、Tab／Enter の補完確定キー設定、スマート履歴、カスタム拡張、実験的な SSH 補完、デバイス間同期を利用できます。
 
 <a name="setup"></a>
 

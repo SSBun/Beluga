@@ -30,7 +30,7 @@ Beluga는 macOS 메뉴 막대에서 실행되는 앱입니다. **Terminal.app, i
 | 지난주에 실행한 명령어 찾기 | `Ctrl+R`을 누르고 프로젝트, 날짜 또는 실행 결과로 기록을 필터링하세요. |
 | 팀에서 쓰는 도구에 자동 완성 추가하기 | ‘자동 완성 확장’에서 규칙을 편집하거나 JSON 파일을 가져오세요. |
 
-> 이 문서는 현재 소스 코드를 기준으로 작성했습니다. 다운로드할 수 있는 설치 패키지는 [릴리스 페이지](https://github.com/SSBun/Beluga/releases)에서 확인하세요. [v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0)에는 스마트 기록, 사용자 지정 확장, 실험적 SSH 자동 완성, 기기 간 동기화가 포함됩니다.
+> 이 문서는 현재 소스 코드를 기준으로 작성했습니다. 다운로드할 수 있는 설치 패키지는 [릴리스 페이지](https://github.com/SSBun/Beluga/releases)에서 확인하세요. [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0)에는 Kaku 지원, Tab／Enter 완성 확정 키 설정, 스마트 기록, 사용자 지정 확장, 실험적 SSH 자동 완성, 기기 간 동기화가 포함됩니다.
 
 ## 첫 자동 완성
 

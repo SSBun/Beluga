@@ -30,7 +30,7 @@ Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Te
 | Einen Befehl aus der letzten Woche finden | Drücken Sie `Ctrl+R` und filtern Sie nach Projekt, Datum oder Exit-Status. |
 | Die CLI Ihres Teams hinzufügen | Bearbeiten Sie unter „Erweiterungen“ eine Regel oder importieren Sie eine JSON-Datei. |
 
-> Diese Anleitung beschreibt den aktuellen Quellcode. Unter [Releases](https://github.com/SSBun/Beluga/releases) erfahren Sie, welche Funktionen die einzelnen Downloads enthalten. [v1.0.0](https://github.com/SSBun/Beluga/releases/tag/v1.0.0) enthält den intelligenten Verlauf, eigene Erweiterungen, experimentelle SSH-Vervollständigung und Gerätesynchronisierung.
+> Diese Anleitung beschreibt den aktuellen Quellcode. Unter [Releases](https://github.com/SSBun/Beluga/releases) erfahren Sie, welche Funktionen die einzelnen Downloads enthalten. [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) enthält Kaku-Unterstützung, die Wahl zwischen Tab und Enter zum Bestätigen von Vervollständigungen, den intelligenten Verlauf, eigene Erweiterungen, experimentelle SSH-Vervollständigung und Gerätesynchronisierung.
 
 ## Erste Vervollständigung
 
