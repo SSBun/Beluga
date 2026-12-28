@@ -1,0 +1,120 @@
+{
+  "schema": "task/v3",
+  "id": "zle-prototype",
+  "title": "独立验证 ZLE 命令补全",
+  "version": 11,
+  "updatedAt": "2026-12-28T06:45:11.667Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T06:42:06.014Z",
+  "scope": "仅限隔离示例，保留默认 PTY 及现有配置",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "zle",
+      "description": "从 ZLE 读取命令并补全，执行时退出，原有集成保持不变"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "demo",
+      "description": "实现独立入口",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "在交互终端核实编辑和命令执行",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T06:42:14.325Z",
+  "states": {
+    "demo": {
+      "status": "completed",
+      "startedAt": "2026-12-28T06:42:14.452Z",
+      "result": "独立 ZLE 示例读取四组内置规范，独立按键接受候选。",
+      "finishedAt": "2026-12-28T06:43:16.578Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-28T06:43:16.699Z",
+      "result": "zsh 5.9 交互观察确认直接父进程、预览、接受、保留中文参数、取消及恢复。",
+      "finishedAt": "2026-12-28T06:44:48.364Z"
+    }
+  },
+  "results": {
+    "zle": "zsh 5.9 交互观察中 Shell PID 62758 等于前台命令报告的父 PID。返回后 git stat 未接受仍为 stat，接受后为 status，中文参数保留。pnpm check、语法检查通过。只新增独立示例，未接入默认路径。未验证实际 Pi 和图形面板。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "start",
+      "targetIds": [
+        "zle"
+      ],
+      "kind": "file",
+      "path": "examples/zle/start.zsh",
+      "change": "created"
+    },
+    {
+      "id": "hook",
+      "targetIds": [
+        "zle"
+      ],
+      "kind": "file",
+      "path": "examples/zle/.zshrc",
+      "change": "created"
+    },
+    {
+      "id": "names",
+      "targetIds": [
+        "zle"
+      ],
+      "kind": "file",
+      "path": "examples/zle/names.mjs",
+      "change": "created"
+    }
+  ],
+  "summary": "独立 ZLE 原型使用四组内置静态子命令。保留默认 PTY，不具备完整功能对等性。",
+  "review": {
+    "reason": "确认实验隔离",
+    "files": [
+      {
+        "file": "examples/zle/.zshrc"
+      },
+      {
+        "file": "examples/zle/names.mjs"
+      },
+      {
+        "file": "examples/zle/start.zsh"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "ba71972d6913f4485e55e01655d26ebbd9e8fff367f7fa9e2d066098a18c4002",
+    "snapshot": "snapshot:zle-prototype:ba71972d6913f4485e55e01655d26ebbd9e8fff367f7fa9e2d066098a18c4002",
+    "unavailable": "独立审查因根任务存储 v2 无法启动。已检查示例入口、运行时交互、语法及现有改动范围。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T06:45:11.667Z",
+      "kind": "review",
+      "text": "独立审查因根任务存储 v2 无法启动。已检查示例入口、运行时交互、语法及现有改动范围。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T06:45:11.667Z",
+    "evidence": "Completion checks passed for snapshot:zle-prototype:ba71972d6913f4485e55e01655d26ebbd9e8fff367f7fa9e2d066098a18c4002 (no report).",
+    "limitations": [
+      "独立审查因根任务存储 v2 无法启动。已检查示例入口、运行时交互、语法及现有改动范围。"
+    ]
+  },
+  "completedAt": "2026-12-28T06:45:11.667Z"
+}
