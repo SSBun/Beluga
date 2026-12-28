@@ -99,7 +99,7 @@
   "languageLoadFailed": "Gespeicherte Sprache konnte nicht gelesen werden. Bitte erneut auswählen.",
   "shellMode": "Modus für die Shell-Integration",
   "shellModeAuto": "Automatisch",
-  "shellModeHint": "Gilt für neue Sitzungen. PTY ist der Standard. ZLE ist experimentell. Im automatischen Modus verwendet Beluga PTY, wenn sich die Cursorposition beim Start nicht ermitteln lässt.",
+  "shellModeHint": "Gilt für neue Sitzungen. ZLE ist die Standardeinstellung und noch experimentell. Im automatischen Modus verwendet Beluga PTY, wenn sich die Cursorposition beim Start nicht ermitteln lässt.",
   "terminalsDescription": "Installieren Sie die Unterstützung für Ihre Terminals und öffnen Sie dann ein neues Fenster oder einen Tab. Bestehende Sitzungen laufen weiter.",
   "supportedTerminals": "Unterstützte Terminals",
   "terminalMissing": "Terminal-App nicht gefunden",

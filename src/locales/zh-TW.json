@@ -99,7 +99,7 @@
   "languageLoadFailed": "無法讀取已儲存的語言，請重新選擇。",
   "shellMode": "Shell 整合模式",
   "shellModeAuto": "自動",
-  "shellModeHint": "僅適用於新工作階段。預設使用 PTY。ZLE 仍在實驗中。自動模式下，啟動時若無法定位游標，就會使用 PTY。",
+  "shellModeHint": "僅適用於新工作階段。預設使用 ZLE（實驗性功能）。自動模式下，啟動時若無法定位游標，就會使用 PTY。",
   "terminalsDescription": "為常用終端機安裝支援，開啟新視窗或分頁後自動連接。現有工作階段會繼續執行。",
   "supportedTerminals": "支援的終端機",
   "terminalMissing": "未偵測到終端機應用程式",

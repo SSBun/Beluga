@@ -99,7 +99,7 @@
   "languageLoadFailed": "Não foi possível ler o idioma salvo. Selecione-o novamente.",
   "shellMode": "Modo de integração do shell",
   "shellModeAuto": "Automático",
-  "shellModeHint": "Aplica-se a novas sessões. PTY é o padrão. ZLE é experimental. O modo automático usa PTY se o Beluga não conseguir localizar o cursor ao iniciar.",
+  "shellModeHint": "Aplica-se a novas sessões. ZLE é o modo padrão e ainda é experimental. O modo automático usa PTY se o Beluga não conseguir localizar o cursor ao iniciar.",
   "terminalsDescription": "Instale o suporte para seus terminais e abra uma nova janela ou aba. As sessões existentes continuam funcionando.",
   "supportedTerminals": "Terminais compatíveis",
   "terminalMissing": "Aplicativo de terminal não encontrado",

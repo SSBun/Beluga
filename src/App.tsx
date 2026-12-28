@@ -207,7 +207,7 @@ export function App() {
           <p className="page-description">{t("terminalsDescription")}</p>
           <Group title={t("shellMode")}>
             <Row title={t("shellMode")} description={t("shellModeHint")}>
-              <select className="language-select" aria-label={t("shellMode")} value={status?.shellMode ?? "pty"}
+              <select className="language-select" aria-label={t("shellMode")} value={status?.shellMode ?? "zle"}
                 disabled={!status || busy !== null} onChange={(event) => {
                   const mode = event.currentTarget.value;
                   void action("shellMode", () => invoke("set_shell_mode", { mode }));

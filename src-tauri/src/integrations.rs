@@ -117,6 +117,7 @@ pub fn application_data_dir(home: &Path) -> PathBuf {
 // Keep it out of the settings synchronized to other Macs.
 pub fn shell_mode(dir: &Path) -> &'static str {
     match fs::read_to_string(dir.join("shell-mode")).as_deref() {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => "zle",
         Ok("zle") => "zle",
         Ok("auto") => "auto",
         _ => "pty",

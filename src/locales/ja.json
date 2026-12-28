@@ -99,7 +99,7 @@
   "languageLoadFailed": "保存した言語を読み込めませんでした。もう一度選択してください。",
   "shellMode": "シェル連携モード",
   "shellModeAuto": "自動",
-  "shellModeHint": "新しいセッションに適用します。既定は PTY です。ZLE は試験的な機能です。自動モードでは起動時にカーソル位置を取得できない場合に PTY を使います。",
+  "shellModeHint": "新しいセッションに適用します。既定は ZLE（試験的機能）です。自動モードでは起動時にカーソル位置を取得できない場合に PTY を使います。",
   "terminalsDescription": "ターミナルの連携機能をインストールし、新しいウィンドウかタブを開いてください。既存のセッションは継続します。",
   "supportedTerminals": "対応ターミナル",
   "terminalMissing": "ターミナルアプリが見つかりません",
