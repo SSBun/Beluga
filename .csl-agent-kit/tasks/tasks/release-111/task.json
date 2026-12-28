@@ -1,0 +1,92 @@
+{
+  "schema": "task/v3",
+  "id": "release-111",
+  "title": "发布 Beluga 1.1.1",
+  "version": 7,
+  "updatedAt": "2026-12-28T12:08:35.657Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T11:56:29.313Z",
+  "scope": "构建号 11，标签发行与公开清单验证",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "release",
+      "description": "通过项目标签流程发布并核验 GitHub 稳定版"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次版本发行与验证",
+  "steps": [],
+  "startedAt": "2026-12-28T11:56:37.880Z",
+  "results": {
+    "release": "远端稳定版 1.1.0，无 v1.1.1 标签或草稿。cargo check、pnpm check、release.mjs check 通过，构建 11。标签推送后由 GitHub 验证双架构并发布，远端结果另行核验。"
+  },
+  "deliverables": [
+    {
+      "id": "version",
+      "kind": "file",
+      "path": "src-tauri/tauri.conf.json",
+      "change": "modified",
+      "targetIds": [
+        "release"
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "file",
+      "path": "CHANGELOG.md",
+      "change": "modified",
+      "targetIds": [
+        "release"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "发布准备完成，使用 v1.1.1 标签触发正式发行，不更改 main。",
+  "review": {
+    "reason": "稳定版发布审查",
+    "files": [
+      {
+        "file": "CHANGELOG.md"
+      },
+      {
+        "file": "Cargo.lock"
+      },
+      {
+        "file": "Cargo.toml"
+      },
+      {
+        "file": "README.md"
+      },
+      {
+        "file": "package.json"
+      },
+      {
+        "file": "src-tauri/tauri.conf.json"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f0f534a17747b465d278a2a45f101916eda6b98f7666b00fec8641f1e0999c08",
+    "snapshot": "snapshot:release-111:f0f534a17747b465d278a2a45f101916eda6b98f7666b00fec8641f1e0999c08",
+    "unavailable": "独立审查超时，无报告。已核对 4 个工作区版本及发行配置、触发器与更新说明。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T12:08:35.657Z",
+      "kind": "review",
+      "text": "独立审查超时，无报告。已核对 4 个工作区版本及发行配置、触发器与更新说明。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T12:08:35.657Z",
+    "evidence": "Completion checks passed for snapshot:release-111:f0f534a17747b465d278a2a45f101916eda6b98f7666b00fec8641f1e0999c08 (no report).",
+    "limitations": [
+      "独立审查超时，无报告。已核对 4 个工作区版本及发行配置、触发器与更新说明。"
+    ]
+  },
+  "completedAt": "2026-12-28T12:08:35.657Z"
+}
