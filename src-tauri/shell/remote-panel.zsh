@@ -75,7 +75,13 @@ function _bg_draw() {
     frame="$_bg_index|$_bg_kind|${(j:|:)_bg_choices}"
   fi
   if [[ $frame != $_bg_sent ]]; then
-    print -rn -- $'\e]697;RemotePanel='"$frame"$'\a'
+    if [[ ${_bg_transport-} == stream ]]; then
+      if (( _bg_fd >= 0 )); then
+        syswrite -o $_bg_fd "panel|$frame"$'\n' 2>/dev/null || _bg_disconnect
+      fi
+    else
+      print -rn -- $'\e]697;RemotePanel='"$frame"$'\a'
+    fi
     _bg_sent=$frame
   fi
   return 0
@@ -92,6 +98,10 @@ function _bg_finish() {
 function _bg_refresh() {
   emulate -L zsh
   setopt extendedglob
+  if [[ ${_bg_transport-} == stream && $_bg_fd == -1 ]]; then
+    _bg_choices=()
+    return 0
+  fi
   if [[ -n $RBUFFER || $KEYMAP == vicmd || $CONTEXT != start || $BUFFER == *[^a-zA-Z0-9_./~:@+\ -]* || ${#BUFFER} -gt 256 ]]; then
     _bg_finish
     return 0

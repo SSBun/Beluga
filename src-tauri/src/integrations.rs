@@ -113,6 +113,16 @@ pub fn application_data_dir(home: &Path) -> PathBuf {
     home.join("Library/Application Support/Beluga")
 }
 
+// This choice depends on the local terminal and accessibility permissions.
+// Keep it out of the settings synchronized to other Macs.
+pub fn shell_mode(dir: &Path) -> &'static str {
+    match fs::read_to_string(dir.join("shell-mode")).as_deref() {
+        Ok("zle") => "zle",
+        Ok("auto") => "auto",
+        _ => "pty",
+    }
+}
+
 impl IntegrationManager {
     pub fn new(home: PathBuf, binary: PathBuf) -> Self {
         let dir = application_data_dir(&home);

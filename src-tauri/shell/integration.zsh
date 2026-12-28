@@ -1,10 +1,16 @@
 # 在 Beluga 子 Shell 中加载用户配置，并保留用户选择的 ZDOTDIR。
 export ZDOTDIR="$BELUGA_USER_ZDOTDIR"
+if [[ ${BELUGA_ZLE_SESSION-} == "$BELUGA_SESSION_ID" && ${HISTFILE-} == "$BELUGA_INTEGRATION_ZDOTDIR/.zsh_history" ]]; then
+  HISTFILE=$ZDOTDIR/.zsh_history
+fi
 [[ -r "$BELUGA_USER_ZDOTDIR/.zshrc" ]] && source "$BELUGA_USER_ZDOTDIR/.zshrc"
 export BELUGA_USER_ZDOTDIR="${ZDOTDIR:-$HOME}"
 export ZDOTDIR="$BELUGA_INTEGRATION_ZDOTDIR"
 autoload -Uz add-zsh-hook add-zle-hook-widget
 zmodload zsh/datetime 2>/dev/null || :
+if [[ ${BELUGA_ZLE_SESSION-} == "$BELUGA_SESSION_ID" && -n $BELUGA_SESSION_ID ]]; then
+  source "$BELUGA_INTEGRATION_ZDOTDIR/zle.zsh"
+fi
 function _beluga_preexec() {
   typeset -g _beluga_feedback=0
   if [[ -n ${_beluga_shown-} ]]; then
@@ -19,13 +25,17 @@ function _beluga_preexec() {
   typeset -g _beluga_started=${EPOCHREALTIME-}
   typeset -g _beluga_last_start=$_beluga_started
   print -rn -- "$_beluga_started" >| "$BELUGA_INTEGRATION_ZDOTDIR/history-start"
-  printf '\033]697;PreExec\007'
+  if (( ${_bz_enabled:-0} )); then
+    _bz_history "$1" "$_beluga_started"
+  else
+    printf '\033]697;PreExec\007'
+  fi
 }
 export BELUGA_SSH_LOCK=1
 function _beluga_precmd() {
   local result=$? started=${_beluga_started-} elapsed=''
   # The local prompt is also the recovery point after SSH disconnects or is killed.
-  printf '\033]697;OSCUnlock=%s\007' "$BELUGA_SESSION_ID"
+  (( ${_bz_enabled:-0} )) || printf '\033]697;OSCUnlock=%s\007' "$BELUGA_SESSION_ID"
   unset _beluga_started
   if [[ -n $started && -n ${EPOCHREALTIME-} ]]; then
     local -i milliseconds=$(( (EPOCHREALTIME - started) * 1000 ))
@@ -41,6 +51,7 @@ function _beluga_precmd() {
       alias | "$BELUGA_BIN" --context "$result" "$started" "$elapsed" 2>/dev/null || :
     fi
   fi
+  (( ${_bz_enabled:-0} )) && return 0
   printf '\033]697;Dir=%s\007' "$PWD"
   printf '\033]697;ShellPath=/bin/zsh\007\033]697;Shell=zsh\007'
   # Report the plugin's style without changing how ZLE draws the suggestion.
@@ -49,7 +60,7 @@ function _beluga_precmd() {
   printf '\033]697;ZshAutosuggestionColor=%s\007' "$style"
 }
 function _beluga_line_init() {
-  printf '\033]697;NewCmd=%s\007' "$BELUGA_SESSION_ID"
+  (( ${_bz_enabled:-0} )) || printf '\033]697;NewCmd=%s\007' "$BELUGA_SESSION_ID"
   if [[ -z $BUFFER && -n ${_beluga_prediction-} ]]; then
     typeset -g _beluga_shown=$_beluga_prediction
     zle -M "$_beluga_predict_key  →  $_beluga_prediction"
@@ -127,6 +138,7 @@ function _beluga_history_search() {
   (( _beluga_field )) && return 0
   local choice mode=--history-search
   [[ $WIDGET == beluga-palette ]] && mode=--palette
+  (( ${_bz_enabled:-0} )) && _bz_finish
   zle -I
   if choice=$("$BELUGA_BIN" "$mode") && [[ -n $choice ]]; then
     if [[ $mode == --palette && $choice == *$'\n'* ]]; then
@@ -142,6 +154,7 @@ function _beluga_history_search() {
     /bin/rm -f -- "$BELUGA_INTEGRATION_ZDOTDIR/history-active"
     printf '\033[0m\033[?25h\033[?1049l' > /dev/tty
   fi
+  (( ${_bz_enabled:-0} )) && _bz_init
   zle reset-prompt
 }
 _beluga_bind_shortcut "$BELUGA_PALETTE_KEY" beluga-palette _beluga_history_search || :

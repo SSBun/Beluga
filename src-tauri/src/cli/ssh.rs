@@ -19,17 +19,26 @@ fn channel(ssh: &mut Command, extension: Option<&str>) -> Option<String> {
     broker.set_read_timeout(Some(timeout)).ok()?;
     broker.set_write_timeout(Some(timeout)).ok()?;
     let id = env::var("BELUGA_SESSION_ID").ok()?;
-    let request = serde_json::json!({"kind":"sshOpen","sessionId":id,"extension":extension});
+    let zle = env::var("BELUGA_ZLE_SESSION").ok().as_deref() == Some(id.as_str());
+    let request =
+        serde_json::json!({"kind":"sshOpen","sessionId":id,"extension":extension,"zle":zle});
     writeln!(broker, "{request}").ok()?;
     let reply = read_message(&mut io::BufReader::new(broker)).ok()??;
     let endpoint = uuid::Uuid::parse_str(reply["endpoint"].as_str()?)
         .ok()?
         .simple();
     let key = uuid::Uuid::parse_str(reply["key"].as_str()?).ok()?.simple();
+    let stream_panel = zle && reply["zle"] == true;
+    if zle && !stream_panel {
+        return None;
+    }
     let remote = format!("/tmp/beluga-{}.sock", uuid::Uuid::new_v4().simple());
     ssh.arg("-R")
         .arg(format!("{remote}:/tmp/beluga-{endpoint}.sock"));
-    Some(format!("typeset -g _bg_socket={remote} _bg_secret={key}\n"))
+    let transport = if stream_panel { "stream" } else { "osc" };
+    Some(format!(
+        "typeset -g _bg_socket={remote} _bg_secret={key} _bg_transport={transport}\n"
+    ))
 }
 
 fn bootstrap(ssh: &mut Command, extension: Option<&str>) -> String {
@@ -45,10 +54,13 @@ fn bootstrap(ssh: &mut Command, extension: Option<&str>) -> String {
             crate::app::completion_enabled(&settings) && crate::app::ssh_panel_enabled(&settings)
         });
     if enabled && env::var("BELUGA_SSH_PANEL").as_deref() == Ok("1") {
-        if let Some(channel) = channel(ssh, extension) {
-            init.push_str(&channel);
+        let zle = env::var("BELUGA_SESSION_ID")
+            .is_ok_and(|id| env::var("BELUGA_ZLE_SESSION").ok() == Some(id));
+        let channel = channel(ssh, extension);
+        if !zle || channel.is_some() {
+            init.push_str(channel.as_deref().unwrap_or_default());
+            init.push_str(include_str!("../../shell/remote-panel.zsh"));
         }
-        init.push_str(include_str!("../../shell/remote-panel.zsh"));
     }
     let script = include_str!("../../shell/ssh-bootstrap.sh").replace("# BELUGA_REMOTE_ZSH", &init);
     format!("exec sh -c '{}'", script.replace('\'', "'\\''"))
@@ -117,9 +129,11 @@ pub(super) fn run(mut args: &[Option<&str>]) -> io::Result<u8> {
                 eprintln!("Open a new terminal tab to enable SSH integration.");
                 return Ok(2);
             }
-            let mut output = io::stdout().lock();
-            write!(output, "\x1b]697;OSCLock={id}\x07")?;
-            output.flush()?;
+            if env::var("BELUGA_ZLE_SESSION").ok().as_deref() != Some(id.as_str()) {
+                let mut output = io::stdout().lock();
+                write!(output, "\x1b]697;OSCLock={id}\x07")?;
+                output.flush()?;
+            }
         }
     }
     let error = ssh.exec();

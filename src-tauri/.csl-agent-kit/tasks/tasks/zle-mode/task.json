@@ -1,0 +1,240 @@
+{
+  "schema": "task/v3",
+  "id": "zle-mode",
+  "title": "可选 ZLE 模式",
+  "version": 11,
+  "updatedAt": "2026-12-28T08:05:34.966Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T07:46:59.295Z",
+  "scope": "feat-zle 分支，复用 Beluga 终端能力，默认 PTY 不变",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "mode",
+      "description": "可选 ZLE 接入现有补全、快捷键、片段、预测和会话，保留 PTY 回退并说明验证边界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现分支和适配器",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "检查交互和默认路径",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T07:47:07.171Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-28T07:47:07.288Z",
+      "result": "feat-zle 已加入可选模式、ZLE 会话协议、SSH 通道、界面及十种语言，默认 PTY。",
+      "finishedAt": "2026-12-28T08:04:34.957Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-28T08:04:35.105Z",
+      "result": "cargo build -p beluga --bins、cargo check、pnpm check、Zsh 语法、git diff --check 通过。模拟服务验证两种自动分支、焦点、Tab、片段、断线和子进程。模拟 Tauri 预览确认中德文布局与切换。",
+      "finishedAt": "2026-12-28T08:05:12.188Z"
+    }
+  },
+  "results": {
+    "mode": "feat-zle，基于 df6f109。应用及助手构建和静态检查通过。隔离交互会话 PID 71821 与外部命令父 PID 一致，未继承套接字。模拟服务验证自动模式两分支、按键、片段及恢复。根目录 src/App.tsx 及十种语言目录通过 pnpm check 和中德文模拟界面检查，位于子项目记录范围外。未完成五终端 AX、实机 SSH、Vibe Island、插件矩阵及定量性能验证。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "ZLE.md",
+      "change": "created"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "shell/zle.zsh",
+      "change": "created"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "shell/integration.zsh",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "shell/remote-panel.zsh",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/lib.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/completion_input.rs",
+      "change": "created"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/app.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f7",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/app/zle.rs",
+      "change": "created"
+    },
+    {
+      "id": "f8",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/app/ssh_environment.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f9",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/bin/beluga-term.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f10",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/bin/beluga-term/echo.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f11",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/cli/ssh.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f12",
+      "targetIds": [
+        "mode"
+      ],
+      "kind": "file",
+      "path": "src/integrations.rs",
+      "change": "modified"
+    }
+  ],
+  "summary": "本地分支新增实验性 ZLE 与自动选择，默认 PTY。界面改动在仓库根目录 src/App.tsx 和 src/locales/*.json。详见 ZLE.md 的限制。",
+  "review": {
+    "reason": "涉及输入处理、按键、会话、SSH 和兼容性",
+    "files": [
+      {
+        "file": "ZLE.md"
+      },
+      {
+        "file": "shell/integration.zsh"
+      },
+      {
+        "file": "shell/remote-panel.zsh"
+      },
+      {
+        "file": "shell/zle.zsh"
+      },
+      {
+        "file": "src/app.rs"
+      },
+      {
+        "file": "src/app/ssh_environment.rs"
+      },
+      {
+        "file": "src/app/zle.rs"
+      },
+      {
+        "file": "src/bin/beluga-term.rs"
+      },
+      {
+        "file": "src/bin/beluga-term/echo.rs"
+      },
+      {
+        "file": "src/cli/ssh.rs"
+      },
+      {
+        "file": "src/completion_input.rs"
+      },
+      {
+        "file": "src/integrations.rs"
+      },
+      {
+        "file": "src/lib.rs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9e0438fddc7a5d1ab16abe0e543283a6e907e808f5fb6e601bfe6e725fceab37",
+    "snapshot": "snapshot:zle-mode:9e0438fddc7a5d1ab16abe0e543283a6e907e808f5fb6e601bfe6e725fceab37",
+    "unavailable": "审查工具读取根目录 v2 后拒绝启动，子目录为 v3。已核实构建、隔离终端、模式选择、语言切换及既有限制，未取得独立审查。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T08:05:34.966Z",
+      "kind": "review",
+      "text": "审查工具读取根目录 v2 后拒绝启动，子目录为 v3。已核实构建、隔离终端、模式选择、语言切换及既有限制，未取得独立审查。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T08:05:34.966Z",
+    "evidence": "Completion checks passed for snapshot:zle-mode:9e0438fddc7a5d1ab16abe0e543283a6e907e808f5fb6e601bfe6e725fceab37 (no report).",
+    "limitations": [
+      "审查工具读取根目录 v2 后拒绝启动，子目录为 v3。已核实构建、隔离终端、模式选择、语言切换及既有限制，未取得独立审查。"
+    ]
+  },
+  "completedAt": "2026-12-28T08:05:34.966Z"
+}
