@@ -1,0 +1,159 @@
+{
+  "schema": "task/v2",
+  "id": "readme-full",
+  "title": "完整功能版中文 README 预览",
+  "version": 12,
+  "updatedAt": "2026-12-16T09:22:02.857Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T09:18:47.352Z",
+  "scope": "按当前源码展示全部主要功能，区分下载和源码",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "full",
+      "description": "中文完整功能版可直接阅读"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "update",
+      "description": "核对功能并重写预览"
+    },
+    {
+      "id": "render",
+      "description": "渲染和复核"
+    }
+  ],
+  "startedAt": "2026-12-16T09:18:47.425Z",
+  "states": {
+    "update": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:19:12.807Z",
+      "result": "正文按使用场景覆盖当前主要功能，补充快捷键、模板、权限、同步和诊断。",
+      "finishedAt": "2026-12-16T09:21:42.371Z"
+    },
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:21:42.489Z",
+      "result": "WebKit 三种布局完整加载六图，检查 30 个本地引用和 13 个锚点，JSON 合法。",
+      "finishedAt": "2026-12-16T09:22:01.824Z"
+    }
+  },
+  "results": {
+    "full": "完整功能版中文预览 12 节，已核对 v0.3.0 发布入口、当前项目脚本与快捷键配置和同步文档。WebKit 980 深浅色及 390 无页面横溢，统计图标注演示数据。未在 GitHub 发布。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "p0",
+      "kind": "file",
+      "path": "docs/preview/README.md",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p1",
+      "kind": "file",
+      "path": "docs/preview/custom.png",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "file",
+      "path": "docs/preview/docker.png",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p3",
+      "kind": "file",
+      "path": "docs/preview/index.html",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p4",
+      "kind": "file",
+      "path": "docs/preview/local.png",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p5",
+      "kind": "file",
+      "path": "docs/preview/nested2.png",
+      "targetIds": [
+        "full"
+      ]
+    },
+    {
+      "id": "p6",
+      "kind": "file",
+      "path": "docs/preview/usage.png",
+      "targetIds": [
+        "full"
+      ]
+    }
+  ],
+  "summary": "只更新预览，正式 README 和译本保持不变。未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "中文文档展示与示例",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/preview/README.md",
+        "sha256": "2a4074d80363eff8f72eaf52622947013f654b798962af0270cb94c668d1939b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/custom.png",
+        "sha256": "8941a908c5ade60a533a80d45dd91b520b4477437f6a7eac89d40fae2a2dc0ad",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/docker.png",
+        "sha256": "6c8a8813984c28d1d8d56ada333a921564ce7a3ce17d1066531f2cc9ce55b124",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/index.html",
+        "sha256": "755ce55f42420fd9b575dea1d34861d581c120d44d7d8ec096656ec8e165bfad",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/local.png",
+        "sha256": "7e19b37256e0f844d8e1d907468694309d12fb71ee24cd429bcca7f1c2ed80fd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/nested2.png",
+        "sha256": "55d11ef04eb76ceaa0495bbd051abbc82a905fac2bf53f047a362e809854a9df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/preview/usage.png",
+        "sha256": "2a6470411bea7d3e833edce8bcddff148edafeb4c338924b194f6a6090b25bf6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1acb7fec4727b891bea521abb52bd8bb9beb6685568928146b4c8175f92aa501",
+    "snapshot": "snapshot:readme-full:1acb7fec4727b891bea521abb52bd8bb9beb6685568928146b4c8175f92aa501"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "pnpm check、锚点、本地资源与 WebKit 预览通过。",
+    "at": "2026-12-16T09:22:02.573Z"
+  },
+  "completedAt": "2026-12-16T09:22:02.857Z"
+}

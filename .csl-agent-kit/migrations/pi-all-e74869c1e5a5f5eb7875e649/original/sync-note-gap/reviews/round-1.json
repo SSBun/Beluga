@@ -1,0 +1,53 @@
+{
+  "taskId": "sync-note-gap",
+  "snapshot": "snapshot:sync-note-gap:51d9217550114c9a1440287d4dabb02d37b9a449c83def7349ceb8d85a363d13",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "51d9217550114c9a1440287d4dabb02d37b9a449c83def7349ceb8d85a363d13",
+  "files": [
+    "src/sync.css"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Keep the sync privacy note below the panel with positive spacing.",
+        "location": "src/sync.css:10-12; src/style.css:53,98; src/SyncSettings.tsx:277-325",
+        "observed": "The privacy paragraph immediately follows the data setting-group. The new selector matches that structure and sets margin-top to 10px, overriding the global section-note margin-top of -10px through higher specificity. The panel has a border and remains in normal flow, so the positive margin separates the note from its bottom. The existing horizontal and bottom margins remain effective."
+      },
+      {
+        "requirement": "Preserve spacing across language changes and sync setup, error, retry, and recovery states.",
+        "location": "src/SyncSettings.tsx:33,47-98,179-277,324-338; src/sync.css:10-12",
+        "observed": "The translated note always retains the same class and adjacent panel sibling. Loading, operation failures, retries, editor modes, and conflict handling change content elsewhere without inserting an element between this panel and note. Connected-state actions appear after the note. None of these paths defeats the selector; translated text remains in normal flow without a fixed note height."
+      },
+      {
+        "requirement": "Avoid consequential regressions from the additional CSS removals.",
+        "location": "src/sync.css:27; src/SyncSettings.tsx:179-199,292-322; Git diff for src/sync.css",
+        "observed": "The diff also removes sync-consent styling and broadens the input selector from inputs excluding checkboxes to all inputs. The supplied component has no sync-consent element and renders only text/password inputs; its group and automatic-sync controls are buttons. These changes therefore have no demonstrated adverse effect on the supplied component."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "The user reports that mounted jsdom settings computed a 10px margin before and after switching from zh-CN to German, and that pnpm check passed. These are inherited observations; no logs or version-bound test artifacts were supplied, and I did not rerun them. jsdom computed styles support selector application but do not demonstrate rendered geometry.",
+    "limits": "Read-only static review of the complete src/sync.css, src/style.css, and src/SyncSettings.tsx files and the working-tree diff/status for src/sync.css. No tests or browser layout checks were run. Snapshot identity is verified by the host as specified by the user. Findings: none within the supplied scope."
+  },
+  "runId": "17086ef0-f9b0-46ac-b308-b0b80d7c8349",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src/SyncSettings.tsx",
+      "sha256": "3d3e16a428a85e30dc8ec4fa3bc70b99a06fe2c8c5994d767d8085140eafc37c"
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "b07eee0d7fabadad04ea974cc714ce42825c26cb541437fbdd8f4427e62ae834"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Keep the sync privacy note below the panel with positive spacing. (src/sync.css:10-12; src/style.css:53,98; src/SyncSettings.tsx:277-325): The privacy paragraph immediately follows the data setting-group. The new selector matches that structure and sets margin-top to 10px, overriding the global section-note margin-top of -10px through higher specificity. The panel has a border and remains in normal flow, so the positive margin separates the note from its bottom. The existing horizontal and bottom margins remain effective.\nPreserve spacing across language changes and sync setup, error, retry, and recovery states. (src/SyncSettings.tsx:33,47-98,179-277,324-338; src/sync.css:10-12): The translated note always retains the same class and adjacent panel sibling. Loading, operation failures, retries, editor modes, and conflict handling change content elsewhere without inserting an element between this panel and note. Connected-state actions appear after the note. None of these paths defeats the selector; translated text remains in normal flow without a fixed note height.\nAvoid consequential regressions from the additional CSS removals. (src/sync.css:27; src/SyncSettings.tsx:179-199,292-322; Git diff for src/sync.css): The diff also removes sync-consent styling and broadens the input selector from inputs excluding checkboxes to all inputs. The supplied component has no sync-consent element and renders only text/password inputs; its group and automatic-sync controls are buttons. These changes therefore have no demonstrated adverse effect on the supplied component.",
+  "authorEvidence": "The user reports that mounted jsdom settings computed a 10px margin before and after switching from zh-CN to German, and that pnpm check passed. These are inherited observations; no logs or version-bound test artifacts were supplied, and I did not rerun them. jsdom computed styles support selector application but do not demonstrate rendered geometry.",
+  "limits": "Read-only static review of the complete src/sync.css, src/style.css, and src/SyncSettings.tsx files and the working-tree diff/status for src/sync.css. No tests or browser layout checks were run. Snapshot identity is verified by the host as specified by the user. Findings: none within the supplied scope."
+}

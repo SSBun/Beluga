@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "commit-local-records",
+  "title": "提交 Beluga 剩余本地改动",
+  "version": 7,
+  "updatedAt": "2026-12-19T10:14:08.570Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T10:13:46.818Z",
+  "scope": "当前仓库全部本地变更和本次操作记录，不推送",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "all",
+      "description": "核对完整提交内容并清空待提交改动"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-19T10:13:55.575Z",
+  "results": {
+    "all": "原有十份记录和当前两份操作记录已纳入暂存，JSON/JSONL 校验、git diff --cached --check、pnpm check 通过。"
+  },
+  "childVersions": {},
+  "summary": "同一提交包含本次记录，提交后核对索引树和工作区。",
+  "review": {
+    "grade": "R0",
+    "reason": "本地元数据归档，无源码变动",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "e3a902fca221f41010b4d5a8716457963e9cb3e5a2762d128ea80f2fe881f35f",
+    "snapshot": "snapshot:commit-local-records:e3a902fca221f41010b4d5a8716457963e9cb3e5a2762d128ea80f2fe881f35f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "原有十份记录和当前两份操作记录已纳入暂存，JSON/JSONL 校验、git diff --cached --check、pnpm check 通过。",
+    "at": "2026-12-19T10:14:08.498Z"
+  },
+  "completedAt": "2026-12-19T10:14:08.570Z"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "promo-git-record",
+  "title": "PromoKit v0.3 一键录制 Git 补全",
+  "version": 13,
+  "updatedAt": "2026-12-20T03:48:03.884Z",
+  "status": "blocked",
+  "createdAt": "2026-12-20T03:07:19.947Z",
+  "scope": "独立工具、隔离真实会话、自动构图、质量报告与清理",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "demo",
+      "description": "一条命令实录 Git 补全，检查输出与清理"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现受限场景及窗口生命周期"
+    },
+    {
+      "id": "run",
+      "description": "实录、失败路径和素材核验"
+    }
+  ],
+  "startedAt": "2026-12-20T03:07:32.986Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:07:33.122Z",
+      "result": "新增 promo record git-completion，唯一窗口检查、按键时序、隔离录制和逐帧高亮核对。",
+      "finishedAt": "2026-12-20T03:12:39.747Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:12:39.825Z",
+      "result": "一键录制 5c4da76f-33cc-4b53-9f08-95146fb507b8 通过。1920x1080 H264，5.15s 225帧 43.69fps。六帧高亮行80/80/80/89/80/空，PNG、预览人工检查，git co 草稿保留。另一次录制 SIGTERM 后原 Rex 会话集合不变，仅原窗口42711、Beluga 43607存活，无遗留 pk 临时目录。Swift 编译、pnpm check、空白检查通过。",
+      "finishedAt": "2026-12-20T03:14:53.893Z"
+    }
+  },
+  "results": {
+    "demo": "一键录制 5c4da76f-33cc-4b53-9f08-95146fb507b8 通过。1920x1080 H264，5.15s 225帧 43.69fps。六帧高亮行80/80/80/89/80/空，PNG、预览人工检查，git co 草稿保留。另一次录制 SIGTERM 后原 Rex 会话集合不变，仅原窗口42711、Beluga 43607存活，无遗留 pk 临时目录。Swift 编译、pnpm check、空白检查通过。"
+  },
+  "childVersions": {},
+  "summary": "依赖既有调试二进制和 Vite。开发时遇到窗口初始不稳定、一次时序中断，增加稳定检查、错误诊断，失败丢弃。仅固定场景和默认布局。",
+  "notes": [
+    {
+      "at": "2026-12-20T03:17:23.641Z",
+      "kind": "block",
+      "text": "主流程已实录并核对，SIGTERM 清理通过。独立审查多次在准备阶段返回 Invalid or unauthorized agent profile，运行 99871879、fb15273a、bdc85a4c 均为零轮。三份文件哈希和 verifyAccess 均通过。需恢复 reviewer 后对现有快照审查、登记报告并终验。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T03:48:03.884Z",
+      "kind": "block",
+      "text": "新快照仍在独立审查启动前被拒，Invalid or unauthorized agent profile。录制复核仍未通过，保留 Required。",
+      "planRevision": 1
+    }
+  ],
+  "reason": "新快照仍在独立审查启动前被拒，Invalid or unauthorized agent profile。录制复核仍未通过，保留 Required。"
+}

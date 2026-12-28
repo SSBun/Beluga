@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-capture-demo",
   "title": "PromoKit 多窗口采集原型",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现可运行的模拟场景与采集"
+      "description": "实现可运行的模拟场景与采集",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "capture",
-      "description": "实录并检查 PNG 与 MP4"
+      "description": "实录并检查 PNG 与 MP4",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T02:39:18.375Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。",
   "review": {
-    "grade": "R1",
     "reason": "隔离工具仅采集指定自有演示窗口，未改生产应用。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "tools/promo-demo/Demo.swift",
@@ -72,5 +77,13 @@
     "evidence": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。",
     "at": "2026-12-20T02:42:18.548Z"
   },
-  "completedAt": "2026-12-20T02:42:18.680Z"
+  "completedAt": "2026-12-20T02:42:18.680Z",
+  "notes": [
+    {
+      "at": "2026-12-20T02:42:18.548Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

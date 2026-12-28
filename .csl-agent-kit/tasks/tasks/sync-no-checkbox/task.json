@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "sync-no-checkbox",
   "title": "移除明文同步确认框",
   "version": 11,
@@ -20,7 +20,10 @@
   "steps": [
     {
       "id": "change",
-      "description": "移除确认并检查"
+      "description": "移除确认并检查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:06:32.531Z",
@@ -38,9 +41,8 @@
   "childVersions": {},
   "summary": "保留格式选择与顶部说明，取消额外勾选。未运行原生云盘。",
   "review": {
-    "grade": "R2",
     "reason": "复核移除额外确认对明文选择的影响",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/多设备同步.md",
@@ -135,6 +137,12 @@
       "kind": "review",
       "text": "已复核两个入口与后端明文分支，默认加密未变。无阻塞发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T08:09:26.061Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

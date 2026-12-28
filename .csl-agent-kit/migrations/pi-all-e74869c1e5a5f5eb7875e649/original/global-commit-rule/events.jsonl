@@ -1,0 +1,7 @@
+{"id":"global-commit-rule","version":1,"type":"task.created","at":"2026-12-19T10:11:39.398Z","change":{"status":"pending","planRevision":1}}
+{"id":"global-commit-rule","version":2,"type":"task.start","at":"2026-12-19T10:11:45.520Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"global-commit-rule","version":3,"type":"task.result","at":"2026-12-19T10:12:02.681Z","change":{"status":"in_progress","planRevision":1,"targetId":"rule"}}
+{"id":"global-commit-rule","version":4,"type":"task.note","at":"2026-12-19T10:12:02.753Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"global-commit-rule","version":5,"type":"task.assess","at":"2026-12-19T10:12:02.825Z","change":{"status":"in_review","planRevision":1}}
+{"id":"global-commit-rule","version":6,"type":"task.verify","at":"2026-12-19T10:12:02.895Z","change":{"status":"in_review","planRevision":1}}
+{"id":"global-commit-rule","version":7,"type":"task.complete","at":"2026-12-19T10:12:02.965Z","change":{"status":"completed","planRevision":1}}

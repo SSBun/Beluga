@@ -1,0 +1,11 @@
+{"id":"commit-grouped-local","version":1,"type":"task.created","at":"2026-12-17T04:49:10.481Z","change":{"status":"pending","planRevision":1}}
+{"id":"commit-grouped-local","version":2,"type":"task.start","at":"2026-12-17T04:49:25.853Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"commit-grouped-local","version":3,"type":"task.node","at":"2026-12-17T04:49:25.926Z","change":{"status":"in_progress","planRevision":1,"nodeId":"group","nodeStatus":"in_progress"}}
+{"id":"commit-grouped-local","version":4,"type":"task.node","at":"2026-12-17T04:51:45.212Z","change":{"status":"in_progress","planRevision":1,"nodeId":"group","nodeStatus":"completed"}}
+{"id":"commit-grouped-local","version":5,"type":"task.node","at":"2026-12-17T04:51:45.314Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"in_progress"}}
+{"id":"commit-grouped-local","version":6,"type":"task.node","at":"2026-12-17T04:51:45.391Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"completed"}}
+{"id":"commit-grouped-local","version":7,"type":"task.result","at":"2026-12-17T04:51:45.465Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"commit-grouped-local","version":8,"type":"task.note","at":"2026-12-17T04:51:45.540Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"commit-grouped-local","version":9,"type":"task.assess","at":"2026-12-17T04:51:45.612Z","change":{"status":"in_review","planRevision":1}}
+{"id":"commit-grouped-local","version":10,"type":"task.verify","at":"2026-12-17T04:51:45.689Z","change":{"status":"in_review","planRevision":1}}
+{"id":"commit-grouped-local","version":11,"type":"task.complete","at":"2026-12-17T04:51:45.757Z","change":{"status":"completed","planRevision":1}}

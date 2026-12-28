@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-git-record",
   "title": "PromoKit v0.3 一键录制 Git 补全",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现受限场景及窗口生命周期"
+      "description": "实现受限场景及窗口生命周期",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "run",
-      "description": "实录、失败路径和素材核验"
+      "description": "实录、失败路径和素材核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T03:07:32.986Z",

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "readme-full",
   "title": "完整功能版中文 README 预览",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "update",
-      "description": "核对功能并重写预览"
+      "description": "核对功能并重写预览",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "render",
-      "description": "渲染和复核"
+      "description": "渲染和复核",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T09:18:47.425Z",
@@ -106,9 +112,8 @@
   ],
   "summary": "只更新预览，正式 README 和译本保持不变。未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "中文文档展示与示例",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "docs/preview/README.md",
@@ -155,5 +160,13 @@
     "evidence": "pnpm check、锚点、本地资源与 WebKit 预览通过。",
     "at": "2026-12-16T09:22:02.573Z"
   },
-  "completedAt": "2026-12-16T09:22:02.857Z"
+  "completedAt": "2026-12-16T09:22:02.857Z",
+  "notes": [
+    {
+      "at": "2026-12-16T09:22:02.573Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

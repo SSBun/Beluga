@@ -1,0 +1,227 @@
+{
+  "taskId": "ssh-prototype",
+  "snapshot": "snapshot:ssh-prototype:ee6f6c548363285338f2088af90f396949e6ef260621ec2e396e4a1a1986b186",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "ee6f6c548363285338f2088af90f396949e6ef260621ec2e396e4a1a1986b186",
+  "files": [
+    "crates/alacritty_terminal/src/term/mod.rs",
+    "docs/终端集成.md",
+    "src-tauri/shell/integration.zsh",
+    "src-tauri/shell/remote.zsh",
+    "src-tauri/shell/ssh-bootstrap.sh",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/cli.rs",
+    "src-tauri/src/cli/ssh.rs"
+  ],
+  "runId": "c4803821-305a-40ee-ae78-245744833928",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/ssh-prototype/task.json",
+      "sha256": "87ca1cf1830bce5b8ffdc6ed43ba4b7f6cd227eb2b9d87e4dd4850ba0f036ed8"
+    },
+    {
+      "file": "src-tauri/src/terminal_model.rs",
+      "sha256": "0576bb94de91710cbe362b2a475ef9b965518eff66c639d17cc25969b2b85a9a"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term.rs",
+      "sha256": "0c807d7cbd15078f7d08d6af4a26d40d86651dc4cf97b5d52e0f536b831387c9"
+    },
+    {
+      "file": "src-tauri/src/app.rs",
+      "sha256": "73a536b24deed06adf1805e3467a03ba5bfa5eca51cd552440ea1abad1dad062"
+    },
+    {
+      "file": "src-tauri/src/app/cli_help.rs",
+      "sha256": "3602b99efd9609f1b82415e6647f6588ff63019145e399ccf4b659c82736419f"
+    },
+    {
+      "file": "src-tauri/src/app/cli_help/parse.rs",
+      "sha256": "27847a0af5129667c4f03c5b20dc29193ef2a59bf18f8886304e421e2502340a"
+    },
+    {
+      "file": "src-tauri/src/app/examples.rs",
+      "sha256": "151e678d8364f8855cac4a6c8692d68f8f34d072269620d301a4156424ee9511"
+    },
+    {
+      "file": "src-tauri/src/app/extensions.rs",
+      "sha256": "d2e6093e97a989d139f9f8111452ad66a683e24976d52041b6893208750c2528"
+    },
+    {
+      "file": "src-tauri/src/app/manual.rs",
+      "sha256": "8af70bc8b5068042fa7f307cb0e15f5c5b54119337014222c9f6d2771dca58ed"
+    },
+    {
+      "file": "src-tauri/src/app/smart.rs",
+      "sha256": "06397cc0a6a0a0a33fe7fe5b4e0a93a6b7b4bf393a407fb3229be887f6c5c0e1"
+    },
+    {
+      "file": "src-tauri/src/app/smart/palette.rs",
+      "sha256": "10a2c883ef6b290684cece395cedfe6715cd1e7ddd57460d4b146b537d376ca1"
+    },
+    {
+      "file": "src-tauri/src/app/smart/prediction.rs",
+      "sha256": "56821f6425bb52ebb41697bb7e8a289cad310c744c6648acc10164dddf3057e2"
+    },
+    {
+      "file": "src-tauri/src/app/smart/project.rs",
+      "sha256": "015c6d98a11bdc2596622635a877be20e108b7581a7fef4c193df182a27b9630"
+    },
+    {
+      "file": "src-tauri/src/app/smart/search.rs",
+      "sha256": "a1b89d84cf6807036c456b570f8bb2000d328bd0a58a2c88b5254a08fd8ed548"
+    },
+    {
+      "file": "src-tauri/src/app/snippets.rs",
+      "sha256": "903bda9b9b1d47d20770de291d379a5f079918f7d2f205855f226c3708a0a3f0"
+    },
+    {
+      "file": "src-tauri/src/app/snippets/template.rs",
+      "sha256": "5782bc2d480fdb52904be874c504ef398dae9523ea087e1a2428e4efb0867f29"
+    },
+    {
+      "file": "src-tauri/src/app/specs.rs",
+      "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+    },
+    {
+      "file": "src-tauri/src/app/usage.rs",
+      "sha256": "a3e763a9ae463d764397dce63b865d8b1b96b89ac27e3573434693aca80ff391"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/history.rs",
+      "sha256": "cb8d3d59578971536e87217cc016353173c950e121281eaf6a99c075c69704f5"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/rex.rs",
+      "sha256": "8b4201db51420dc4db7d19d7002c4089047d0c623cc592c7d1b08bebe1446fa8"
+    },
+    {
+      "file": "src-tauri/src/cli_install.rs",
+      "sha256": "3fe50e5f1c8d150971b0ba7665aaf3188f5a97c7abad9eff5237ee3adfdcbe47"
+    },
+    {
+      "file": "src-tauri/src/geometry.rs",
+      "sha256": "a453df4e7de083c07bff1cb9df215740e36ba52e99e9869cbcf93ed583ed92c7"
+    },
+    {
+      "file": "src-tauri/src/input.rs",
+      "sha256": "8ce32fccfabfba614a311672c9ad370ba93613161a91c9f2b89616a9ce686a0f"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "src-tauri/src/integrations.rs",
+      "sha256": "01945b5480547021316c8e4a356a1cb344dea4552ba49b5d9b54617c48cc4f1f"
+    },
+    {
+      "file": "src-tauri/src/language.rs",
+      "sha256": "99c93d3bf225ce7355e88505007b59bf691bbc943fb01efefd4ba4f9881ed539"
+    },
+    {
+      "file": "src-tauri/src/lib.rs",
+      "sha256": "f26c37b09202e9ef6d0aaab108d486d420b9ca5d03163356fdeaa0b72c8d896d"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "sha256": "71a9a989d61eea5c9e36c8b89816934b8419be804f78418c865af927f4e42c9c"
+    },
+    {
+      "file": "src-tauri/src/permission_guide.rs",
+      "sha256": "91e203c35594a5d0f5d926bb8ae2405edbb1cfdeba4c2f1508d095695e00a162"
+    },
+    {
+      "file": "src-tauri/src/permission_guide/macos.rs",
+      "sha256": "c491ff2988a9e9fc400288891800247ad7e126ab43d63d74f6faf17cbeb94a2a"
+    },
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/process_guard.rs",
+      "sha256": "5c5e96ed4daee7b61923fb152043a436123c4843f908eb77fb148fa0e42695f9"
+    },
+    {
+      "file": "src-tauri/src/service_status.rs",
+      "sha256": "f83b9b6a1bbd0f442dae4a6c6ec9f3be3fbe2a03e93485477d68c92ea268218e"
+    },
+    {
+      "file": "src-tauri/src/shortcuts.rs",
+      "sha256": "62a741b41679d77799e346d3d89c4e821c51122e38f4a4760a78f2364c56c646"
+    },
+    {
+      "file": "src-tauri/src/status_menu.rs",
+      "sha256": "241ec18633938dd4c66e9a78e7c19efba6c84d4b8562dc5b2984baea9259dd01"
+    },
+    {
+      "file": "src-tauri/src/status_menu/macos.rs",
+      "sha256": "09ffb6d0b1e4ff3b6ec668d0272f310f949c6999201ed5a4ed94e663fc87a787"
+    },
+    {
+      "file": "src-tauri/src/terminal_guard.rs",
+      "sha256": "23cd3760009b23ae77f7a00baf35c454dccfe9f547ce5710f556b9e43dba9933"
+    },
+    {
+      "file": "src-tauri/src/updater.rs",
+      "sha256": "f7e33556354b7e4f7dd28e53b80e8ba9250f336387eccb3efc3605d89dbac029"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/ansi.rs",
+      "sha256": "d30aad7c2a7c493dc656a55576eafef96d514e33c17a23c5619f25d076e73b90"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/event.rs",
+      "sha256": "c89c8dd3e601a5a94c4276c06d9073ca93ea63b90a0689f8fb2e1fde33d46fbe"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/mod.rs",
+      "sha256": "af5aced9938f27982326922df8bd085f33f321aa4ef33c5934d625572096ef51"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/resize.rs",
+      "sha256": "f67595fa5a409a6fe2b2660daa0fd89f987ebcda01a4e7b356c8460e0962316a"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/row.rs",
+      "sha256": "65e864adc4e5e778aa713eabda4c50b8ead17be1ac0a9b03f8f52f7000cc9952"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/storage.rs",
+      "sha256": "48aee18cdefe6370e7e3a072120469302f8e85c413cc1d28251157ebc32561e9"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/tests.rs",
+      "sha256": "86d3bdbc65a07b36f44e4034425e4c144a98d62ecc916dfca233871e094477bd"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/index.rs",
+      "sha256": "d6884fa8cbc36701c8d82e220e9b494e1122ff8c5582cdff5b4cfdae1d41f08d"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/lib.rs",
+      "sha256": "c9a01d8c293499996a4a66f25b12ce0d4f9f5ecc25b0d0e190e1b98a7ea06521"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/cell.rs",
+      "sha256": "4df4c51aedbbdb307b7153c99fd2e3b16a9d80fb1e014d8eddcd678c5754fc8b"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/color.rs",
+      "sha256": "ef37877418f4ee9aed48c705cbed9d37e36c49324ad440cde8828828efd21126"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "t1、t2 的运行结论属于继承证据：本轮仅读取 task.json:59–61 的结果记录，未直接读取 /tmp/bgssh.CycwDT 下的原始日志或核验运行二进制身份。真实交互与当前源码的对应关系依赖主会话证据；不阻塞本轮获授权的静态审查，但本轮不独立证明运行通过。",
+    "快照身份以委派提供的 snapshot:ssh-prototype:ee6f6c548363285338f2088af90f396949e6ef260621ec2e396e4a1a1986b186 及 task.json review.files 为准。按分工，八个文件的 SHA256 由主会话单独校验，本轮未计算哈希；重复读取 connection.rs 与 term/mod.rs 的差异未见变化。此项不阻塞静态审查，最终文件与快照的字节一致性仍需主会话核验。",
+    "t2 的密码登录和 GUI 行为没有继承运行证据，task.json 已明确声明未验证。本轮可确认认证输入期间的静态隔离条件，但不将其表述为密码登录或 GUI 实测通过；不阻塞本轮原型静态审查。"
+  ],
+  "previous": [],
+  "checks": "实际模式：独立、只读静态审查；未运行测试、修改文件或变更任务状态。已从头按续页顺序完整读取 review.files 的八个文件，以及 task.json。额外完整读取 src-tauri/src/terminal_model.rs 和 src-tauri/src/bin/beluga-term.rs，并读取 ansi.rs:1190–1309 的 OSC 分派及 input_safety.rs:443–464 的租约实现。检查了相关 Git 差异和新增文件状态，新增三个文件以完整内容审查。保证映射如下：入口由 beluga-term.rs:95–103 按程序名转入 cli.rs:76–84，再进入 cli/ssh.rs；ssh.rs:26–54 限定参数、目标和交互终端，11–18 仅拼接固定且转义的远端脚本，54–76 交由系统 OpenSSH exec，保留其认证、信号和退出状态，并移除 BELUGA_* 环境。远端无二进制安装由 ssh-bootstrap.sh:3–10 与 remote.zsh 全文实现：只创建临时 .zshrc，使用已有 Zsh 补全系统、静态 Git 候选和远端 _files；正常加载时在读取用户 .zshrc 前移除临时文件。隔离链为 integration.zsh:8–24 的 PreExec、ssh.rs:61–72 的会话锁、term/mod.rs:814–817 的 NewCmd 锁检查、1930–1957 的会话 ID 校验，以及 terminal_model.rs:61–64 的快照拒绝。helper 输出消费者 beluga-term.rs:277–320 将无快照状态发布为 running；connection.rs:149–159 撤销租约并清空待确认插入，274–282 拒绝 running 期间迟到续租，244–257 在插入前再次要求有效快照和可用焦点。检查了远端伪造无作用域 NewCmd、迟到续租、认证失败、OpenSSH exec 失败、正常退出与断开这些反例及对应保护，未建立有证据的阻塞缺陷。恢复由 integration.zsh:25–52 在本地提示符解锁并发出新命令标记；broker 断开与重连由 connection.rs:189–207、287–307 撤销旧租约、递增 generation 并重发最新状态，按键消费在178–186校验 generation。Findings: none。",
+  "authorEvidence": "仅继承 .csl-agent-kit/tasks/tasks/ssh-prototype/task.json version 26 的 states、results 和 notes；不将其中声明当作本轮执行结果。t1 记录 Docker Alpine 3.23、OpenSSH、Zsh 5.9 下 git status、--short、带空格目录补全、远端 pwd、exit 17 原样返回，以及远端 .zshrc 哈希不变。t2 记录真实 helper PTY 配合模拟 broker，未收到远端 buffer/history，伪造 NewCmd 和 cat 中 Tab 未被接管，exit、~. 断开、无有效密钥后恢复本地 git sta；另记录 final 构建及 lease.log PASS、pnpm check、cargo build、Shell 语法和 git diff --check 通过。记录明确未运行项目单测、GUI 或密码登录。本轮在完成核心调用链检查后重新核对了这些结果记录。",
+  "limits": "范围限于 Linux Zsh 显式 beluga ssh 原型及其直接 helper 消费链，不覆盖普通 ssh、嵌套 SSH、tmux、screen 或未声明支持的 Shell。八个 scope 文件均已完整读取，上轮缺少 connection.rs 读取证据的覆盖缺口本轮已补足；没有既有 TR-ID 可处置。文档已明确远端 .zshenv 改写 ZDOTDIR、禁止启动文件及自定义 Tab 绑定的边界，未将这些已声明限制认定为缺陷。未直接访问临时运行日志、未复跑检查、未独立计算文件哈希；未发现必要静态证据缺失或可报告的阻塞问题。本结果不授予完成或发布许可。"
+}

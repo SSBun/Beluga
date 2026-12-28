@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "device-sync-plan",
+  "title": "多设备同步实施规划",
+  "version": 7,
+  "updatedAt": "2026-12-16T03:47:59.230Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T03:47:14.629Z",
+  "scope": "只读检查现有存储与发布约束，给出方案，不改应用。",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "明确同步范围、架构、冲突和安全策略、分阶段交付与验证。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-16T03:47:23.959Z",
+  "results": {
+    "t1": "在 5c56d61 核对 settings、smart、snippets、extensions、CLI 信任、历史和 usage 存储及事件消费者。片段有 ID，扩展缺稳定 ID，收藏依赖历史行。选择加密同步目录、逐项合并、两机离线验收。"
+  },
+  "childVersions": {},
+  "summary": "首版使用用户指定的同步目录，先做快捷键与精选设置，再按需加入全局片段。每设备独立加密变更文件，版本向量、删除标记、冲突保留；不迁移本机信任与历史。只读规划，未接入云服务，需真机验证。",
+  "review": {
+    "grade": "R0",
+    "reason": "只读规划，未修改交付文件。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "6d7e6cd315b49669dfa1596509fa82891ddcd480f30820a625032d21e2be5e6d",
+    "snapshot": "snapshot:device-sync-plan:6d7e6cd315b49669dfa1596509fa82891ddcd480f30820a625032d21e2be5e6d"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "对照当前保存、缓存和刷新路径复核方案，声明设备与云端验证仍属后续实施。",
+    "at": "2026-12-16T03:47:59.160Z"
+  },
+  "completedAt": "2026-12-16T03:47:59.230Z"
+}

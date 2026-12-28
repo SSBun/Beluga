@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "install-beluga-local",
+  "title": "安装 Beluga 到本机",
+  "version": 11,
+  "updatedAt": "2026-12-22T10:38:21.677Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T10:31:34.688Z",
+  "scope": "本机 macOS",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "app",
+      "description": "应用已安装并启动"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "bundle",
+      "description": "确认可用的应用包"
+    },
+    {
+      "id": "install",
+      "description": "安装并启动验证"
+    }
+  ],
+  "startedAt": "2026-12-22T10:31:56.105Z",
+  "states": {
+    "bundle": {
+      "status": "completed",
+      "startedAt": "2026-12-22T10:32:03.798Z",
+      "result": "Release 构建及本地签名成功",
+      "finishedAt": "2026-12-22T10:37:55.028Z"
+    },
+    "install": {
+      "status": "completed",
+      "startedAt": "2026-12-22T10:37:55.118Z",
+      "result": "安装后启动 PID 7652",
+      "finishedAt": "2026-12-22T10:38:20.825Z"
+    }
+  },
+  "results": {
+    "app": "/Applications/Beluga.app 1.0.0 (9)，codesign 严格验证通过，open 后进程路径匹配，pnpm check 通过。"
+  },
+  "childVersions": {},
+  "summary": "已安装并启动本地临时签名版，未公证，保留独立调试终端。",
+  "required": false,
+  "review": {
+    "reason": "明确的本机首次安装，无旧版覆盖，未更改授权或开发终端，可移除恢复，路径签名和进程已直接验证，无审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "3040f4422fe3450757351cfd43ee8b43aabdf1272f5c1244c9e58590f4185f1c",
+    "snapshot": "snapshot:install-beluga-local:3040f4422fe3450757351cfd43ee8b43aabdf1272f5c1244c9e58590f4185f1c"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "再次确认安装目录的 Beluga 进程仍在运行。",
+    "at": "2026-12-22T10:38:21.581Z"
+  },
+  "completedAt": "2026-12-22T10:38:21.677Z"
+}

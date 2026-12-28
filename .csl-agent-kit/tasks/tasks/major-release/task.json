@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "major-release",
   "title": "发布 Beluga 主版本",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "检查发布条件与准备版本"
+      "description": "检查发布条件与准备版本",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "publish",
-      "description": "执行发布与外部验证"
+      "description": "执行发布与外部验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:57:45.829Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "https://github.com/SSBun/Beluga/releases/tag/v1.0.0 已发布。ad-hoc 未公证，未执行实机升级。",
   "review": {
-    "grade": "R2",
     "reason": "正式版本与公开发布",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "CHANGELOG.md",
@@ -160,6 +165,12 @@
       "kind": "review",
       "text": "核对全部 15 文件与标签 SHA256 一致，CI 和公开清单与审查结论一致。变更记录底部比较链接仍旧，不影响发布。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:01:38.099Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

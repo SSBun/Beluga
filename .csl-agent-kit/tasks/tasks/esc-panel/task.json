@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "esc-panel",
   "title": "Esc 关闭补全面板",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "fix",
-      "description": "核对按键路由并修复关闭处理"
+      "description": "核对按键路由并修复关闭处理",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证关闭、输入和构建"
+      "description": "验证关闭、输入和构建",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:32:41.165Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "未安装、真实远程连接或运行测试套件。",
   "review": {
-    "grade": "R2",
     "reason": "跨终端输入和可见性",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "packages/autocomplete/src/hooks/keypress.ts",
@@ -191,6 +196,12 @@
       "kind": "review",
       "text": "五个文件哈希一致，已核对会话判断与 SSH 清除帧路径。前端模拟、PTY、构建与差异检查通过。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T09:41:21.222Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "beluga-public-updates",
+  "title": "Beluga 公开开发分享",
+  "version": 8,
+  "updatedAt": "2026-12-22T10:43:53.347Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T10:43:21.410Z",
+  "scope": "项目协作说明",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "flow",
+      "description": "记录英文草稿、素材、逐条批准与发布记录流程"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-22T10:43:21.485Z",
+  "results": {
+    "flow": "已核对 AGENTS.md 中的选题、英文草稿、素材隐私检查、逐帖批准、账号确认和发布后记录要求。"
+  },
+  "deliverables": [
+    {
+      "id": "guide",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "AGENTS.md",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "已写入本地项目说明，未发推。",
+  "required": false,
+  "review": {
+    "reason": "仅补充本项目可逆的编辑说明，保留原有授权边界与本地化要求，无自动执行或外部写入，已直接核对文本，无独立审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "sha256": "6459c297eab267fa99dd376695ae673c03188edcdb4ad34637707e6ef68c827a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6bca17075a8c7e20a61686bc52edb583e230462742f9011ec3180c2afbf61ff0",
+    "snapshot": "snapshot:beluga-public-updates:6bca17075a8c7e20a61686bc52edb583e230462742f9011ec3180c2afbf61ff0"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "原本地化章节保留，逐帖授权条款在文件中，pnpm check 通过。",
+    "at": "2026-12-22T10:43:53.250Z"
+  },
+  "completedAt": "2026-12-22T10:43:53.347Z"
+}

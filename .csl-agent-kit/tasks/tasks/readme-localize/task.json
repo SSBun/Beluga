@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "readme-localize",
   "title": "同步完整功能版十语言 README",
   "version": 21,
@@ -75,11 +75,17 @@
   "steps": [
     {
       "id": "write",
-      "description": "同步产品首页与译本"
+      "description": "同步产品首页与译本",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对十种语言、链接和渲染"
+      "description": "核对十种语言、链接和渲染",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T14:13:23.702Z",
@@ -241,9 +247,8 @@
   ],
   "summary": "完整功能版十语言产品 README 与相关导航。未改变子包及历史快照。未发布。",
   "review": {
-    "grade": "R1",
     "reason": "仅用户文档及截图资源，不改程序或发布配置。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "README.md",
@@ -340,5 +345,13 @@
     "evidence": "核实 17 项交付物，本地 GitHub 风格渲染，英语、德语和简中截图已检查。",
     "at": "2026-12-16T14:26:02.934Z"
   },
-  "completedAt": "2026-12-16T14:26:03.471Z"
+  "completedAt": "2026-12-16T14:26:03.471Z",
+  "notes": [
+    {
+      "at": "2026-12-16T14:26:02.934Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v20: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

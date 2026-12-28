@@ -1,0 +1,99 @@
+{
+  "taskId": "major-release",
+  "snapshot": "snapshot:major-release:55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072",
+  "files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "README.md",
+    "docs/i18n/de/README.md",
+    "docs/i18n/es/README.md",
+    "docs/i18n/fr/README.md",
+    "docs/i18n/ja/README.md",
+    "docs/i18n/ko/README.md",
+    "docs/i18n/pt-BR/README.md",
+    "docs/i18n/ru/README.md",
+    "docs/i18n/zh-CN/README.md",
+    "docs/i18n/zh-TW/README.md",
+    "package.json",
+    "src-tauri/tauri.conf.json"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Release version consistency for 1.0.0 build 9.",
+        "location": "Cargo.toml:6; package.json:3; src-tauri/tauri.conf.json:3; Cargo.lock:34,158,193,4348; scripts/release.mjs:21",
+        "observed": "The workspace, JavaScript package, Tauri configuration and all four local Cargo.lock packages specify 1.0.0. The macOS bundleVersion is 9. The release entry point rejects disagreement among the application version sources, malformed stable versions and invalid build numbers. All 6,752 lines of Cargo.lock were read in ordered continuations. The supplied prior build is 8; the current build is higher."
+      },
+      {
+        "requirement": "Provide current release notes and consistent download references across all ten READMEs.",
+        "location": "CHANGELOG.md:5; README.md:33; docs/i18n/{de,es,fr,ja,ko,pt-BR,ru,zh-CN,zh-TW}/README.md:33; scripts/release.mjs:33",
+        "observed": "The changelog contains a nonempty 1.0.0 section dated 2026-12-17, including the instruction to open new terminal sessions after upgrading. Every README identifies v1.0.0 and links to its release. All ten READMEs were read completely. Release notes are extracted from the unique current-version section and prefixed with the ad-hoc signing and no-notarization notice. Counterevidence: CHANGELOG.md:137 still bases Unreleased on v0.3.0 and has no 1.0.0 comparison definition; this is a documentation navigation omission, without a demonstrated blocking publication consequence."
+      },
+      {
+        "requirement": "Bind publication to the intended tag, source revision and both platform artifacts.",
+        "location": ".github/workflows/release.yml:15; scripts/release.mjs:41,74,130",
+        "observed": "Tag pushes enter preflight, then both architecture builds, then publication. Guards bind RELEASE_TAG, the peeled local tag, checkout HEAD and GITHUB_SHA. Draft creation additionally checks the remote peeled tag. Artifact verification requires exactly two architecture records, matching version/build/commit, expected asset names, sizes, hashes, checksums, notes and platform URLs. A missing architecture or mismatched record fails before publication."
+      },
+      {
+        "requirement": "Keep updater publication consistent with the configured public key, signed version and fixed endpoint.",
+        "location": "src-tauri/tauri.conf.json:13; src-tauri/updater.pub:1; scripts/release.mjs:30,101,195",
+        "observed": "The configured public key matches updater.pub, requireSignedVersion is true, and the endpoint is the GitHub latest/download/latest.json URL. Verification invokes the signature verifier with the expected release version for both architectures, including independently downloaded draft archives. The merged manifest contains both platform entries. Public asset bytes and the fixed endpoint are compared against the verified local artifacts after publication."
+      },
+      {
+        "requirement": "Handle existing releases, retries and concurrent workflow publication without overwriting public artifacts or rolling latest backward.",
+        "location": ".github/workflows/release.yml:10; scripts/release.mjs:122,150,157,166",
+        "observed": "Workflow callers A and B share release-stable concurrency with cancellation disabled, so their publication jobs cannot execute concurrently through this workflow. The script rejects an existing public release and versions not greater than latest. A resumed draft accepts existing assets only when their downloaded bytes match and rejects unknown assets. Public downloads retry HTTP 404 up to five attempts across await points. Other download errors terminate the run. A failure after publication leaves the release public, and a rerun refuses to overwrite it; the supplied owner evidence reports that this release completed its public checks successfully."
+      },
+      {
+        "requirement": "Assess the supplied publication evidence without treating it as native upgrade validation.",
+        "location": "Owner-supplied evidence for GitHub CI 49980125518, Release 49983546330 and v1.0.0",
+        "observed": "The reported successful workflow, peeled tag commit matching workflow SHA, stable public latest release with 11 assets, and matching fixed-endpoint manifest are consistent with the inspected workflow's two sets of five assets plus one merged manifest. The reported publication timestamp is consistent with the changelog date. These are inherited observations, not remote checks performed during this review, and do not establish native installation, upgrade or permission continuity."
+      }
+    ],
+    "risks": [
+      "For Target major-release, native 0.3.0 build 8 to 1.0.0 build 9 installation, restart and Accessibility permission continuity remain unverified. The owner explicitly excludes native upgrade testing; this does not block the requested static publication review.",
+      "Raw workflow logs, release API responses and downloaded artifacts were not supplied as inspectable files. Publication conclusions rely on the owner's stated evidence; this pass did not independently reproduce remote checksum or signature checks.",
+      "Historical 0.3.0 client configuration and updater implementation were outside the granted files, so compatibility of the old client with the new manifest was not independently established.",
+      "The available Git diff tools returned no changes for every inspected file and did not expose a historical 0.3.0-to-1.0.0 diff. Snapshot identity is delegated to the host; historical change attribution relies on the supplied packet."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined the owner-provided summary: CI 49980125518 and Release 49983546330 succeeded; v1.0.0 peeled to 2a3635a3d354f1f08d15e4a78a774079a6ccfeea matching workflow SHA; latest was public and stable with 11 assets, published 2026-12-17T05:48:26Z; curl matched the manifest digest, notes, platform URLs and signatures; workflow verified downloads, checksums and signatures. The owner reports no native upgrade, notarization or full-suite validation and only task-record changes in two later commits. No raw execution evidence was independently examined.",
+    "limits": "Read-only static review of all 15 review.files in snapshot:major-release:55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072, plus the three additionally granted release files. Every file was read from its beginning through all continuations. Checks performed were source inspection and per-file Git diff inspection; no tests, builds, remote operations or mutations were performed. Findings: none demonstrated at blocking severity within this scope. Application feature correctness, archive construction internals, signature-verifier implementation and native upgrade behavior were not covered."
+  },
+  "runId": "26143dae-d6fa-41d6-bd22-689a952a2cae",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "scripts/release.mjs",
+      "sha256": "3eed66a11ac87c403b5a328c6710ccc1ab1018625e341efe4117963321f83999",
+      "git": "da2c59f784ac1feee744d6a7261e52dc04a7d02232b3a4064fdcd05470004f9f"
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "sha256": "ce997f0e6a6ecfb921e966edfe0b846c7756b3e95235984e2e49f1d13b8b88f4",
+      "git": "71d194cb4917e6a0aa06c818670a036f07cc1c45619b59d077007b002ffa53b3"
+    },
+    {
+      "file": "src-tauri/updater.pub",
+      "sha256": "f9df76d0d73403b46c6bbe87e130c2c4af40900bb9d82bf1937a7c791e4d529a",
+      "git": "c56a359b4a94f5ca7b9713222afb79dde0f7a76e497a22ed9c84f503bd445731"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "For Target major-release, native 0.3.0 build 8 to 1.0.0 build 9 installation, restart and Accessibility permission continuity remain unverified. The owner explicitly excludes native upgrade testing; this does not block the requested static publication review.",
+    "Raw workflow logs, release API responses and downloaded artifacts were not supplied as inspectable files. Publication conclusions rely on the owner's stated evidence; this pass did not independently reproduce remote checksum or signature checks.",
+    "Historical 0.3.0 client configuration and updater implementation were outside the granted files, so compatibility of the old client with the new manifest was not independently established.",
+    "The available Git diff tools returned no changes for every inspected file and did not expose a historical 0.3.0-to-1.0.0 diff. Snapshot identity is delegated to the host; historical change attribution relies on the supplied packet."
+  ],
+  "previous": [],
+  "checks": "Release version consistency for 1.0.0 build 9. (Cargo.toml:6; package.json:3; src-tauri/tauri.conf.json:3; Cargo.lock:34,158,193,4348; scripts/release.mjs:21): The workspace, JavaScript package, Tauri configuration and all four local Cargo.lock packages specify 1.0.0. The macOS bundleVersion is 9. The release entry point rejects disagreement among the application version sources, malformed stable versions and invalid build numbers. All 6,752 lines of Cargo.lock were read in ordered continuations. The supplied prior build is 8; the current build is higher.\nProvide current release notes and consistent download references across all ten READMEs. (CHANGELOG.md:5; README.md:33; docs/i18n/{de,es,fr,ja,ko,pt-BR,ru,zh-CN,zh-TW}/README.md:33; scripts/release.mjs:33): The changelog contains a nonempty 1.0.0 section dated 2026-12-17, including the instruction to open new terminal sessions after upgrading. Every README identifies v1.0.0 and links to its release. All ten READMEs were read completely. Release notes are extracted from the unique current-version section and prefixed with the ad-hoc signing and no-notarization notice. Counterevidence: CHANGELOG.md:137 still bases Unreleased on v0.3.0 and has no 1.0.0 comparison definition; this is a documentation navigation omission, without a demonstrated blocking publication consequence.\nBind publication to the intended tag, source revision and both platform artifacts. (.github/workflows/release.yml:15; scripts/release.mjs:41,74,130): Tag pushes enter preflight, then both architecture builds, then publication. Guards bind RELEASE_TAG, the peeled local tag, checkout HEAD and GITHUB_SHA. Draft creation additionally checks the remote peeled tag. Artifact verification requires exactly two architecture records, matching version/build/commit, expected asset names, sizes, hashes, checksums, notes and platform URLs. A missing architecture or mismatched record fails before publication.\nKeep updater publication consistent with the configured public key, signed version and fixed endpoint. (src-tauri/tauri.conf.json:13; src-tauri/updater.pub:1; scripts/release.mjs:30,101,195): The configured public key matches updater.pub, requireSignedVersion is true, and the endpoint is the GitHub latest/download/latest.json URL. Verification invokes the signature verifier with the expected release version for both architectures, including independently downloaded draft archives. The merged manifest contains both platform entries. Public asset bytes and the fixed endpoint are compared against the verified local artifacts after publication.\nHandle existing releases, retries and concurrent workflow publication without overwriting public artifacts or rolling latest backward. (.github/workflows/release.yml:10; scripts/release.mjs:122,150,157,166): Workflow callers A and B share release-stable concurrency with cancellation disabled, so their publication jobs cannot execute concurrently through this workflow. The script rejects an existing public release and versions not greater than latest. A resumed draft accepts existing assets only when their downloaded bytes match and rejects unknown assets. Public downloads retry HTTP 404 up to five attempts across await points. Other download errors terminate the run. A failure after publication leaves the release public, and a rerun refuses to overwrite it; the supplied owner evidence reports that this release completed its public checks successfully.\nAssess the supplied publication evidence without treating it as native upgrade validation. (Owner-supplied evidence for GitHub CI 49980125518, Release 49983546330 and v1.0.0): The reported successful workflow, peeled tag commit matching workflow SHA, stable public latest release with 11 assets, and matching fixed-endpoint manifest are consistent with the inspected workflow's two sets of five assets plus one merged manifest. The reported publication timestamp is consistent with the changelog date. These are inherited observations, not remote checks performed during this review, and do not establish native installation, upgrade or permission continuity.",
+  "authorEvidence": "Examined the owner-provided summary: CI 49980125518 and Release 49983546330 succeeded; v1.0.0 peeled to 2a3635a3d354f1f08d15e4a78a774079a6ccfeea matching workflow SHA; latest was public and stable with 11 assets, published 2026-12-17T05:48:26Z; curl matched the manifest digest, notes, platform URLs and signatures; workflow verified downloads, checksums and signatures. The owner reports no native upgrade, notarization or full-suite validation and only task-record changes in two later commits. No raw execution evidence was independently examined.",
+  "limits": "Read-only static review of all 15 review.files in snapshot:major-release:55560633e5398c8c25895c8a4451dcade511084a8bb4fcbe2e22e05731aca072, plus the three additionally granted release files. Every file was read from its beginning through all continuations. Checks performed were source inspection and per-file Git diff inspection; no tests, builds, remote operations or mutations were performed. Findings: none demonstrated at blocking severity within this scope. Application feature correctness, archive construction internals, signature-verifier implementation and native upgrade behavior were not covered."
+}

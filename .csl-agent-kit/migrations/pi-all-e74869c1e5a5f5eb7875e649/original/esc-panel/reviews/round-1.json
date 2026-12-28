@@ -1,0 +1,155 @@
+{
+  "taskId": "esc-panel",
+  "snapshot": "snapshot:esc-panel:38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2",
+  "files": [
+    "packages/autocomplete/src/hooks/keypress.ts",
+    "packages/autocomplete/src/state/index.ts",
+    "packages/autocomplete/src/state/types.ts",
+    "src-tauri/shell/remote-panel.zsh",
+    "src-tauri/src/bin/beluga-term.rs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Escape dismisses visible local completion without mutating input, including when selection disappears.",
+        "location": "packages/autocomplete/src/hooks/keypress.ts:89-97; packages/autocomplete/src/actions.json:54-59; packages/autocomplete/src/App.tsx:283-305,436-439",
+        "observed": "Escape maps to hideAutocomplete. Its callback reads current store state before the selected-item guard and changes only visibility to DISMISSED. It calls neither insertion nor terminal-state mutation. A different-session notification cannot dismiss the current session. The renderer treats DISMISSED as hidden and stops requesting bound-key interception. Counterexample checked: an empty selection does not prevent dismissal once the notification reaches this callback."
+      },
+      {
+        "requirement": "Delayed completion results remain dismissed, while later edits can resume completion.",
+        "location": "packages/autocomplete/src/state/index.ts:227-233,334-375,513-518; packages/autocomplete/src/parser/hooks.ts:39-69",
+        "observed": "Suggestion updates do not recompute while DISMISSED, and successful parser results preserve DISMISSED after other visibility rules. Buffer or session changes release dismissal to HIDDEN_UNTIL_KEYPRESS, allowing subsequent parsing to show suggestions under existing visibility rules. Parser-effect cleanup rejects superseded success and failure callbacks. Counterexamples checked: a late parser success cannot reopen an unchanged dismissed buffer; a later edit is not permanently trapped in DISMISSED. Parser errors retain the existing reset-to-hidden recovery behavior."
+      },
+      {
+        "requirement": "Escape dismisses the SSH completion panel without changing the edit buffer or cursor, and subsequent edits can refresh it.",
+        "location": "src-tauri/shell/remote-panel.zsh:15-32,71-101,140-188",
+        "observed": "The Escape widget records the dismissed buffer, clears choices, emits RemotePanel=0 and returns without assigning BUFFER, LBUFFER or cursor state. Redraw of the unchanged buffer returns early, and a late stream response checks the dismissed buffer before refreshing. An edited buffer refreshes choices and clears dismissal. Binding installation preserves custom widgets; inactive or repeated Escape falls back to the original widget. Finish and disconnect paths clear choices and draw the cleared frame."
+      },
+      {
+        "requirement": "SSH dismissal reaches the actual panel consumer.",
+        "location": "crates/alacritty_terminal/src/ansi.rs:1263-1265; crates/alacritty_terminal/src/term/mod.rs:1931-1934; src-tauri/src/bin/beluga-term.rs:327-330; src-tauri/src/app.rs:420-431,1343-1367; src/autocomplete-host.ts:32-35; packages/autocomplete/src/components/RemotePanel.tsx:6-17",
+        "observed": "RemotePanel=0 clears the terminal model's remote frame because it lacks the required separator. The terminal wrapper publishes the changed panel, the broker clears the session frame, and its polling loop emits a null ssh-panel event and leaves remote positioning. The host forwards that event to React, whose listener clears remoteFrame. Counterexample checked: the zero frame is not retained as a renderable remote suggestion frame."
+      },
+      {
+        "requirement": "Escape interception respects session permissions and preserves fallback and recovery paths.",
+        "location": "src-tauri/src/bin/beluga-term.rs:35-89,409-418; src-tauri/src/bin/beluga-term/connection.rs:244-301,349-368,444-477; src-tauri/src/input_safety.rs:24-47; src-tauri/src/app.rs:450-462,1333-1370",
+        "observed": "The snippet-marker exception applies only to hideAutocomplete. Shortcut and history-picker exclusions remain. Bindings depend on an active lease and focus; consumption rechecks generation, focus and lease validity. Failed consumption forwards the original bytes. Broker rejection uses passthrough. Disconnect closes and revokes interception; reconnect increments generation and starts with a revoked lease. SSH running state prevents late frontend interception heartbeats from arming local completion bindings."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "The owner reports matching SHA256 values for all five snapshot files, offline React callback/store checks covering session isolation, empty selection, late parsing and next-space recovery, and isolated zsh PTY checks in emacs/vi modes showing RemotePanel=0 with buffer ls and cursor 2 retained. The owner also reports successful pnpm check/build, cargo check for bins, zsh syntax and diff checks. These are inherited observations, not checks executed during this pass; raw logs were not supplied.",
+    "limits": "Read-only review of snapshot:esc-panel:38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2. All five review.files were read completely in continuation order, and their diffs plus relevant callers, rendering, SSH transport and lease recovery paths were inspected. Snapshot hash identity relies on the host's reported verification; available tools did not independently compute hashes. No tests, GUI interaction or real SSH session were run. The reported prior pass had no findings, and the supplied ledger contains no TR-IDs to account for. Findings: none."
+  },
+  "runId": "f59de659-e67b-4daa-b33c-1f9d356e25dd",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    },
+    {
+      "file": "packages/autocomplete/src/components/RemotePanel.tsx",
+      "sha256": "93f309c391d8029276c43df5c74f0c4f05750ecbbf736a49894fc7aad8e05cb9"
+    },
+    {
+      "file": "src-tauri/src/bin/beluga-term/connection.rs",
+      "sha256": "2a32ef43f968de44641bd00094ceef0dcd23693258460fe4c6f58df5733c2410"
+    },
+    {
+      "file": "src-tauri/src/app.rs",
+      "sha256": "af5aeb0b9e413cfc4c4600805c8a2a746229e059192f5ddf5fd5a99a5bdc5ab2"
+    },
+    {
+      "file": "packages/autocomplete/src/App.tsx",
+      "sha256": "762ad919e750e7a7c64d7fc9b62daf1a5e20e41cb52fa86d074c1cbd654448fa"
+    },
+    {
+      "file": "packages/autocomplete/src/actions.json",
+      "sha256": "8187a780cceb477a6f343f785ea7221378bff270eb58f859e2d621f9bfef066b"
+    },
+    {
+      "file": "packages/autocomplete/src/actions.ts",
+      "sha256": "167256c0c128a68c1500be692e028ebfaea39cf366d46e58bb213a3ff138aff0"
+    },
+    {
+      "file": "packages/autocomplete/src/hooks/inputLease.ts",
+      "sha256": "4346f6a68674da4ef10dfdb9840e215f5f0c7bccc74d247457f28bf3d449d6fd"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+    },
+    {
+      "file": "packages/autocomplete/src/beluga/hooks.ts",
+      "sha256": "b9846f7f927e3ec7f0bee76f496d1e2558607e280b271939e0848a053397a147"
+    },
+    {
+      "file": "src-tauri/src/terminal_model.rs",
+      "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/ansi.rs",
+      "sha256": "c34be3e2db0a46fab07673c8223cdfb0a08fc1c636b310f014489ed2fb8545a5"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/event.rs",
+      "sha256": "c89c8dd3e601a5a94c4276c06d9073ca93ea63b90a0689f8fb2e1fde33d46fbe"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/mod.rs",
+      "sha256": "af5aced9938f27982326922df8bd085f33f321aa4ef33c5934d625572096ef51"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/resize.rs",
+      "sha256": "f67595fa5a409a6fe2b2660daa0fd89f987ebcda01a4e7b356c8460e0962316a"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/row.rs",
+      "sha256": "65e864adc4e5e778aa713eabda4c50b8ead17be1ac0a9b03f8f52f7000cc9952"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/storage.rs",
+      "sha256": "48aee18cdefe6370e7e3a072120469302f8e85c413cc1d28251157ebc32561e9"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/grid/tests.rs",
+      "sha256": "86d3bdbc65a07b36f44e4034425e4c144a98d62ecc916dfca233871e094477bd"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/index.rs",
+      "sha256": "d6884fa8cbc36701c8d82e220e9b494e1122ff8c5582cdff5b4cfdae1d41f08d"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/lib.rs",
+      "sha256": "c9a01d8c293499996a4a66f25b12ce0d4f9f5ecc25b0d0e190e1b98a7ea06521"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/cell.rs",
+      "sha256": "4df4c51aedbbdb307b7153c99fd2e3b16a9d80fb1e014d8eddcd678c5754fc8b"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/color.rs",
+      "sha256": "ef37877418f4ee9aed48c705cbed9d37e36c49324ad440cde8828828efd21126"
+    },
+    {
+      "file": "crates/alacritty_terminal/src/term/mod.rs",
+      "sha256": "3bcbe73d5a4b3c0dc6b00e0b37d059f618bb8bd064da462a53ce9fc059e15c6e"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Escape dismisses visible local completion without mutating input, including when selection disappears. (packages/autocomplete/src/hooks/keypress.ts:89-97; packages/autocomplete/src/actions.json:54-59; packages/autocomplete/src/App.tsx:283-305,436-439): Escape maps to hideAutocomplete. Its callback reads current store state before the selected-item guard and changes only visibility to DISMISSED. It calls neither insertion nor terminal-state mutation. A different-session notification cannot dismiss the current session. The renderer treats DISMISSED as hidden and stops requesting bound-key interception. Counterexample checked: an empty selection does not prevent dismissal once the notification reaches this callback.\nDelayed completion results remain dismissed, while later edits can resume completion. (packages/autocomplete/src/state/index.ts:227-233,334-375,513-518; packages/autocomplete/src/parser/hooks.ts:39-69): Suggestion updates do not recompute while DISMISSED, and successful parser results preserve DISMISSED after other visibility rules. Buffer or session changes release dismissal to HIDDEN_UNTIL_KEYPRESS, allowing subsequent parsing to show suggestions under existing visibility rules. Parser-effect cleanup rejects superseded success and failure callbacks. Counterexamples checked: a late parser success cannot reopen an unchanged dismissed buffer; a later edit is not permanently trapped in DISMISSED. Parser errors retain the existing reset-to-hidden recovery behavior.\nEscape dismisses the SSH completion panel without changing the edit buffer or cursor, and subsequent edits can refresh it. (src-tauri/shell/remote-panel.zsh:15-32,71-101,140-188): The Escape widget records the dismissed buffer, clears choices, emits RemotePanel=0 and returns without assigning BUFFER, LBUFFER or cursor state. Redraw of the unchanged buffer returns early, and a late stream response checks the dismissed buffer before refreshing. An edited buffer refreshes choices and clears dismissal. Binding installation preserves custom widgets; inactive or repeated Escape falls back to the original widget. Finish and disconnect paths clear choices and draw the cleared frame.\nSSH dismissal reaches the actual panel consumer. (crates/alacritty_terminal/src/ansi.rs:1263-1265; crates/alacritty_terminal/src/term/mod.rs:1931-1934; src-tauri/src/bin/beluga-term.rs:327-330; src-tauri/src/app.rs:420-431,1343-1367; src/autocomplete-host.ts:32-35; packages/autocomplete/src/components/RemotePanel.tsx:6-17): RemotePanel=0 clears the terminal model's remote frame because it lacks the required separator. The terminal wrapper publishes the changed panel, the broker clears the session frame, and its polling loop emits a null ssh-panel event and leaves remote positioning. The host forwards that event to React, whose listener clears remoteFrame. Counterexample checked: the zero frame is not retained as a renderable remote suggestion frame.\nEscape interception respects session permissions and preserves fallback and recovery paths. (src-tauri/src/bin/beluga-term.rs:35-89,409-418; src-tauri/src/bin/beluga-term/connection.rs:244-301,349-368,444-477; src-tauri/src/input_safety.rs:24-47; src-tauri/src/app.rs:450-462,1333-1370): The snippet-marker exception applies only to hideAutocomplete. Shortcut and history-picker exclusions remain. Bindings depend on an active lease and focus; consumption rechecks generation, focus and lease validity. Failed consumption forwards the original bytes. Broker rejection uses passthrough. Disconnect closes and revokes interception; reconnect increments generation and starts with a revoked lease. SSH running state prevents late frontend interception heartbeats from arming local completion bindings.",
+  "authorEvidence": "The owner reports matching SHA256 values for all five snapshot files, offline React callback/store checks covering session isolation, empty selection, late parsing and next-space recovery, and isolated zsh PTY checks in emacs/vi modes showing RemotePanel=0 with buffer ls and cursor 2 retained. The owner also reports successful pnpm check/build, cargo check for bins, zsh syntax and diff checks. These are inherited observations, not checks executed during this pass; raw logs were not supplied.",
+  "limits": "Read-only review of snapshot:esc-panel:38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2. All five review.files were read completely in continuation order, and their diffs plus relevant callers, rendering, SSH transport and lease recovery paths were inspected. Snapshot hash identity relies on the host's reported verification; available tools did not independently compute hashes. No tests, GUI interaction or real SSH session were run. The reported prior pass had no findings, and the supplied ledger contains no TR-IDs to account for. Findings: none."
+}

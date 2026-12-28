@@ -1,0 +1,196 @@
+{
+  "schema": "task/v2",
+  "id": "ssh-panel",
+  "title": "F10.2 SSH 原生补全面板",
+  "version": 14,
+  "updatedAt": "2026-12-16T04:37:38.831Z",
+  "status": "blocked",
+  "createdAt": "2026-12-16T04:17:30.951Z",
+  "scope": "显式 beluga ssh 单层 Linux Zsh，会话隔离、原生面板、远端候选及回填",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "panel",
+      "description": "输入时自动展示远端命令、参数、目录候选，复用 Beluga 面板样式与选择操作"
+    },
+    {
+      "id": "safe",
+      "description": "远端数据不触发本地查询，认证和运行期不接管，退出恢复，实测并记录边界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对面板、Shell 与数据边界"
+    },
+    {
+      "id": "build",
+      "description": "接入远端候选及选择"
+    },
+    {
+      "id": "qa",
+      "description": "验证与审查"
+    }
+  ],
+  "startedAt": "2026-12-16T04:17:40.430Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:17:40.557Z",
+      "result": "锁内只传远端候选和选中位置，ZLE 负责回填，原生面板按焦点和光标定位，不接入本地解析器。",
+      "finishedAt": "2026-12-16T04:18:59.769Z"
+    },
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:18:59.875Z",
+      "result": "接入独立 OSC、活动会话面板、内置 git 说明及远端 ZLE 快捷键；Rex 已展示并回填。仅改动 SSH 相关链路。",
+      "finishedAt": "2026-12-16T04:28:25.746Z"
+    },
+    "qa": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:28:25.851Z",
+      "result": "真实 Rex + Docker 两种外观共 18 个窗口状态通过，PTY 口令隔离、断开、恢复及构建通过。",
+      "finishedAt": "2026-12-16T04:29:33.594Z"
+    }
+  },
+  "results": {
+    "panel": "/tmp/bgpanel.2a9O/classic-final、modern-final，Rex 真实窗口各 9 个状态，Docker Alpine Zsh 输入 git st，Ctrl+N 选择 status、Tab 接受，内置说明和参数可见，远端目录含空格路径经 pwd 确认。截图 selected.png、modern-selected.png、dir.png。限简单行尾和部分命令。",
+    "safe": "/tmp/bgpanel.2a9O/ptyfinal 两个 PASS。真实 SSH 加密私钥、helper+模拟 broker 无远端 buffer/history/key，正常退出、强制断开、认证失败恢复本地。实际 Rex Ctrl+G 关闭及退出恢复通过。pnpm check 373 条十语言、子项目 tsc、vite、cargo build 和 diff 通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": "src-tauri/src/cli/ssh.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": "src-tauri/shell/remote-panel.zsh",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": "crates/alacritty_terminal/src/ansi.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": "crates/alacritty_terminal/src/term/mod.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": "src-tauri/src/terminal_model.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": "src-tauri/src/bin/beluga-term.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": "src-tauri/src/app.rs",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": "src/autocomplete-host.ts",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": "packages/autocomplete/src/App.tsx",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": "packages/autocomplete/src/components/RemotePanel.tsx",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": "packages/autocomplete/src/beluga/icons.ts",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "f11",
+      "kind": "file",
+      "path": "docs/终端集成.md",
+      "targetIds": [
+        "panel",
+        "safe"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "远端 ZLE 持有按键与回填，面板只接收候选及索引。未跑项目测试套件、GUI 多标签、账户密码或复杂引用。并行设备同步工作涉及 app.rs，保留其改动。",
+  "notes": [
+    {
+      "at": "2026-12-16T04:37:38.831Z",
+      "kind": "block",
+      "text": "R2 宿主连续拒收：a38e0565 与 1e1a1be9 覆盖不足，b7c2cc66 覆盖十二文件但输出含 JSON 外文字未登记。无已确认阻塞缺陷，需有效完整独立报告才能完成。12 项 SHA256 均匹配；Rex 双标签补验 /tmp/bgpanel.2a9O/multi.log，a1/a2 与 b1/b2 截图分别同哈希，远端补齐未改本地。最终 pnpm check、子项目 tsc、cargo build、diff 通过，临时容器和密钥已清理。",
+      "planRevision": 1
+    }
+  ],
+  "reason": "R2 宿主连续拒收：a38e0565 与 1e1a1be9 覆盖不足，b7c2cc66 覆盖十二文件但输出含 JSON 外文字未登记。无已确认阻塞缺陷，需有效完整独立报告才能完成。12 项 SHA256 均匹配；Rex 双标签补验 /tmp/bgpanel.2a9O/multi.log，a1/a2 与 b1/b2 截图分别同哈希，远端补齐未改本地。最终 pnpm check、子项目 tsc、cargo build、diff 通过，临时容器和密钥已清理。"
+}

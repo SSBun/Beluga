@@ -1,0 +1,308 @@
+{
+  "schema": "task/v2",
+  "id": "ssh-environment",
+  "title": "SSH 与本地补全共享环境架构",
+  "version": 17,
+  "updatedAt": "2026-12-16T05:10:54.486Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T04:42:49.402Z",
+  "scope": "以环境隔离数据，复用静态规格和语法，远端候选和安全回填，受控动态数据及验证。保留现有 SSH 及并行同步工作。",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "engine",
+      "description": "按环境共享语法与规格，SSH 无需逐命令硬编码，能展示并接受跨 CLI 及允许的静态规则候选"
+    },
+    {
+      "id": "isolation",
+      "description": "远程文件和命令来自远端，禁用不受控生成器和本地回退，验证隔离、取消及恢复"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核对解析器、数据源和安全回填通道"
+    },
+    {
+      "id": "implement",
+      "description": "实现环境适配及共享规则"
+    },
+    {
+      "id": "verify",
+      "description": "跨命令验收及独立审查"
+    }
+  ],
+  "startedAt": "2026-12-16T04:43:06.954Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:43:07.078Z",
+      "result": "复用同一参数状态机。专用 SSH Unix 通道隔离静态查询，禁本机执行和项目查询；远端 ZLE 按模板查询并回填。",
+      "finishedAt": "2026-12-16T04:45:26.794Z"
+    },
+    "implement": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:45:26.899Z",
+      "result": "共用参数状态机，专用 SSH 转发和 ZLE 数据源，显式单扩展授权。",
+      "finishedAt": "2026-12-16T05:05:59.172Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T05:05:59.288Z",
+      "result": "Rex 与 Docker 19 个状态；前台切换复测两组截图一致；模拟 broker PTY 退出、强断、认证失败恢复。构建通过。",
+      "finishedAt": "2026-12-16T05:06:20.409Z"
+    }
+  },
+  "results": {
+    "engine": "当前调试构建，/tmp/bgenv.8cEU/results 真实 Rex 显示七种 CLI、docker container ls --all、授权 production，回填 docker logs。未覆盖全部规格。共享状态机仅用静态部分。",
+    "isolation": "/tmp/bgenv.8cEU/{results,tabs2.log,iso} 远端目录和命令、未授权扩展隐藏、取消、前台原始 Tab、三类退出恢复；初次多窗口未见面板，显式前置 Rex 后两组截图分别一致。模拟 broker 验证认证失败，未测 sudo 和账户密码，未运行单测。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "packages/autocomplete-parser/src/environment.ts",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "packages/autocomplete-parser/src/parseArguments.ts",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "packages/autocomplete/src/remoteEnvironment.ts",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "packages/autocomplete/src/components/RemotePanel.tsx",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "src-tauri/src/app/ssh_environment.rs",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": "src-tauri/src/app.rs",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "path": "src-tauri/src/app/extensions.rs",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file7",
+      "kind": "file",
+      "path": "src-tauri/src/cli/ssh.rs",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file8",
+      "kind": "file",
+      "path": "src-tauri/shell/remote-panel.zsh",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file9",
+      "kind": "file",
+      "path": "src-tauri/shell/remote.zsh",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    },
+    {
+      "id": "file10",
+      "kind": "file",
+      "path": "docs/终端集成.md",
+      "targetIds": [
+        "engine",
+        "isolation"
+      ]
+    }
+  ],
+  "summary": "共享规格和远程数据隔离。需要 SSH 套接字转发，拒绝时沿用 Zsh。构建和现场验证通过，动态程序未启用。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨 SSH、ZLE、解析器及权限隔离",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/终端集成.md",
+        "sha256": "2d6ac2c9f5727b6af43bec7aedc64edcba8bf2fd8d64437ff476f64166a9ba79",
+        "git": "d4594736822d434f7db9f58eb7833b776217540943158df1ca383da412d5ee93"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/environment.ts",
+        "sha256": "aa03be96905e6c34a94cc667b45a357f8c98ed1abcef65e32605b0cb944f222a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/parseArguments.ts",
+        "sha256": "7b9fdaf1b9559c40b17a89736c4e5d47fe58cff45631c34325318443beec52cd",
+        "git": "6241849fa12716f6da600ea8e237561b23f9f9278fb50c7005428e41ef401046"
+      },
+      {
+        "file": "packages/autocomplete/src/components/RemotePanel.tsx",
+        "sha256": "93f309c391d8029276c43df5c74f0c4f05750ecbbf736a49894fc7aad8e05cb9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "packages/autocomplete/src/remoteEnvironment.ts",
+        "sha256": "6ac1a511c11c26ea87d60083fcae097db5225d65ed4f0f167c90513ef33420e4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/shell/remote-panel.zsh",
+        "sha256": "7c98b0839cb10698e1e209b0ca63a79ba90d6932380050c9b3fbac9d06a9a18b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/shell/remote.zsh",
+        "sha256": "39267189ced8f9cdc41cfc593c17f1acd5a5c94beb54e72b37077483ef5c72ff",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "65a525bdf1b38b745435b9f21ef77166d46da062e3d2f0e0c48741dd56fd661e",
+        "git": "19a3e00f695990a18b490958e7ad287696463de82bc7237af8118825d46c7218"
+      },
+      {
+        "file": "src-tauri/src/app/extensions.rs",
+        "sha256": "3b7a5b32e73d27ad5b18398491f6dc3c5ab4948e387d3cd635a9fb2d97f84a76",
+        "git": "cf02d76a87f6567cb32195fe68dc7aa58042c8894b214e633776856112ce3820"
+      },
+      {
+        "file": "src-tauri/src/app/ssh_environment.rs",
+        "sha256": "98be4cbc39178d3bac060b89d0610fd3d70ab4de9d52fa5c85e4ad25b9c44b25",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/cli/ssh.rs",
+        "sha256": "fdecb4f71f56c0ad1df030c2f638ebdd5430a331ecd5fcac3c013d8828e57764",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c",
+    "snapshot": "snapshot:ssh-environment:6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c",
+    "extra": [
+      {
+        "file": "src-tauri/src/terminal_model.rs",
+        "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/connection.rs",
+        "sha256": "c3c7b31fce820999cb1fe986f4a205194de6f9f945a2e20fc076143a0b397e2a"
+      },
+      {
+        "file": "src-tauri/shell/ssh-bootstrap.sh",
+        "sha256": "1c01af1f5d60670575bc6d4720bb4613d002316035e80dc463f181dbe6a1bada"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/term/mod.rs",
+        "sha256": "3bcbe73d5a4b3c0dc6b00e0b37d059f618bb8bd064da462a53ce9fc059e15c6e"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term.rs",
+        "sha256": "e0d2bbf3f41601beea5df6f2de2019c9e3bb6c458acc17b8545f98dff8b9ae80"
+      },
+      {
+        "file": "packages/autocomplete-parser/src/loadHelpers.ts",
+        "sha256": "79ce22219ccddf78836336f9f8645c522323ccf5be6bed8ebad4ab4898a17f09"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/ansi.rs",
+        "sha256": "c34be3e2db0a46fab07673c8223cdfb0a08fc1c636b310f014489ed2fb8545a5"
+      },
+      {
+        "file": "src-tauri/shell/integration.zsh",
+        "sha256": "93aca57be6f627e0bf59ac0fc90a4ac9d3573ac70e6d5ec7ce136a76fc20ab65"
+      },
+      {
+        "file": "src/autocomplete-host.ts",
+        "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+      },
+      {
+        "file": "packages/autocomplete/src/App.tsx",
+        "sha256": "762ad919e750e7a7c64d7fc9b62daf1a5e20e41cb52fa86d074c1cbd654448fa"
+      },
+      {
+        "file": "src-tauri/src/app/specs.rs",
+        "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+      },
+      {
+        "file": "src-tauri/src/cli.rs",
+        "sha256": "a99d05566f5fdc2021822391dac86c70b1b817629b21d395a83e0f26f2895b87"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T05:10:44.753Z",
+      "kind": "review",
+      "text": "独立复核 11 文件及终端锁、重连和输入路径，无阻塞发现。已对照真实 Rex 和 PTY 日志，未将静态审查当作运行验证。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "1396182f-df80-4d71-a0f3-4691355cec64",
+      "snapshot": "snapshot:ssh-environment:6aa6e8c6c0557d5d37cb58372a7e13939e4c13c89b9f18284d6ce32bbafdc66c",
+      "outcome": "no blocking findings",
+      "archiveHash": "e94499e164d9d08baba43acf0b6280de5a682926e2588883efa49a94b9b073c7"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "11 项审查哈希均匹配，最终 pnpm check 373×10、Zsh 语法、rustfmt、diff 检查通过；构建及 Rex 与 PTY 结果见目标，QA 虚拟机与密钥已删除。未运行单测。",
+    "at": "2026-12-16T05:10:54.119Z"
+  },
+  "completedAt": "2026-12-16T05:10:54.486Z"
+}

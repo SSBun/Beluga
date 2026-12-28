@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-explain",
   "title": "Git 补全视频操作讲解",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "caption",
-      "description": "加入讲解与阅读停顿"
+      "description": "加入讲解与阅读停顿",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "inspect",
-      "description": "核对画面、解码及原件"
+      "description": "核对画面、解码及原件",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T04:19:28.362Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "本地英文静音版，按 Git 演示固定时间提示。",
   "review": {
-    "grade": "R1",
     "reason": "本地视频文案与节奏变更，可直接检查，无应用行为变更。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "tools/promo-demo/Compose.swift",
@@ -77,5 +82,13 @@
     "evidence": "film-70F589B5-50CA-4312-89AA-7A1F3D0B6D83 完整解码 633 帧，10.55 秒 1080p60。实录 2.2、2.8 秒切换，4.5 秒收起，六帧确认说明与草稿。原件和上一版五项 SHA256 不变，三张海报逐字节一致，Swift、bash -n、pnpm check、git diff --check 通过。",
     "at": "2026-12-20T04:20:56.914Z"
   },
-  "completedAt": "2026-12-20T04:20:57.063Z"
+  "completedAt": "2026-12-20T04:20:57.063Z",
+  "notes": [
+    {
+      "at": "2026-12-20T04:20:56.914Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

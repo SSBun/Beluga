@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "sync-folder",
+  "title": "F13 首版加密目录同步",
+  "version": 31,
+  "updatedAt": "2026-12-16T04:51:43.895Z",
+  "status": "blocked",
+  "createdAt": "2026-12-16T04:20:34.665Z",
+  "scope": "设置快捷键及可选全局片段和扩展，离线、冲突、恢复、双端基准。",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本地优先加密同步与安全合并"
+    },
+    {
+      "id": "t2",
+      "description": "设置入口、自动手动同步、恢复和验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "core",
+      "description": "实现加密与合并"
+    },
+    {
+      "id": "app",
+      "description": "接入应用和验证"
+    }
+  ],
+  "startedAt": "2026-12-16T04:20:46.078Z",
+  "states": {
+    "core": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:48:40.678Z",
+      "result": "重新验证双端及跨作用域两种选择通过。",
+      "finishedAt": "2026-12-16T04:48:43.690Z"
+    },
+    "app": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:48:43.827Z",
+      "result": "核对并行新增 SSH 读取方法未覆盖同步写入与校验；构建和模拟交互通过。",
+      "finishedAt": "2026-12-16T04:48:49.100Z"
+    }
+  },
+  "results": {
+    "t1": "双端临时目录 1000 对象、独立修改、删除、同项与同触发词冲突、作用域变更两种选择、检查点中断、密钥错误和篡改通过。未接入真实云盘。",
+    "t2": "pnpm check 373 条十语言，pnpm build、cargo build --offline --locked -p beluga --bins、diff 检查通过。jsdom 模拟 IPC 已验证创建、类别、冲突、中文切德文、断开。未实测原生目录对话框与钥匙串。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T04:37:52.730Z",
+      "kind": "reset",
+      "text": "独立审查返回格式无效，核实其指出的项目片段 ID 碰撞并修复后重新复核。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T04:48:19.340Z",
+      "kind": "reset",
+      "text": "并行 SSH 在审查中修改了 app.rs 和 extensions.rs，需重新固定快照。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T04:51:43.895Z",
+      "kind": "block",
+      "text": "当前快照两轮独立审查 a34733d6 和 8a4086f2 均因文件覆盖不足返回 incomplete。需独立审查完整覆盖当前 28 文件并登记有效报告后再终验。自查及模拟基准已通过，不将审查计为通过。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "summary": "已修复跨作用域片段重复 ID 和选择失败恢复。并行 SSH 改动影响了前一快照，重新核对现有共享文件。自查通过，真实云端传输未测。",
+  "reason": "当前快照两轮独立审查 a34733d6 和 8a4086f2 均因文件覆盖不足返回 incomplete。需独立审查完整覆盖当前 28 文件并登记有效报告后再终验。自查及模拟基准已通过，不将审查计为通过。"
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-cross-app",
   "title": "PromoKit v0.2 跨进程采集",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "隔离窗口和采集逻辑"
+      "description": "隔离窗口和采集逻辑",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "record",
-      "description": "实录验证并回收演示会话"
+      "description": "实录验证并回收演示会话",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T02:49:21.613Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "限定双窗口和手动裁剪区域，无跨进程4K或60fps保证。",
   "review": {
-    "grade": "R1",
     "reason": "独立本机演示工具，显式限定两窗，核实输出及清理，未改应用和权限。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "tools/promo-demo/Demo.swift",
@@ -72,5 +77,13 @@
     "evidence": "现场核对 Rex PID 15180 窗口 56012、Beluga PID 71414 面板 56016，拒绝设置窗 56015。330D398D-7E03-4A6F-9D82-87D3627FEA9C 输出 PNG 和 MP4 1920×1080，ffprobe H264 5.7 秒 226 帧，抽帧和截图含候选及文档，片尾保留 git co 关闭面板。已回收演示会话、窗口和隔离实例，原有 Rex 会话 ID 集合一致，原 Beluga 健康。Swift 编译、模拟模式 4K、pnpm check 通过。",
     "at": "2026-12-20T02:55:12.379Z"
   },
-  "completedAt": "2026-12-20T02:55:12.513Z"
+  "completedAt": "2026-12-20T02:55:12.513Z",
+  "notes": [
+    {
+      "at": "2026-12-20T02:55:12.379Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

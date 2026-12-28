@@ -1,0 +1,11 @@
+{"id":"feature-commits","version":1,"type":"task.created","at":"2026-12-16T08:00:19.008Z","change":{"status":"pending","planRevision":1}}
+{"id":"feature-commits","version":2,"type":"task.start","at":"2026-12-16T08:00:19.088Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"feature-commits","version":3,"type":"task.node","at":"2026-12-16T08:01:00.413Z","change":{"status":"in_progress","planRevision":1,"nodeId":"split","nodeStatus":"in_progress"}}
+{"id":"feature-commits","version":4,"type":"task.node","at":"2026-12-16T08:02:46.089Z","change":{"status":"in_progress","planRevision":1,"nodeId":"split","nodeStatus":"completed"}}
+{"id":"feature-commits","version":5,"type":"task.node","at":"2026-12-16T08:02:46.199Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"feature-commits","version":6,"type":"task.node","at":"2026-12-16T08:02:46.314Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"feature-commits","version":7,"type":"task.result","at":"2026-12-16T08:02:46.429Z","change":{"status":"in_progress","planRevision":1,"targetId":"git"}}
+{"id":"feature-commits","version":8,"type":"task.note","at":"2026-12-16T08:02:46.545Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"feature-commits","version":9,"type":"task.assess","at":"2026-12-16T08:02:46.668Z","change":{"status":"in_review","planRevision":1}}
+{"id":"feature-commits","version":10,"type":"task.verify","at":"2026-12-16T08:02:46.838Z","change":{"status":"in_review","planRevision":1}}
+{"id":"feature-commits","version":11,"type":"task.complete","at":"2026-12-16T08:02:47.019Z","change":{"status":"completed","planRevision":1}}

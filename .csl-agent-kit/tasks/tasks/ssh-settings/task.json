@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "ssh-settings",
   "title": "SSH 远程补全设置页",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入设置和启动条件"
+      "description": "接入设置和启动条件",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "qa",
-      "description": "核验布局、设置和构建"
+      "description": "核验布局、设置和构建",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:17:34.358Z",
@@ -154,9 +160,8 @@
   ],
   "summary": "SSH 设置页位于终端集成后，开关仅影响新连接。十种语言，未运行单测。",
   "review": {
-    "grade": "R1",
     "reason": "复用现有设置存储与启动条件的独立偏好项，不改变 SSH 协议或授权。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "src-tauri/src/app.rs",
@@ -233,5 +238,13 @@
     "evidence": "构建和 381 条十语言检查通过，WebKit 热切换和 CLI 四种状态验证通过。未跑测试套件。",
     "at": "2026-12-16T06:20:41.733Z"
   },
-  "completedAt": "2026-12-16T06:20:42.118Z"
+  "completedAt": "2026-12-16T06:20:42.118Z",
+  "notes": [
+    {
+      "at": "2026-12-16T06:20:41.733Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

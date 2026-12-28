@@ -1,0 +1,110 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:b26bd1c3104acffa4d0b7f22ad8e32e8df211c5f6b8d8b7f2862fbd7ae0bb015",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b26bd1c3104acffa4d0b7f22ad8e32e8df211c5f6b8d8b7f2862fbd7ae0bb015",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Broker reconnection must preserve the replacement session and its focus state.",
+        "location": "src-tauri/src/app.rs:437-442",
+        "trigger": "An old registered connection exits its read loop and is delayed before cleanup. The helper reconnects using the same session ID and its replacement connection registers a buffer or focus event. The old connection then resumes cleanup.",
+        "impact": "Severity: medium. Cleanup unconditionally removes the session, focus report and context by session ID, and can clear the replacement connection's active status. The replacement transport remains connected, so reconnect recovery has lost caller-visible state without detecting another transport failure. Completion can disappear until subsequent events reconstruct the session and focus.",
+        "fix": "Associate registration and cleanup with a connection generation or writer identity. Remove session and focus state only if the disconnecting connection still owns that registration, and perform the ownership check and removal atomically."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Rapid keyboard input may coalesce into one terminal buffer update without being classified as a paste.",
+        "location": "src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/echo.rs:22-55; packages/autocomplete/src/beluga/buffer-change.ts:12-18",
+        "observed": "Forwarded printable input is accumulated and matched against append-only buffer deltas. A matching delta receives typedEcho, which overrides the size heuristic when the buffer changes. Counterevidence: correlation deliberately expires after 250 ms, limits individual reads to eight bytes and accumulated input to sixteen bytes, and rejects non-ASCII input; those cases retain heuristic classification."
+      },
+      {
+        "requirement": "Bracketed paste must remain isolated from key interception and keyboard echo hints, including split delimiters.",
+        "location": "src-tauri/src/input.rs:46-69; src-tauri/src/bin/beluga-term.rs:386-390",
+        "observed": "The router retains partial start delimiters and end-delimiter suffixes, forwards paste contents without matching bindings, and exposes paste state. Echo recording requires a complete unchanged forwarded read outside paste state; delimiter bytes also fail the printable-input check. Counterevidence: suppression of typedEcho does not itself identify every paste to the frontend classifier; short changes can still satisfy its single-edit heuristic."
+      },
+      {
+        "requirement": "Missing Rex focus reports should have a guarded recovery path.",
+        "location": "src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/app.rs:270-320; src-tauri/src/bin/beluga-term/connection.rs:262-280",
+        "observed": "Startup queries the selected Rex pane off the PTY threads. Subsequent typed echoes can request another query when the broker has no active session. Acceptance checks the selected pane, frontmost terminal program, live session writer, non-running nonempty buffer, deadline and focus revision. Counterevidence: recovery intentionally does not replace an existing active session, and command failure or missing Rex environment returns no focus result."
+      },
+      {
+        "requirement": "Delayed Rex replies must not override newer focus or command transitions.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:89-96,164-179,215-234,262-280; src-tauri/src/app.rs:304-324,400-405",
+        "observed": "Helper focus epochs change on focus events, running transitions and reconnects. Query workers check the epoch before sending; acceptance acknowledgements check it again. Broker focus events invalidate pending probes and advance a shared revision, while running transitions clear the probe. Counterevidence: these protections do not guard the separate disconnect cleanup ownership problem reported as TR-1."
+      },
+      {
+        "requirement": "Session recovery and transport failures must release interception and avoid replaying keyboard hints.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:187-237,323-357; src-tauri/src/input_safety.rs:246-293,442-463; src-tauri/src/app.rs:437-442",
+        "observed": "Interception requires a live socket and fresh lease. Disconnect closes the transport and revokes the lease; reconnect resets pending insertion and echo state, increments generation, and marks replayed buffers restored with typedEcho false. Notification queue overflow closes the transport. Counterexample: old broker cleanup removes replacement registration by ID without an ownership guard, as reported in TR-1."
+      },
+      {
+        "requirement": "Classification and asynchronous parsing must preserve current notification semantics.",
+        "location": "proto/bridge.proto:663-670; src/bridge-contract.ts:19-21; packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:364-370",
+        "observed": "The protocol carries typedEcho, notification routing preserves the value, and the subscription classifies each notification before parsing. Identical large buffers retain their classification. Parser effect cleanup suppresses superseded success and error callbacks, and large changes hide completion unless just inserted. Restored classification takes precedence over typedEcho."
+      }
+    ],
+    "risks": [
+      "Target: live Rex GUI behavior. No live GUI evidence was supplied or independently obtained, so actual pane selection, accessibility caret behavior and focus-event delivery remain unverified; verification of that integration is blocked in this read-only pass.",
+      "Target: paste classification. Short unmarked paste is an explicitly accepted indistinguishable case. The inspected classifier also has no explicit bracketed-paste provenance field; the verified isolation guarantee concerns routing and echo hints."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined the supplied author summary reporting an isolated real zsh PTY with simulated broker and Rex, merged -a marked typedEcho=true, split bracketed paste without the hint, and delayed replies suppressed after newer focus. The summary also reports classifier checks, offline locked Rust binary builds, protocol build, frontend check/build and diff checks passing. No underlying logs or version-specific test artifacts were supplied; these are inherited observations, not independently executed checks.",
+    "limits": "Actual mode: one read-only review pass. Read every supplied file from its beginning through all continuations, and inspected relevant Git diffs. No tests, builds, edits or task-state changes were performed. Snapshot identity is delegated to the host as requested. Findings: one supported session recovery defect. Review scope was the supplied completion, input, Rex focus, protocol and frontend state paths; unrelated repository code was not audited."
+  },
+  "runId": "35f077c0-f79d-48f5-ab1c-70f201ea2b87",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e",
+      "git": "585e2df51adb295e2892687bca09dc2b953dc9c62b86ae49855ce8687f1774cd"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Broker reconnection must preserve the replacement session and its focus state. at src-tauri/src/app.rs:437-442. An old registered connection exits its read loop and is delayed before cleanup. The helper reconnects using the same session ID and its replacement connection registers a buffer or focus event. The old connection then resumes cleanup. → Severity: medium. Cleanup unconditionally removes the session, focus report and context by session ID, and can clear the replacement connection's active status. The replacement transport remains connected, so reconnect recovery has lost caller-visible state without detecting another transport failure. Completion can disappear until subsequent events reconstruct the session and focus.. Associate registration and cleanup with a connection generation or writer identity. Remove session and focus state only if the disconnecting connection still owns that registration, and perform the ownership check and removal atomically."
+  ],
+  "risks": [
+    "Target: live Rex GUI behavior. No live GUI evidence was supplied or independently obtained, so actual pane selection, accessibility caret behavior and focus-event delivery remain unverified; verification of that integration is blocked in this read-only pass.",
+    "Target: paste classification. Short unmarked paste is an explicitly accepted indistinguishable case. The inspected classifier also has no explicit bracketed-paste provenance field; the verified isolation guarantee concerns routing and echo hints."
+  ],
+  "previous": [],
+  "checks": "Rapid keyboard input may coalesce into one terminal buffer update without being classified as a paste. (src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/echo.rs:22-55; packages/autocomplete/src/beluga/buffer-change.ts:12-18): Forwarded printable input is accumulated and matched against append-only buffer deltas. A matching delta receives typedEcho, which overrides the size heuristic when the buffer changes. Counterevidence: correlation deliberately expires after 250 ms, limits individual reads to eight bytes and accumulated input to sixteen bytes, and rejects non-ASCII input; those cases retain heuristic classification.\nBracketed paste must remain isolated from key interception and keyboard echo hints, including split delimiters. (src-tauri/src/input.rs:46-69; src-tauri/src/bin/beluga-term.rs:386-390): The router retains partial start delimiters and end-delimiter suffixes, forwards paste contents without matching bindings, and exposes paste state. Echo recording requires a complete unchanged forwarded read outside paste state; delimiter bytes also fail the printable-input check. Counterevidence: suppression of typedEcho does not itself identify every paste to the frontend classifier; short changes can still satisfy its single-edit heuristic.\nMissing Rex focus reports should have a guarded recovery path. (src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/app.rs:270-320; src-tauri/src/bin/beluga-term/connection.rs:262-280): Startup queries the selected Rex pane off the PTY threads. Subsequent typed echoes can request another query when the broker has no active session. Acceptance checks the selected pane, frontmost terminal program, live session writer, non-running nonempty buffer, deadline and focus revision. Counterevidence: recovery intentionally does not replace an existing active session, and command failure or missing Rex environment returns no focus result.\nDelayed Rex replies must not override newer focus or command transitions. (src-tauri/src/bin/beluga-term/connection.rs:89-96,164-179,215-234,262-280; src-tauri/src/app.rs:304-324,400-405): Helper focus epochs change on focus events, running transitions and reconnects. Query workers check the epoch before sending; acceptance acknowledgements check it again. Broker focus events invalidate pending probes and advance a shared revision, while running transitions clear the probe. Counterevidence: these protections do not guard the separate disconnect cleanup ownership problem reported as TR-1.\nSession recovery and transport failures must release interception and avoid replaying keyboard hints. (src-tauri/src/bin/beluga-term/connection.rs:187-237,323-357; src-tauri/src/input_safety.rs:246-293,442-463; src-tauri/src/app.rs:437-442): Interception requires a live socket and fresh lease. Disconnect closes the transport and revokes the lease; reconnect resets pending insertion and echo state, increments generation, and marks replayed buffers restored with typedEcho false. Notification queue overflow closes the transport. Counterexample: old broker cleanup removes replacement registration by ID without an ownership guard, as reported in TR-1.\nClassification and asynchronous parsing must preserve current notification semantics. (proto/bridge.proto:663-670; src/bridge-contract.ts:19-21; packages/autocomplete/src/beluga/hooks.ts:126-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:364-370): The protocol carries typedEcho, notification routing preserves the value, and the subscription classifies each notification before parsing. Identical large buffers retain their classification. Parser effect cleanup suppresses superseded success and error callbacks, and large changes hide completion unless just inserted. Restored classification takes precedence over typedEcho.",
+  "authorEvidence": "Examined the supplied author summary reporting an isolated real zsh PTY with simulated broker and Rex, merged -a marked typedEcho=true, split bracketed paste without the hint, and delayed replies suppressed after newer focus. The summary also reports classifier checks, offline locked Rust binary builds, protocol build, frontend check/build and diff checks passing. No underlying logs or version-specific test artifacts were supplied; these are inherited observations, not independently executed checks.",
+  "limits": "Actual mode: one read-only review pass. Read every supplied file from its beginning through all continuations, and inspected relevant Git diffs. No tests, builds, edits or task-state changes were performed. Snapshot identity is delegated to the host as requested. Findings: one supported session recovery defect. Review scope was the supplied completion, input, Rex focus, protocol and frontend state paths; unrelated repository code was not audited."
+}

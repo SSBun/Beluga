@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "fork-four",
   "title": "使用 ghacker 创建四个 Beluga Fork",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "select",
-      "description": "筛选可用账户"
+      "description": "筛选可用账户",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "fork",
-      "description": "逐一创建并核验"
+      "description": "逐一创建并核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T06:07:24.641Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "ghacker CLI 参数错位，改用其内置 fork_repo，逐一验证身份。GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。",
   "review": {
-    "grade": "R0",
     "reason": "仅远程 Fork，未改项目源码，API 直接核实",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "d139c4a5d1fdab0bc57c7e5741ba1c31e78e6da3151fd2cd667ed66f6f672437",
@@ -61,5 +66,13 @@
     "evidence": "GitHub API 逐一验证 Sylas404、RuiDeep、James7450、Julian7450 的 Beluga 均为公开 Fork，parent.full_name=SSBun/Beluga。",
     "at": "2026-12-17T06:09:21.342Z"
   },
-  "completedAt": "2026-12-17T06:09:21.412Z"
+  "completedAt": "2026-12-17T06:09:21.412Z",
+  "notes": [
+    {
+      "at": "2026-12-17T06:09:21.342Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "beluga-first-x",
   "title": "发布首条 Beluga 推文",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "核对账号和内容"
+      "description": "核对账号和内容",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "send",
-      "description": "发出并记录"
+      "description": "发出并记录",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T11:08:47.989Z",
@@ -86,5 +92,13 @@
     "evidence": "记录与详情页链接一致，pnpm check 通过",
     "at": "2026-12-22T11:11:19.311Z"
   },
-  "completedAt": "2026-12-22T11:11:19.441Z"
+  "completedAt": "2026-12-22T11:11:19.441Z",
+  "notes": [
+    {
+      "at": "2026-12-22T11:11:19.311Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

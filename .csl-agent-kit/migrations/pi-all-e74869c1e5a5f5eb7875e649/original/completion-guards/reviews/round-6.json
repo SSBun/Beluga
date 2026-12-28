@@ -1,0 +1,117 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:b3a227fd6745f9e5a444c54a8383bbbeee0855cc10919be5f60f609d90e88d61",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b3a227fd6745f9e5a444c54a8383bbbeee0855cc10919be5f60f609d90e88d61",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-3",
+        "requirement": "Completion insertion must reject a stale buffer, including when newer raw input has been forwarded but has not yet appeared in terminal output.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:196-209,348-385; src-tauri/src/bin/beluga-term/echo.rs:16-22; src-tauri/src/bin/beluga-term.rs:281-317",
+        "trigger": "Forward the raw batch 'ax' at a prompt containing 'ls'. A feasible ZLE widget sequence delays the first redraw until after 250 ms, redraws 'lsa', then delays processing or redrawing x. The output thread reads the current input revision and publishes 'lsa'. Echo::consume expires the entire correlation buffer, so publish_at sees no pending echo and clears awaiting_edit even though x remains unreflected. During the second delay, accepting a completion calculated for 'lsa' passes the expected-buffer, revision, latest-event and model checks and is enqueued behind x.",
+        "impact": "Severity: medium. Newer input can still be overwritten. For example, insertion text '\\bOK' calculated for 'lsa' reaches ZLE after x and changes 'lsax' into 'lsaOK', deleting x. The new locking correctly prevents input from overtaking the final validation, but the earlier partial redraw incorrectly declares all queued input reflected.",
+        "fix": "Separate optional, expiring typed-echo classification from the correctness state used to permit insertion. Do not treat an expired or absent echo hint plus any changed snapshot as acknowledgment of all forwarded input. Retain a conservative pending-input barrier until an authoritative acknowledgment establishes that the relevant input has been processed. Extend the controlled PTY check to cover multiple forwarded characters with a partial redraw after the echo-hint timeout and a completion accepted before the remaining character is reflected."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Replacement connections must survive delayed cleanup from an older connection.",
+        "location": "src-tauri/src/app.rs:150-237,470-483",
+        "observed": "Registration, dispatch and cleanup share a per-session ownership mutex and accept-order generation. If replacement B registers before old reader A cleans up, A observes a different generation and returns without removing B's session, focus or context. If A cleans up first, B registers afterward. The ownership guard remains held through the dependent mutations, blocking the previous TR-1 interleaving."
+      },
+      {
+        "requirement": "Delayed bracketed-paste prefixes and asynchronous rejection must deliver Escape at most once and preserve paste routing.",
+        "location": "src-tauri/src/input.rs:12-26,67-85,148-198; src-tauri/src/bin/beluga-term/connection.rs:242-254,301-343; src-tauri/src/app.rs:450-462",
+        "observed": "The router and broker-rejection path share PrefixDelivery's mutex-protected delivered flag. When rejection A enqueues Escape first, reconstruction B skips that delivered prefix; when B claims reconstruction first, A does not enqueue Escape again. Remaining marker bytes put the router into pasting mode, where embedded Tab is forwarded. prefixHandled removes the connection's pending entry without independently forwarding bytes. These guards address the supplied TR-2 duplicate-Escape scenario."
+      },
+      {
+        "requirement": "Final insertion validation and raw-input enqueue must be serialized.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:174-185,348-385; src-tauri/src/input_safety.rs:364-433",
+        "observed": "Raw-input caller B enqueues and increments input_revision under the connection-state lock. Insertion caller A captures the revision, then holds both model and connection-state locks through final validation and enqueue. B completing between A's snapshot and final lock causes revision rejection; B arriving after final validation waits until A enqueues. A single PTY worker preserves queue order across partial writes. Counterevidence: the pending-input barrier can nevertheless be cleared by a partial delayed redraw, as detailed in TR-3."
+      },
+      {
+        "requirement": "Merged typing must retain typed classification without reclassifying paste or restored buffers as typing.",
+        "location": "src-tauri/src/bin/beluga-term/echo.rs:25-58; src-tauri/src/bin/beluga-term/connection.rs:196-220,274-281; proto/bridge.proto:663-670; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:124-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:368-370",
+        "observed": "Short printable forwarded input is correlated with appended output and propagated through typedEcho into buffer classification. Restored classification takes precedence, reconnect replay clears typedEcho, and unchanged large changes retain their classification. Parser effects discard obsolete asynchronous results. Echo correlation intentionally expires after 250 ms; that limit is acceptable as classification evidence but is also used by the insertion barrier, producing TR-3."
+      },
+      {
+        "requirement": "Missing Rex focus may recover without allowing an obsolete focus query to override newer focus state.",
+        "location": "src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:138-147,309-328; src-tauri/src/app.rs:301-367; src-tauri/src/platform.rs:267-315",
+        "observed": "Startup focus applies only while focus remains unknown. Recovery probes require typed output, no active broker session and a matching helper focus epoch. Acceptance checks probe identity, age, frontmost Rex, current writer, prompt state and a global focus revision before claiming the active session. Live focus events invalidate the local probe and advance the global revision; helper focus changes also invalidate the asynchronous selected-pane response. Failed or malformed Rex queries produce no recovery claim."
+      },
+      {
+        "requirement": "Transport failure and recovery must preserve input delivery and invalidate obsolete completion interception.",
+        "location": "src-tauri/src/bin/beluga-term.rs:164-178,365-373; src-tauri/src/bin/beluga-term/connection.rs:260-282,387-420; src-tauri/src/input_safety.rs:246-293,377-431",
+        "observed": "Initial broker or guardian failure falls back to a regular shell. Raw-input enqueue failure retains pending_write for retry. Connection recovery revokes the lease, advances generation and focus epoch, clears pending insertion and prefix bookkeeping, and marks replayed buffers restored. PTY writes retain unwritten suffixes on timeout. These checks do not eliminate the partial-redraw acknowledgment defect in TR-3."
+      }
+    ],
+    "risks": [
+      "The supplied PTY results do not cover a multi-character input batch whose first partial redraw occurs after the 250 ms echo timeout while later input remains unreflected. The completion-guards Target remains affected by TR-3; this pass established the path statically but did not execute that additional PTY scenario.",
+      "Live Rex GUI and accessibility behavior was not exercised. The selected-pane and frontmost-application checks were inspected, but actual missing-focus recovery and caret placement in a live GUI remain unverified."
+    ],
+    "previous": [
+      "TR-1: Resolved for the supplied delayed-cleanup scenario. The per-session ownership mutex and generation check serialize replacement registration with old-reader cleanup.",
+      "TR-2: Resolved for the supplied asynchronous-rejection duplicate-Escape scenario. Shared PrefixDelivery state makes reconstruction and rejection mutually exclusive deliveries.",
+      "TR-3: Substantive progress, still open. The original snapshot-to-enqueue interleaving is blocked by shared locking and revision validation, but partial delayed output can clear awaiting_edit before all forwarded input is reflected."
+    ],
+    "authorEvidence": "Examined the owner's supplied summary: isolated real-zsh PTY checks reportedly rejected STALE for expected ls, accepted OK for expected lsx, and ended with lsxOK; delayed paste-marker checks reportedly preserved abc Tab def without acceptance for rejection before and after reconstruction; merged -a reportedly carried typedEcho=true; stale focus was reportedly suppressed; builds, pnpm check and diff check reportedly passed. These are inherited observations, not checks rerun in this pass. No underlying test logs or harness artifacts were supplied.",
+    "limits": "Read-only re-review of the supplied completion-guards snapshot. Read every listed file from the beginning through all continuations, inspected relevant Git diffs and traced the supplied entry points, threads, locks, queue writes, retries and recovery paths. No tests, commands that mutate state, or live GUI checks were run. Snapshot identity is delegated to the host as specified; this pass did not independently compute the fingerprint. Findings: one supported blocking defect, retaining the existing TR-3 ID."
+  },
+  "runId": "91254d50-c0b9-436c-a7c5-3e991a249879",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-3: Completion insertion must reject a stale buffer, including when newer raw input has been forwarded but has not yet appeared in terminal output. at src-tauri/src/bin/beluga-term/connection.rs:196-209,348-385; src-tauri/src/bin/beluga-term/echo.rs:16-22; src-tauri/src/bin/beluga-term.rs:281-317. Forward the raw batch 'ax' at a prompt containing 'ls'. A feasible ZLE widget sequence delays the first redraw until after 250 ms, redraws 'lsa', then delays processing or redrawing x. The output thread reads the current input revision and publishes 'lsa'. Echo::consume expires the entire correlation buffer, so publish_at sees no pending echo and clears awaiting_edit even though x remains unreflected. During the second delay, accepting a completion calculated for 'lsa' passes the expected-buffer, revision, latest-event and model checks and is enqueued behind x. → Severity: medium. Newer input can still be overwritten. For example, insertion text '\\bOK' calculated for 'lsa' reaches ZLE after x and changes 'lsax' into 'lsaOK', deleting x. The new locking correctly prevents input from overtaking the final validation, but the earlier partial redraw incorrectly declares all queued input reflected.. Separate optional, expiring typed-echo classification from the correctness state used to permit insertion. Do not treat an expired or absent echo hint plus any changed snapshot as acknowledgment of all forwarded input. Retain a conservative pending-input barrier until an authoritative acknowledgment establishes that the relevant input has been processed. Extend the controlled PTY check to cover multiple forwarded characters with a partial redraw after the echo-hint timeout and a completion accepted before the remaining character is reflected."
+  ],
+  "risks": [
+    "The supplied PTY results do not cover a multi-character input batch whose first partial redraw occurs after the 250 ms echo timeout while later input remains unreflected. The completion-guards Target remains affected by TR-3; this pass established the path statically but did not execute that additional PTY scenario.",
+    "Live Rex GUI and accessibility behavior was not exercised. The selected-pane and frontmost-application checks were inspected, but actual missing-focus recovery and caret placement in a live GUI remain unverified."
+  ],
+  "previous": [
+    "TR-1: Resolved for the supplied delayed-cleanup scenario. The per-session ownership mutex and generation check serialize replacement registration with old-reader cleanup.",
+    "TR-2: Resolved for the supplied asynchronous-rejection duplicate-Escape scenario. Shared PrefixDelivery state makes reconstruction and rejection mutually exclusive deliveries.",
+    "TR-3: Substantive progress, still open. The original snapshot-to-enqueue interleaving is blocked by shared locking and revision validation, but partial delayed output can clear awaiting_edit before all forwarded input is reflected."
+  ],
+  "checks": "Replacement connections must survive delayed cleanup from an older connection. (src-tauri/src/app.rs:150-237,470-483): Registration, dispatch and cleanup share a per-session ownership mutex and accept-order generation. If replacement B registers before old reader A cleans up, A observes a different generation and returns without removing B's session, focus or context. If A cleans up first, B registers afterward. The ownership guard remains held through the dependent mutations, blocking the previous TR-1 interleaving.\nDelayed bracketed-paste prefixes and asynchronous rejection must deliver Escape at most once and preserve paste routing. (src-tauri/src/input.rs:12-26,67-85,148-198; src-tauri/src/bin/beluga-term/connection.rs:242-254,301-343; src-tauri/src/app.rs:450-462): The router and broker-rejection path share PrefixDelivery's mutex-protected delivered flag. When rejection A enqueues Escape first, reconstruction B skips that delivered prefix; when B claims reconstruction first, A does not enqueue Escape again. Remaining marker bytes put the router into pasting mode, where embedded Tab is forwarded. prefixHandled removes the connection's pending entry without independently forwarding bytes. These guards address the supplied TR-2 duplicate-Escape scenario.\nFinal insertion validation and raw-input enqueue must be serialized. (src-tauri/src/bin/beluga-term/connection.rs:174-185,348-385; src-tauri/src/input_safety.rs:364-433): Raw-input caller B enqueues and increments input_revision under the connection-state lock. Insertion caller A captures the revision, then holds both model and connection-state locks through final validation and enqueue. B completing between A's snapshot and final lock causes revision rejection; B arriving after final validation waits until A enqueues. A single PTY worker preserves queue order across partial writes. Counterevidence: the pending-input barrier can nevertheless be cleared by a partial delayed redraw, as detailed in TR-3.\nMerged typing must retain typed classification without reclassifying paste or restored buffers as typing. (src-tauri/src/bin/beluga-term/echo.rs:25-58; src-tauri/src/bin/beluga-term/connection.rs:196-220,274-281; proto/bridge.proto:663-670; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:124-145; packages/autocomplete/src/parser/hooks.ts:39-69; packages/autocomplete/src/state/index.ts:368-370): Short printable forwarded input is correlated with appended output and propagated through typedEcho into buffer classification. Restored classification takes precedence, reconnect replay clears typedEcho, and unchanged large changes retain their classification. Parser effects discard obsolete asynchronous results. Echo correlation intentionally expires after 250 ms; that limit is acceptable as classification evidence but is also used by the insertion barrier, producing TR-3.\nMissing Rex focus may recover without allowing an obsolete focus query to override newer focus state. (src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:138-147,309-328; src-tauri/src/app.rs:301-367; src-tauri/src/platform.rs:267-315): Startup focus applies only while focus remains unknown. Recovery probes require typed output, no active broker session and a matching helper focus epoch. Acceptance checks probe identity, age, frontmost Rex, current writer, prompt state and a global focus revision before claiming the active session. Live focus events invalidate the local probe and advance the global revision; helper focus changes also invalidate the asynchronous selected-pane response. Failed or malformed Rex queries produce no recovery claim.\nTransport failure and recovery must preserve input delivery and invalidate obsolete completion interception. (src-tauri/src/bin/beluga-term.rs:164-178,365-373; src-tauri/src/bin/beluga-term/connection.rs:260-282,387-420; src-tauri/src/input_safety.rs:246-293,377-431): Initial broker or guardian failure falls back to a regular shell. Raw-input enqueue failure retains pending_write for retry. Connection recovery revokes the lease, advances generation and focus epoch, clears pending insertion and prefix bookkeeping, and marks replayed buffers restored. PTY writes retain unwritten suffixes on timeout. These checks do not eliminate the partial-redraw acknowledgment defect in TR-3.",
+  "authorEvidence": "Examined the owner's supplied summary: isolated real-zsh PTY checks reportedly rejected STALE for expected ls, accepted OK for expected lsx, and ended with lsxOK; delayed paste-marker checks reportedly preserved abc Tab def without acceptance for rejection before and after reconstruction; merged -a reportedly carried typedEcho=true; stale focus was reportedly suppressed; builds, pnpm check and diff check reportedly passed. These are inherited observations, not checks rerun in this pass. No underlying test logs or harness artifacts were supplied.",
+  "limits": "Read-only re-review of the supplied completion-guards snapshot. Read every listed file from the beginning through all continuations, inspected relevant Git diffs and traced the supplied entry points, threads, locks, queue writes, retries and recovery paths. No tests, commands that mutate state, or live GUI checks were run. Snapshot identity is delegated to the host as specified; this pass did not independently compute the fingerprint. Findings: one supported blocking defect, retaining the existing TR-3 ID."
+}

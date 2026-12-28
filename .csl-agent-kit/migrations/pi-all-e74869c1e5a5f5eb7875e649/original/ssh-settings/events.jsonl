@@ -1,0 +1,12 @@
+{"id":"ssh-settings","version":1,"type":"task.created","at":"2026-12-16T06:17:34.291Z","change":{"status":"pending","planRevision":1}}
+{"id":"ssh-settings","version":2,"type":"task.start","at":"2026-12-16T06:17:34.358Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-settings","version":3,"type":"task.node","at":"2026-12-16T06:17:54.054Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"in_progress"}}
+{"id":"ssh-settings","version":4,"type":"task.node","at":"2026-12-16T06:19:34.813Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"completed"}}
+{"id":"ssh-settings","version":5,"type":"task.node","at":"2026-12-16T06:19:34.929Z","change":{"status":"in_progress","planRevision":1,"nodeId":"qa","nodeStatus":"in_progress"}}
+{"id":"ssh-settings","version":6,"type":"task.node","at":"2026-12-16T06:20:40.848Z","change":{"status":"in_progress","planRevision":1,"nodeId":"qa","nodeStatus":"completed"}}
+{"id":"ssh-settings","version":7,"type":"task.describe","at":"2026-12-16T06:20:40.960Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-settings","version":8,"type":"task.result","at":"2026-12-16T06:20:41.069Z","change":{"status":"in_progress","planRevision":1,"targetId":"page"}}
+{"id":"ssh-settings","version":9,"type":"task.note","at":"2026-12-16T06:20:41.180Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"ssh-settings","version":10,"type":"task.assess","at":"2026-12-16T06:20:41.289Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-settings","version":11,"type":"task.verify","at":"2026-12-16T06:20:41.733Z","change":{"status":"in_review","planRevision":1}}
+{"id":"ssh-settings","version":12,"type":"task.complete","at":"2026-12-16T06:20:42.118Z","change":{"status":"completed","planRevision":1}}
