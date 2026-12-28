@@ -140,14 +140,47 @@ impl IntegrationManager {
         let script = shell_quote(&self.dir.join("shell/launch.zsh").to_string_lossy());
         format!("{BEGIN}[[ -r {script} ]] && source {script}\n{END}")
     }
+    // Keep the signed bundle as the source for diagnostics. A shell ancestor
+    // inside Beluga.app can be mistaken for the terminal by session switchers.
+    fn runtime_binary(&self) -> PathBuf {
+        if self.binary.ends_with("Contents/Resources/bin/beluga-term") {
+            self.dir.join("shell/beluga-term")
+        } else {
+            self.binary.clone()
+        }
+    }
+
+    fn sync_runtime(&self) -> Result<(), String> {
+        let runtime = self.runtime_binary();
+        if runtime == self.binary {
+            return Ok(());
+        }
+        if !is_executable(&self.binary) {
+            return Err("终端组件缺失或不可执行，未更新启动脚本".into());
+        }
+        let bytes = fs::read(&self.binary).map_err(|e| e.to_string())?;
+        if fs::symlink_metadata(&runtime).is_ok_and(|m| {
+            m.is_file() && m.permissions().mode() & 0o777 == 0o700 && m.len() == bytes.len() as u64
+        }) && fs::read(&runtime).is_ok_and(|current| current == bytes)
+        {
+            return Ok(());
+        }
+        // Replace the inode so running shells keep their current executable.
+        atomic_write(&runtime, &bytes, 0o700)
+    }
+
     fn script(&self, config: &Configuration) -> String {
+        self.script_for(config, &self.runtime_binary())
+    }
+
+    fn script_for(&self, config: &Configuration, path: &Path) -> String {
         let cases = config
             .enabled
             .iter()
             .map(|t| format!("  {}) export BELUGA_TERMINAL={} ;;", t.program(), t.id()))
             .collect::<Vec<_>>()
             .join("\n");
-        let binary = shell_quote(&self.binary.to_string_lossy());
+        let binary = shell_quote(&path.to_string_lossy());
         let socket = shell_quote(&self.dir.join("broker.sock").to_string_lossy());
         format!("# Beluga 管理的本地 zsh 入口，仅对所选终端生效。\n[[ -o interactive && -t 0 && -z ${{BELUGA_ACTIVE-}} && -z ${{SSH_CONNECTION-}} && -z ${{TMUX-}} && -z ${{STY-}} ]] || return 0\ncase ${{TERM_PROGRAM-}} in\n{cases}\n  *) return 0 ;;\nesac\nif [[ -x {binary} && -S {socket} ]] && {binary} --probe 2>/dev/null; then\n  exec {binary}\nfi\n")
     }
@@ -176,15 +209,14 @@ impl IntegrationManager {
         let Some(script) = read_optional(&path)? else {
             return Ok(LaunchScriptStatus::Missing);
         };
-        if script == self.script(&config).as_bytes() {
+        if script == self.script(&config).as_bytes() && is_executable(&self.runtime_binary()) {
             return Ok(LaunchScriptStatus::Ready);
         }
         let Some((binary, _)) = startup_probe(&script) else {
             return Ok(LaunchScriptStatus::Edited);
         };
-        let previous = Self::new(self.home.clone(), binary);
         let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
-        if !metadata.is_file() || previous.script(&config).as_bytes() != script {
+        if !metadata.is_file() || self.script_for(&config, &binary).as_bytes() != script {
             return Ok(LaunchScriptStatus::Edited);
         }
         Ok(LaunchScriptStatus::Moved {
@@ -197,6 +229,10 @@ impl IntegrationManager {
     pub(crate) fn repair_launch_script(&self) -> Result<Option<PathBuf>, String> {
         // 未安装集成时无需创建锁文件。
         match self.launch_script_status()? {
+            LaunchScriptStatus::Ready => {
+                self.sync_runtime()?;
+                return Ok(None);
+            }
             LaunchScriptStatus::Moved { .. } => {}
             LaunchScriptStatus::Edited => {
                 return Err("集成启动脚本已被编辑，未自动更新；请检查配置".into());
@@ -226,6 +262,7 @@ impl IntegrationManager {
         {
             return Err("集成配置在更新期间发生变化，未覆盖；请重试".into());
         }
+        self.sync_runtime()?;
         atomic_write(&path, updated.as_bytes(), mode)?;
         Ok(Some(backup))
     }
@@ -259,7 +296,8 @@ impl IntegrationManager {
         let script = read_optional(&self.dir.join("shell/launch.zsh"))?.unwrap_or_default();
         Ok(startup.starts_with(self.block().as_bytes())
             && script == self.script(&config).as_bytes()
-            && is_executable(&self.binary))
+            && is_executable(&self.binary)
+            && is_executable(&self.runtime_binary()))
     }
     pub fn configure(&self, terminal: Terminal, enabled: bool) -> Result<(), String> {
         if enabled && !is_executable(&self.binary) {
@@ -316,6 +354,9 @@ impl IntegrationManager {
                     0o600,
                 )?;
             }
+        }
+        if !config.enabled.is_empty() && is_executable(&self.binary) {
+            self.sync_runtime()?;
         }
         let updates = [
             (

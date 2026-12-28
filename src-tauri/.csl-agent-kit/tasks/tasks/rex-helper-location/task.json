@@ -1,0 +1,68 @@
+{
+  "schema": "task/v3",
+  "id": "rex-helper-location",
+  "title": "避免 Vibe Island 将 Rex 识别为 Beluga",
+  "version": 7,
+  "updatedAt": "2026-12-28T06:34:30.725Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T06:32:06.065Z",
+  "scope": "打包版终端代理部署与已有启动脚本迁移",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "helper",
+      "description": "打包版从应用包外启动代理，复用启动脚本迁移并验证更新路径"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "统一启动脚本的代理路径即可覆盖安装与迁移",
+  "steps": [],
+  "startedAt": "2026-12-28T06:32:12.560Z",
+  "results": {
+    "helper": "cargo check -p beluga、pnpm check、git diff --check 通过，隔离目录迁移后签名有效，替换过期副本后 cmp 一致。本机迁移及 --probe 通过。未确认 Vibe Island 点击。"
+  },
+  "deliverables": [
+    {
+      "id": "integration",
+      "targetIds": [
+        "helper"
+      ],
+      "kind": "file",
+      "path": "src/integrations.rs",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "已将打包版启动脚本迁移到用户目录代理。旧版应用重启可能回写，未验证第三方跳转。",
+  "review": {
+    "reason": "终端启动兼容性",
+    "files": [
+      {
+        "file": "src/integrations.rs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c16b85d2983cb0362aae69ba2f627ea0e69d25cbe27c0303a86aa1c76a4205e7",
+    "snapshot": "snapshot:rex-helper-location:c16b85d2983cb0362aae69ba2f627ea0e69d25cbe27c0303a86aa1c76a4205e7",
+    "unavailable": "审查工具只读取根目录，旧版 task-storage/v2 导致启动失败。已通过编译、迁移、签名及伪终端启动核实，未验证第三方实际跳转。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T06:34:30.725Z",
+      "kind": "review",
+      "text": "审查工具只读取根目录，旧版 task-storage/v2 导致启动失败。已通过编译、迁移、签名及伪终端启动核实，未验证第三方实际跳转。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T06:34:30.725Z",
+    "evidence": "Completion checks passed for snapshot:rex-helper-location:c16b85d2983cb0362aae69ba2f627ea0e69d25cbe27c0303a86aa1c76a4205e7 (no report).",
+    "limitations": [
+      "审查工具只读取根目录，旧版 task-storage/v2 导致启动失败。已通过编译、迁移、签名及伪终端启动核实，未验证第三方实际跳转。"
+    ]
+  },
+  "completedAt": "2026-12-28T06:34:30.725Z"
+}
