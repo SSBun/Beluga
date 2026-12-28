@@ -33,6 +33,7 @@ use tauri::{Emitter, Manager};
 #[derive(Clone)]
 struct Session {
     writer: Arc<BoundedSocket>,
+    zle_revision: Option<u64>,
     context: Value,
     buffer: String,
     cursor: u64,
@@ -135,7 +136,7 @@ fn write_json(path: PathBuf, value: &Value) -> Result<(), String> {
     std::fs::rename(tmp, path).map_err(|e| e.to_string())
 }
 fn send(session: &Session, value: Value) -> Result<(), String> {
-    if let Some(revision) = session.context["zleRevision"].as_u64() {
+    if let Some(revision) = session.zle_revision {
         return zle::send(session, revision, &value);
     }
     session.writer.send(&value).map_err(|error| error.to_string())
@@ -251,6 +252,11 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                     Some("buffer") => {
                         registered = true;
                         let mut context = value["context"].clone();
+                        // Keep the edit guard out of the strict protobuf ShellContext,
+                        // including when replaying this session after a focus change.
+                        let zle_revision = context.as_object_mut()
+                            .and_then(|fields| fields.remove("zleRevision"))
+                            .and_then(|revision| revision.as_u64());
                         if let Some(extra) = state.contexts.lock().get(id) {
                             if let (Some(base), Some(extra)) =
                                 (context.as_object_mut(), extra.as_object())
@@ -274,6 +280,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             id.into(),
                             Session {
                                 writer: writer.clone(),
+                                zle_revision,
                                 context: context.clone(),
                                 buffer: buffer.clone(),
                                 cursor: value["cursor"].as_u64().unwrap_or(0),

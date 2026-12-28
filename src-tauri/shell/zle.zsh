@@ -91,7 +91,14 @@ _bz_refresh() {
 }
 _bz_key() {
   emulate -L zsh
-  local original=${_bz_original[$WIDGET]} action=${_bz_actions[$WIDGET]-} code=0
+  local original=${_bz_original[$WIDGET]} code=0
+  # ZLE waits KEYTIMEOUT for Escape prefixes before dispatching this widget.
+  # Drain queued renewals without extending the lease or changing KEYTIMEOUT.
+  if [[ $KEYS == $'\e' ]] && (( _bz_fd >= 0 && EPOCHREALTIME * 1000 >= _bz_expiry )) &&
+      zselect -t 0 -r $_bz_fd 2>/dev/null; then
+    _bz_receive
+  fi
+  local action=${_bz_actions[$WIDGET]-}
   [[ $KEYS == $'\t' ]] && code=48
   if [[ -n $action && $CONTEXT == start && $BUFFER == "$_bz_buffer" && $CURSOR == $_bz_pos && $KEYMAP != beluga-fields && $KEYMAP != vicmd ]] &&
     (( _bz_live && _bz_focused && EPOCHREALTIME * 1000 < _bz_expiry )) &&
@@ -99,6 +106,18 @@ _bz_key() {
     return 0
   fi
   zle "$original" -w
+}
+_bz_standard_widget() {
+  local name=$1 handler=${widgets[$1]-} version
+  # zsh-autosuggestions wraps both builtins and compinit widgets. Follow only
+  # its known standard targets. The original wrapper remains the fallback.
+  if [[ $handler == user:_zsh_autosuggest_bound_<->_"$name" ]]; then
+    version=${handler#user:_zsh_autosuggest_bound_}
+    version=${version%%_*}
+    handler=${widgets[${ZSH_AUTOSUGGEST_ORIGINAL_WIDGET_PREFIX:-autosuggest-orig-}${version}-${name}]-}
+    [[ $handler == user:_zsh_autosuggest_orig_"$name" && ${widgets[.$name]-} == builtin ]] && return 0
+  fi
+  [[ $handler == builtin || $handler == "completion:.$name:_main_complete" ]]
 }
 _bz_bind() {
   emulate -L zsh
@@ -118,9 +137,8 @@ _bz_bind() {
     if [[ $original == beluga-zle-key-<-> ]]; then
       widget=$original
     else
-      # Never replace a plugin widget or a user-defined keyboard macro.
-      [[ ${widgets[$original]-} == builtin && $binding != *' "'* ]] || continue
-      [[ $original != self-insert ]] || continue
+      [[ $binding != *' "'* && $original != self-insert ]] || continue
+      _bz_standard_widget "$original" || continue
       widget=beluga-zle-key-$(( ++_bz_serial ))
       _bz_original[$widget]=$original
       _bz_sequences[$widget]=$seq

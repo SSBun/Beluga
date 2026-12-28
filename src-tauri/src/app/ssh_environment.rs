@@ -41,7 +41,7 @@ pub(super) fn open(app: &AppHandle, request: &Value) -> Option<Value> {
         let mut sessions = state.sessions.lock();
         let shell = sessions.get_mut(&session)?;
         shell.ssh_channel = Some(channel);
-        request["zle"] == true && shell.context["zleRevision"].is_u64()
+        request["zle"] == true && shell.zle_revision.is_some()
     };
     let extension = request["extension"].as_str().map(str::to_owned);
     let id = Uuid::new_v4().simple().to_string();
@@ -158,7 +158,7 @@ fn serve(
         if seq == "panel" {
             let mut sessions = state.sessions.lock();
             let Some(shell) = sessions.get_mut(session).filter(|s| {
-                s.running && s.ssh_channel == Some(channel) && s.context["zleRevision"].is_u64()
+                s.running && s.ssh_channel == Some(channel) && s.zle_revision.is_some()
             }) else {
                 return Ok(());
             };

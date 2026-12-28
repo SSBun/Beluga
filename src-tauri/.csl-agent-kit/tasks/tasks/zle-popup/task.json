@@ -1,0 +1,120 @@
+{
+  "schema": "task/v3",
+  "id": "zle-popup",
+  "title": "修复 Rex ZLE 无补全面板",
+  "version": 11,
+  "updatedAt": "2026-12-28T09:21:23.223Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T09:10:07.470Z",
+  "scope": "ZLE 输入和弹层显示链路",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "popup",
+      "description": "定位并修复 ZLE 弹层不显示，保留 PTY"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "复现故障",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "fix",
+      "description": "修正并检查弹层",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T09:10:16.555Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-28T09:10:16.750Z",
+      "result": "Rex 输入 git st，ZLE 已发出编辑消息，PTY 显示而 ZLE 窗口隐藏。真实 protobuf 接口拒绝含 zleRevision 的 ShellContext，移除该字段后解码成功。",
+      "finishedAt": "2026-12-28T09:12:27.363Z"
+    },
+    "fix": {
+      "status": "completed",
+      "startedAt": "2026-12-28T09:12:27.496Z",
+      "result": "将版本字段隔离在 Session，兼容自动建议包装的标准 Widget，Esc 先读取待处理续期。Rex 真实 ZLE 面板可见。",
+      "finishedAt": "2026-12-28T09:20:49.819Z"
+    }
+  },
+  "results": {
+    "popup": "真实 protobuf 解码对比，移除 zleRevision 后通过。开发版 Rex 中 git st 出现 504×236 的 5 级窗口，验证 Esc 关闭、方向键换选、逐键输入 git sta 后 Tab 补成 git status。批量发送相同文本有未重新显示的情况。pnpm check、cargo check、助手构建与 zsh -fn 通过。未跑单元测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "popup"
+      ],
+      "kind": "file",
+      "path": "src/app.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "popup"
+      ],
+      "kind": "file",
+      "path": "src/app/ssh_environment.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "popup"
+      ],
+      "kind": "file",
+      "path": "shell/zle.zsh",
+      "change": "modified"
+    }
+  ],
+  "summary": "修复 ZLE 消息被拒。已重建助手并恢复 Rex 标签页，现有会话需新开标签页加载新版按键脚本。",
+  "review": {
+    "reason": "键盘与前端协议兼容性",
+    "files": [
+      {
+        "file": "shell/zle.zsh"
+      },
+      {
+        "file": "src/app.rs"
+      },
+      {
+        "file": "src/app/ssh_environment.rs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b1740e5300511d8e28f1dbf1077407cc9bbc1064c5b761bbb9c812c1673afe11",
+    "snapshot": "snapshot:zle-popup:b1740e5300511d8e28f1dbf1077407cc9bbc1064c5b761bbb9c812c1673afe11",
+    "unavailable": "根任务存储 v2 与审查工具 v3 不兼容，审查未启动。已用真实 Rex、窗口状态、协议解码及构建核验。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T09:21:23.223Z",
+      "kind": "review",
+      "text": "根任务存储 v2 与审查工具 v3 不兼容，审查未启动。已用真实 Rex、窗口状态、协议解码及构建核验。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T09:21:23.223Z",
+    "evidence": "Completion checks passed for snapshot:zle-popup:b1740e5300511d8e28f1dbf1077407cc9bbc1064c5b761bbb9c812c1673afe11 (no report).",
+    "limitations": [
+      "根任务存储 v2 与审查工具 v3 不兼容，审查未启动。已用真实 Rex、窗口状态、协议解码及构建核验。"
+    ]
+  },
+  "completedAt": "2026-12-28T09:21:23.223Z"
+}
