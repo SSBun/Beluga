@@ -1,25 +1,19 @@
 <div align="center">
-  <img src="../../../src/assets/app-icon.png" width="96" height="96" alt="Beluga 白鲸图标">
+  <img src="../../../src/assets/app-icon.png" width="72" height="72" alt="Beluga 白鲸图标">
   <h1>Beluga</h1>
-  <p><strong>在熟悉的 Mac 终端里，用上 IDE 式自动补全。</strong></p>
-  <p>输入几个字母，查命令、选分支、补路径。按 Tab 填入，按自己的节奏继续编辑。</p>
+  <p><strong>少打字，少记命令，专注手头的工作。</strong><br>为 Mac 上的 Zsh 提供 IDE 式自动补全。<br>在熟悉的终端里选 Git 分支、查参数用法，或找回上周构建成功的命令。</p>
   <p>
     <a href="https://github.com/SSBun/Beluga/actions/workflows/ci.yml"><img src="https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Beluga" alt="GitHub Release"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>下载 macOS 版</strong></a>　·　<a href="#第一次补全">快速上手</a>　·　<a href="#远程补全">SSH</a>　·　<a href="#自定义补全">扩展</a>　·　<a href="#参与开发">贡献指南</a></p>
+  <p><strong>下载 macOS 版 · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#第一次补全">快速上手</a></p>
   <p><a href="../../../README.md">English</a> · <a href="README.md"><strong>简体中文</strong></a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga 推荐 npm 命令，并展示 npm init 和 npm ci 的用法示例"></a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">观看 npm 自动补全演示（11 秒，1080p）</a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Beluga 展示 Git 命令、本地分支、pnpm 脚本和参数说明"></a><br><sub>Beluga 展示 Git 命令、本地分支、pnpm 脚本和参数说明 · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
 
-[安装](#第一次补全) · [历史与片段](#从上次停下的地方继续) · [SSH](#远程补全) · [扩展](#自定义补全) · [同步](#在多台-mac-间同步) · [统计](#使用统计) · [隐私](#隐私权限与更新) · [排查问题](#检查终端连接)
-
-## 只记得开头，也能找到命令
-
-Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty、Kaku 和 Rex** 里打开 Zsh，就能在光标旁看到补全建议。你可以继续使用自己的提示符、配色和终端布局。
+## Beluga 能帮你省下哪些操作？
 
 | 想做什么 | 试试看 |
 | --- | --- |
@@ -28,18 +22,13 @@ Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty�
 | 运行项目脚本 | 输入 `pnpm run `，查看项目 `package.json` 中的脚本 |
 | 进入很深的目录 | 输入 `cd `，逐层选中目录，用 Tab 补齐 |
 | 找回上周运行过的命令 | 按 `Ctrl+R`，按项目、日期或执行结果筛选 |
-| 给团队工具加补全 | 在「补全扩展」里编辑规则，或导入一份 JSON |
-
-> 本文介绍当前源码。下载的安装包以 [Releases](https://github.com/SSBun/Beluga/releases) 为准。[v1.1.1](https://github.com/SSBun/Beluga/releases/tag/v1.1.1) 在未保存模式时默认使用实验性 ZLE，可在终端集成中切回 PTY。[v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) 新增 Kaku 终端支持与 Tab／Enter 补全确认键设置，并包含智能历史、自定义扩展、实验性 SSH 补全和设备同步。
+| 接着做下一步 | 如果你经常在 `git add` 后运行 `git commit`，Beluga 可以根据本机历史给出建议，由你决定何时执行。 |
 
 ## 第一次补全
 
-在苹果菜单的「关于本机」中查看芯片类型。打开[最新发行版](https://github.com/SSBun/Beluga/releases/latest)，在 Assets 中选择相应的 ZIP。
+Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty、Kaku 和 Rex** 里打开 Zsh，就能在光标旁看到补全建议。你可以继续使用自己的提示符、配色和终端布局。
 
-| 你的 Mac | 文件名后缀 |
-| --- | --- |
-| Apple 芯片（M 系列） | `_aarch64.zip` |
-| Intel 处理器 | `_x86_64.zip` |
+**下载 macOS 版** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [其他版本](https://github.com/SSBun/Beluga/releases/latest)
 
 > **安装前请留意**　此版本采用临时签名，尚未通过 Apple 公证。首次打开时，macOS 可能要求你在「隐私与安全性」中手动允许。安装终端支持会先备份已有的 `~/.zshenv`，再添加一段由 Beluga 管理的启动配置。默认 Shell 保持不变。
 
@@ -57,6 +46,15 @@ Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty�
 
 </details>
 
+### 终端与兼容性
+
+未保存模式时，新开的 Zsh 会话默认使用实验性 ZLE，由 Zsh 直接启动外部命令。如果面板没有出现或插件冲突，可在「终端集成」中切换到 PTY，再新开标签页。
+
+## 使用指南与快捷键
+
+<details>
+<summary><strong>在命令行里查用法</strong></summary>
+
 ## 在命令行里查用法
 
 选中一条命令，就能在候选旁查看用法。你可以在「通用 → 命令文档预览」里开关这项功能。遇到不熟悉的参数，可以先读本机 `man` 手册摘录，再从 [tldr-pages 示例](../../内置命令示例.md)里复制一条命令，按自己的需要修改。文档内容取决于命令和本机可用的手册。
@@ -68,6 +66,13 @@ Beluga 是一个 macOS 菜单栏应用。在 **Terminal.app、iTerm2、Ghostty�
 同样输入 `git `，Beluga 可以优先显示你在当前目录用过的命令。输入 `git add ` 时，还能看到工作区内的文件建议。换到另一个项目，命令面板会根据附近的 `package.json` 和锁文件列出相应的 npm、pnpm 或 Yarn 脚本。
 
 在「通用」里选择 Classic 或 Modern，随时切换十种界面语言。暂时不需要建议时，可直接从菜单栏关闭补全。
+
+<p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">观看 npm 自动补全演示（11 秒，1080p）</a></p>
+
+</details>
+
+<details>
+<summary><strong>智能历史与下一条命令 · 把长命令存成可编辑的片段</strong></summary>
 
 ## 从上次停下的地方继续
 
@@ -99,6 +104,11 @@ git log --author="${1:名字}" --since="${2:1 week ago}" --oneline${0}
 
 在终端输入 `glog` 并接受片段，就可以直接改作者。按 Tab 跳到时间范围，按 Shift+Tab 返回。`${0}` 指定最后的光标位置。片段支持 JSON 导入和导出，也可以限定在某个项目及其子目录里使用。
 
+</details>
+
+<details>
+<summary><strong>远程补全 (实验性功能)</strong></summary>
+
 ## 远程补全
 
 在「终端集成」安装 `beluga` 命令行工具，新开标签页，在「SSH 远程补全」确认已开启面板，然后连接可信的 Linux 主机。
@@ -116,6 +126,11 @@ beluga ssh user@host
 **实验性功能**　命令和选项来自内置规格，文件和目录由远端 Zsh 查找。静态建议不代表远端已装有对应工具。当前支持单层连接，需要远端允许 SSH Unix 套接字转发。无需常驻服务，普通 `ssh` 的行为保持不变。[查看连接要求与授权范围](../../终端集成.md#ssh-远程补全原型)
 
 远端用 `Ctrl+N` / `Ctrl+P` 选择，Tab 插入，`Ctrl+G` 关闭面板。远端快捷键受现有 Zsh 绑定影响。关闭 SSH 开关只影响新连接。
+
+</details>
+
+<details>
+<summary><strong>自定义补全 · 给团队工具加补全</strong></summary>
 
 ## 自定义补全
 
@@ -146,6 +161,11 @@ beluga ssh user@host
 
 <p align="center"><img src="../../images/custom.png" width="360" alt="SSH 会话中 mycli 的环境参数补全为 production"></p>
 
+</details>
+
+<details>
+<summary><strong>在多台 Mac 间同步</strong></summary>
+
 ## 在多台 Mac 间同步
 
 在「同步」中选择由云盘管理的文件夹。第一台 Mac 创建同步目录，另一台加入。默认使用加密格式，请把恢复密钥单独存放在密码管理器里。文件由你已有的云盘工具传输。
@@ -156,11 +176,21 @@ beluga ssh user@host
 
 同步默认关闭。跨两台实体 Mac 的云盘传输尚未完整验证，首次使用前请先备份。[查看同步指南](../../多设备同步.md)
 
+</details>
+
+<details>
+<summary><strong>使用统计</strong></summary>
+
 ## 使用统计
 
 过去一周，你最常接受的是历史命令，还是路径建议？在「使用统计」里切换近 7 天、近 30 天或全部时间，查看补全次数、节省的输入字符、活跃天数和来源分布。预计节省时间按每秒输入 4 个字符估算。
 
 <p align="center"><img src="../../images/usage.png" width="580" alt="使用统计页面，按日期显示补全趋势，按来源显示占比"><br><sub>使用统计界面，图中为演示数据。</sub></p>
+
+</details>
+
+<details>
+<summary><strong>隐私、权限与更新</strong></summary>
 
 ## 隐私、权限与更新
 
@@ -174,6 +204,11 @@ beluga ssh user@host
 
 自动更新默认关闭。开启后，Beluga 在后台检查、下载并验证更新，等你正常退出时安装。下次手动打开就是新版本。你也可以从菜单栏或「关于」手动检查。[了解自动更新](../../自动更新.md)
 
+</details>
+
+<details>
+<summary><strong>检查终端连接</strong></summary>
+
 ## 检查终端连接
 
 Beluga 重启后，支持重连的本地终端助手会尝试恢复连接。「开发者」页可以查看会话、工作目录和运行状态。更新了助手或 Shell 集成后，已有标签页不会自动换用新程序，请新开标签页。
@@ -184,9 +219,14 @@ Beluga 重启后，支持重连的本地终端助手会尝试恢复连接。「�
 | `beluga doctor` | 检查终端助手、启动配置和辅助功能权限 |
 | `beluga doctor --fix` | 备份可识别的生成脚本，尝试修复旧的应用路径 |
 
+</details>
+
 ## 参与开发
 
 第一次贡献可以从一条你熟悉的 CLI 规则开始。附上输入示例、期望候选和工具版本，方便其他人复现。遇到补全问题时，请在 [GitHub Issues](https://github.com/SSBun/Beluga/issues) 提供 macOS、终端和 Beluga 版本。提交截图或日志前请移除账号、密钥、私人路径和命令历史。
+
+<details>
+<summary><strong>从源码运行</strong></summary>
 
 ### 从源码运行
 
@@ -204,6 +244,8 @@ pnpm tauri dev
 `pnpm dev` 只启动前端。需要本地调试应用包时运行 `pnpm build:app`。提交更改前运行 `pnpm check` 检查语言资源和 TypeScript。
 
 [文档索引](../../README.md) · [终端集成](../../终端集成.md) · [自动更新](../../自动更新.md) · [架构与验证](../../功能与验证.md)
+
+</details>
 
 ## 致谢与许可
 

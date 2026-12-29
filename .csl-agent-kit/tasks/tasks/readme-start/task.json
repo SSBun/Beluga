@@ -1,0 +1,212 @@
+{
+  "schema": "task/v3",
+  "id": "readme-start",
+  "title": "重写十种语言的 Beluga 首页",
+  "version": 7,
+  "updatedAt": "2026-12-29T05:55:27.132Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T05:46:11.831Z",
+  "scope": "首屏、下载、演示、首次补全、指南与检查",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "docs",
+      "description": "十种语言首屏展示收益、双架构安装和首次补全，保留完整指南并验证链接"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "统一改版与素材共同验证",
+  "steps": [],
+  "startedAt": "2026-12-29T05:46:20.601Z",
+  "results": {
+    "docs": "十种语言 GFM 转换、相对路径、锚点、安装链接和折叠区核对，浏览器预览英中深浅色与窄屏，真实 Rex 的四个面板制成 WebP 与 MP4，GitHub API 核对 ZIP 网址，pnpm check 与 diff 检查通过。未录制私人历史或预测，未验证远端新素材。"
+  },
+  "deliverables": [
+    {
+      "id": "d0",
+      "path": "README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d1",
+      "path": "docs/i18n/ja/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d2",
+      "path": "docs/i18n/ru/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d3",
+      "path": "docs/i18n/zh-CN/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d4",
+      "path": "docs/i18n/zh-TW/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d5",
+      "path": "docs/i18n/pt-BR/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d6",
+      "path": "docs/i18n/de/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d7",
+      "path": "docs/i18n/ko/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d8",
+      "path": "docs/i18n/fr/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d9",
+      "path": "docs/i18n/es/README.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d10",
+      "path": "docs/终端集成.md",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "d11",
+      "path": "docs/images/beluga-completion.webp",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "created"
+    },
+    {
+      "id": "d12",
+      "path": "docs/images/beluga-completion.mp4",
+      "targetIds": [
+        "docs"
+      ],
+      "kind": "file",
+      "change": "created"
+    }
+  ],
+  "childVersions": {},
+  "summary": "十语 README 首页与首个补全，保留原文指南并补充 ZLE 兼容性。",
+  "review": {
+    "reason": "多语言文档、演示素材与安装链接",
+    "files": [
+      {
+        "file": "README.md"
+      },
+      {
+        "file": "docs/i18n/de/README.md"
+      },
+      {
+        "file": "docs/i18n/es/README.md"
+      },
+      {
+        "file": "docs/i18n/fr/README.md"
+      },
+      {
+        "file": "docs/i18n/ja/README.md"
+      },
+      {
+        "file": "docs/i18n/ko/README.md"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md"
+      },
+      {
+        "file": "docs/i18n/ru/README.md"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md"
+      },
+      {
+        "file": "docs/images/beluga-completion.mp4"
+      },
+      {
+        "file": "docs/images/beluga-completion.webp"
+      },
+      {
+        "file": "docs/终端集成.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "72c9211d54680a3d662935bd2035670a5369d83066a07da4e9e1d4941d600930",
+    "snapshot": "snapshot:readme-start:72c9211d54680a3d662935bd2035670a5369d83066a07da4e9e1d4941d600930",
+    "unavailable": "审查超时未返回报告。已通过本地 GFM、浏览器预览、GitHub 资产与十语链接检查。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T05:55:27.132Z",
+      "kind": "review",
+      "text": "审查超时未返回报告。已通过本地 GFM、浏览器预览、GitHub 资产与十语链接检查。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:55:27.132Z",
+    "evidence": "Completion checks passed for snapshot:readme-start:72c9211d54680a3d662935bd2035670a5369d83066a07da4e9e1d4941d600930 (no report).",
+    "limitations": [
+      "审查超时未返回报告。已通过本地 GFM、浏览器预览、GitHub 资产与十语链接检查。"
+    ]
+  },
+  "completedAt": "2026-12-29T05:55:27.132Z"
+}

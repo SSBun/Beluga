@@ -1,0 +1,42 @@
+{
+  "schema": "task/v3",
+  "id": "readme-push",
+  "title": "发布十语 README 到 main",
+  "version": 6,
+  "updatedAt": "2026-12-29T05:58:09.835Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T05:57:39.641Z",
+  "scope": "改版文档、素材、相关记录及远端核验",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "docs",
+      "description": "提交十语改版并推送 origin/main"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一组文档及配套素材同步推送",
+  "steps": [],
+  "startedAt": "2026-12-29T05:57:50.030Z",
+  "results": {
+    "docs": "十语 GFM 渲染、资源路径、锚点和 ZIP 入口复核，pnpm check、git diff --check 通过，main 与远端无分叉。提交后核对远端。"
+  },
+  "childVersions": {},
+  "summary": "同步十语首页、终端指南、演示素材和相关记录。",
+  "required": false,
+  "review": {
+    "reason": "仅提交之前已核验的文档和素材，无新增产品改动。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "21e29ad08762ba6708db59e51467d50f65639aaeb1c9e43201f6922b7d54a091",
+    "snapshot": "snapshot:readme-push:21e29ad08762ba6708db59e51467d50f65639aaeb1c9e43201f6922b7d54a091"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:58:09.835Z",
+    "evidence": "Completion checks passed for snapshot:readme-push:21e29ad08762ba6708db59e51467d50f65639aaeb1c9e43201f6922b7d54a091 (not_required)."
+  },
+  "completedAt": "2026-12-29T05:58:09.835Z"
+}

@@ -1,25 +1,19 @@
 <div align="center">
-  <img src="../../../src/assets/app-icon.png" width="96" height="96" alt="Beluga 흰고래 아이콘">
+  <img src="../../../src/assets/app-icon.png" width="72" height="72" alt="Beluga 흰고래 아이콘">
   <h1>Beluga</h1>
-  <p><strong>익숙한 Mac 터미널에서 IDE처럼 자동 완성을 사용하세요.</strong></p>
-  <p>몇 글자만 입력해 명령어를 찾고, 브랜치를 고르고, 경로를 완성하세요. Tab 키로 원하는 항목을 넣고 편하게 이어서 편집할 수 있습니다.</p>
+  <p><strong>입력은 짧게, 외울 명령어는 적게.</strong><br>Mac의 Zsh에서 IDE처럼 자동 완성을 사용하세요.<br>익숙한 터미널에서 Git 브랜치를 고르고 옵션 설명을 읽거나 지난주 빌드 명령어를 찾아보세요.</p>
   <p>
     <a href="https://github.com/SSBun/Beluga/actions/workflows/ci.yml"><img src="https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Beluga" alt="GitHub Release"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>macOS용 다운로드</strong></a> · <a href="#첫-자동-완성">빠른 시작</a> · <a href="#원격-자동-완성">SSH</a> · <a href="#사용자-지정-자동-완성">확장</a> · <a href="#개발에-참여하기">기여 가이드</a></p>
+  <p><strong>macOS용 다운로드 · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#첫-자동-완성">빠른 시작</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="README.md"><strong>한국어</strong></a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga가 npm 명령어를 추천하고 npm init과 npm ci의 사용 예시를 보여 주는 화면"></a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm 명령어 자동 완성 데모 보기(11초, 1080p)</a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Beluga의 Git 명령어, 로컬 브랜치, pnpm 스크립트와 옵션 설명"></a><br><sub>Beluga의 Git 명령어, 로컬 브랜치, pnpm 스크립트와 옵션 설명 · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
 
-[설치](#첫-자동-완성) · [기록과 스니펫](#지난-작업-이어서-하기) · [SSH](#원격-자동-완성) · [확장](#사용자-지정-자동-완성) · [동기화](#여러-mac에서-동기화하기) · [통계](#사용-통계) · [개인정보 보호](#개인정보-보호와-권한-및-업데이트) · [문제 해결](#터미널-연결-확인하기)
-
-## 앞부분만 기억해도 명령어를 찾을 수 있습니다
-
-Beluga는 macOS 메뉴 막대에서 실행되는 앱입니다. **Terminal.app, iTerm2, Ghostty, Kaku, Rex**에서 Zsh를 열면 커서 옆에 자동 완성 후보가 나타납니다. 평소 쓰던 프롬프트와 색상, 터미널 레이아웃은 그대로 사용할 수 있습니다.
+## Beluga로 무엇을 할 수 있나요?
 
 | 하고 싶은 작업 | 이렇게 해 보세요 |
 | --- | --- |
@@ -28,18 +22,13 @@ Beluga는 macOS 메뉴 막대에서 실행되는 앱입니다. **Terminal.app, i
 | 프로젝트 스크립트 실행하기 | `pnpm run `을 입력해 프로젝트의 `package.json`에 정의된 스크립트를 확인하세요. |
 | 여러 단계 아래에 있는 디렉터리로 이동하기 | `cd `를 입력하고 디렉터리를 한 단계씩 선택하면서 Tab 키로 경로를 완성하세요. |
 | 지난주에 실행한 명령어 찾기 | `Ctrl+R`을 누르고 프로젝트, 날짜 또는 실행 결과로 기록을 필터링하세요. |
-| 팀에서 쓰는 도구에 자동 완성 추가하기 | ‘자동 완성 확장’에서 규칙을 편집하거나 JSON 파일을 가져오세요. |
-
-> 이 문서는 현재 소스 코드를 기준으로 작성했습니다. 다운로드할 수 있는 설치 패키지는 [릴리스 페이지](https://github.com/SSBun/Beluga/releases)에서 확인하세요. [v1.1.1](https://github.com/SSBun/Beluga/releases/tag/v1.1.1)에서는 저장된 모드가 없으면 실험적 ZLE를 기본으로 사용합니다. 터미널 통합 설정에서 PTY로 돌아갈 수 있습니다. [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0)에는 Kaku 지원, Tab／Enter 완성 확정 키 설정, 스마트 기록, 사용자 지정 확장, 실험적 SSH 자동 완성, 기기 간 동기화가 포함됩니다.
+| 다음 명령어 입력 | `git add` 후에 `git commit`을 자주 실행하면 로컬 기록을 바탕으로 다음 명령어를 제안합니다. 실행 시점은 직접 결정합니다. |
 
 ## 첫 자동 완성
 
-Apple 메뉴의 ‘이 Mac에 관하여’에서 칩 종류를 확인하세요. [최신 릴리스](https://github.com/SSBun/Beluga/releases/latest)의 Assets에서 Mac에 맞는 ZIP 파일을 선택하세요.
+Beluga는 macOS 메뉴 막대에서 실행되는 앱입니다. **Terminal.app, iTerm2, Ghostty, Kaku, Rex**에서 Zsh를 열면 커서 옆에 자동 완성 후보가 나타납니다. 평소 쓰던 프롬프트와 색상, 터미널 레이아웃은 그대로 사용할 수 있습니다.
 
-| Mac 종류 | 파일 이름 끝부분 |
-| --- | --- |
-| Apple Silicon(M 시리즈) | `_aarch64.zip` |
-| Intel 프로세서 | `_x86_64.zip` |
+**macOS용 다운로드** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [다른 버전](https://github.com/SSBun/Beluga/releases/latest)
 
 > **설치 전 확인 사항**　이 버전은 임시 서명(ad hoc)을 사용하며 아직 Apple 공증을 받지 않았습니다. 처음 열 때 macOS의 ‘개인정보 보호 및 보안’에서 실행을 직접 허용해야 할 수 있습니다. 터미널 지원을 설치하면 Beluga가 기존 `~/.zshenv`를 먼저 백업한 뒤 직접 관리하는 시작 설정 블록을 추가합니다. 기본 셸은 바뀌지 않습니다.
 
@@ -57,6 +46,15 @@ Apple 메뉴의 ‘이 Mac에 관하여’에서 칩 종류를 확인하세요. 
 
 </details>
 
+### 지원 터미널과 호환성
+
+저장한 모드가 없으면 새 Zsh 세션은 실험적 ZLE를 사용하며 Zsh가 외부 명령을 직접 실행합니다. 패널이 보이지 않거나 플러그인과 충돌하면 터미널 통합에서 PTY를 선택하고 새 탭을 여세요.
+
+## 사용 안내 및 단축키
+
+<details>
+<summary><strong>명령줄에서 사용법 확인하기</strong></summary>
+
 ## 명령줄에서 사용법 확인하기
 
 명령어를 선택하면 후보 목록 옆에 사용법이 표시됩니다. ‘일반 → 명령 문서 미리보기’에서 이 기능을 켜거나 끌 수 있습니다. 낯선 인수가 있다면 Mac에 설치된 `man` 매뉴얼의 발췌문을 읽고 [tldr-pages 예시](../../内置命令示例.md)에서 명령어를 복사해 필요에 맞게 수정해 보세요. 표시되는 내용은 명령어와 로컬에서 이용할 수 있는 매뉴얼에 따라 달라집니다.
@@ -68,6 +66,13 @@ Apple 메뉴의 ‘이 Mac에 관하여’에서 칩 종류를 확인하세요. 
 똑같이 `git `을 입력해도 Beluga는 현재 디렉터리에서 사용한 명령어를 먼저 보여 줄 수 있습니다. `git add `를 입력하면 작업 트리의 파일도 후보에 나타납니다. 다른 프로젝트로 이동하면 명령 팔레트가 주변의 `package.json`과 잠금 파일을 바탕으로 해당 프로젝트의 npm, pnpm 또는 Yarn 스크립트를 보여 줍니다.
 
 ‘일반’에서 Classic과 Modern 중 원하는 스타일을 선택하고, 언제든지 10개 언어 중 하나로 인터페이스 언어를 바꿀 수 있습니다. 잠시 제안이 필요 없을 때는 메뉴 막대에서 바로 자동 완성을 끄세요.
+
+<p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm 명령어 자동 완성 데모 보기(11초, 1080p)</a></p>
+
+</details>
+
+<details>
+<summary><strong>스마트 기록과 다음 명령어 예측 · 긴 명령어를 편집 가능한 스니펫으로 저장하기</strong></summary>
 
 ## 지난 작업 이어서 하기
 
@@ -99,6 +104,11 @@ git log --author="${1:이름}" --since="${2:1 week ago}" --oneline${0}
 
 터미널에서 `glog`를 입력하고 스니펫을 수락하면 바로 작성자 이름을 수정할 수 있습니다. Tab 키로 기간 입력란으로 이동하고 Shift+Tab으로 돌아오세요. `${0}`은 마지막에 커서가 놓일 위치를 지정합니다. 스니펫은 JSON으로 가져오거나 내보낼 수 있으며, 특정 프로젝트와 그 하위 디렉터리에서만 사용하도록 제한할 수도 있습니다.
 
+</details>
+
+<details>
+<summary><strong>원격 자동 완성 (실험 기능)</strong></summary>
+
 ## 원격 자동 완성
 
 ‘터미널 연동’에서 `beluga` 명령줄 도구를 설치하고 새 탭을 엽니다. ‘SSH 자동 완성’에서 패널이 켜져 있는지 확인한 다음 신뢰할 수 있는 Linux 호스트에 연결하세요.
@@ -116,6 +126,11 @@ beluga ssh user@host
 **실험적 기능**　명령어와 옵션은 내장 사양에서 가져오고 파일과 디렉터리는 원격 호스트의 Zsh가 찾습니다. 정적 후보에 나타나는 도구가 원격 호스트에 실제로 설치되어 있다는 보장은 없습니다. 현재는 중첩 없이 한 단계만 연결할 수 있으며, 원격 호스트에서 SSH를 통한 Unix 소켓 전달을 허용해야 합니다. 상주 서비스는 필요 없으며 일반 `ssh`의 동작은 그대로 유지됩니다. [연결 요건과 권한 범위 확인하기](../../终端集成.md#ssh-远程补全原型)
 
 원격 세션에서는 `Ctrl+N` / `Ctrl+P`로 후보를 선택하고 Tab 키로 입력합니다. `Ctrl+G`를 누르면 패널이 닫힙니다. 기존 Zsh 키 바인딩에 따라 원격 단축키 동작이 달라질 수 있습니다. SSH 기능을 꺼도 새 연결부터 적용됩니다.
+
+</details>
+
+<details>
+<summary><strong>사용자 지정 자동 완성 · 팀에서 쓰는 도구에 자동 완성 추가하기</strong></summary>
 
 ## 사용자 지정 자동 완성
 
@@ -146,6 +161,11 @@ beluga ssh user@host
 
 <p align="center"><img src="../../images/custom.png" width="360" alt="SSH 세션에서 mycli의 환경 인수가 production으로 자동 완성됩니다."></p>
 
+</details>
+
+<details>
+<summary><strong>여러 Mac에서 동기화하기</strong></summary>
+
 ## 여러 Mac에서 동기화하기
 
 ‘동기화’에서 클라우드 드라이브가 관리하는 폴더를 선택하세요. 첫 번째 Mac에서 동기화 디렉터리를 만들고 다른 Mac에서 해당 디렉터리에 참여합니다. 기본적으로 암호화된 형식을 사용하므로 복구 키는 암호 관리자에 따로 보관하세요. 파일 전송은 기존에 사용하던 클라우드 드라이브 도구가 담당합니다.
@@ -156,11 +176,21 @@ beluga ssh user@host
 
 동기화는 기본적으로 꺼져 있습니다. 실제 Mac 두 대 사이에서 클라우드 드라이브를 통한 전송은 아직 충분히 검증되지 않았으므로 처음 사용하기 전에 백업하세요. [동기화 가이드 보기](../../多设备同步.md)
 
+</details>
+
+<details>
+<summary><strong>사용 통계</strong></summary>
+
 ## 사용 통계
 
 지난주에는 기록에 있는 명령어와 경로 제안 중 어느 쪽을 더 자주 수락하셨나요? ‘사용 통계’에서 최근 7일, 최근 30일 또는 전체 기간을 선택해 자동 완성 횟수, 입력을 줄인 글자 수, 사용 일수, 출처별 비율을 확인하세요. 예상 절약 시간은 초당 4자를 입력한다고 가정해 계산합니다.
 
 <p align="center"><img src="../../images/usage.png" width="580" alt="사용 통계 화면에 날짜별 자동 완성 추이와 출처별 비율이 표시됩니다."><br><sub>예시 데이터로 살펴본 사용 통계 화면입니다.</sub></p>
+
+</details>
+
+<details>
+<summary><strong>개인정보 보호와 권한 및 업데이트</strong></summary>
 
 ## 개인정보 보호와 권한 및 업데이트
 
@@ -174,6 +204,11 @@ beluga ssh user@host
 
 자동 업데이트는 기본적으로 꺼져 있습니다. 이 기능을 켜면 Beluga가 백그라운드에서 업데이트를 확인하고 다운로드한 뒤 검증합니다. 사용자가 앱을 정상적으로 종료할 때 업데이트를 설치하며 다음에 직접 앱을 열면 새 버전이 실행됩니다. 메뉴 막대나 ‘정보’에서 직접 업데이트를 확인할 수도 있습니다. [자동 업데이트 알아보기](../../自动更新.md)
 
+</details>
+
+<details>
+<summary><strong>터미널 연결 확인하기</strong></summary>
+
 ## 터미널 연결 확인하기
 
 Beluga가 다시 시작되면 재연결을 지원하는 로컬 터미널 도우미가 연결 복구를 시도합니다. ‘개발자’ 페이지에서 세션과 작업 디렉터리, 실행 상태를 확인할 수 있습니다. 도우미나 셸 통합을 업데이트해도 기존 탭에서는 새 프로그램으로 자동 전환되지 않으므로 새 탭을 여세요.
@@ -184,9 +219,14 @@ Beluga가 다시 시작되면 재연결을 지원하는 로컬 터미널 도우�
 | `beluga doctor` | 터미널 도우미, 시작 설정, 손쉬운 사용 권한 점검 |
 | `beluga doctor --fix` | 자동 생성된 것으로 확인되는 스크립트를 백업하고 이전 앱 경로 수정 시도 |
 
+</details>
+
 ## 개발에 참여하기
 
 처음 기여한다면 익숙한 CLI의 자동 완성 규칙 하나부터 작성해 보세요. 입력 예시, 예상 후보, 도구 버전을 함께 적어 주시면 다른 사람이 같은 결과를 재현하기 쉽습니다. 자동 완성에 문제가 생기면 [GitHub Issues](https://github.com/SSBun/Beluga/issues)에 macOS, 터미널, Beluga 버전을 알려 주세요. 스크린샷이나 로그를 올리기 전에 계정 정보, 키, 개인 경로, 명령어 기록을 삭제하세요.
+
+<details>
+<summary><strong>소스 코드로 실행하기</strong></summary>
 
 ### 소스 코드로 실행하기
 
@@ -204,6 +244,8 @@ pnpm tauri dev
 `pnpm dev`는 프런트엔드만 시작합니다. 로컬 디버깅용 앱 번들이 필요하면 `pnpm build:app`을 실행하세요. 변경 사항을 제출하기 전에 `pnpm check`로 언어 리소스와 TypeScript를 검사하세요.
 
 [문서 색인](../../README.md) · [터미널 연동](../../终端集成.md) · [자동 업데이트](../../自动更新.md) · [아키텍처와 검증](../../功能与验证.md)
+
+</details>
 
 ## 감사의 말과 라이선스
 

@@ -1,25 +1,19 @@
 <div align="center">
-  <img src="../../../src/assets/app-icon.png" width="96" height="96" alt="Belugawal">
+  <img src="../../../src/assets/app-icon.png" width="72" height="72" alt="Belugawal">
   <h1>Beluga</h1>
-  <p><strong>Automatische Vervollständigung wie in einer IDE für Ihr gewohntes Mac-Terminal.</strong></p>
-  <p>Mit wenigen Buchstaben finden Sie einen Befehl, wählen einen Branch aus oder vervollständigen einen Pfad. Drücken Sie die Tabulatortaste, um Ihre Auswahl einzufügen und weiterzuschreiben.</p>
+  <p><strong>Weniger tippen. Weniger Befehle auswendig lernen.</strong><br>Autovervollständigung wie in einer IDE für Zsh auf dem Mac.<br>Wählen Sie einen Git-Branch, lesen Sie nach, was eine Option bewirkt, oder finden Sie den Build-Befehl von letzter Woche direkt im Terminal.</p>
   <p>
     <a href="https://github.com/SSBun/Beluga/actions/workflows/ci.yml"><img src="https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Beluga" alt="GitHub Release"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong><a href="https://github.com/SSBun/Beluga/releases/latest">Für macOS herunterladen</a></strong> · <a href="#erste-vervollständigung">Schnellstart</a> · <a href="#vervollständigung-über-ssh">SSH</a> · <a href="#eigene-vervollständigungen">Erweiterungen</a> · <a href="#mitwirken">Mitwirken</a></p>
+  <p><strong>Für macOS herunterladen · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#erste-vervollständigung">Schnellstart</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="README.md"><strong>Deutsch</strong></a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga schlägt npm-Befehle vor und zeigt Beispiele für npm init und npm ci"></a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Demo zur Autovervollständigung für npm ansehen (11 Sekunden, 1080p)</a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Git-Befehle, lokale Branches, pnpm-Skripte und Hilfe zu Optionen in Beluga"></a><br><sub>Git-Befehle, lokale Branches, pnpm-Skripte und Hilfe zu Optionen in Beluga · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
 
-[Installation](#erste-vervollständigung) · [Verlauf und Snippets](#dort-weitermachen-wo-sie-aufgehört-haben) · [SSH](#vervollständigung-über-ssh) · [Erweiterungen](#eigene-vervollständigungen) · [Synchronisierung](#mehrere-macs-synchronisieren) · [Statistik](#nutzungsstatistik) · [Datenschutz](#datenschutz-berechtigungen-und-updates) · [Fehlersuche](#verbindung-prüfen)
-
-## Befehle anhand der ersten Buchstaben finden
-
-Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Terminal.app, iTerm2, Ghostty, Kaku und Rex** zeigt Beluga Vorschläge neben dem Cursor an. Ihre Eingabeaufforderung, die Farben und das Layout Ihres Terminals bleiben erhalten.
+## Was erleichtert Beluga im Alltag?
 
 | Ziel | So geht’s |
 | --- | --- |
@@ -28,18 +22,13 @@ Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Te
 | Ein Projektskript ausführen | Geben Sie `pnpm run ` ein, um die Skripte aus der `package.json` des Projekts zu sehen. |
 | In ein verschachteltes Verzeichnis wechseln | Geben Sie `cd ` ein und vervollständigen Sie den Pfad mit der Tabulatortaste Ordner für Ordner. |
 | Einen Befehl aus der letzten Woche finden | Drücken Sie `Ctrl+R` und filtern Sie nach Projekt, Datum oder Exit-Status. |
-| Die CLI Ihres Teams hinzufügen | Bearbeiten Sie unter „Erweiterungen“ eine Regel oder importieren Sie eine JSON-Datei. |
-
-> Diese Anleitung beschreibt den aktuellen Quellcode. Unter [Releases](https://github.com/SSBun/Beluga/releases) erfahren Sie, welche Funktionen die einzelnen Downloads enthalten. [v1.1.1](https://github.com/SSBun/Beluga/releases/tag/v1.1.1) verwendet den experimentellen ZLE-Modus, wenn kein Modus gespeichert ist. In den Einstellungen zur Terminalintegration können Sie zu PTY zurückkehren. [v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) enthält Kaku-Unterstützung, die Wahl zwischen Tab und Enter zum Bestätigen von Vervollständigungen, den intelligenten Verlauf, eigene Erweiterungen, experimentelle SSH-Vervollständigung und Gerätesynchronisierung.
+| Befehle wiederholen | Wenn Sie nach `git add` oft `git commit` ausführen, kann Beluga diesen Befehl aus dem lokalen Verlauf vorschlagen. Sie entscheiden, wann er ausgeführt wird. |
 
 ## Erste Vervollständigung
 
-Sehen Sie im Apple-Menü unter **Über diesen Mac** nach, welchen Prozessor Ihr Mac hat. Laden Sie unter „Assets“ auf der Seite der [neuesten Version](https://github.com/SSBun/Beluga/releases/latest) die passende ZIP-Datei herunter.
+Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Terminal.app, iTerm2, Ghostty, Kaku und Rex** zeigt Beluga Vorschläge neben dem Cursor an. Ihre Eingabeaufforderung, die Farben und das Layout Ihres Terminals bleiben erhalten.
 
-| Mac | Ende des Dateinamens |
-| --- | --- |
-| Apple-Chip (M-Serie) | `_aarch64.zip` |
-| Intel | `_x86_64.zip` |
+**Für macOS herunterladen** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [Weitere Versionen](https://github.com/SSBun/Beluga/releases/latest)
 
 > **Vor der Installation** — Beluga ist ad hoc signiert und wurde von Apple nicht notarisiert. Beim ersten Start müssen Sie die App eventuell unter „Datenschutz & Sicherheit“ zulassen. Die Terminalintegration sichert Ihre vorhandene Datei `~/.zshenv` und fügt einen von Beluga verwalteten Block für den Shell-Start ein. Ihre Standardshell bleibt unverändert.
 
@@ -57,6 +46,15 @@ Falls Sie die CLI unter „Terminalintegration“ installiert haben, führen Sie
 
 </details>
 
+### Terminals und Kompatibilität
+
+Ohne gespeicherte Auswahl nutzen neue Zsh-Sitzungen den experimentellen ZLE-Modus. Zsh startet externe Befehle direkt. Fehlt das Vorschlagsfenster oder stört ein Plugin, wählen Sie in der Terminalintegration PTY und öffnen Sie einen neuen Tab.
+
+## Anleitungen und Tastenkürzel
+
+<details>
+<summary><strong>Beim Tippen nachschlagen, wie ein Befehl funktioniert</strong></summary>
+
 ## Beim Tippen nachschlagen, wie ein Befehl funktioniert
 
 Wählen Sie einen Befehl aus, um neben der Liste Hinweise zur Verwendung zu sehen. Unter „Allgemein“ können Sie die Dokumentationsvorschau ein- und ausschalten. Lesen Sie einen Auszug aus einer lokalen `man`-Seite oder kopieren Sie ein [Beispiel aus tldr-pages](../../内置命令示例.md) und passen Sie es an. Welche Informationen verfügbar sind, hängt vom Befehl und den Handbuchseiten auf Ihrem Mac ab.
@@ -68,6 +66,13 @@ Die mitgelieferten [Fig-Spezifikationen für die Vervollständigung](../../内�
 Geben Sie `git ` ein. Befehle, die Sie in diesem Verzeichnis verwenden, stehen weiter oben in der Liste. Mit `git add ` sehen Sie Dateien aus Ihrem Arbeitsbaum. Wenn Sie das Projekt wechseln, schlägt die Befehlspalette anhand von `package.json` und Lockdateien in der Umgebung des Arbeitsverzeichnisses Skripte für npm, pnpm oder Yarn vor.
 
 Unter „Allgemein“ können Sie zwischen Classic und Modern sowie zwischen zehn Sprachen für die Benutzeroberfläche wählen. Über die Menüleiste können Sie die Vervollständigung pausieren.
+
+<p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">Demo zur Autovervollständigung für npm ansehen (11 Sekunden, 1080p)</a></p>
+
+</details>
+
+<details>
+<summary><strong>Intelligenter Verlauf und Vorhersage des nächsten Befehls · Wiederverwendbare Snippets mit bearbeitbaren Feldern</strong></summary>
 
 ## Dort weitermachen, wo Sie aufgehört haben
 
@@ -99,6 +104,11 @@ git log --author="${1:Name}" --since="${2:1 week ago}" --oneline${0}
 
 Geben Sie `glog` ein und übernehmen Sie das Snippet. Bearbeiten Sie den Namen des Autors. Mit der Tabulatortaste wechseln Sie zum Zeitraum, mit Umschalt+Tab zurück. `${0}` markiert die abschließende Cursorposition. Sie können Snippets als JSON importieren und exportieren oder ein Snippet auf ein Projekt und dessen Unterverzeichnisse beschränken.
 
+</details>
+
+<details>
+<summary><strong>Vervollständigung über SSH (Experimentell)</strong></summary>
+
 ## Vervollständigung über SSH
 
 Installieren Sie unter „Terminalintegration“ die CLI `beluga`, öffnen Sie einen neuen Tab und aktivieren Sie unter „SSH-Vorschläge“ die Vorschläge. Verbinden Sie sich mit einem vertrauenswürdigen Linux-Host.
@@ -116,6 +126,11 @@ Geben Sie `docker lo` ein, um `logs` zu finden. Wenn Sie alle Container aufliste
 **Experimentell** — Beluga verwendet integrierte Definitionen für Befehle und Optionen. Die Zsh auf dem entfernten Rechner listet Dateien und Verzeichnisse auf. Statische Vorschläge geben keine Auskunft darüber, ob ein Programm installiert ist. Verwenden Sie eine direkte SSH-Verbindung ohne Zwischenstation mit Weiterleitung von Unix-Sockets. Auf dem entfernten Rechner ist kein zusätzlicher Dienst erforderlich. Das gewöhnliche `ssh` bleibt unverändert. [Voraussetzungen und Berechtigungen](../../终端集成.md#ssh-远程补全原型)
 
 Mit `Ctrl+N` / `Ctrl+P` wählen Sie einen Vorschlag aus, mit der Tabulatortaste fügen Sie ihn ein und mit `Ctrl+G` blenden Sie die Vorschläge aus. Tastenbelegungen auf dem entfernten Rechner können diese Kürzel beeinflussen. Änderungen am SSH-Schalter gelten für neue Verbindungen.
+
+</details>
+
+<details>
+<summary><strong>Eigene Vervollständigungen · Die CLI Ihres Teams hinzufügen</strong></summary>
 
 ## Eigene Vervollständigungen
 
@@ -146,6 +161,11 @@ Importierte Regeln sind zunächst deaktiviert. Sie können keine beliebigen Skri
 
 <p align="center"><img src="../../images/custom.png" width="360" alt="Die Umgebung production als Vorschlag für mycli über SSH"></p>
 
+</details>
+
+<details>
+<summary><strong>Mehrere Macs synchronisieren</strong></summary>
+
 ## Mehrere Macs synchronisieren
 
 Wählen Sie unter „Synchronisierung“ einen Ordner, den Ihr Cloud-Dienst verwaltet. Erstellen Sie den Synchronisierungsordner auf einem Mac und verbinden Sie den anderen Mac mit diesem Ordner. Standardmäßig werden die Daten verschlüsselt. Bewahren Sie den Wiederherstellungsschlüssel separat in einem Passwortmanager auf. Die App Ihres Cloud-Dienstes überträgt die Dateien.
@@ -156,11 +176,21 @@ Wählen Sie unter „Synchronisierung“ einen Ordner, den Ihr Cloud-Dienst verw
 
 Die Synchronisierung ist standardmäßig deaktiviert. Ein vollständiger Test der Cloud-Übertragung zwischen zwei physischen Macs steht noch aus. Sichern Sie zuerst Ihre Einstellungen. [Anleitung zur Synchronisierung](../../多设备同步.md)
 
+</details>
+
+<details>
+<summary><strong>Nutzungsstatistik</strong></summary>
+
 ## Nutzungsstatistik
 
 Übernehmen Sie häufiger Pfade oder Vorschläge aus dem Verlauf? Vergleichen Sie die Quellen über 7 Tage, 30 Tage oder den gesamten Zeitraum. Die Statistik zeigt übernommene Vervollständigungen, eingesparte Zeichen und aktive Tage. Die geschätzte Zeitersparnis geht von vier Zeichen pro Sekunde aus.
 
 <p align="center"><img src="../../images/usage.png" width="580" alt="Anzahl der Vervollständigungen pro Tag und Aufschlüsselung nach Quelle"><br><sub>Nutzungsstatistik mit Beispieldaten.</sub></p>
+
+</details>
+
+<details>
+<summary><strong>Datenschutz, Berechtigungen und Updates</strong></summary>
 
 ## Datenschutz, Berechtigungen und Updates
 
@@ -174,6 +204,11 @@ Die Synchronisierung ist standardmäßig deaktiviert. Ein vollständiger Test de
 
 Automatische Updates sind standardmäßig deaktiviert. Wenn Sie sie aktivieren, sucht Beluga im Hintergrund nach Updates, lädt sie herunter und prüft sie. Die Installation erfolgt erst, wenn Sie Beluga regulär beenden. Beim nächsten Öffnen startet die neue Version. Über die Menüleiste oder unter „Über Beluga“ können Sie manuell nach Updates suchen. [Anleitung zu Updates](../../自动更新.md)
 
+</details>
+
+<details>
+<summary><strong>Verbindung prüfen</strong></summary>
+
 ## Verbindung prüfen
 
 Kompatible Terminal-Hilfsprogramme versuchen nach einem Neustart von Beluga, die Verbindung wiederherzustellen. Unter „Entwickler“ sehen Sie Sitzungen, Arbeitsverzeichnisse und den Status laufender Befehle. Öffnen Sie einen neuen Tab, um ein neues Hilfsprogramm oder eine aktualisierte Shell-Integration zu laden.
@@ -184,9 +219,14 @@ Kompatible Terminal-Hilfsprogramme versuchen nach einem Neustart von Beluga, die
 | `beluga doctor` | Das Hilfsprogramm, die Startdateien und die Berechtigung für Bedienungshilfen prüfen. |
 | `beluga doctor --fix` | Als automatisch erzeugt erkannte Skripte sichern und versuchen, veraltete App-Pfade zu korrigieren. |
 
+</details>
+
 ## Mitwirken
 
 Beginnen Sie mit einer Vervollständigungsregel für eine CLI, die Sie kennen. Geben Sie eine Beispieleingabe, die erwarteten Vorschläge und die Version des Programms an. Nennen Sie bei [Fehlerberichten](https://github.com/SSBun/Beluga/issues) die Versionen von macOS, Ihrem Terminal und Beluga. Entfernen Sie Kontodaten, Schlüssel, private Pfade und den Befehlsverlauf aus Screenshots und Protokollen.
+
+<details>
+<summary><strong>Aus dem Quellcode kompilieren</strong></summary>
 
 ### Aus dem Quellcode kompilieren
 
@@ -204,6 +244,8 @@ pnpm tauri dev
 `pnpm dev` startet nur das Frontend. Mit `pnpm build:app` erstellen Sie ein lokales Debug-Bundle. Führen Sie vor dem Einreichen von Änderungen `pnpm check` aus, um die Übersetzungen und den TypeScript-Code zu prüfen.
 
 Anleitungen auf vereinfachtem Chinesisch · [Dokumentation](../../README.md) · [Terminalintegration](../../终端集成.md) · [Updates](../../自动更新.md) · [Architektur und Überprüfung](../../功能与验证.md)
+
+</details>
 
 ## Danksagung und Lizenz
 

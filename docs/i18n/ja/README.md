@@ -1,25 +1,19 @@
 <div align="center">
-  <img src="../../../src/assets/app-icon.png" width="96" height="96" alt="Beluga のシロイルカのアイコン">
+  <img src="../../../src/assets/app-icon.png" width="72" height="72" alt="Beluga のシロイルカのアイコン">
   <h1>Beluga</h1>
-  <p><strong>いつもの Mac のターミナルで、IDE のような自動補完を。</strong></p>
-  <p>数文字入力するだけで、コマンドを探したり、ブランチを選んだり、パスを補完したりできます。Tab キーで候補を挿入したら、自分のペースで編集を続けられます。</p>
+  <p><strong>入力も、覚えるコマンドも、もっと少なく。</strong><br>Mac の Zsh に IDE のような自動補完を。<br>いつものターミナルで Git のブランチを選び、オプションの意味を調べ、先週のビルドコマンドを探せます。</p>
   <p>
     <a href="https://github.com/SSBun/Beluga/actions/workflows/ci.yml"><img src="https://github.com/SSBun/Beluga/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Beluga" alt="GitHub Release"></a>
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><a href="https://github.com/SSBun/Beluga/releases/latest"><strong>macOS 版をダウンロード</strong></a>　·　<a href="#setup">クイックスタート</a>　·　<a href="#ssh">SSH</a>　·　<a href="#extensions">拡張機能</a>　·　<a href="#contributing">開発に参加する</a></p>
+  <p><strong>macOS 版をダウンロード · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#setup">クイックスタート</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="README.md"><strong>日本語</strong></a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4"><img src="../../images/beluga-npm.webp" width="896" alt="Beluga が npm コマンドの候補と npm init、npm ci の使用例を表示する様子"></a></p>
-  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm コマンドの自動補完デモを見る（11 秒、1080p）</a></p>
+  <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Beluga に表示された Git コマンド、ローカルブランチ、pnpm スクリプト、オプションの説明"></a><br><sub>Beluga に表示された Git コマンド、ローカルブランチ、pnpm スクリプト、オプションの説明 · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
 
-[インストール](#setup) · [履歴とスニペット](#history) · [SSH](#ssh) · [拡張機能](#extensions) · [同期](#sync) · [統計](#stats) · [プライバシー](#privacy) · [トラブルシューティング](#troubleshooting)
-
-## 先頭の数文字だけでコマンドを探す
-
-Beluga は macOS のメニューバーに常駐するアプリです。**Terminal.app、iTerm2、Ghostty、Kaku、Rex** で Zsh を開くと、カーソルのそばに補完候補が表示されます。プロンプトや配色、ターミナルのレイアウトはそのまま使えます。
+## Beluga でできること
 
 | やりたいこと | 試してみましょう |
 | --- | --- |
@@ -28,20 +22,15 @@ Beluga は macOS のメニューバーに常駐するアプリです。**Termina
 | プロジェクトのスクリプトを実行する | `pnpm run ` と入力し、プロジェクトの `package.json` にあるスクリプトを確認する |
 | 深い階層のディレクトリに移動する | `cd ` と入力し、ディレクトリを1階層ずつ選んで Tab キーで補完する |
 | 先週実行したコマンドを探す | `Ctrl+R` を押し、プロジェクトや日付、実行結果で絞り込む |
-| チームのツールに補完機能を追加する | 「補完拡張」でルールを編集するか、JSON ファイルをインポートする |
-
-> この README では、現在のソースコードに含まれる機能を紹介しています。配布版の内容は [Releases](https://github.com/SSBun/Beluga/releases) でご確認ください。[v1.1.1](https://github.com/SSBun/Beluga/releases/tag/v1.1.1) ではモードが未設定の場合、試験的な ZLE が既定になります。端末連携の設定で PTY に戻せます。[v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) では Kaku への対応、Tab／Enter の補完確定キー設定、スマート履歴、カスタム拡張、実験的な SSH 補完、デバイス間同期を利用できます。
+| 次の操作を入力する | `git add` の後によく `git commit` を実行すると、ローカル履歴をもとに候補が表示されます。実行するタイミングは自分で決められます。 |
 
 <a name="setup"></a>
 
 ## 初めての補完
 
-Apple メニューの「この Mac について」でチップの種類を確認します。[最新リリース](https://github.com/SSBun/Beluga/releases/latest)を開き、Assets からお使いの Mac に合った ZIP ファイルを選びます。
+Beluga は macOS のメニューバーに常駐するアプリです。**Terminal.app、iTerm2、Ghostty、Kaku、Rex** で Zsh を開くと、カーソルのそばに補完候補が表示されます。プロンプトや配色、ターミナルのレイアウトはそのまま使えます。
 
-| お使いの Mac | ファイル名の末尾 |
-| --- | --- |
-| Apple シリコン（M シリーズ） | `_aarch64.zip` |
-| Intel プロセッサ | `_x86_64.zip` |
+**macOS 版をダウンロード** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [その他のバージョン](https://github.com/SSBun/Beluga/releases/latest)
 
 > **インストール前にご確認ください**　このバージョンはアドホック署名を使用しており、Apple の公証は受けていません。初回起動時に、macOS の「プライバシーとセキュリティ」で手動の許可を求められる場合があります。ターミナルサポートのインストール時には、既存の `~/.zshenv` をバックアップしてから、Beluga が管理する起動設定を追加します。デフォルトのシェルは変わりません。
 
@@ -59,6 +48,15 @@ Apple メニューの「この Mac について」でチップの種類を確認
 
 </details>
 
+### 対応ターミナルと互換性
+
+モードが未設定の場合、新しい Zsh セッションでは試験的な ZLE を使い、Zsh が外部コマンドを直接起動します。候補が表示されない場合やプラグインと競合する場合は、ターミナル連携で PTY を選び、新しいタブを開いてください。
+
+## 使い方とショートカット
+
+<details>
+<summary><strong>コマンドラインで使い方を調べる</strong></summary>
+
 ## コマンドラインで使い方を調べる
 
 コマンドを選ぶと、候補の横に使い方が表示されます。この機能は「一般 → コマンドの説明」でオン・オフを切り替えられます。見慣れない引数があれば、まずローカルの `man` ページの抜粋を読み、[tldr-pages の使用例](../../内置命令示例.md)からコマンドをコピーして、用途に合わせて書き換えてみてください。表示内容はコマンドやお使いの Mac で参照できるマニュアルによって異なります。
@@ -70,6 +68,13 @@ Apple メニューの「この Mac について」でチップの種類を確認
 同じ `git ` という入力でも、Beluga は現在のディレクトリで使ったことのあるコマンドを優先して表示できます。`git add ` と入力すると、作業ツリー内のファイルも候補に表示されます。別のプロジェクトに移ると、コマンドパネルには近くの `package.json` やロックファイルに応じて npm、pnpm、Yarn のいずれかのスクリプトが並びます。
 
 「一般」で表示スタイルを Classic と Modern から選べます。表示言語は10言語からいつでも選べます。一時的に候補が不要なときは、メニューバーから補完をオフにできます。
+
+<p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-npm.mp4">npm コマンドの自動補完デモを見る（11 秒、1080p）</a></p>
+
+</details>
+
+<details>
+<summary><strong>スマート履歴と次のコマンドの予測 · 長いコマンドを編集可能なスニペットとして保存する</strong></summary>
 
 <a name="history"></a>
 
@@ -103,6 +108,11 @@ git log --author="${1:名前}" --since="${2:1 week ago}" --oneline${0}
 
 ターミナルで `glog` と入力してスニペットを選ぶと、すぐに作成者名を編集できます。Tab キーで期間の指定に移り、Shift+Tab で戻ります。`${0}` は最後にカーソルを置く位置を指定します。スニペットは JSON 形式でインポート・エクスポートできます。特定のプロジェクトとそのサブディレクトリだけで使うように設定することもできます。
 
+</details>
+
+<details>
+<summary><strong>リモート補完 (試験的機能)</strong></summary>
+
 <a name="ssh"></a>
 
 ## リモート補完
@@ -122,6 +132,11 @@ beluga ssh user@host
 **実験的な機能です**　コマンドとオプションは内蔵の補完仕様を参照し、ファイルとディレクトリは接続先の Zsh が検索します。静的な候補が表示されても、そのツールが接続先にインストールされているとは限りません。現在は1段階の接続にのみ対応しており、接続先で SSH の Unix ソケット転送が許可されている必要があります。常駐サービスは不要で、通常の `ssh` の動作も変わりません。[接続要件と許可の範囲を確認する](../../终端集成.md#ssh-远程补全原型)
 
 接続先では `Ctrl+N` / `Ctrl+P` で候補を選び、Tab キーで挿入し、`Ctrl+G` でパネルを閉じます。ショートカットの動作は接続先の既存の Zsh キーバインドに左右されます。SSH の設定をオフにしても、変更が反映されるのは新しい接続からです。
+
+</details>
+
+<details>
+<summary><strong>補完をカスタマイズする · チームのツールに補完機能を追加する</strong></summary>
 
 <a name="extensions"></a>
 
@@ -154,6 +169,11 @@ beluga ssh user@host
 
 <p align="center"><img src="../../images/custom.png" width="360" alt="SSH セッションで mycli の環境を指定する引数が production に補完された画面"></p>
 
+</details>
+
+<details>
+<summary><strong>複数の Mac 間で同期する</strong></summary>
+
 <a name="sync"></a>
 
 ## 複数の Mac 間で同期する
@@ -166,6 +186,11 @@ beluga ssh user@host
 
 同期はデフォルトではオフです。実機の Mac 2台を使ったクラウドストレージ経由の転送は、まだ十分に検証できていません。初めて使う前にバックアップを取ってください。[同期ガイドを見る](../../多设备同步.md)
 
+</details>
+
+<details>
+<summary><strong>使用統計</strong></summary>
+
 <a name="stats"></a>
 
 ## 使用統計
@@ -173,6 +198,11 @@ beluga ssh user@host
 この1週間で最もよく採用した候補は、履歴のコマンドでしょうか。それともパスでしょうか。「使用状況」では、過去7日間、過去30日間、全期間を切り替えて、補完回数、入力を省けた文字数、利用日数、候補の取得元別の内訳を確認できます。短縮できた時間は、1秒に4文字入力すると仮定して算出します。
 
 <p align="center"><img src="../../images/usage.png" width="580" alt="日別の補完回数の推移と候補の取得元別の割合を示す使用統計画面"><br><sub>使用統計の画面です。表示されているのはデモ用のデータです。</sub></p>
+
+</details>
+
+<details>
+<summary><strong>プライバシー、権限、アップデート</strong></summary>
 
 <a name="privacy"></a>
 
@@ -188,6 +218,11 @@ beluga ssh user@host
 
 自動更新はデフォルトではオフです。オンにすると、Beluga はバックグラウンドでアップデートの確認、ダウンロード、検証を行い、アプリを通常の手順で終了するときにインストールします。次に手動で開くと、新しいバージョンが起動します。メニューバーまたは「このアプリについて」から手動でアップデートを確認することもできます。[自動更新の詳細](../../自动更新.md)
 
+</details>
+
+<details>
+<summary><strong>ターミナルの接続を確認する</strong></summary>
+
 <a name="troubleshooting"></a>
 
 ## ターミナルの接続を確認する
@@ -200,6 +235,8 @@ Beluga を再起動すると、再接続に対応したローカルのターミ�
 | `beluga doctor` | ターミナルヘルパー、起動設定、アクセシビリティ権限を確認する |
 | `beluga doctor --fix` | 自動生成されたと識別できるスクリプトをバックアップし、古いアプリのパスの修正を試みる |
 
+</details>
+
 <a name="contributing"></a>
 
 ## 開発に参加する
@@ -207,6 +244,9 @@ Beluga を再起動すると、再接続に対応したローカルのターミ�
 初めての方は、使い慣れた CLI の補完ルールを1つ作るところから始めてみてください。入力例、期待する候補、ツールのバージョンを添えると、ほかの人も同じ状況を再現しやすくなります。補完に問題がある場合は、macOS、ターミナル、Beluga のバージョンを添えて [GitHub Issues](https://github.com/SSBun/Beluga/issues) でご報告ください。スクリーンショットやログを投稿する前に、アカウント情報、鍵、個人用のパス、コマンド履歴を削除してください。
 
 <a name="build"></a>
+
+<details>
+<summary><strong>ソースコードから実行する</strong></summary>
 
 ### ソースコードから実行する
 
@@ -224,6 +264,8 @@ pnpm tauri dev
 `pnpm dev` で起動するのはフロントエンドのみです。ローカルでデバッグ用のアプリバンドルが必要な場合は `pnpm build:app` を実行します。変更を提出する前に `pnpm check` を実行し、言語リソースと TypeScript をチェックしてください。
 
 [ドキュメント一覧](../../README.md) · [ターミナル連携](../../终端集成.md) · [自動更新](../../自动更新.md) · [アーキテクチャと検証](../../功能与验证.md)
+
+</details>
 
 ## 謝辞とライセンス
 
