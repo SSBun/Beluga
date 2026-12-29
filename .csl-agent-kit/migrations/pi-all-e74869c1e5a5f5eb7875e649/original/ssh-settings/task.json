@@ -1,0 +1,237 @@
+{
+  "schema": "task/v2",
+  "id": "ssh-settings",
+  "title": "SSH 远程补全设置页",
+  "version": 12,
+  "updatedAt": "2026-12-16T06:20:42.118Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:17:34.291Z",
+  "scope": "独立导航和新连接开关、使用说明、十语言",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "page",
+      "description": "可进入 SSH 页，设置持久化并控制新连接，支持语言切换"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入设置和启动条件"
+    },
+    {
+      "id": "qa",
+      "description": "核验布局、设置和构建"
+    }
+  ],
+  "startedAt": "2026-12-16T06:17:34.358Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:17:54.054Z",
+      "result": "终端集成下新增 SSH，复用本机设置读写，CLI 同时检查全局和 SSH 开关。十语言已添加。",
+      "finishedAt": "2026-12-16T06:19:34.813Z"
+    },
+    "qa": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:19:34.929Z",
+      "result": "WebKit 十种语言热切换，CLI 四种开关组合符合预期，Rust、pnpm check、Vite、diff 通过。",
+      "finishedAt": "2026-12-16T06:20:40.848Z"
+    }
+  },
+  "results": {
+    "page": "760×540 WebKit 模拟 Tauri，十种语言切换后宽度均 580，无内容横溢。核对 save_panel_preference 写入 settings.json，真实 CLI 隔离 HOME、无网络 ProxyCommand 验证默认及显式开包含远程组件，关闭 SSH 或全局关闭均不包含。未实测原生 UI 写盘或远程登录。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": "src/App.tsx",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": "src-tauri/src/app.rs",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": "src-tauri/src/cli/ssh.rs",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": "src/locales/ja.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": "src/locales/de.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": "src/locales/ru.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": "src/locales/zh-CN.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": "src/locales/pt.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": "src/locales/en.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": "src/locales/fr.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": "src/locales/ko.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f11",
+      "kind": "file",
+      "path": "src/locales/zh-TW.json",
+      "targetIds": [
+        "page"
+      ]
+    },
+    {
+      "id": "f12",
+      "kind": "file",
+      "path": "src/locales/es.json",
+      "targetIds": [
+        "page"
+      ]
+    }
+  ],
+  "summary": "SSH 设置页位于终端集成后，开关仅影响新连接。十种语言，未运行单测。",
+  "review": {
+    "grade": "R1",
+    "reason": "复用现有设置存储与启动条件的独立偏好项，不改变 SSH 协议或授权。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "3c5fec217f29bd3311c5f3ec55ff4deeb867326686496380c1527e92cccdbf1c",
+        "git": "19a3e00f695990a18b490958e7ad287696463de82bc7237af8118825d46c7218"
+      },
+      {
+        "file": "src-tauri/src/cli/ssh.rs",
+        "sha256": "a60666df1980c786e01b4b7f76eaf3d201183aa76cf865312cac9a3d3abaf23a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/App.tsx",
+        "sha256": "2e7db3f8a65f0a7193c5e9138da4cd807fc57ac7083a8fa57026a17720ee6fcf",
+        "git": "d0ef605c67693241a50c567e539b4d0ac254883ac78a6fdaf23a8ca9e7284f49"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "69f9d0e42275db944236bdf9a6119a06a99d81e6e82f6fe33818a2323eecbc67",
+        "git": "17845d7093708621708878bffe0ef0099f4a41fc7b19cb2c618de49e94a51f67"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "2c2209042c27dbbe0c39c96374c5f7b49df82bffc8f0f000bb949e5aac94894e",
+        "git": "2dced0240bc0adc2691d6245c617c0af21287cddfc9425469a5b41ed0b8c18b9"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "a96e08b87ffce1b7c1750184cc6213c6def366e6e1897999c36495ab0e156d05",
+        "git": "18d08fa04fd86bd9dbc29a2e3b16753f7b1f30a44137bf42c97719882a57335a"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "3b59d0e829a5fb05f79ab257375e232ad254af8bcba536f7b2d79a1c29d3b4ab",
+        "git": "981c37ed1549c7daa742477bf782db65499af860f5ab6f9341ad03e46031c8e6"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "546892c4cf41e85445af555ccf8b95fa5dc3ad0033a703f4be553274d43b9d4f",
+        "git": "d46753e6d8925a59a19b4b9c93076819c1ea19d72b2c6047625f8cdc588b9d6c"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "072b030e55f546587272a534fe6e6c3e1fffa55e85ab1634674e731ddd9155b0",
+        "git": "ad8e2523ec08b4a4459fdd6d63ff99537fe7a41399db965560545fad50b77106"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "cea8f1df96af78600536c1dbf43720b396cb8507ff2a0fd9a24e88c61ce3565d",
+        "git": "ba55c990a36a8b71ab4940c7b5c9f50be63418a079235a44c534f6a21abf457b"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "d793ddb6c4446d6dbd59b68fc0abf8fdf3b9b0fdd9df66734d9ac20675b2b8a8",
+        "git": "6e27bf5f52991848f7083c39e046285e076dc8e774e116a8944526b4d5288a6b"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "a858105cd87f3f0fc78454205a70649b6c84c3fb0c091e689e6d3a9c8b83c98d",
+        "git": "a78c8a92bb7e7cc7aad8db1b48d14a61318ac23e653a00b81b2734b2131f3248"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "66296872aea707bbefcbfe713d29410f5f965a7b48b021fd4c07035426dd53dc",
+        "git": "1bca0f86fbb6ad11004ef7c34cd6b22e5682b594f043375a8d2c74860e96e457"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4e0494eeb75e4fbedfdaa5f4c2627b16b2b8816f6e12a3547b90568e7dae8ca3",
+    "snapshot": "snapshot:ssh-settings:4e0494eeb75e4fbedfdaa5f4c2627b16b2b8816f6e12a3547b90568e7dae8ca3"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "构建和 381 条十语言检查通过，WebKit 热切换和 CLI 四种状态验证通过。未跑测试套件。",
+    "at": "2026-12-16T06:20:41.733Z"
+  },
+  "completedAt": "2026-12-16T06:20:42.118Z"
+}

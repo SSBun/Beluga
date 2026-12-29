@@ -1,0 +1,137 @@
+{
+  "schema": "task/v2",
+  "id": "promo-scenes",
+  "title": "PromoKit 多场景实录和批量导出",
+  "version": 12,
+  "updatedAt": "2026-12-21T02:57:59.904Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T02:53:46.035Z",
+  "scope": "独立演示会话录第二条命令，离线生成两条英文讲解片",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "films",
+      "description": "两条场景各自匹配字幕和画面并批量导出"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "capture",
+      "description": "扩展固定场景并隔离录制"
+    },
+    {
+      "id": "export",
+      "description": "按场景批量导出并检查媒体和清理"
+    }
+  ],
+  "startedAt": "2026-12-21T02:53:55.461Z",
+  "states": {
+    "capture": {
+      "status": "completed",
+      "startedAt": "2026-12-21T02:53:55.570Z",
+      "result": "独立 npm in 实录 241 帧，5.433333 秒，44.36 fps。候选 ci→init→ci，Esc 后草稿保留。Rex 会话 ID 差集为空，Beluga 43607 保留。",
+      "finishedAt": "2026-12-21T02:54:59.764Z"
+    },
+    "export": {
+      "status": "completed",
+      "startedAt": "2026-12-21T02:54:59.851Z",
+      "result": "Git 872E3D57 633 帧 10.55 秒，npm 67462D6E 650 帧 10.83 秒。双目录批量执行，1080p60 静音完整解码，12 帧核对提示、切换、Esc 与片尾。六份源文件 SHA256 未变。未知录制与导出场景被拒绝。pnpm check、bash -n、Swift 编译通过。固定脚本时间，未覆盖其它布局。",
+      "finishedAt": "2026-12-21T02:57:49.397Z"
+    }
+  },
+  "results": {
+    "films": "Git 872E3D57 633 帧 10.55 秒，npm 67462D6E 650 帧 10.83 秒。双目录批量执行，1080p60 静音完整解码，12 帧核对提示、切换、Esc 与片尾。六份源文件 SHA256 未变。未知录制与导出场景被拒绝。pnpm check、bash -n、Swift 编译通过。固定脚本时间，未覆盖其它布局。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "films"
+      ],
+      "kind": "file",
+      "path": "tools/promo-demo/promo",
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "films"
+      ],
+      "kind": "file",
+      "path": "tools/promo-demo/Compose.swift",
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "films"
+      ],
+      "kind": "file",
+      "path": "tools/promo-demo/render-video",
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "films"
+      ],
+      "kind": "file",
+      "path": "tools/promo-demo/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "films"
+      ],
+      "kind": "file",
+      "path": "tools/promo-demo/VIDEO.md",
+      "change": "modified"
+    }
+  ],
+  "summary": "新增固定 npm in 草稿预设与独立英文提示，支持按目录批量离线导出。",
+  "required": false,
+  "review": {
+    "reason": "仅增加固定等长演示输入和对应字幕，离线顺序导出沿用既有单片处理。未改窗口过滤、权限、输入路由、按键种类或清理逻辑。错误停止，输出独立可重做。实录、会话前后比对及两片分镜已验证。增量无单独审查要求，原采集器的独立审查仍保留。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "tools/promo-demo/Compose.swift",
+        "sha256": "b3616b7fa331f1619686334c1ecf9dc0821eefd75962719eb24f4d202b4da87c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/README.md",
+        "sha256": "99ae424cd3b65c23b77969357bdc5f76d172d24a62533c50c4d04a04c89b408a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/VIDEO.md",
+        "sha256": "e5a87f04b1f32a078017a571146cb336153186b63b8fab850040587031a91ba7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/promo",
+        "sha256": "12b424469c7a700036131c02690700f389dc700f62f2c4652e2a1d027c78de05",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/render-video",
+        "sha256": "15723c92984f5e5210e3df652fd9884dfe267797e2a3d37f872d98c81e7a3477",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1829caefd39479dc5c2b0ff3c1a8d67d8f0dbf1791b4df93cb3691d140fbba51",
+    "snapshot": "snapshot:promo-scenes:1829caefd39479dc5c2b0ff3c1a8d67d8f0dbf1791b4df93cb3691d140fbba51"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "实录 npm 241 帧，Rex 会话 ID 保持一致。Git 与 npm 成片均完整解码，分别 633 和 650 帧。核对 12 帧、六份源文件哈希和未知场景拒绝。pnpm check 通过。",
+    "at": "2026-12-21T02:57:59.648Z"
+  },
+  "completedAt": "2026-12-21T02:57:59.904Z"
+}

@@ -1,0 +1,11 @@
+{"id":"promo-video","version":1,"type":"task.created","at":"2026-12-20T03:53:27.780Z","change":{"status":"pending","planRevision":1}}
+{"id":"promo-video","version":2,"type":"task.start","at":"2026-12-20T03:53:41.706Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-video","version":3,"type":"task.node","at":"2026-12-20T03:53:41.781Z","change":{"status":"in_progress","planRevision":1,"nodeId":"render","nodeStatus":"in_progress"}}
+{"id":"promo-video","version":4,"type":"task.node","at":"2026-12-20T03:56:23.960Z","change":{"status":"in_progress","planRevision":1,"nodeId":"render","nodeStatus":"completed"}}
+{"id":"promo-video","version":5,"type":"task.node","at":"2026-12-20T03:56:24.032Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"promo-video","version":6,"type":"task.node","at":"2026-12-20T03:59:08.977Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"promo-video","version":7,"type":"task.result","at":"2026-12-20T03:59:09.050Z","change":{"status":"in_progress","planRevision":1,"targetId":"film"}}
+{"id":"promo-video","version":8,"type":"task.note","at":"2026-12-20T03:59:09.120Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-video","version":9,"type":"task.assess","at":"2026-12-20T03:59:09.199Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-video","version":10,"type":"task.verify","at":"2026-12-20T03:59:09.344Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-video","version":11,"type":"task.complete","at":"2026-12-20T03:59:09.508Z","change":{"status":"completed","planRevision":1}}

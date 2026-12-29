@@ -1,4 +1,5 @@
-use beluga::input::{binding_bytes, Binding, InputAction, InputRouter};
+use beluga::input::{binding_bytes, InputAction, InputRouter};
+use beluga::completion_input::configured_bindings;
 #[path = "beluga-term/history.rs"]
 mod history;
 #[path = "beluga-term/connection.rs"]
@@ -15,7 +16,7 @@ use beluga::terminal_model::TerminalModel;
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode, size};
 use parking_lot::Mutex;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
-use serde_json::{json, Value};
+use serde_json::json;
 use std::{
     io::{Read, Write, IsTerminal},
     path::{Path, PathBuf},
@@ -31,84 +32,6 @@ impl Drop for RawMode {
 struct InputClosed(Arc<AtomicBool>);
 impl Drop for InputClosed {
     fn drop(&mut self) { self.0.store(true, Ordering::Release); }
-}
-fn configured_bindings(p: &Value) -> Vec<Binding> {
-    let enabled = p["interceptBoundKeystrokes"].as_bool() == Some(true);
-    let global = p["interceptGlobalKeystrokes"].as_bool() == Some(true);
-    let accept_tab = p["acceptKey"].as_str() == Some("tab");
-    let mut result = Vec::new();
-    for action in p["actionList"]["actions"].as_array().into_iter().flatten() {
-        let Some(identifier) = action["identifier"].as_str() else {
-            continue;
-        };
-        if !enabled && !(global && matches!(identifier, "showAutocomplete" | "toggleAutocomplete"))
-        {
-            continue;
-        }
-        let defaults: Vec<&str> = action["defaultBindings"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(Value::as_str)
-            .collect();
-        let mut bindings = Vec::new();
-        for binding in defaults {
-            let adjusted = if accept_tab {
-                match (identifier, binding) {
-                    ("insertSelected", "enter") => Some("tab"),
-                    ("insertCommonPrefix", "tab") => None,
-                    (_, binding) => Some(binding),
-                }
-            } else {
-                Some(binding)
-            };
-            if let Some(binding) = adjusted {
-                if !bindings.contains(&binding) {
-                    bindings.push(binding);
-                }
-            }
-        }
-        if accept_tab && identifier == "hideAutocomplete" && !bindings.contains(&"enter") {
-            bindings.push("enter");
-        }
-        for binding in bindings {
-            if p["keybindingOverrides"]
-                .get(format!("autocomplete.keybindings.{binding}"))
-                .is_some()
-            {
-                continue;
-            }
-            if let Some(bytes) = binding_bytes(binding) {
-                result.push(Binding {
-                    bytes,
-                    action: identifier.into(),
-                });
-            }
-        }
-    }
-    if enabled {
-        for (key, value) in p["keybindingOverrides"].as_object().into_iter().flatten() {
-            let Some(binding) = key.strip_prefix("autocomplete.keybindings.") else {
-                continue;
-            };
-            let Some(action) = value.as_str().filter(|action| *action != "ignore") else {
-                continue;
-            };
-            if let Some(bytes) = binding_bytes(binding) {
-                result.push(Binding {
-                    bytes,
-                    action: action.into(),
-                });
-            }
-        }
-    }
-    if global && !enabled && p["onlyShowOnTab"].as_bool() == Some(true) {
-        result.push(Binding {
-            bytes: vec![9],
-            action: "showAutocomplete".into(),
-        });
-    }
-    result
 }
 fn regular_shell(error: &dyn std::fmt::Display) -> std::io::Error {
     eprintln!("Beluga input protection unavailable; continuing with a regular shell: {error}");
@@ -192,12 +115,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Ok(stream) => stream,
         Err(error) => return Err(regular_shell(&error).into()),
     };
-    let socket = Arc::new(Connection::new(Notifications::new(stream.try_clone()?)));
-    // Do not spawn the integrated shell or enable raw mode without a ready guardian.
-    let guardian = match TtyGuardian::spawn() {
-        Ok(guardian) => guardian,
-        Err(error) => return Err(regular_shell(&error).into()),
+    let mode = std::env::var("BELUGA_MODE").unwrap_or_else(|_| beluga::integrations::shell_mode(&dir).into());
+    let zle = matches!(mode.as_str(), "zle" | "auto") && {
+        // Negotiate with the running broker before replacing this process.
+        let probe = BoundedSocket::new(stream.try_clone()?);
+        stream.set_read_timeout(Some(IO_BUDGET))?;
+        let supported = probe.send(&json!({"kind":"zleProbe", "auto":mode == "auto", "program":std::env::var("TERM_PROGRAM").ok()})).is_ok()
+            && beluga::input_safety::read_message(&mut std::io::BufReader::new(&stream))
+                .ok().flatten().is_some_and(|v| v["zle"] == 1 && (mode == "zle" || v["caret"] == true));
+        supported && std::process::Command::new("/bin/zsh").args(["-fc", "zmodload zsh/net/socket zsh/system zsh/zselect zsh/zle zsh/datetime"]).status().is_ok_and(|s| s.success())
     };
+    // Establish input protection before setting up a PTY. ZLE never enters raw mode here.
+    let guardian = if zle { None } else { Some(TtyGuardian::spawn().map_err(|e| regular_shell(&e))?) };
     let id = uuid::Uuid::new_v4().to_string();
     let zdot = dir.join("sessions").join(&id);
     std::fs::create_dir_all(&zdot)?;
@@ -223,6 +152,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         zdot.join(".zshrc"),
         include_str!("../../shell/integration.zsh"),
     )?;
+    let shortcuts = history::shortcuts(&dir);
+    if zle {
+        std::fs::write(zdot.join("zle.zsh"), include_str!("../../shell/zle.zsh"))?;
+        let error = std::process::Command::new("/bin/zsh").args(["-l", "-i"])
+            .env("ZDOTDIR", &zdot).env("BELUGA_INTEGRATION_ZDOTDIR", &zdot)
+            .env("BELUGA_ORIGINAL_ZDOTDIR", &original).env("BELUGA_ACTIVE", "1")
+            .env("BELUGA_SESSION_ID", &id).env("BELUGA_BIN", std::env::current_exe()?)
+            .env("BELUGA_SEARCH_KEY", &shortcuts.history).env("BELUGA_PALETTE_KEY", &shortcuts.palette)
+            .env("BELUGA_PREDICTION_KEY", &shortcuts.prediction).env("Q_TERM_DISABLED", "1")
+            .env("BELUGA_SSH_PANEL", "1").env("BELUGA_ZLE_SESSION", &id).exec();
+        return Err(regular_shell(&error).into());
+    }
+    let stream = if matches!(mode.as_str(), "zle" | "auto") {
+        connect_bounded(&dir.join("broker.sock"), IO_BUDGET).map_err(|e| regular_shell(&e))?
+    } else { stream };
+    let socket = Arc::new(Connection::new(Notifications::new(stream.try_clone()?)));
     let (cols, rows) = size().unwrap_or((80, 24));
     let pair = native_pty_system().openpty(PtySize {
         rows,
@@ -239,7 +184,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     command.env("BELUGA_ORIGINAL_ZDOTDIR", original);
     command.env("BELUGA_SSH_PANEL", "1");
     command.env("BELUGA_SESSION_ID", &id);
-    let shortcuts = history::shortcuts(&dir);
     command.env("BELUGA_SEARCH_KEY", &shortcuts.history);
     command.env("BELUGA_PALETTE_KEY", &shortcuts.palette);
     command.env("BELUGA_PREDICTION_KEY", &shortcuts.prediction);
@@ -258,7 +202,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         json!({"sessionId":id,"shellPath":"/bin/zsh","processName":"zsh","terminal":std::env::var("TERM_PROGRAM").unwrap_or_default(),"currentWorkingDirectory":std::env::current_dir()?.to_string_lossy(),"environmentVariables":std::env::vars().filter(|(k,_)|["PATH","HOME","SHELL","LANG","TERM"].contains(&k.as_str())).map(|(key,value)|json!({"key":key,"value":value})).collect::<Vec<_>>()}),
     ));
     enable_raw_mode()?;
-    let raw = RawMode { _guardian: guardian };
+    let raw = RawMode { _guardian: guardian.expect("PTY guardian") };
     print!("\x1b[?1004h");
     std::io::stdout().flush()?;
     if std::env::var("TERM_PROGRAM").as_deref() == Ok("rex") {

@@ -1,0 +1,90 @@
+{
+  "schema": "task/v2",
+  "id": "beluga-first-x",
+  "title": "发布首条 Beluga 推文",
+  "version": 12,
+  "updatedAt": "2026-12-22T11:11:19.441Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T11:08:47.902Z",
+  "scope": "仅批准的原文和演示视频",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "post",
+      "description": "发布并记录链接"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "核对账号和内容"
+    },
+    {
+      "id": "send",
+      "description": "发出并记录"
+    }
+  ],
+  "startedAt": "2026-12-22T11:08:47.989Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:09:05.095Z",
+      "result": "已核对 @LyonSSBun、原文和 npm 视频预览，近期帖子未见重复。",
+      "finishedAt": "2026-12-22T11:10:02.798Z"
+    },
+    "send": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:10:02.880Z",
+      "result": "X 已确认，详情页含视频，链接已登记",
+      "finishedAt": "2026-12-22T11:11:18.869Z"
+    }
+  },
+  "results": {
+    "post": "X 提示发送成功，已读取 @LyonSSBun 2135332233808695564 详情页，正文、仓库链接与视频均在。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "log",
+      "targetIds": [
+        "post"
+      ],
+      "kind": "file",
+      "path": "docs/x-posts.md",
+      "change": "created"
+    },
+    {
+      "id": "tweet",
+      "targetIds": [
+        "post"
+      ],
+      "kind": "url",
+      "url": "https://x.com/LyonSSBun/status/2135332233808695564",
+      "change": "published"
+    }
+  ],
+  "summary": "首条 Beluga 推文已发出并登记链接。",
+  "required": false,
+  "review": {
+    "reason": "仅发布用户明确批准的公开项目文案和现有公开素材，账号及内容直接核对，无权限变动，无敏感数据，帖子可删除，记录可修正，无额外审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "docs/x-posts.md",
+        "sha256": "a1424bbfb88fc11d739653f6874e54b020ab644741bb149a39e262c135f3860a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "fc5ed8518c04c4e0fe6ec902817d41de2cc5f5b8ca3f8bc959e70fec841228bc",
+    "snapshot": "snapshot:beluga-first-x:fc5ed8518c04c4e0fe6ec902817d41de2cc5f5b8ca3f8bc959e70fec841228bc"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "记录与详情页链接一致，pnpm check 通过",
+    "at": "2026-12-22T11:11:19.311Z"
+  },
+  "completedAt": "2026-12-22T11:11:19.441Z"
+}

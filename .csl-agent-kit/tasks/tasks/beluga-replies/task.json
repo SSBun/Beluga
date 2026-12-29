@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "beluga-replies",
   "title": "回复 Beluga 首帖两条评论",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "fabo",
-      "description": "回复 Kinzhixun"
+      "description": "回复 Kinzhixun",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "chris",
-      "description": "回复 mrchrismast_"
+      "description": "回复 mrchrismast_",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T11:23:31.894Z",
@@ -80,5 +86,13 @@
     "evidence": "核对两个发送回执和原评论下展示的账号与正文，链接不同且对应正确。",
     "at": "2026-12-22T11:24:37.845Z"
   },
-  "completedAt": "2026-12-22T11:24:37.951Z"
+  "completedAt": "2026-12-22T11:24:37.951Z",
+  "notes": [
+    {
+      "at": "2026-12-22T11:24:37.845Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

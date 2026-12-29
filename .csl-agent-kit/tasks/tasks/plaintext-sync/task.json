@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "plaintext-sync",
   "title": "可选明文目录同步",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "mode",
-      "description": "实现存储模式和界面"
+      "description": "实现存储模式和界面",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "隔离验证两种模式"
+      "description": "隔离验证两种模式",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T07:11:09.363Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "可选择明文 JSON，保持默认加密和目录格式隔离。",
   "review": {
-    "grade": "R2",
     "reason": "涉及同步数据保密性与持久化。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/多设备同步.md",
@@ -374,6 +379,12 @@
       "kind": "review",
       "text": "核对默认加密、明文确认、目录标识和钥匙串分支与基准结果一致。无阻塞发现，保留原生验证限制。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T07:26:44.268Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

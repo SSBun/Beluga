@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "completion-guards",
   "title": "快速输入及 Rex 焦点保护",
   "version": 43,
@@ -20,7 +20,10 @@
   "steps": [
     {
       "id": "protect",
-      "description": "实现防护并验证"
+      "description": "实现防护并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T09:20:03.815Z",
@@ -95,6 +98,12 @@
       "kind": "review",
       "text": "核对 TR-1 连接代际、TR-2 Esc 单次送达和 TR-3 统一输入校验，复核无阻塞发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:04:22.882Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v42: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -154,9 +163,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "复核统一输入路径",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "packages/autocomplete/src/beluga/buffer-change.ts",

@@ -1,0 +1,71 @@
+{
+  "schema": "task/v2",
+  "id": "commit-remaining",
+  "title": "核对分组提交并保存剩余记录",
+  "version": 8,
+  "updatedAt": "2026-12-17T05:22:37.692Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T05:22:13.579Z",
+  "scope": "核对已提交的功能及保存当前剩余的任务记录，不推送",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "git",
+      "description": "每个关注点独立提交并检查最终状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T05:22:13.667Z",
+  "results": {
+    "git": "原分组提交 bd7470e 至 06391f8 已有 14 次。起始 HEAD 2a3635a 仅余发布任务两份未跟踪记录。26cf93e 仅保存这组记录，提交树与暂存树一致。状态仅余本任务记录。"
+  },
+  "deliverables": [
+    {
+      "id": "r0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/major-release/task.json",
+      "targetIds": [
+        "git"
+      ]
+    },
+    {
+      "id": "r1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/major-release/events.jsonl",
+      "targetIds": [
+        "git"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "现有功能提交未改写，发布状态未修改。单独收录本次核对记录，不推送。",
+  "review": {
+    "grade": "R1",
+    "reason": "本地 Git 记录分组，未改动程序",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/major-release/events.jsonl",
+        "sha256": "16e8cde0fdb34ae6dec974c03e005eba4a4fd8c21fde51614716cd5fd5690101",
+        "git": "c0fe545726f9dfa6f91e7f66b4d2b72edeedfb42c599a9ba595418a95f6daecb"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/major-release/task.json",
+        "sha256": "a9f4c18588584490a15686044244d915ec7c2176d657c5d889d8249592ba4f4e",
+        "git": "e038de99725e2f390ddda3b5a52624a6691b75d4a45f24dbcaaa4d66c54a0dd6"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3b52bfff2cf576b6410a2b03da30cb936eb3182e1bd87ce178b1457292a314fe",
+    "snapshot": "snapshot:commit-remaining:3b52bfff2cf576b6410a2b03da30cb936eb3182e1bd87ce178b1457292a314fe"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "检查暂存差异和提交树，pnpm check 387 条十语通过。未运行单测。",
+    "at": "2026-12-17T05:22:37.533Z"
+  },
+  "completedAt": "2026-12-17T05:22:37.692Z"
+}

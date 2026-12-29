@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "ssh-environment",
   "title": "SSH 与本地补全共享环境架构",
   "version": 17,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "核对解析器、数据源和安全回填通道"
+      "description": "核对解析器、数据源和安全回填通道",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "implement",
-      "description": "实现环境适配及共享规则"
+      "description": "实现环境适配及共享规则",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "跨命令验收及独立审查"
+      "description": "跨命令验收及独立审查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T04:43:06.954Z",
@@ -164,9 +173,8 @@
   ],
   "summary": "共享规格和远程数据隔离。需要 SSH 套接字转发，拒绝时沿用 Zsh。构建和现场验证通过，动态程序未启用。",
   "review": {
-    "grade": "R2",
     "reason": "跨 SSH、ZLE、解析器及权限隔离",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/终端集成.md",
@@ -289,6 +297,12 @@
       "kind": "review",
       "text": "独立复核 11 文件及终端锁、重连和输入路径，无阻塞发现。已对照真实 Rex 和 PTY 日志，未将静态审查当作运行验证。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T05:10:54.119Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

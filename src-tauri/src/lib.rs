@@ -3,6 +3,7 @@ pub mod cli;
 mod cli_install;
 pub mod geometry;
 pub mod shortcuts;
+pub mod completion_input;
 pub mod input;
 pub mod input_safety;
 pub mod process_guard;

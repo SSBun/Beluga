@@ -1,0 +1,53 @@
+{
+  "schema": "task/v2",
+  "id": "sidebar-spacing",
+  "title": "设置侧边栏分组留白",
+  "version": 7,
+  "updatedAt": "2026-12-15T14:53:04.649Z",
+  "status": "completed",
+  "scope": "仅调整设置导航间距",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按用途用留白区分设置标签，保持顺序与选中区域，检查中德文布局。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "results": {
+    "t1": "根据当前 App.tsx 十项导航和中德文资源用 jsdom 核对，仅终端集成和使用统计上边距 16px，其余 3px，最小高度均 39px。小窗口规则保留滚动。pnpm check、build 和差异检查通过。浏览器权限拒绝，未验证实际渲染。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-15T14:53:04.396Z",
+      "kind": "summary",
+      "text": "仅加一条侧栏 CSS 规则，保留顺序、点击区域和文案。自查符合截图的分组意图。",
+      "planRevision": 1
+    }
+  ],
+  "review": {
+    "grade": "R1",
+    "reason": "单条局部 CSS，两个已有 data-page 精确匹配，无状态、交互或数据变化，易撤销。已核对中德文计算样式、窄屏规则和构建。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "src/style.css",
+        "sha256": "411a113f7098a098742fb5a3d0fb27a280258cd2fea0293856fb71b896f3845d",
+        "git": "0bbe2d11ae29a25070fe109a6ea5ff93d3edee2122b739709915228a279f9787"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "56ee60c40110a681a748d847e7ea533e323f8871bc8b227997a526c9ffeb9cf4",
+    "snapshot": "snapshot:sidebar-spacing:56ee60c40110a681a748d847e7ea533e323f8871bc8b227997a526c9ffeb9cf4"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "pnpm check 337 条十种语言，pnpm build、git diff --check 及中德文导航样式核对通过。未实机截图。",
+    "at": "2026-12-15T14:53:04.555Z"
+  },
+  "completedAt": "2026-12-15T14:53:04.649Z"
+}

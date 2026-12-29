@@ -1,0 +1,80 @@
+{
+  "schema": "task/v3",
+  "id": "default-zle",
+  "title": "默认使用 ZLE",
+  "version": 7,
+  "updatedAt": "2026-12-28T11:22:48.489Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T11:20:12.767Z",
+  "scope": "模式缺省值、设置文案、说明",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "default",
+      "description": "未配置时选择 ZLE，保留明确选择和回退"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "同步一个默认值及其展示",
+  "steps": [],
+  "startedAt": "2026-12-28T11:20:19.251Z",
+  "results": {
+    "default": "实际 shell_mode 函数在临时目录中未配置返回 zle，保存 pty/auto/zle 各自保留，无效值回退 pty。src/App.tsx 和 src/locales 十份文案在子项目外，pnpm check、终端助手构建、git diff --check 通过。"
+  },
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "default"
+      ],
+      "kind": "file",
+      "path": "src/integrations.rs",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "default"
+      ],
+      "kind": "file",
+      "path": "ZLE.md",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "新会话未选择模式时默认 ZLE。保留用户选项及兼容回退。",
+  "review": {
+    "reason": "新用户终端默认模式兼容性",
+    "files": [
+      {
+        "file": "ZLE.md"
+      },
+      {
+        "file": "src/integrations.rs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "920764f6b85961fd0b895b22d8b7996c7d29d072a9712ca92ba465167a1d5b05",
+    "snapshot": "snapshot:default-zle:920764f6b85961fd0b895b22d8b7996c7d29d072a9712ca92ba465167a1d5b05",
+    "unavailable": "根目录任务存储 v2 与审查工具 v3 不兼容。已检查实际模式解析与构建。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T11:22:48.489Z",
+      "kind": "review",
+      "text": "根目录任务存储 v2 与审查工具 v3 不兼容。已检查实际模式解析与构建。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T11:22:48.489Z",
+    "evidence": "Completion checks passed for snapshot:default-zle:920764f6b85961fd0b895b22d8b7996c7d29d072a9712ca92ba465167a1d5b05 (no report).",
+    "limitations": [
+      "根目录任务存储 v2 与审查工具 v3 不兼容。已检查实际模式解析与构建。"
+    ]
+  },
+  "completedAt": "2026-12-28T11:22:48.489Z"
+}

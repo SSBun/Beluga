@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-stills",
   "title": "PromoKit v0.4 静态宣传图合成",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "compose",
-      "description": "实现本地截图合成及尺寸预设"
+      "description": "实现本地截图合成及尺寸预设",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "inspect",
-      "description": "生成并检查三种构图与保护原件"
+      "description": "生成并检查三种构图与保护原件",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T03:48:13.598Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "离线静态工具，仅深色 Git 演示截图，未上传。独立于 v0.3 录制。",
   "review": {
-    "grade": "R1",
     "reason": "本地静态合成至新目录，不修改应用、录制、权限或源文件。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "tools/promo-demo/Compose.swift",
@@ -72,5 +77,13 @@
     "evidence": "输出 posters-A8FB2272-A330-4D2E-8542-8D6A27C8E98E，官网1920x1080、GitHub1280x640、社交1600x1000。三版目视检查，官网原比例内容经 sRGB 对齐后 1% 容差零差异。重复执行逐文件 cmp 相同，PNG 和 MP4 原件 SHA256 不变，误传视频退出 1。swiftc -parse、pnpm check、空白检查通过。",
     "at": "2026-12-20T03:50:41.383Z"
   },
-  "completedAt": "2026-12-20T03:50:41.532Z"
+  "completedAt": "2026-12-20T03:50:41.532Z",
+  "notes": [
+    {
+      "at": "2026-12-20T03:50:41.383Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

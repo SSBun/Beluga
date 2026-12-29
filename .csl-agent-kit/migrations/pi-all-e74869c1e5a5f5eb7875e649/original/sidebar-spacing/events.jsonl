@@ -1,0 +1,7 @@
+{"id":"sidebar-spacing","version":1,"type":"task.created","at":"2026-12-15T14:51:14.921Z","change":{"status":"pending","planRevision":1}}
+{"id":"sidebar-spacing","version":2,"type":"task.start","at":"2026-12-15T14:51:24.748Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"sidebar-spacing","version":3,"type":"task.result","at":"2026-12-15T14:53:04.325Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"sidebar-spacing","version":4,"type":"task.note","at":"2026-12-15T14:53:04.396Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"sidebar-spacing","version":5,"type":"task.assess","at":"2026-12-15T14:53:04.463Z","change":{"status":"in_review","planRevision":1}}
+{"id":"sidebar-spacing","version":6,"type":"task.verify","at":"2026-12-15T14:53:04.555Z","change":{"status":"in_review","planRevision":1}}
+{"id":"sidebar-spacing","version":7,"type":"task.complete","at":"2026-12-15T14:53:04.649Z","change":{"status":"completed","planRevision":1}}

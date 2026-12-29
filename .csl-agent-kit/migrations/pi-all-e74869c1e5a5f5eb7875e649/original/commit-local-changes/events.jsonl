@@ -1,0 +1,7 @@
+{"id":"commit-local-changes","version":1,"type":"task.created","at":"2026-12-16T03:13:54.363Z","change":{"status":"pending","planRevision":1}}
+{"id":"commit-local-changes","version":2,"type":"task.start","at":"2026-12-16T03:14:04.488Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"commit-local-changes","version":3,"type":"task.result","at":"2026-12-16T03:14:51.992Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"commit-local-changes","version":4,"type":"task.note","at":"2026-12-16T03:14:52.093Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"commit-local-changes","version":5,"type":"task.assess","at":"2026-12-16T03:14:52.207Z","change":{"status":"in_review","planRevision":1}}
+{"id":"commit-local-changes","version":6,"type":"task.verify","at":"2026-12-16T03:14:58.026Z","change":{"status":"in_review","planRevision":1}}
+{"id":"commit-local-changes","version":7,"type":"task.complete","at":"2026-12-16T03:15:03.960Z","change":{"status":"completed","planRevision":1}}

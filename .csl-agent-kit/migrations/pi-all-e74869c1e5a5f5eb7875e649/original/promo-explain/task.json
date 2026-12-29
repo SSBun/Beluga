@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "promo-explain",
+  "title": "Git 补全视频操作讲解",
+  "version": 11,
+  "updatedAt": "2026-12-20T04:20:57.063Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T04:19:18.195Z",
+  "scope": "本地英文说明版，保留旧视频",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "film",
+      "description": "三段操作说明同步可读并生成成片"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "caption",
+      "description": "加入讲解与阅读停顿"
+    },
+    {
+      "id": "inspect",
+      "description": "核对画面、解码及原件"
+    }
+  ],
+  "startedAt": "2026-12-20T04:19:28.362Z",
+  "states": {
+    "caption": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:19:28.453Z",
+      "result": "在视频标题区加入三段英文按键提示及渐变切换，延长首尾停留。",
+      "finishedAt": "2026-12-20T04:20:46.817Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:20:56.450Z",
+      "result": "film-70F589B5-50CA-4312-89AA-7A1F3D0B6D83 完整解码 633 帧，10.55 秒 1080p60。实录 2.2、2.8 秒切换，4.5 秒收起，六帧确认说明与草稿。原件和上一版五项 SHA256 不变，三张海报逐字节一致，Swift、bash -n、pnpm check、git diff --check 通过。",
+      "finishedAt": "2026-12-20T04:20:56.525Z"
+    }
+  },
+  "results": {
+    "film": "film-70F589B5-50CA-4312-89AA-7A1F3D0B6D83 完整解码 633 帧，10.55 秒 1080p60。实录 2.2、2.8 秒切换，4.5 秒收起，六帧确认说明与草稿。原件和上一版五项 SHA256 不变，三张海报逐字节一致，Swift、bash -n、pnpm check、git diff --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "本地英文静音版，按 Git 演示固定时间提示。",
+  "review": {
+    "grade": "R1",
+    "reason": "本地视频文案与节奏变更，可直接检查，无应用行为变更。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "tools/promo-demo/Compose.swift",
+        "sha256": "db87f46a4d072012d20ce1cabb07117eff3c08c6a395e32561e9c2c325403397",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/VIDEO.md",
+        "sha256": "1ab48c11780d65802e8fa331b0cbca4a1b7a6a3cc621a354f3c7a0e0717451c3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/render-video",
+        "sha256": "0dc77fb62d1f18d03c1dcf83b4e61b58d2b6eed9c90baabbbcb8b309d123b36e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "66f6dfc6e41f271a96a5bed3e0b5c544f3192e91064f44ffff87f0045884e3b6",
+    "snapshot": "snapshot:promo-explain:66f6dfc6e41f271a96a5bed3e0b5c544f3192e91064f44ffff87f0045884e3b6"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "film-70F589B5-50CA-4312-89AA-7A1F3D0B6D83 完整解码 633 帧，10.55 秒 1080p60。实录 2.2、2.8 秒切换，4.5 秒收起，六帧确认说明与草稿。原件和上一版五项 SHA256 不变，三张海报逐字节一致，Swift、bash -n、pnpm check、git diff --check 通过。",
+    "at": "2026-12-20T04:20:56.914Z"
+  },
+  "completedAt": "2026-12-20T04:20:57.063Z"
+}

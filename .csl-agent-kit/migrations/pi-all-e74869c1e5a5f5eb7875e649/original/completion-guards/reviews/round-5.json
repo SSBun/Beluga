@@ -1,0 +1,115 @@
+{
+  "taskId": "completion-guards",
+  "snapshot": "snapshot:completion-guards:c82fb24f3aa6655a2786e434ea7d489d30b60a89e2f281087e6c49f76213ec8b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c82fb24f3aa6655a2786e434ea7d489d30b60a89e2f281087e6c49f76213ec8b",
+  "files": [
+    "packages/autocomplete/src/beluga/buffer-change.ts",
+    "packages/autocomplete/src/beluga/hooks.ts",
+    "proto/bridge.proto",
+    "src-tauri/src/app.rs",
+    "src-tauri/src/bin/beluga-term.rs",
+    "src-tauri/src/bin/beluga-term/connection.rs",
+    "src-tauri/src/bin/beluga-term/echo.rs",
+    "src-tauri/src/bin/beluga-term/rex.rs",
+    "src-tauri/src/input.rs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-3",
+        "requirement": "Severity: medium. A stale completion reply must not modify a buffer that has changed since the completion was requested.",
+        "location": "src-tauri/src/bin/beluga-term/connection.rs:315-342; src-tauri/src/bin/beluga-term.rs:365-407",
+        "trigger": "The broker reader A obtains a model snapshot and validates expectedBuffer against it, then releases the model lock. Before A enqueues the insertion, the independent input thread B can enqueue a newly typed character and the terminal output thread can update the model to the resulting buffer. A subsequently acquires the connection state lock and enqueues the insertion using its earlier snapshot. Its remaining guards check socket availability and focus, but do not revalidate the buffer or detect intervening input.",
+        "impact": "The PTY receives the newly typed character followed by completion edits calculated for the previous buffer. Those edits can delete or replace the user's newer text. The expectedBuffer check therefore does not fully enforce stale-reply rejection during rapid typing.",
+        "fix": "Coordinate forwarded input and completion insertion through a shared input revision and serialization boundary. Reject an insertion when input has advanced since its expected buffer was established, including input still awaiting terminal echo, and make the final validation and enqueue atomic with respect to raw-input enqueue. Add a controlled two-thread check that pauses insertion after its snapshot, forwards another character, and verifies that the obsolete insertion is rejected."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Delayed bracketed-paste marker fragments must preserve bytes exactly once when an intercepted Escape is asynchronously rejected.",
+        "location": "src-tauri/src/input.rs:15-26,67-84,148-197; src-tauri/src/bin/beluga-term/connection.rs:208-223,267-309; src-tauri/src/app.rs:450-462",
+        "observed": "The router and rejection handler now share PrefixDelivery through prefixId. If the rejection handler wins its mutex, it enqueues Escape and marks delivery; reconstruction subsequently skips that prefix. If reconstruction wins, it marks delivery and includes Escape in its forward result; the rejection handler subsequently skips enqueue. The broker returns passthrough to the originating writer. This blocks the previously reported duplicate-Escape interleaving. The owner's reported PTY checks cover rejection arriving both before and after the remaining delayed marker fragments; those checks were not rerun in this pass."
+      },
+      {
+        "requirement": "An old connection's cleanup must not delete its replacement session.",
+        "location": "src-tauri/src/app.rs:153-155,214-237,470-478",
+        "observed": "Registration, dispatch and cleanup for a session ID use the same owner mutex. If replacement B registers before old reader A cleans up, A observes a different generation and returns without deleting rows. If A cleans up first, B cannot register until A releases the mutex and then installs its session. Older accepted connections also cannot overwrite a newer generation. This closes the supplied TR-1 cleanup scenario."
+      },
+      {
+        "requirement": "Coalesced rapid typing should retain typed-change classification while paste and restored buffers remain distinguishable.",
+        "location": "src-tauri/src/bin/beluga-term/echo.rs:12-55; src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/connection.rs:159-188,240-246; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:126-145; proto/bridge.proto:663-670",
+        "observed": "Short printable forwarded input is correlated with appended terminal output and carried through typedEcho to classification, so a coalesced '-a' can remain typed. Paste routing clears the hint, the hint expires after 250 ms, running and focus transitions reset it, and reconnect replay explicitly clears typedEcho. Restored classification takes precedence. These are bounded hints: non-ASCII input, longer chunks and contention can fall back to normal classification."
+      },
+      {
+        "requirement": "Missing Rex focus reports should have a guarded recovery path, and stale recovery replies should not reclaim focus.",
+        "location": "src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:134-143,275-294; src-tauri/src/app.rs:301-354",
+        "observed": "Startup queries cannot overwrite a focus event already received. Recovery queries run outside the PTY threads and carry an epoch and probe ID. Acceptance checks the originating writer, prompt state, frontmost terminal, elapsed time, absence of another active session and global focus revision. Helper focus, running and reconnect transitions advance the epoch. These guards provide counterevidence to stale queries surviving those transitions; live Rex GUI behavior was not independently exercised."
+      },
+      {
+        "requirement": "Stale replies and session changes must not cause obsolete completion writes.",
+        "location": "packages/autocomplete/src/parser/hooks.ts:39-68; src-tauri/src/app.rs:1092-1115; src-tauri/src/bin/beluga-term/connection.rs:268-272,314-342",
+        "observed": "Parser effects ignore results after cleanup. Broker insertion rejects disabled completion, an unavailable session caret and a running selected session. The helper suppresses insertions during the history picker and compares expectedBuffer with a terminal snapshot. These guards reject many stale requests, but the snapshot is released before enqueue and raw input uses an independent enqueue path, leaving the concrete interleaving reported as TR-3."
+      },
+      {
+        "requirement": "Transport failure and reconnect must revoke interception and restore session state conservatively.",
+        "location": "src-tauri/src/input_safety.rs:184-293,442-463; src-tauri/src/bin/beluga-term/connection.rs:226-248,344-378",
+        "observed": "Socket writes and notification queues are bounded; failures close the transport. Disconnect revokes the lease, and reconnect clears pending insertion and prefix records, advances generation and focus epoch, and replays buffers as restored without typedEcho. Interception renewals require a prompt and do not override explicit focus loss. No tests or processes were executed during this read-only pass."
+      }
+    ],
+    "risks": [
+      "Live macOS/Rex GUI verification is absent. The affected Target is missing-focus mitigation and actual caret-based routing; static checks establish the guards, but cannot establish end-to-end GUI behavior.",
+      "The owner's PTY, build, pnpm check and diff-check results were supplied as a summary without independently inspected logs or test artifacts. Their exact execution coverage was not verified in this pass."
+    ],
+    "previous": [
+      "TR-1: Resolved for the supplied old-cleanup-deleting-replacement scenario. The per-session owner lock spans generation validation and cleanup, preventing replacement registration from interleaving with deletion.",
+      "TR-2: Resolved for the supplied delayed ESC, [, 200~ sequence with asynchronous broker rejection. Shared PrefixDelivery serializes prefix ownership between reconstruction and passthrough; the owner additionally reports successful isolated helper/zsh PTY checks for both response orderings."
+    ],
+    "authorEvidence": "Examined the owner's supplied summary after tracing the implementation: isolated helper plus zsh PTY with mock broker reportedly preserved abc Tab def with passthrough before or after delayed marker fragments, emitted only hide actions 1 and 2, and emitted no accept; coalesced typing, split paste, stale Rex query suppression, builds, pnpm check and diff check reportedly passed. These are inherited observations, not checks executed by this reviewer.",
+    "limits": "Read-only re-review of the supplied snapshot, whose identity is verified by the host. Read all 15 supplied files from their beginnings through every continuation, and inspected Git diffs for input.rs, connection.rs and app.rs. No files or task state were changed, no tests were run, and no live GUI was available. The report covers the supplied input, bridge, parser, focus and session paths; it does not claim an audit of unrelated repository code."
+  },
+  "runId": "27249ce9-7ce6-459b-944b-f14399922e68",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "src-tauri/src/platform.rs",
+      "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+    },
+    {
+      "file": "src-tauri/src/input_safety.rs",
+      "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+    },
+    {
+      "file": "packages/autocomplete/src/state/index.ts",
+      "sha256": "385121c8875f6ac1b4aa27887195039e96a8cc42d061684ad1c657345688e2df"
+    },
+    {
+      "file": "packages/autocomplete/src/parser/hooks.ts",
+      "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+    },
+    {
+      "file": "src/bridge-contract.ts",
+      "sha256": "891373becb8c4baa483905d32efafa03cf7d80ea2ed4db55b7028970200dfc8e"
+    },
+    {
+      "file": "src/autocomplete-host.ts",
+      "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-3: Severity: medium. A stale completion reply must not modify a buffer that has changed since the completion was requested. at src-tauri/src/bin/beluga-term/connection.rs:315-342; src-tauri/src/bin/beluga-term.rs:365-407. The broker reader A obtains a model snapshot and validates expectedBuffer against it, then releases the model lock. Before A enqueues the insertion, the independent input thread B can enqueue a newly typed character and the terminal output thread can update the model to the resulting buffer. A subsequently acquires the connection state lock and enqueues the insertion using its earlier snapshot. Its remaining guards check socket availability and focus, but do not revalidate the buffer or detect intervening input. → The PTY receives the newly typed character followed by completion edits calculated for the previous buffer. Those edits can delete or replace the user's newer text. The expectedBuffer check therefore does not fully enforce stale-reply rejection during rapid typing.. Coordinate forwarded input and completion insertion through a shared input revision and serialization boundary. Reject an insertion when input has advanced since its expected buffer was established, including input still awaiting terminal echo, and make the final validation and enqueue atomic with respect to raw-input enqueue. Add a controlled two-thread check that pauses insertion after its snapshot, forwards another character, and verifies that the obsolete insertion is rejected."
+  ],
+  "risks": [
+    "Live macOS/Rex GUI verification is absent. The affected Target is missing-focus mitigation and actual caret-based routing; static checks establish the guards, but cannot establish end-to-end GUI behavior.",
+    "The owner's PTY, build, pnpm check and diff-check results were supplied as a summary without independently inspected logs or test artifacts. Their exact execution coverage was not verified in this pass."
+  ],
+  "previous": [
+    "TR-1: Resolved for the supplied old-cleanup-deleting-replacement scenario. The per-session owner lock spans generation validation and cleanup, preventing replacement registration from interleaving with deletion.",
+    "TR-2: Resolved for the supplied delayed ESC, [, 200~ sequence with asynchronous broker rejection. Shared PrefixDelivery serializes prefix ownership between reconstruction and passthrough; the owner additionally reports successful isolated helper/zsh PTY checks for both response orderings."
+  ],
+  "checks": "Delayed bracketed-paste marker fragments must preserve bytes exactly once when an intercepted Escape is asynchronously rejected. (src-tauri/src/input.rs:15-26,67-84,148-197; src-tauri/src/bin/beluga-term/connection.rs:208-223,267-309; src-tauri/src/app.rs:450-462): The router and rejection handler now share PrefixDelivery through prefixId. If the rejection handler wins its mutex, it enqueues Escape and marks delivery; reconstruction subsequently skips that prefix. If reconstruction wins, it marks delivery and includes Escape in its forward result; the rejection handler subsequently skips enqueue. The broker returns passthrough to the originating writer. This blocks the previously reported duplicate-Escape interleaving. The owner's reported PTY checks cover rejection arriving both before and after the remaining delayed marker fragments; those checks were not rerun in this pass.\nAn old connection's cleanup must not delete its replacement session. (src-tauri/src/app.rs:153-155,214-237,470-478): Registration, dispatch and cleanup for a session ID use the same owner mutex. If replacement B registers before old reader A cleans up, A observes a different generation and returns without deleting rows. If A cleans up first, B cannot register until A releases the mutex and then installs its session. Older accepted connections also cannot overwrite a newer generation. This closes the supplied TR-1 cleanup scenario.\nCoalesced rapid typing should retain typed-change classification while paste and restored buffers remain distinguishable. (src-tauri/src/bin/beluga-term/echo.rs:12-55; src-tauri/src/bin/beluga-term.rs:382-391; src-tauri/src/bin/beluga-term/connection.rs:159-188,240-246; packages/autocomplete/src/beluga/buffer-change.ts:5-18; packages/autocomplete/src/beluga/hooks.ts:126-145; proto/bridge.proto:663-670): Short printable forwarded input is correlated with appended terminal output and carried through typedEcho to classification, so a coalesced '-a' can remain typed. Paste routing clears the hint, the hint expires after 250 ms, running and focus transitions reset it, and reconnect replay explicitly clears typedEcho. Restored classification takes precedence. These are bounded hints: non-ASCII input, longer chunks and contention can fall back to normal classification.\nMissing Rex focus reports should have a guarded recovery path, and stale recovery replies should not reclaim focus. (src-tauri/src/bin/beluga-term/rex.rs:11-47; src-tauri/src/bin/beluga-term/connection.rs:134-143,275-294; src-tauri/src/app.rs:301-354): Startup queries cannot overwrite a focus event already received. Recovery queries run outside the PTY threads and carry an epoch and probe ID. Acceptance checks the originating writer, prompt state, frontmost terminal, elapsed time, absence of another active session and global focus revision. Helper focus, running and reconnect transitions advance the epoch. These guards provide counterevidence to stale queries surviving those transitions; live Rex GUI behavior was not independently exercised.\nStale replies and session changes must not cause obsolete completion writes. (packages/autocomplete/src/parser/hooks.ts:39-68; src-tauri/src/app.rs:1092-1115; src-tauri/src/bin/beluga-term/connection.rs:268-272,314-342): Parser effects ignore results after cleanup. Broker insertion rejects disabled completion, an unavailable session caret and a running selected session. The helper suppresses insertions during the history picker and compares expectedBuffer with a terminal snapshot. These guards reject many stale requests, but the snapshot is released before enqueue and raw input uses an independent enqueue path, leaving the concrete interleaving reported as TR-3.\nTransport failure and reconnect must revoke interception and restore session state conservatively. (src-tauri/src/input_safety.rs:184-293,442-463; src-tauri/src/bin/beluga-term/connection.rs:226-248,344-378): Socket writes and notification queues are bounded; failures close the transport. Disconnect revokes the lease, and reconnect clears pending insertion and prefix records, advances generation and focus epoch, and replays buffers as restored without typedEcho. Interception renewals require a prompt and do not override explicit focus loss. No tests or processes were executed during this read-only pass.",
+  "authorEvidence": "Examined the owner's supplied summary after tracing the implementation: isolated helper plus zsh PTY with mock broker reportedly preserved abc Tab def with passthrough before or after delayed marker fragments, emitted only hide actions 1 and 2, and emitted no accept; coalesced typing, split paste, stale Rex query suppression, builds, pnpm check and diff check reportedly passed. These are inherited observations, not checks executed by this reviewer.",
+  "limits": "Read-only re-review of the supplied snapshot, whose identity is verified by the host. Read all 15 supplied files from their beginnings through every continuation, and inspected Git diffs for input.rs, connection.rs and app.rs. No files or task state were changed, no tests were run, and no live GUI was available. The report covers the supplied input, bridge, parser, focus and session paths; it does not claim an audit of unrelated repository code."
+}

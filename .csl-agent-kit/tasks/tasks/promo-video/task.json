@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-video",
   "title": "PromoKit v0.5 真实 Git 补全宣传短片",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "render",
-      "description": "复用静态设计，加入动态镜头和品牌片尾"
+      "description": "复用静态设计，加入动态镜头和品牌片尾",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "实录合成、抽帧、源文件和回归检查"
+      "description": "实录合成、抽帧、源文件和回归检查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T03:53:41.706Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "仅离线真实 Git 素材，静音，原录屏可变帧率，未发布。",
   "review": {
-    "grade": "R1",
     "reason": "隔离离线处理本地录屏，生成新文件，不改应用或原件，实测输出可直接核验。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "tools/promo-demo/Compose.swift",
@@ -77,5 +82,13 @@
     "evidence": "film-3C889020-4C6E-4289-B2BC-D62B2DBAB283 成片完整解码 489 帧 8.15 秒 H264 1080p60。抽帧核实 Git 切换、Esc、品牌片尾，底色两点相同。四份原件 SHA256 不变，三个旧版 PNG 逐字节相同，缺失输入被拒绝。Swift 解析编译、bash -n、pnpm check、空白检查通过。",
     "at": "2026-12-20T03:59:09.344Z"
   },
-  "completedAt": "2026-12-20T03:59:09.508Z"
+  "completedAt": "2026-12-20T03:59:09.508Z",
+  "notes": [
+    {
+      "at": "2026-12-20T03:59:09.344Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

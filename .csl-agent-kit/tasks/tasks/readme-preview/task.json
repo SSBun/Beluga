@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "readme-preview",
   "title": "中文 README 预览",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "draft",
-      "description": "整理真实素材并撰写"
+      "description": "整理真实素材并撰写",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "render",
-      "description": "渲染和核实链接与布局"
+      "description": "渲染和核实链接与布局",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:58:31.248Z",
@@ -90,9 +96,8 @@
   ],
   "summary": "中文单独预览，不覆盖正式十语文档。截图为开发版。未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "仅预览文档及本地渲染",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "docs/preview/README.md",
@@ -129,5 +134,13 @@
     "evidence": "27 本地引用、深浅色与窄屏、pnpm check 通过。",
     "at": "2026-12-16T09:01:16.104Z"
   },
-  "completedAt": "2026-12-16T09:01:16.338Z"
+  "completedAt": "2026-12-16T09:01:16.338Z",
+  "notes": [
+    {
+      "at": "2026-12-16T09:01:16.104Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

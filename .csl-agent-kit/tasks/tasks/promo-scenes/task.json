@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "promo-scenes",
   "title": "PromoKit 多场景实录和批量导出",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "capture",
-      "description": "扩展固定场景并隔离录制"
+      "description": "扩展固定场景并隔离录制",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "export",
-      "description": "按场景批量导出并检查媒体和清理"
+      "description": "按场景批量导出并检查媒体和清理",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T02:53:55.461Z",
@@ -133,5 +139,13 @@
     "evidence": "实录 npm 241 帧，Rex 会话 ID 保持一致。Git 与 npm 成片均完整解码，分别 633 和 650 帧。核对 12 帧、六份源文件哈希和未知场景拒绝。pnpm check 通过。",
     "at": "2026-12-21T02:57:59.648Z"
   },
-  "completedAt": "2026-12-21T02:57:59.904Z"
+  "completedAt": "2026-12-21T02:57:59.904Z",
+  "notes": [
+    {
+      "at": "2026-12-21T02:57:59.648Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

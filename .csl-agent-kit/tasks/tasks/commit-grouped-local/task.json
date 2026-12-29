@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-grouped-local",
   "title": "分组提交本地修改",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "group",
-      "description": "核对改动并分组提交"
+      "description": "核对改动并分组提交",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "audit",
-      "description": "核对提交差异与工作区"
+      "description": "核对提交差异与工作区",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:49:25.853Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "按同步、终端、文档、任务记录分组提交。无推送，无项目测试。",
   "review": {
-    "grade": "R1",
     "reason": "仅本地 Git 分组，未改变原始内容；范围由初始状态和清单限定，提交可独立追溯，无外部发布。75 文件逐一哈希核对，拆分的中间版本编译通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "e9f7df9b41d55794cee807f62fd6d822f8571a34f7b0037c71383746e2404892",
@@ -61,5 +66,13 @@
     "evidence": "原始范围与 75 个对象完全相同，git diff --check 和 cargo check、pnpm check 通过。暂存区为空，仅本任务记录待归档。",
     "at": "2026-12-17T04:51:45.689Z"
   },
-  "completedAt": "2026-12-17T04:51:45.757Z"
+  "completedAt": "2026-12-17T04:51:45.757Z",
+  "notes": [
+    {
+      "at": "2026-12-17T04:51:45.689Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

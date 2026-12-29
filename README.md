@@ -30,7 +30,7 @@ Beluga is a macOS menu bar app. It shows suggestions next to your cursor in loca
 | Find a command from last week | Press `Ctrl+R` and filter by project, date, or exit status. |
 | Add your team's CLI | Edit a rule in Extensions or import a JSON file. |
 
-> This guide covers the current source. Check [Releases](https://github.com/SSBun/Beluga/releases) for the features in each download. [Download v1.1.0](https://github.com/SSBun/Beluga/releases/tag/v1.1.0) for Kaku support, the Tab or Enter completion setting, Smart History, custom extensions, experimental SSH completion, and device sync.
+> This guide covers the current source. Check [Releases](https://github.com/SSBun/Beluga/releases) for the features in each download. [Download v1.1.1](https://github.com/SSBun/Beluga/releases/tag/v1.1.1) for experimental ZLE support. New zsh sessions use ZLE by default unless you saved a mode. You can switch back to PTY in Terminal Integration. This release also includes Kaku support, the Tab or Enter completion setting, Smart History, custom extensions, experimental SSH completion, and device sync.
 
 ## First completion
 

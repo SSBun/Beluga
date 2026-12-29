@@ -1,0 +1,259 @@
+{
+  "schema": "task/v2",
+  "id": "ssh-prototype",
+  "title": "F10 Linux Zsh SSH 补全原型",
+  "version": 44,
+  "updatedAt": "2026-12-16T04:13:29.658Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T03:50:11.870Z",
+  "scope": "显式 beluga ssh、静态补全和远端目录、断开恢复及本机容器验证",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "通过 OpenSSH 为 Linux Zsh 提供可信编辑状态、静态与远端目录候选，不安装远端二进制"
+    },
+    {
+      "id": "t2",
+      "description": "验证 SSH 认证与会话隔离、断线恢复和本地回归，记录真实 Docker 可用性"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核查终端、命令入口和隔离环境"
+    },
+    {
+      "id": "implement",
+      "description": "实现显式 SSH 会话与补全"
+    },
+    {
+      "id": "validate",
+      "description": "验证远端和本地行为"
+    }
+  ],
+  "startedAt": "2026-12-16T03:50:21.805Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:10:39.817Z",
+      "result": "CLI 由 beluga-term 按名称分派。本机两个 Docker 链接失效，临时 Lima 下载已校验，隔离 VM 准备中。优先远端 ZLE，显式 SSH 锁定本地模型。 已复核 running 期间拒绝延迟续租。",
+      "finishedAt": "2026-12-16T04:10:39.924Z"
+    },
+    "implement": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:10:40.063Z",
+      "result": "显式 SSH CLI、会话级 Zsh 补全和 PTY 锁已构建，已用 Docker 验证 Tab 与退出码。 已复核 running 期间拒绝延迟续租。",
+      "finishedAt": "2026-12-16T04:10:40.163Z"
+    },
+    "validate": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:10:40.305Z",
+      "result": "Docker Alpine 3.23 OpenSSH Zsh 5.9 真实交互、helper 模拟 broker 及退出、断线、认证失败均通过。构建、类型、语法通过。 已复核 running 期间拒绝延迟续租。",
+      "finishedAt": "2026-12-16T04:10:40.407Z"
+    }
+  },
+  "results": {
+    "t1": "本地构建的 beluga ssh -F 临时配置 -i 临时密钥 -p 2222 remote 连接 Docker Alpine 3.23，Zsh 5.9 在远端 Tab 补齐 git status、--short、带空格目录，pwd 确认 /home/tester/remote-only，exit 17 原样返回。无本地浮窗。见 /tmp/bgssh.CycwDT/recheck。 新构建 /tmp/bgssh.CycwDT/final 及 lease.log PASS，远端已有 .zshrc 哈希不变。 加密临时私钥口令提示未上报，pass.log PASS。",
+    "t2": "/tmp/bgssh.CycwDT/drop.log PASS，真实 helper PTY 和 OpenSSH，模拟 broker 未收到远程 buffer/history，伪造 NewCmd 及 cat 的 Tab 未被接管，exit、回车后 ~.、无有效密钥后均收到本地 git sta。pnpm check、cargo build、Shell 语法、git diff --check 通过。未跑项目单测、GUI 或密码登录。 新构建 /tmp/bgssh.CycwDT/final 及 lease.log PASS，远端已有 .zshrc 哈希不变。 加密临时私钥口令提示未上报，pass.log PASS。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T04:06:41.621Z",
+      "kind": "reset",
+      "text": "首次审查缺少连接消费者证据。补强 running 期间拒绝迟到的拦截续租，复验并扩大审查读取范围。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T04:10:39.548Z",
+      "kind": "reset",
+      "text": "审查工具将可变任务记录列为证据，写入反馈后漂移。八个文件哈希未变，重新审查仅授权代码和文档。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T04:13:27.300Z",
+      "kind": "review",
+      "text": "已核对八文件哈希与审查快照一致，独立静态审查无阻塞。运行由主会话验证。",
+      "planRevision": 1
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "c4803821-305a-40ee-ae78-245744833928",
+      "snapshot": "snapshot:ssh-prototype:ee6f6c548363285338f2088af90f396949e6ef260621ec2e396e4a1a1986b186",
+      "outcome": "no blocking findings",
+      "archiveHash": "1549a77ae6c48e58f5acdf3746369b652632bd5ab239940b2c92fbc37fc385f5"
+    },
+    {
+      "runId": "48143ac7-24e6-4140-bd8e-6c9ecf19049a",
+      "snapshot": "snapshot:ssh-prototype:64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a",
+      "outcome": "no blocking findings",
+      "archiveHash": "a8c7dfff164ab6b07e6ee57a2535d7b844ffc1dc8420bd5cc7a41792ca89af50"
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "src-tauri/src/cli.rs",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "src-tauri/src/cli/ssh.rs",
+      "change": "created"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "src-tauri/shell/remote.zsh",
+      "change": "created"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "src-tauri/shell/ssh-bootstrap.sh",
+      "change": "created"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "src-tauri/shell/integration.zsh",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "crates/alacritty_terminal/src/term/mod.rs",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "t1",
+        "t2"
+      ],
+      "kind": "file",
+      "path": "docs/终端集成.md",
+      "change": "modified"
+    },
+    {
+      "id": "leases",
+      "kind": "file",
+      "path": "src-tauri/src/bin/beluga-term/connection.rs",
+      "targetIds": [
+        "t2"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "单层远端 Zsh Tab，真实 Docker Alpine OpenSSH、临时密钥口令、模拟 broker 延迟续租与断开恢复通过。未跑 GUI、账户密码、单测。复核八个文件哈希均未变。",
+  "review": {
+    "grade": "R2",
+    "reason": "CLI、远程 Shell、PTY 与按键租约",
+    "status": "passed",
+    "files": [
+      {
+        "file": "crates/alacritty_terminal/src/term/mod.rs",
+        "sha256": "807272da01fc01ee342d0fe57a51c23c1b3144a0fd6f9b6a9a6d14ffe2765993",
+        "git": "88716c428897811c546a03683f2713f2c21cd85cb7f63f08b4544d52d6db9a06"
+      },
+      {
+        "file": "docs/终端集成.md",
+        "sha256": "7225703c2158dea920032b5c30461861db023dc83f01327ba7340182778d9844",
+        "git": "d4594736822d434f7db9f58eb7833b776217540943158df1ca383da412d5ee93"
+      },
+      {
+        "file": "src-tauri/shell/integration.zsh",
+        "sha256": "93aca57be6f627e0bf59ac0fc90a4ac9d3573ac70e6d5ec7ce136a76fc20ab65",
+        "git": "fa6828c8d59e000457baf7420af518a70e554e88a10b81ec6b0fad8f34d29cae"
+      },
+      {
+        "file": "src-tauri/shell/remote.zsh",
+        "sha256": "45e7850c0ff9470fe6e4dc02bfacba4d5dc703576381cb8531e2fe476948150a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/shell/ssh-bootstrap.sh",
+        "sha256": "1c01af1f5d60670575bc6d4720bb4613d002316035e80dc463f181dbe6a1bada",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/connection.rs",
+        "sha256": "c3c7b31fce820999cb1fe986f4a205194de6f9f945a2e20fc076143a0b397e2a",
+        "git": "7e5bb658605c129b5b99d4d9b75b959887d0e1693290b3aa1a2dd23a727e19a0"
+      },
+      {
+        "file": "src-tauri/src/cli.rs",
+        "sha256": "a99d05566f5fdc2021822391dac86c70b1b817629b21d395a83e0f26f2895b87",
+        "git": "10096cae7982b96761322428fdadb3b038191bc2d1c9bf4a6256401e963b61cd"
+      },
+      {
+        "file": "src-tauri/src/cli/ssh.rs",
+        "sha256": "c47fd2b853f4951b57d46bdecc38521089edb5e557d8df5377182f970f252cfe",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a",
+    "snapshot": "snapshot:ssh-prototype:64deaaea6c8c0943ea29fea96d93862f0a62f2c448202cc2c89cde00cc64a98a",
+    "extra": [
+      {
+        "file": "src-tauri/src/bin/beluga-term.rs",
+        "sha256": "0c807d7cbd15078f7d08d6af4a26d40d86651dc4cf97b5d52e0f536b831387c9"
+      },
+      {
+        "file": "src-tauri/src/terminal_model.rs",
+        "sha256": "0576bb94de91710cbe362b2a475ef9b965518eff66c639d17cc25969b2b85a9a"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/ansi.rs",
+        "sha256": "d30aad7c2a7c493dc656a55576eafef96d514e33c17a23c5619f25d076e73b90"
+      },
+      {
+        "file": "src-tauri/src/input_safety.rs",
+        "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核八文件、真实 Docker 交互及 final、lease、pass 记录，重跑 pnpm check、cargo build 和 diff 检查通过。临时容器、虚拟机、测试密钥已清除。未运行项目单测、GUI 或密码登录。",
+    "at": "2026-12-16T04:13:29.397Z"
+  },
+  "completedAt": "2026-12-16T04:13:29.658Z"
+}

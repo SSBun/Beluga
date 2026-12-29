@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "promo-stills",
+  "title": "PromoKit v0.4 静态宣传图合成",
+  "version": 11,
+  "updatedAt": "2026-12-20T03:50:41.532Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T03:48:03.959Z",
+  "scope": "独立本地合成工具和官网、GitHub、社交图，保留原截图",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "images",
+      "description": "真实截图生成三份可用 PNG，检查像素尺寸及展示效果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "compose",
+      "description": "实现本地截图合成及尺寸预设"
+    },
+    {
+      "id": "inspect",
+      "description": "生成并检查三种构图与保护原件"
+    }
+  ],
+  "startedAt": "2026-12-20T03:48:13.598Z",
+  "states": {
+    "compose": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:48:13.694Z",
+      "result": "Swift 合成器实现自动裁空白、等比嵌入、窗口样式及三个预设。",
+      "finishedAt": "2026-12-20T03:49:47.253Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:49:47.334Z",
+      "result": "输出 posters-A8FB2272-A330-4D2E-8542-8D6A27C8E98E，官网1920x1080、GitHub1280x640、社交1600x1000。三版目视检查，官网原比例内容经 sRGB 对齐后 1% 容差零差异。重复执行逐文件 cmp 相同，PNG 和 MP4 原件 SHA256 不变，误传视频退出 1。swiftc -parse、pnpm check、空白检查通过。",
+      "finishedAt": "2026-12-20T03:50:41.008Z"
+    }
+  },
+  "results": {
+    "images": "输出 posters-A8FB2272-A330-4D2E-8542-8D6A27C8E98E，官网1920x1080、GitHub1280x640、社交1600x1000。三版目视检查，官网原比例内容经 sRGB 对齐后 1% 容差零差异。重复执行逐文件 cmp 相同，PNG 和 MP4 原件 SHA256 不变，误传视频退出 1。swiftc -parse、pnpm check、空白检查通过。"
+  },
+  "childVersions": {},
+  "summary": "离线静态工具，仅深色 Git 演示截图，未上传。独立于 v0.3 录制。",
+  "review": {
+    "grade": "R1",
+    "reason": "本地静态合成至新目录，不修改应用、录制、权限或源文件。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "tools/promo-demo/Compose.swift",
+        "sha256": "ce04028d104825da0ff26d9205ed20fddd58dc4c25282b5e0373b56658012ea2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/STILLS.md",
+        "sha256": "ef3dd9428f24bf1a71720aee9ecf189422b863a6c7aa2e0367e47a1ea2cb3162",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "53e2aad01855b3ca1e568f32c810a23ddcf4bb7d033181ae4cf399dcdd972dc4",
+    "snapshot": "snapshot:promo-stills:53e2aad01855b3ca1e568f32c810a23ddcf4bb7d033181ae4cf399dcdd972dc4"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "输出 posters-A8FB2272-A330-4D2E-8542-8D6A27C8E98E，官网1920x1080、GitHub1280x640、社交1600x1000。三版目视检查，官网原比例内容经 sRGB 对齐后 1% 容差零差异。重复执行逐文件 cmp 相同，PNG 和 MP4 原件 SHA256 不变，误传视频退出 1。swiftc -parse、pnpm check、空白检查通过。",
+    "at": "2026-12-20T03:50:41.383Z"
+  },
+  "completedAt": "2026-12-20T03:50:41.532Z"
+}

@@ -1,0 +1,396 @@
+{
+  "schema": "task/v2",
+  "id": "plaintext-sync",
+  "title": "可选明文目录同步",
+  "version": 13,
+  "updatedAt": "2026-12-16T07:26:44.665Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T07:11:00.543Z",
+  "scope": "增加显式明文创建和加入，保留默认加密和旧目录，复核当前同步实现。",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "明文 JSON 无需钥匙串，明确风险，不能混用加密目录。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "mode",
+      "description": "实现存储模式和界面"
+    },
+    {
+      "id": "verify",
+      "description": "隔离验证两种模式"
+    }
+  ],
+  "startedAt": "2026-12-16T07:11:09.363Z",
+  "states": {
+    "mode": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:11:38.442Z",
+      "result": "加密默认，显式明文创建与加入，固定格式和目录 ID，跳过钥匙串，十种语言。",
+      "finishedAt": "2026-12-16T07:15:03.458Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:15:03.586Z",
+      "result": "双格式隔离基准、离线构建、pnpm check/build、模拟设置页与语言切换。",
+      "finishedAt": "2026-12-16T07:21:42.382Z"
+    }
+  },
+  "results": {
+    "t1": "当前工作树，1000 条双端两格式合并和错误隔离通过，jsdom 模拟 IPC 创建、加入、确认、中德切换通过，388 条十语言检查及前后端构建通过。未使用真实云盘、钥匙串或原生选择器。"
+  },
+  "childVersions": {},
+  "summary": "可选择明文 JSON，保持默认加密和目录格式隔离。",
+  "review": {
+    "grade": "R2",
+    "reason": "涉及同步数据保密性与持久化。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/多设备同步.md",
+        "sha256": "ded3f9cf6d7d8d017118ff3ac0172d8f1f73b9044ad6c82de5d67be1af2c3348",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/examples/sync_benchmark.rs",
+        "sha256": "05fe49ffc08ef0b1369f97ff34efbe2cbd4222bab934efcbf480385d210ab941",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/app/sync.rs",
+        "sha256": "ff8e6b694a78304c90d60cc8133b7306f47d2426125de5f5f0f2a3f3385b0368",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src-tauri/src/app/sync/replica.rs",
+        "sha256": "6e26c3439637ec97d3861ad4e14cd49268f1c88ebec74a325808e16d90add5c1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/SyncSettings.tsx",
+        "sha256": "45e33ea311c96e047d9dd55921096799526940eaa79276a90c639d8674100d6f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "src/locales/de.json",
+        "sha256": "a01cac0fa596c6ea84e619034ecfcf91400f4e77d3e2d40fdf8394951677498d",
+        "git": "17845d7093708621708878bffe0ef0099f4a41fc7b19cb2c618de49e94a51f67"
+      },
+      {
+        "file": "src/locales/en.json",
+        "sha256": "98352a632ce1f62dbbcc6802ed38ecbcf28d83ca82d5d91e0b77710b1a3d62e0",
+        "git": "2dced0240bc0adc2691d6245c617c0af21287cddfc9425469a5b41ed0b8c18b9"
+      },
+      {
+        "file": "src/locales/es.json",
+        "sha256": "ae58dc353f6a94e73e554f6dc9f03c692fa38d39acde962ad5db254b71bd4b32",
+        "git": "18d08fa04fd86bd9dbc29a2e3b16753f7b1f30a44137bf42c97719882a57335a"
+      },
+      {
+        "file": "src/locales/fr.json",
+        "sha256": "e81d792b89b985441ad6378978f3f7b0fe485130c8f2a5b78970be6047c2d47b",
+        "git": "981c37ed1549c7daa742477bf782db65499af860f5ab6f9341ad03e46031c8e6"
+      },
+      {
+        "file": "src/locales/ja.json",
+        "sha256": "02f2fe904560a892833af67d3701dfe0c4e629375f3bd2b85999c6c3a804a0c3",
+        "git": "d46753e6d8925a59a19b4b9c93076819c1ea19d72b2c6047625f8cdc588b9d6c"
+      },
+      {
+        "file": "src/locales/ko.json",
+        "sha256": "d0dd91848a4a195b282499502f4af36957398bac4ca73a6c01ab3c78dda6bc61",
+        "git": "ad8e2523ec08b4a4459fdd6d63ff99537fe7a41399db965560545fad50b77106"
+      },
+      {
+        "file": "src/locales/pt.json",
+        "sha256": "f991c7a0bf24cc0a825a06b19d6f7d50cdc8e9c907a0aecc1bccf2348a9ddb7d",
+        "git": "ba55c990a36a8b71ab4940c7b5c9f50be63418a079235a44c534f6a21abf457b"
+      },
+      {
+        "file": "src/locales/ru.json",
+        "sha256": "13ad06ee3637d332754df332981d07191cdc096cd407ac125dd822bc606e5d72",
+        "git": "6e27bf5f52991848f7083c39e046285e076dc8e774e116a8944526b4d5288a6b"
+      },
+      {
+        "file": "src/locales/zh-CN.json",
+        "sha256": "51701136132b1676a167c44c36bbdf87aa808ff182a2984024c5a37189e34cba",
+        "git": "a78c8a92bb7e7cc7aad8db1b48d14a61318ac23e653a00b81b2734b2131f3248"
+      },
+      {
+        "file": "src/locales/zh-TW.json",
+        "sha256": "2c0d5e273f282793b33e6215b1beb32855da2af39df69f6b46292e9e81a20563",
+        "git": "1bca0f86fbb6ad11004ef7c34cd6b22e5682b594f043375a8d2c74860e96e457"
+      },
+      {
+        "file": "src/sync.css",
+        "sha256": "25c64ac342066d44357dcacc0df85672823bb4955cd527b5ef2e4f1638873cc6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9",
+    "snapshot": "snapshot:plaintext-sync:0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9",
+    "extra": [
+      {
+        "file": "src-tauri/src/app/sync/adapters.rs",
+        "sha256": "e4575be0354bf22c09984443664c958038213e816546324a8ae5d144ced49b55"
+      },
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "3c5fec217f29bd3311c5f3ec55ff4deeb867326686496380c1527e92cccdbf1c"
+      },
+      {
+        "file": "src-tauri/src/app/cli_help.rs",
+        "sha256": "3602b99efd9609f1b82415e6647f6588ff63019145e399ccf4b659c82736419f"
+      },
+      {
+        "file": "src-tauri/src/app/cli_help/parse.rs",
+        "sha256": "27847a0af5129667c4f03c5b20dc29193ef2a59bf18f8886304e421e2502340a"
+      },
+      {
+        "file": "src-tauri/src/app/examples.rs",
+        "sha256": "151e678d8364f8855cac4a6c8692d68f8f34d072269620d301a4156424ee9511"
+      },
+      {
+        "file": "src-tauri/src/app/extensions.rs",
+        "sha256": "3b7a5b32e73d27ad5b18398491f6dc3c5ab4948e387d3cd635a9fb2d97f84a76"
+      },
+      {
+        "file": "src-tauri/src/app/manual.rs",
+        "sha256": "8af70bc8b5068042fa7f307cb0e15f5c5b54119337014222c9f6d2771dca58ed"
+      },
+      {
+        "file": "src-tauri/src/app/smart.rs",
+        "sha256": "ee76e20dcbc3bad892d739951ea036812e49cca24380c3687559f6d554ec20ff"
+      },
+      {
+        "file": "src-tauri/src/app/smart/palette.rs",
+        "sha256": "10a2c883ef6b290684cece395cedfe6715cd1e7ddd57460d4b146b537d376ca1"
+      },
+      {
+        "file": "src-tauri/src/app/smart/prediction.rs",
+        "sha256": "56821f6425bb52ebb41697bb7e8a289cad310c744c6648acc10164dddf3057e2"
+      },
+      {
+        "file": "src-tauri/src/app/smart/project.rs",
+        "sha256": "015c6d98a11bdc2596622635a877be20e108b7581a7fef4c193df182a27b9630"
+      },
+      {
+        "file": "src-tauri/src/app/smart/search.rs",
+        "sha256": "a1b89d84cf6807036c456b570f8bb2000d328bd0a58a2c88b5254a08fd8ed548"
+      },
+      {
+        "file": "src-tauri/src/app/snippets.rs",
+        "sha256": "7f4f41ba53caad803b2c8f09c3186485d44113f59d60babe247f5becbdda0360"
+      },
+      {
+        "file": "src-tauri/src/app/snippets/template.rs",
+        "sha256": "5782bc2d480fdb52904be874c504ef398dae9523ea087e1a2428e4efb0867f29"
+      },
+      {
+        "file": "src-tauri/src/app/specs.rs",
+        "sha256": "acd75397697a4beceea197176c72e0617a0de09b0c71d9b556c84b31321db681"
+      },
+      {
+        "file": "src-tauri/src/app/ssh_environment.rs",
+        "sha256": "98be4cbc39178d3bac060b89d0610fd3d70ab4de9d52fa5c85e4ad25b9c44b25"
+      },
+      {
+        "file": "src-tauri/src/app/usage.rs",
+        "sha256": "a3e763a9ae463d764397dce63b865d8b1b96b89ac27e3573434693aca80ff391"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term.rs",
+        "sha256": "e0d2bbf3f41601beea5df6f2de2019c9e3bb6c458acc17b8545f98dff8b9ae80"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/connection.rs",
+        "sha256": "c3c7b31fce820999cb1fe986f4a205194de6f9f945a2e20fc076143a0b397e2a"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/history.rs",
+        "sha256": "cb8d3d59578971536e87217cc016353173c950e121281eaf6a99c075c69704f5"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/rex.rs",
+        "sha256": "8b4201db51420dc4db7d19d7002c4089047d0c623cc592c7d1b08bebe1446fa8"
+      },
+      {
+        "file": "src-tauri/src/cli.rs",
+        "sha256": "a99d05566f5fdc2021822391dac86c70b1b817629b21d395a83e0f26f2895b87"
+      },
+      {
+        "file": "src-tauri/src/cli/ssh.rs",
+        "sha256": "a60666df1980c786e01b4b7f76eaf3d201183aa76cf865312cac9a3d3abaf23a"
+      },
+      {
+        "file": "src-tauri/src/cli_install.rs",
+        "sha256": "3fe50e5f1c8d150971b0ba7665aaf3188f5a97c7abad9eff5237ee3adfdcbe47"
+      },
+      {
+        "file": "src-tauri/src/geometry.rs",
+        "sha256": "a453df4e7de083c07bff1cb9df215740e36ba52e99e9869cbcf93ed583ed92c7"
+      },
+      {
+        "file": "src-tauri/src/input.rs",
+        "sha256": "8ce32fccfabfba614a311672c9ad370ba93613161a91c9f2b89616a9ce686a0f"
+      },
+      {
+        "file": "src-tauri/src/input_safety.rs",
+        "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+      },
+      {
+        "file": "src-tauri/src/integrations.rs",
+        "sha256": "01945b5480547021316c8e4a356a1cb344dea4552ba49b5d9b54617c48cc4f1f"
+      },
+      {
+        "file": "src-tauri/src/language.rs",
+        "sha256": "99c93d3bf225ce7355e88505007b59bf691bbc943fb01efefd4ba4f9881ed539"
+      },
+      {
+        "file": "src-tauri/src/lib.rs",
+        "sha256": "f26c37b09202e9ef6d0aaab108d486d420b9ca5d03163356fdeaa0b72c8d896d"
+      },
+      {
+        "file": "src-tauri/src/main.rs",
+        "sha256": "71a9a989d61eea5c9e36c8b89816934b8419be804f78418c865af927f4e42c9c"
+      },
+      {
+        "file": "src-tauri/src/permission_guide.rs",
+        "sha256": "91e203c35594a5d0f5d926bb8ae2405edbb1cfdeba4c2f1508d095695e00a162"
+      },
+      {
+        "file": "src-tauri/src/permission_guide/macos.rs",
+        "sha256": "c491ff2988a9e9fc400288891800247ad7e126ab43d63d74f6faf17cbeb94a2a"
+      },
+      {
+        "file": "src-tauri/src/platform.rs",
+        "sha256": "ab0950d0affb40a574dbba38dd2f5a6111bade8247e6ee0921f08fe872bc6115"
+      },
+      {
+        "file": "src-tauri/src/process_guard.rs",
+        "sha256": "5c5e96ed4daee7b61923fb152043a436123c4843f908eb77fb148fa0e42695f9"
+      },
+      {
+        "file": "src-tauri/src/service_status.rs",
+        "sha256": "f83b9b6a1bbd0f442dae4a6c6ec9f3be3fbe2a03e93485477d68c92ea268218e"
+      },
+      {
+        "file": "src-tauri/src/shortcuts.rs",
+        "sha256": "62a741b41679d77799e346d3d89c4e821c51122e38f4a4760a78f2364c56c646"
+      },
+      {
+        "file": "src-tauri/src/status_menu.rs",
+        "sha256": "241ec18633938dd4c66e9a78e7c19efba6c84d4b8562dc5b2984baea9259dd01"
+      },
+      {
+        "file": "src-tauri/src/status_menu/macos.rs",
+        "sha256": "09ffb6d0b1e4ff3b6ec668d0272f310f949c6999201ed5a4ed94e663fc87a787"
+      },
+      {
+        "file": "src-tauri/src/terminal_guard.rs",
+        "sha256": "23cd3760009b23ae77f7a00baf35c454dccfe9f547ce5710f556b9e43dba9933"
+      },
+      {
+        "file": "src-tauri/src/terminal_model.rs",
+        "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+      },
+      {
+        "file": "src-tauri/src/updater.rs",
+        "sha256": "f7e33556354b7e4f7dd28e53b80e8ba9250f336387eccb3efc3605d89dbac029"
+      },
+      {
+        "file": "src/App.tsx",
+        "sha256": "2e7db3f8a65f0a7193c5e9138da4cd807fc57ac7083a8fa57026a17720ee6fcf"
+      },
+      {
+        "file": "src/CliHelpSettings.tsx",
+        "sha256": "deb0cd982d1b6e611520a159ab54689c69f32b64d8d7117ab9b99cd0a012f145"
+      },
+      {
+        "file": "src/ExtensionHelp.tsx",
+        "sha256": "da4b8eb2be968219e7fab2d5b930f0dfd5c2928c989da8dfa1465aca64403966"
+      },
+      {
+        "file": "src/ExtensionSettings.tsx",
+        "sha256": "d30d8410ad6df194980460550fc56c2c08d8204239b51d01dd7a6f3630f1b977"
+      },
+      {
+        "file": "src/GitHubStarLink.tsx",
+        "sha256": "9037f5c51559f4a0bbf72b39471ab81a2ce6702322e4e2e81b83232ad018f4f1"
+      },
+      {
+        "file": "src/HistorySettings.tsx",
+        "sha256": "d769b7cf779d17414dcc361a5ee317c688d49a4b979d6638b51d11ceb2c9f52e"
+      },
+      {
+        "file": "src/PermissionGuide.tsx",
+        "sha256": "1d4ede5f8f42a25011765ff4c6075b091ba7f071f33d8cb8665da7d8c73834ce"
+      },
+      {
+        "file": "src/SchemeSettings.tsx",
+        "sha256": "c984cc6a89e1c3ddd66e4197cb81b8051f420c6443be721425c418911af9f2f5"
+      },
+      {
+        "file": "src/ShortcutSettings.tsx",
+        "sha256": "ab8ee523e89a72b4145893d32e7e444a21654b84dc6c8d69e78dc095cfe4408b"
+      },
+      {
+        "file": "src/SnippetSettings.tsx",
+        "sha256": "7224d1d1c422ff20658810c896ce51407e79bb6b6198d21dee39fe83611e4f77"
+      },
+      {
+        "file": "src/StatusMenu.tsx",
+        "sha256": "0ba575ada757d5ae0d2e56b2cdcc80513c233f14985efc6fea07e8daead8d03c"
+      },
+      {
+        "file": "src/TemplateEditor.tsx",
+        "sha256": "36325198500f06909c6d548e3be1f64f7b6cf307c9dde47662c13b3f23b8d312"
+      },
+      {
+        "file": "src/UpdatePanel.tsx",
+        "sha256": "85e5bd4abcf7e829d406e94facb100a3091dbbc7f6b57ea864643c09899c2ad7"
+      },
+      {
+        "file": "src/UsageStats.tsx",
+        "sha256": "6ef0e8fb117160e31742c4eeba174578a26eb1e08d6c8e959d476822694e5d1b"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T07:26:43.763Z",
+      "kind": "review",
+      "text": "核对默认加密、明文确认、目录标识和钥匙串分支与基准结果一致。无阻塞发现，保留原生验证限制。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "ae0facdf-5b96-4c6f-bc9e-63029345d1db",
+      "snapshot": "snapshot:plaintext-sync:0e56297b1de28fe65a96f0c8ad2dbb19eec4b1306f8a9ef48cfdac05e0e08ed9",
+      "outcome": "no blocking findings",
+      "archiveHash": "019b2f99c068c48805b86606d50da578c783fceca003de6794c99ad0b32d5df8"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "16 个交付文件复核，独立复审无阻塞发现。双模式隔离基准、模拟 UI、十语言检查、构建、格式与差异检查均通过。",
+    "at": "2026-12-16T07:26:44.268Z",
+    "limitations": [
+      "未验证真实云盘、原生目录选择器、钥匙串和历史版本跨机互通。"
+    ]
+  },
+  "completedAt": "2026-12-16T07:26:44.665Z"
+}

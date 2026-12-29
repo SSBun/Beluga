@@ -1,0 +1,42 @@
+{
+  "schema": "task/v3",
+  "id": "local-zle-commits",
+  "title": "按用途提交本地变更",
+  "version": 6,
+  "updatedAt": "2026-12-28T11:53:35.737Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T11:52:04.356Z",
+  "scope": "核验全部跨会话变更并分组提交",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "git",
+      "description": "按用途拆分提交并检查暂存和提交内容"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次本地提交整理，统一核验最终状态",
+  "steps": [],
+  "startedAt": "2026-12-28T11:52:11.829Z",
+  "results": {
+    "git": "原暂存区为空。已核对海报、示例、ZLE 默认与助手迁移四次提交的完整二进制差异及树。101 个迁移备份与 HEAD 旧对象一致，14 个归档原文一致，28 个转换与清单一致。pnpm check 通过。"
+  },
+  "childVersions": {},
+  "summary": "按用途拆分本地改动，提交记录随任务格式迁移一并保存。",
+  "required": false,
+  "review": {
+    "reason": "仅整理现有变更，未编写新功能；提交前后逐字节比对。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "e0b417dad2385f982d2bf2b8e44153d8406b6eb43efe25f2738550979f28fcd5",
+    "snapshot": "snapshot:local-zle-commits:e0b417dad2385f982d2bf2b8e44153d8406b6eb43efe25f2738550979f28fcd5"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T11:53:35.737Z",
+    "evidence": "Completion checks passed for snapshot:local-zle-commits:e0b417dad2385f982d2bf2b8e44153d8406b6eb43efe25f2738550979f28fcd5 (not_required)."
+  },
+  "completedAt": "2026-12-28T11:53:35.737Z"
+}

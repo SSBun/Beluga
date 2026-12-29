@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "ssh-panel",
   "title": "F10.2 SSH 原生补全面板",
   "version": 14,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "trace",
-      "description": "核对面板、Shell 与数据边界"
+      "description": "核对面板、Shell 与数据边界",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "build",
-      "description": "接入远端候选及选择"
+      "description": "接入远端候选及选择",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "qa",
-      "description": "验证与审查"
+      "description": "验证与审查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T04:17:40.430Z",

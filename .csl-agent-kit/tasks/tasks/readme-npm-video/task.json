@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "readme-npm-video",
   "title": "发布十种语言 README 的 npm 视频封面",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "media",
-      "description": "核对素材与各语言内容并制作封面"
+      "description": "核对素材与各语言内容并制作封面",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "push",
-      "description": "提交推送并核对公开资源"
+      "description": "提交推送并核对公开资源",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T03:00:20.761Z",
@@ -231,5 +237,13 @@
     "evidence": "GitHub main 4d02fe22e02f58d9db52b9ed5cf55794994214e2 与本地相同。主页和九个译本的 GitHub HTML 均含解析后的 WebP 及 MP4 链接。公开下载均 HTTP 200 且逐字节一致。MP4 由 GitHub 以 application/octet-stream 提供，客户端可能下载。十页本地路径、WebP 循环时长、原片抽帧及 pnpm check 通过。",
     "at": "2026-12-21T03:03:54.467Z"
   },
-  "completedAt": "2026-12-21T03:03:54.966Z"
+  "completedAt": "2026-12-21T03:03:54.966Z",
+  "notes": [
+    {
+      "at": "2026-12-21T03:03:54.467Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

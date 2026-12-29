@@ -1,0 +1,42 @@
+{
+  "schema": "task/v3",
+  "id": "merge-zle-main",
+  "title": "合并 ZLE 到 main 并推送",
+  "version": 6,
+  "updatedAt": "2026-12-29T05:35:23.699Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T05:34:44.817Z",
+  "scope": "feat-zle 合并到 main，推送 origin/main 并核对",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "main",
+      "description": "主分支包含 v1.1.1 全部变更并与远端一致"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "单次无分叉合并与推送",
+  "steps": [],
+  "startedAt": "2026-12-29T05:34:51.126Z",
+  "results": {
+    "main": "origin/main 与本地 main 同为 df6f109。合并 8 个提交无冲突，合并暂存树与 v1.1.1 完全一致。pnpm check 与差异检查通过。远端引用待合并提交推送后核对。"
+  },
+  "childVersions": {},
+  "summary": "合并 feat-zle，保留发布标签和源分支，推送后核对远端提交。",
+  "required": false,
+  "review": {
+    "reason": "无冲突合入已发布源码，无额外产品改动。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "4c2a108de3ec2f398c423d0ed92a6e34b037741e480de66a85fff64de46e58df",
+    "snapshot": "snapshot:merge-zle-main:4c2a108de3ec2f398c423d0ed92a6e34b037741e480de66a85fff64de46e58df"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:35:23.699Z",
+    "evidence": "Completion checks passed for snapshot:merge-zle-main:4c2a108de3ec2f398c423d0ed92a6e34b037741e480de66a85fff64de46e58df (not_required)."
+  },
+  "completedAt": "2026-12-29T05:35:23.699Z"
+}

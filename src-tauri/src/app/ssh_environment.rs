@@ -37,11 +37,16 @@ pub(super) fn open(app: &AppHandle, request: &Value) -> Option<Value> {
     // Each new prompt replaces Session, revoking the previous channel even
     // when the next command runs in the same terminal with the same id.
     let channel = Uuid::new_v4();
-    state.sessions.lock().get_mut(&session)?.ssh_channel = Some(channel);
+    let zle = {
+        let mut sessions = state.sessions.lock();
+        let shell = sessions.get_mut(&session)?;
+        shell.ssh_channel = Some(channel);
+        request["zle"] == true && shell.zle_revision.is_some()
+    };
     let extension = request["extension"].as_str().map(str::to_owned);
     let id = Uuid::new_v4().simple().to_string();
     let secret = Uuid::new_v4().simple().to_string();
-    let result = json!({"endpoint":id,"key":secret});
+    let result = json!({"endpoint":id,"key":secret,"zle":zle});
     let path = format!("/tmp/beluga-{id}.sock");
     let listener = UnixListener::bind(&path).ok()?;
     let app = app.clone();
@@ -83,6 +88,17 @@ pub(super) fn open(app: &AppHandle, request: &Value) -> Option<Value> {
                 &secret,
                 extension.as_deref(),
             );
+            if zle {
+                if let Some(shell) = app
+                    .state::<Store>()
+                    .sessions
+                    .lock()
+                    .get_mut(&session)
+                    .filter(|s| s.ssh_channel == Some(channel))
+                {
+                    shell.remote_panel = None;
+                }
+            }
         }
     });
     Some(result)
@@ -90,7 +106,7 @@ pub(super) fn open(app: &AppHandle, request: &Value) -> Option<Value> {
 
 fn line(reader: &mut BufReader<UnixStream>) -> io::Result<String> {
     let mut text = String::new();
-    reader.take(512).read_line(&mut text)?;
+    reader.take(768).read_line(&mut text)?;
     if text.pop() != Some('\n') {
         return Err(io::ErrorKind::InvalidData.into());
     }
@@ -139,6 +155,16 @@ fn serve(
         let Some((seq, path)) = request.split_once('|') else {
             return Ok(());
         };
+        if seq == "panel" {
+            let mut sessions = state.sessions.lock();
+            let Some(shell) = sessions.get_mut(session).filter(|s| {
+                s.running && s.ssh_channel == Some(channel) && s.zle_revision.is_some()
+            }) else {
+                return Ok(());
+            };
+            shell.remote_panel = super::valid_remote_panel(path).then(|| path.to_owned());
+            continue;
+        }
         if seq.parse::<u32>().is_err()
             || path.len() > 384
             || !path

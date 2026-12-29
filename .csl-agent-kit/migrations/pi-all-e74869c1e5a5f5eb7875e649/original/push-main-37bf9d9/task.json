@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "push-main-37bf9d9",
+  "title": "推送本地四个提交到 origin/main",
+  "version": 7,
+  "updatedAt": "2026-12-20T02:16:03.759Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:15:28.600Z",
+  "scope": "仅快进至 37bf9d9",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "push",
+      "description": "GitHub main 与本地 main 指向同一提交"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-20T02:15:36.892Z",
+  "results": {
+    "push": "快进推送 2a3635a..37bf9d9，ls-remote 核对 GitHub main 为 37bf9d9ca3bbda9f797ace790609f484ee2be97e，分支差异 0/0，CI 50569375440 已触发。"
+  },
+  "childVersions": {},
+  "summary": "快进推送 2a3635a..37bf9d9，ls-remote 核对 GitHub main 为 37bf9d9ca3bbda9f797ace790609f484ee2be97e，分支差异 0/0，CI 50569375440 已触发。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅推送已提交对象，直接核对远程引用",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "bfbbce5860285ed8b15f06c832c3a565558aefbcbc4608e320a7a7b1dbad9c7a",
+    "snapshot": "snapshot:push-main-37bf9d9:bfbbce5860285ed8b15f06c832c3a565558aefbcbc4608e320a7a7b1dbad9c7a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "快进推送 2a3635a..37bf9d9，ls-remote 核对 GitHub main 为 37bf9d9ca3bbda9f797ace790609f484ee2be97e，分支差异 0/0，CI 50569375440 已触发。",
+    "at": "2026-12-20T02:16:03.670Z"
+  },
+  "completedAt": "2026-12-20T02:16:03.759Z"
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "task/v2",
+  "id": "esc-panel",
+  "title": "Esc 关闭补全面板",
+  "version": 13,
+  "updatedAt": "2026-12-19T09:41:21.671Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T09:32:31.385Z",
+  "scope": "Beluga 本地与 SSH 补全，保留输入与其他快捷键",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "esc",
+      "description": "单按 Esc 关闭补全面板，保留草稿和后续补全"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "fix",
+      "description": "核对按键路由并修复关闭处理"
+    },
+    {
+      "id": "verify",
+      "description": "验证关闭、输入和构建"
+    }
+  ],
+  "startedAt": "2026-12-19T09:32:41.165Z",
+  "states": {
+    "fix": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:32:41.254Z",
+      "result": "增加会话限定关闭、片段关闭和 SSH Esc，保留输入。",
+      "finishedAt": "2026-12-19T09:36:03.510Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:36:03.584Z",
+      "result": "前端真实回调和状态仓库离线模拟：其他会话保持 visible，空选择 Esc 后 dismissed，延迟解析保持 dismissed，再输空格 visible。独立 zsh PTY 加载 SSH 脚本，Emacs 和 Vi 均发 RemotePanel=0，草稿 ls 光标 2。pnpm check/build、cargo check --locked --offline -p beluga --bins、zsh -n、git diff --check 通过。",
+      "finishedAt": "2026-12-19T09:36:03.663Z"
+    }
+  },
+  "results": {
+    "esc": "前端真实回调和状态仓库离线模拟：其他会话保持 visible，空选择 Esc 后 dismissed，延迟解析保持 dismissed，再输空格 visible。独立 zsh PTY 加载 SSH 脚本，Emacs 和 Vi 均发 RemotePanel=0，草稿 ls 光标 2。pnpm check/build、cargo check --locked --offline -p beluga --bins、zsh -n、git diff --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "未安装、真实远程连接或运行测试套件。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨终端输入和可见性",
+    "status": "passed",
+    "files": [
+      {
+        "file": "packages/autocomplete/src/hooks/keypress.ts",
+        "sha256": "a967340f87b805ce69d6b7b706198f04db60142cc5533f52757311bb99b8215e",
+        "git": "62e9fc58da600bc27329e04dc5ea4b9353bfb4b6e5c4ca58ebf5406e94ee3f7b"
+      },
+      {
+        "file": "packages/autocomplete/src/state/index.ts",
+        "sha256": "0f89f5e4a667d215770c4cdbc86ab397db034f0ab9e71ff0f3de62d3e00599cd",
+        "git": "d36c155a60a2ec4fd03507cb205b9933f6f736d5580e4473f45fc4f1e5f2c84f"
+      },
+      {
+        "file": "packages/autocomplete/src/state/types.ts",
+        "sha256": "b2b64ea79ccef6e730c0f71aec87b1275baff06eb142840b1b7a85abf3690ae0",
+        "git": "c9d8d139fa17d2401dd0e744c7385fedd97d1b9bfd9b7ad72dec4ca91a36b893"
+      },
+      {
+        "file": "src-tauri/shell/remote-panel.zsh",
+        "sha256": "a8cbf3211e4713f47d8109cccb74a6d8f7503d1c36fafcb855edfb29f59734a9",
+        "git": "9cf232a2cf686297ce2c3fae53e430c21c1fbc283eeb27eba0416ee760e71734"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term.rs",
+        "sha256": "7a5378e9ecf5922ae1a89e215af28a7fcc96c881259ce34d1105cfb0f03672b3",
+        "git": "609c0ad1a5014ede7d2e33448bfbdb008748ac2bf4261cfc137fe512564ac303"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2",
+    "snapshot": "snapshot:esc-panel:38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2",
+    "extra": [
+      {
+        "file": "src/autocomplete-host.ts",
+        "sha256": "9998e1c54956e85215f41d02cbf9b584fe9a5be5f82a30ab3297294cd635c7bb"
+      },
+      {
+        "file": "packages/autocomplete/src/components/RemotePanel.tsx",
+        "sha256": "93f309c391d8029276c43df5c74f0c4f05750ecbbf736a49894fc7aad8e05cb9"
+      },
+      {
+        "file": "src-tauri/src/bin/beluga-term/connection.rs",
+        "sha256": "2a32ef43f968de44641bd00094ceef0dcd23693258460fe4c6f58df5733c2410"
+      },
+      {
+        "file": "src-tauri/src/app.rs",
+        "sha256": "af5aeb0b9e413cfc4c4600805c8a2a746229e059192f5ddf5fd5a99a5bdc5ab2"
+      },
+      {
+        "file": "packages/autocomplete/src/App.tsx",
+        "sha256": "762ad919e750e7a7c64d7fc9b62daf1a5e20e41cb52fa86d074c1cbd654448fa"
+      },
+      {
+        "file": "packages/autocomplete/src/actions.json",
+        "sha256": "8187a780cceb477a6f343f785ea7221378bff270eb58f859e2d621f9bfef066b"
+      },
+      {
+        "file": "packages/autocomplete/src/actions.ts",
+        "sha256": "167256c0c128a68c1500be692e028ebfaea39cf366d46e58bb213a3ff138aff0"
+      },
+      {
+        "file": "packages/autocomplete/src/hooks/inputLease.ts",
+        "sha256": "4346f6a68674da4ef10dfdb9840e215f5f0c7bccc74d247457f28bf3d449d6fd"
+      },
+      {
+        "file": "packages/autocomplete/src/parser/hooks.ts",
+        "sha256": "bff239fc5504ead95ef9c225c5a7ecabdb951b9a758b11a16977f12c9ac716c7"
+      },
+      {
+        "file": "packages/autocomplete/src/beluga/hooks.ts",
+        "sha256": "b9846f7f927e3ec7f0bee76f496d1e2558607e280b271939e0848a053397a147"
+      },
+      {
+        "file": "src-tauri/src/terminal_model.rs",
+        "sha256": "0743c9d6836600884c627d7630c3a7a7e2549ff9dd84453be1f0dcda60ae8a1f"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/ansi.rs",
+        "sha256": "c34be3e2db0a46fab07673c8223cdfb0a08fc1c636b310f014489ed2fb8545a5"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/event.rs",
+        "sha256": "c89c8dd3e601a5a94c4276c06d9073ca93ea63b90a0689f8fb2e1fde33d46fbe"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/grid/mod.rs",
+        "sha256": "af5aced9938f27982326922df8bd085f33f321aa4ef33c5934d625572096ef51"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/grid/resize.rs",
+        "sha256": "f67595fa5a409a6fe2b2660daa0fd89f987ebcda01a4e7b356c8460e0962316a"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/grid/row.rs",
+        "sha256": "65e864adc4e5e778aa713eabda4c50b8ead17be1ac0a9b03f8f52f7000cc9952"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/grid/storage.rs",
+        "sha256": "48aee18cdefe6370e7e3a072120469302f8e85c413cc1d28251157ebc32561e9"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/grid/tests.rs",
+        "sha256": "86d3bdbc65a07b36f44e4034425e4c144a98d62ecc916dfca233871e094477bd"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/index.rs",
+        "sha256": "d6884fa8cbc36701c8d82e220e9b494e1122ff8c5582cdff5b4cfdae1d41f08d"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/lib.rs",
+        "sha256": "c9a01d8c293499996a4a66f25b12ce0d4f9f5ecc25b0d0e190e1b98a7ea06521"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/term/cell.rs",
+        "sha256": "4df4c51aedbbdb307b7153c99fd2e3b16a9d80fb1e014d8eddcd678c5754fc8b"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/term/color.rs",
+        "sha256": "ef37877418f4ee9aed48c705cbed9d37e36c49324ad440cde8828828efd21126"
+      },
+      {
+        "file": "crates/alacritty_terminal/src/term/mod.rs",
+        "sha256": "3bcbe73d5a4b3c0dc6b00e0b37d059f618bb8bd064da462a53ce9fc059e15c6e"
+      },
+      {
+        "file": "src-tauri/src/input_safety.rs",
+        "sha256": "a52a4ceb7986fe5290ebf18890aa7a9e6452090f22d41a51cf116224b58cb130"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T09:41:20.897Z",
+      "kind": "review",
+      "text": "五个文件哈希一致，已核对会话判断与 SSH 清除帧路径。前端模拟、PTY、构建与差异检查通过。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "f59de659-e67b-4daa-b33c-1f9d356e25dd",
+      "snapshot": "snapshot:esc-panel:38eca007164c86afe3495b6a24dba04584e77369b269ca1ea7b9c92c1358a6a2",
+      "outcome": "no blocking findings",
+      "archiveHash": "00d33509b884d65f99ba94acdce1de022b2312fa70bf38aeec2f2d2504b10612"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "五个文件哈希一致，已核对会话判断与 SSH 清除帧路径。前端模拟、PTY、构建与差异检查通过。",
+    "at": "2026-12-19T09:41:21.222Z",
+    "limitations": [
+      "无实机 GUI、真实 SSH 或完整测试套件。"
+    ]
+  },
+  "completedAt": "2026-12-19T09:41:21.671Z"
+}

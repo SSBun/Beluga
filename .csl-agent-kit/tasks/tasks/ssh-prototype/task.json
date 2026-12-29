@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "ssh-prototype",
   "title": "F10 Linux Zsh SSH 补全原型",
   "version": 44,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "核查终端、命令入口和隔离环境"
+      "description": "核查终端、命令入口和隔离环境",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "implement",
-      "description": "实现显式 SSH 会话与补全"
+      "description": "实现显式 SSH 会话与补全",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "validate",
-      "description": "验证远端和本地行为"
+      "description": "验证远端和本地行为",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T03:50:21.805Z",
@@ -78,6 +87,12 @@
       "kind": "review",
       "text": "已核对八文件哈希与审查快照一致，独立静态审查无阻塞。运行由主会话验证。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T04:13:29.397Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v43: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reviewLedger": {
@@ -183,9 +198,8 @@
   ],
   "summary": "单层远端 Zsh Tab，真实 Docker Alpine OpenSSH、临时密钥口令、模拟 broker 延迟续租与断开恢复通过。未跑 GUI、账户密码、单测。复核八个文件哈希均未变。",
   "review": {
-    "grade": "R2",
     "reason": "CLI、远程 Shell、PTY 与按键租约",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "crates/alacritty_terminal/src/term/mod.rs",

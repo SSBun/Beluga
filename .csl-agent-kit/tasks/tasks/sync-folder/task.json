@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "sync-folder",
   "title": "F13 首版加密目录同步",
   "version": 31,
@@ -24,11 +24,17 @@
   "steps": [
     {
       "id": "core",
-      "description": "实现加密与合并"
+      "description": "实现加密与合并",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "app",
-      "description": "接入应用和验证"
+      "description": "接入应用和验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T04:20:46.078Z",

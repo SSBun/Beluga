@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "commit-grouped-local",
+  "title": "分组提交本地修改",
+  "version": 11,
+  "updatedAt": "2026-12-17T04:51:45.757Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T04:49:10.481Z",
+  "scope": "按独立功能和关注点拆分全部本地变更，仅本地提交",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "逐组核对提交及最终工作区"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "group",
+      "description": "核对改动并分组提交"
+    },
+    {
+      "id": "audit",
+      "description": "核对提交差异与工作区"
+    }
+  ],
+  "startedAt": "2026-12-17T04:49:25.853Z",
+  "states": {
+    "group": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:49:25.926Z",
+      "result": "原始 75 文件按关注点拆为 13 个常规提交，bd7470e 至 fe3ed3c。",
+      "finishedAt": "2026-12-17T04:51:45.212Z"
+    },
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:51:45.314Z",
+      "result": "75 个原始 Git blob 逐一相同。五个 Rust 版本均通过隔离源码 cargo check，pnpm check 与 git diff --check 通过。",
+      "finishedAt": "2026-12-17T04:51:45.391Z"
+    }
+  },
+  "results": {
+    "t1": "69a5a3d..fe3ed3c 覆盖原始修改且内容一致。仅剩本操作记录，完成后单独提交。"
+  },
+  "childVersions": {},
+  "summary": "按同步、终端、文档、任务记录分组提交。无推送，无项目测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅本地 Git 分组，未改变原始内容；范围由初始状态和清单限定，提交可独立追溯，无外部发布。75 文件逐一哈希核对，拆分的中间版本编译通过。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "e9f7df9b41d55794cee807f62fd6d822f8571a34f7b0037c71383746e2404892",
+    "snapshot": "snapshot:commit-grouped-local:e9f7df9b41d55794cee807f62fd6d822f8571a34f7b0037c71383746e2404892"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "原始范围与 75 个对象完全相同，git diff --check 和 cargo check、pnpm check 通过。暂存区为空，仅本任务记录待归档。",
+    "at": "2026-12-17T04:51:45.689Z"
+  },
+  "completedAt": "2026-12-17T04:51:45.757Z"
+}

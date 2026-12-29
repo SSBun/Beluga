@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "feature-commits",
   "title": "按功能提交本地更改",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "split",
-      "description": "核对并逐组提交"
+      "description": "核对并逐组提交",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对最终内容与历史"
+      "description": "核对最终内容与历史",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:00:19.088Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "按功能拆分共享文件，未改写历史或推送，未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "本地分组提交，无新增功能或内容变化。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "src-tauri/src/app.rs",
@@ -72,5 +77,13 @@
     "evidence": "11 次本地提交及其内容已核验，工作区仅余本次任务自身记录。",
     "at": "2026-12-16T08:02:46.838Z"
   },
-  "completedAt": "2026-12-16T08:02:47.019Z"
+  "completedAt": "2026-12-16T08:02:47.019Z",
+  "notes": [
+    {
+      "at": "2026-12-16T08:02:46.838Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

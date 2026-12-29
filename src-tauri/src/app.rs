@@ -19,6 +19,7 @@ use std::{
 };
 mod sync;
 mod ssh_environment;
+mod zle;
 mod smart;
 mod extensions;
 mod snippets;
@@ -32,6 +33,7 @@ use tauri::{Emitter, Manager};
 #[derive(Clone)]
 struct Session {
     writer: Arc<BoundedSocket>,
+    zle_revision: Option<u64>,
     context: Value,
     buffer: String,
     cursor: u64,
@@ -134,6 +136,9 @@ fn write_json(path: PathBuf, value: &Value) -> Result<(), String> {
     std::fs::rename(tmp, path).map_err(|e| e.to_string())
 }
 fn send(session: &Session, value: Value) -> Result<(), String> {
+    if let Some(revision) = session.zle_revision {
+        return zle::send(session, revision, &value);
+    }
     session.writer.send(&value).map_err(|error| error.to_string())
 }
 
@@ -171,7 +176,14 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
             let mut probe: Option<(Instant, u64, u64)> = None;
             let mut probe_id = 0u64;
             let mut last_probe: Option<Instant> = None;
-            while let Ok(Some(value)) = read_message(&mut reader) {
+            while let Ok(Some(mut value)) = read_message(&mut reader) {
+                if session_id.is_none() && value["kind"] == "zleProbe" {
+                    let caret = value["auto"] == true && value["program"].as_str()
+                        .is_some_and(|program| crate::platform::caret_for(program, None).is_some());
+                    let _ = writer.send(&json!({"zle":1,"caret":caret}));
+                    break;
+                }
+                zle::normalize(&mut value);
                 if session_id.is_none() && value["kind"].as_str() == Some(crate::service_status::STATUS_REQUEST) {
                     let response = crate::service_status::BrokerReply::ServiceStatus {
                         terminal_helper: terminal_binary(&app).ok(),
@@ -240,6 +252,11 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                     Some("buffer") => {
                         registered = true;
                         let mut context = value["context"].clone();
+                        // Keep the edit guard out of the strict protobuf ShellContext,
+                        // including when replaying this session after a focus change.
+                        let zle_revision = context.as_object_mut()
+                            .and_then(|fields| fields.remove("zleRevision"))
+                            .and_then(|revision| revision.as_u64());
                         if let Some(extra) = state.contexts.lock().get(id) {
                             if let (Some(base), Some(extra)) =
                                 (context.as_object_mut(), extra.as_object())
@@ -263,6 +280,7 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                             id.into(),
                             Session {
                                 writer: writer.clone(),
+                                zle_revision,
                                 context: context.clone(),
                                 buffer: buffer.clone(),
                                 cursor: value["cursor"].as_u64().unwrap_or(0),
@@ -457,6 +475,8 @@ fn broker(app: tauri::AppHandle, listener: UnixListener) {
                                 "keybindingPressedNotification",
                                 json!({"action":value["action"],"keypress":value["keypress"],"context":value["context"]}),
                             );
+                        } else if let (Some(revision), Some(key)) = (value["zleRevision"].as_u64(), value["zleKey"].as_u64()) {
+                            let _ = writer.send_frame(format!("pass|{revision}|{key}|\n").as_bytes(), crate::input_safety::IO_BUDGET);
                         } else {
                             let _ = writer.send(&json!({"kind":"passthrough","bytes":value["bytes"],"prefixId":value["prefixId"]}));
                         }
@@ -506,7 +526,8 @@ async fn app_status(app: tauri::AppHandle) -> Value {
     let ssh = ssh_panel_enabled(&state.settings.lock());
     let documentation = state.settings.lock()["autocomplete.documentation"] != false;
     let accept_key = completion_accept_key(&state.settings.lock());
-    json!({"ssh":ssh,"documentation":documentation,"acceptKey":accept_key,"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
+    let shell_mode = crate::integrations::shell_mode(&state.dir);
+    json!({"shellMode":shell_mode,"ssh":ssh,"documentation":documentation,"acceptKey":accept_key,"home":std::env::var("HOME").unwrap_or_default(),"version":env!("CARGO_PKG_VERSION"),"enabled":state.enabled(),"terminalAvailable":terminal_binary(&app).is_ok(),"sessions":state.sessions.lock().iter().map(|(id,s)|json!({"id":id,"cwd":s.context["currentWorkingDirectory"],"terminal":s.context["terminal"],"running":s.running})).collect::<Vec<_>>(),"accessibility":crate::platform::trusted(),"candidateReady":state.candidate_ready.load(Ordering::SeqCst)})
 }
 
 pub(crate) fn auto_update(app: &tauri::AppHandle) -> bool {
@@ -563,6 +584,13 @@ fn set_completion_scheme(
 
 pub(crate) fn ssh_panel_enabled(settings: &Value) -> bool {
     settings["autocomplete.ssh"] != false
+}
+
+#[tauri::command]
+fn set_shell_mode(window: tauri::WebviewWindow, state: tauri::State<'_, Store>, mode: String) -> Result<(), String> {
+    ensure_main(&window)?;
+    if !matches!(mode.as_str(), "pty" | "auto" | "zle") { return Err("Invalid shell mode".into()); }
+    crate::integrations::atomic_write(&state.dir.join("shell-mode"), mode.as_bytes(), 0o600)
 }
 
 #[tauri::command]
@@ -1331,7 +1359,7 @@ pub fn run() {
             }
         })
         .manage(Store { extensions:Default::default(), usage:usage::Usage::open(&dir), snippets:Default::default(), history:Mutex::new(smart::History::open(&dir, &db)), settings:Mutex::new(read_json(dir.join("settings.json"))), local:Mutex::new(read_json(dir.join("state.json"))), dir, sessions:Mutex::new(HashMap::new()), active:Mutex::new(None), candidate_ready:AtomicBool::new(false), panel_request:Mutex::new(json!({})), intercept_request:Mutex::new(json!({})), intercept_updated:Mutex::new(None), shutting_down:AtomicBool::new(false), generators:crate::process_guard::GeneratorOwner::default(), panel_visible:AtomicBool::new(false), contexts:Mutex::new(HashMap::new()), integration_lock:Mutex::new(()), focused:Mutex::new(HashMap::new()) })
-        .invoke_handler(tauri::generate_handler![sync::device_sync, extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_completion_accept_key, set_documentation_preview, set_ssh_panel, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
+        .invoke_handler(tauri::generate_handler![sync::device_sync, extensions::extensions, usage::usage_stats, snippets::apply_snippet, snippets::snippets, smart::history_settings, smart::smart_candidates, smart::accept_history, app_status, terminal_status, candidate_ready, autocomplete_request, load_spec, manual_excerpt, examples::command_examples, examples::copy_example, cli_help::cli_help, get_completion_scheme, set_completion_scheme, set_completion_accept_key, set_documentation_preview, set_shell_mode, set_ssh_panel, get_app_language, sync_app_menu, set_app_language, set_completion_enabled, open_accessibility_settings, open_project_repository, reveal_current_application, configure_terminal, cli_install_status, install_cli, open_terminal, crate::status_menu::status_menu_action, crate::updater::open_update_panel, crate::updater::update_status, crate::updater::set_auto_update, crate::updater::check_app_update, crate::updater::download_app_update, crate::updater::cancel_app_update, crate::updater::install_app_update, crate::updater::close_update_panel, crate::permission_guide::permission_guide_info, crate::permission_guide::drag_current_application, crate::permission_guide::close_permission_guide])
         .setup(move |app| {
             crate::status_menu::install(app.handle())?;
             crate::updater::setup(app.handle())?;

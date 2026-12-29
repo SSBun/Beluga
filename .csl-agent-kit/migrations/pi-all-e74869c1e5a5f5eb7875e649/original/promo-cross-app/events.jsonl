@@ -1,0 +1,11 @@
+{"id":"promo-cross-app","version":1,"type":"task.created","at":"2026-12-20T02:49:11.693Z","change":{"status":"pending","planRevision":1}}
+{"id":"promo-cross-app","version":2,"type":"task.start","at":"2026-12-20T02:49:21.613Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-cross-app","version":3,"type":"task.node","at":"2026-12-20T02:49:21.693Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"in_progress"}}
+{"id":"promo-cross-app","version":4,"type":"task.node","at":"2026-12-20T02:52:30.354Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"completed"}}
+{"id":"promo-cross-app","version":5,"type":"task.node","at":"2026-12-20T02:52:30.533Z","change":{"status":"in_progress","planRevision":1,"nodeId":"record","nodeStatus":"in_progress"}}
+{"id":"promo-cross-app","version":6,"type":"task.node","at":"2026-12-20T02:55:11.899Z","change":{"status":"in_progress","planRevision":1,"nodeId":"record","nodeStatus":"completed"}}
+{"id":"promo-cross-app","version":7,"type":"task.result","at":"2026-12-20T02:55:12.014Z","change":{"status":"in_progress","planRevision":1,"targetId":"capture"}}
+{"id":"promo-cross-app","version":8,"type":"task.note","at":"2026-12-20T02:55:12.091Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promo-cross-app","version":9,"type":"task.assess","at":"2026-12-20T02:55:12.208Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-cross-app","version":10,"type":"task.verify","at":"2026-12-20T02:55:12.379Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promo-cross-app","version":11,"type":"task.complete","at":"2026-12-20T02:55:12.513Z","change":{"status":"completed","planRevision":1}}

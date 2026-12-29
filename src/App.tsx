@@ -18,6 +18,7 @@ type Page = "sync" | "shortcuts" | "general" | "usage" | "history" | "snippets" 
 type Terminal = { id: TerminalId; name: string; program: string; appInstalled: boolean; appPath?: string; integrated: boolean; error?: string };
 type Status = {
   version: string; enabled: boolean; documentation: boolean; acceptKey: "enter" | "tab"; ssh: boolean; terminalAvailable: boolean; accessibility: boolean; candidateReady: boolean;
+  shellMode: "pty" | "auto" | "zle";
   sessions: { id: string; cwd: string; running: boolean; terminal?: string }[];
 };
 const pages: { id: Page; name: MessageKey; icon: string; color: string }[] = [
@@ -204,6 +205,19 @@ export function App() {
         </>}
         {page === "terminals" && <>
           <p className="page-description">{t("terminalsDescription")}</p>
+          <Group title={t("shellMode")}>
+            <Row title={t("shellMode")} description={t("shellModeHint")}>
+              <select className="language-select" aria-label={t("shellMode")} value={status?.shellMode ?? "zle"}
+                disabled={!status || busy !== null} onChange={(event) => {
+                  const mode = event.currentTarget.value;
+                  void action("shellMode", () => invoke("set_shell_mode", { mode }));
+                }}>
+                <option value="pty">PTY</option>
+                <option value="zle">ZLE</option>
+                <option value="auto">{t("shellModeAuto")}</option>
+              </select>
+            </Row>
+          </Group>
           <Group title={t("supportedTerminals")}>{terminals.map((terminal) => {
             const program = terminal.program;
             const count = status?.sessions.filter((s) => s.terminal === program).length ?? 0;

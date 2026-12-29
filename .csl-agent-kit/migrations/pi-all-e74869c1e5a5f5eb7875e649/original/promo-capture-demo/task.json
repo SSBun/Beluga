@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "promo-capture-demo",
+  "title": "PromoKit 多窗口采集原型",
+  "version": 11,
+  "updatedAt": "2026-12-20T02:42:18.680Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:39:09.749Z",
+  "scope": "独立 Swift 演示，合成终端与面板，PNG 和 MP4，不录个人内容",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "demo",
+      "description": "可重复运行，验证原生像素、多窗口及动态录制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现可运行的模拟场景与采集"
+    },
+    {
+      "id": "capture",
+      "description": "实录并检查 PNG 与 MP4"
+    }
+  ],
+  "startedAt": "2026-12-20T02:39:18.375Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:39:18.458Z",
+      "result": "Swift 原型编译成功，双窗口白名单输出 4K PNG、MP4。",
+      "finishedAt": "2026-12-20T02:41:11.496Z"
+    },
+    "capture": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:41:11.570Z",
+      "result": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。",
+      "finishedAt": "2026-12-20T02:42:18.122Z"
+    }
+  },
+  "results": {
+    "demo": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。"
+  },
+  "childVersions": {},
+  "summary": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。",
+  "review": {
+    "grade": "R1",
+    "reason": "隔离工具仅采集指定自有演示窗口，未改生产应用。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "tools/promo-demo/Demo.swift",
+        "sha256": "8a328b7d0ffc5f53ff3059dc586d569cca8cf552224de6d069cfea71f20dbb05",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tools/promo-demo/README.md",
+        "sha256": "39597d01791a66592cc96998a522a17a2a17c06b14c533cf245c723d0b029879",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f2f2c4de3473d435f6fe79cc218016833cd9b9b46c83d367c7517d83e69cee14",
+    "snapshot": "snapshot:promo-capture-demo:f2f2c4de3473d435f6fe79cc218016833cd9b9b46c83d367c7517d83e69cee14"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "原型已编译并运行两轮。最终 A1A9AC9F-9402-4F16-89D6-BC18B7411BEB 的 PNG、H264 均为3840×2160，5.15秒237帧。截图及抽帧确认面板出现、切换高亮和收起。仅同进程模拟，未稳定60fps。",
+    "at": "2026-12-20T02:42:18.548Z"
+  },
+  "completedAt": "2026-12-20T02:42:18.680Z"
+}
