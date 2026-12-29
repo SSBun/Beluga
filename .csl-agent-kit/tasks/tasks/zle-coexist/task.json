@@ -1,0 +1,80 @@
+{
+  "schema": "task/v3",
+  "id": "zle-coexist",
+  "title": "ZLE 编辑与插件兼容",
+  "version": 7,
+  "updatedAt": "2026-12-29T08:25:53.929Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T08:18:32.520Z",
+  "scope": "统一编辑控件、显示生命周期、按键回退和隔离验证",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "edit",
+      "description": "避免重复建议，保留插件、撤销和快捷键行为"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "统一 ZLE 编辑链路，使用同一会话核验",
+  "steps": [],
+  "startedAt": "2026-12-29T08:18:42.079Z",
+  "results": {
+    "edit": "Rex 独立会话加载更新的函数后 j cu 灰字暂存，Tab 一次补全，撤销一次返回原文，Esc 面板关闭后恢复灰字（部分观察有延迟），自定义 Tab 保留控制权，延迟建议不回填。调试助手与隔离 broker 检查通用后缀、无关提示及高亮保留、片段和断线。pnpm check、zsh -fn、cargo build、git diff --check 通过。"
+  },
+  "deliverables": [
+    {
+      "id": "zle",
+      "kind": "file",
+      "path": "src-tauri/shell/zle.zsh",
+      "change": "modified",
+      "targetIds": [
+        "edit"
+      ]
+    },
+    {
+      "id": "guide",
+      "kind": "file",
+      "path": "src-tauri/ZLE.md",
+      "change": "modified",
+      "targetIds": [
+        "edit"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "统一 ZLE 编辑入口与按键检查，隔离自动建议适配，保留无关显示。",
+  "review": {
+    "reason": "原生键盘交互与异步插件兼容性",
+    "files": [
+      {
+        "file": "src-tauri/ZLE.md"
+      },
+      {
+        "file": "src-tauri/shell/zle.zsh"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6691f74b67b3935ba231f4f5dfd13316bd1d3d1f4b97f7b3356d455c2b823897",
+    "snapshot": "snapshot:zle-coexist:6691f74b67b3935ba231f4f5dfd13316bd1d3d1f4b97f7b3356d455c2b823897",
+    "unavailable": "独立审查超时。以 Rex 实机及隔离助手观察为准。Esc 有时延迟，未覆盖全部第三方插件。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T08:25:53.929Z",
+      "kind": "review",
+      "text": "独立审查超时。以 Rex 实机及隔离助手观察为准。Esc 有时延迟，未覆盖全部第三方插件。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T08:25:53.929Z",
+    "evidence": "Completion checks passed for snapshot:zle-coexist:6691f74b67b3935ba231f4f5dfd13316bd1d3d1f4b97f7b3356d455c2b823897 (no report).",
+    "limitations": [
+      "独立审查超时。以 Rex 实机及隔离助手观察为准。Esc 有时延迟，未覆盖全部第三方插件。"
+    ]
+  },
+  "completedAt": "2026-12-29T08:25:53.929Z"
+}

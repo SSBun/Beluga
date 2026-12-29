@@ -1,0 +1,68 @@
+{
+  "schema": "task/v3",
+  "id": "zle-ghost",
+  "title": "避免 ZLE 接受补全后出现重复灰字",
+  "version": 7,
+  "updatedAt": "2026-12-29T08:12:24.001Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T08:08:05.343Z",
+  "scope": "ZLE 与 zsh-autosuggestions 的 Tab 交互",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "ghost",
+      "description": "消除重复后缀并保留正常建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "单处交互修复与实机检查",
+  "steps": [],
+  "startedAt": "2026-12-29T08:08:15.803Z",
+  "results": {
+    "ghost": "Rex 在原插件配置下复现 j cu 按 Tab 后 BUFFER 正确但 POSTDISPLAY 为 ttlefish 且残留高亮。独立标签加载更改后的 _bz_record 后一次 Tab 显示 j cuttlefish，后缀和高亮都为空；延迟策略在待处理 FD 存在时也无旧建议，Esc 后右方向键正常。zsh -fn、pnpm check、cargo build -p beluga --bin beluga-term、git diff --check 通过。"
+  },
+  "deliverables": [
+    {
+      "id": "zle",
+      "kind": "file",
+      "path": "src-tauri/shell/zle.zsh",
+      "change": "modified",
+      "targetIds": [
+        "ghost"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "ZLE 成功编辑后通过插件 widget 清除旧建议并替换未完成的异步请求。不改本机配置。",
+  "required": true,
+  "review": {
+    "reason": "补全键与插件异步交互",
+    "files": [
+      {
+        "file": "src-tauri/shell/zle.zsh"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a26c330c762164e25a60590c21a3ca106acefea267560b5b0efe57136d4a07c9",
+    "snapshot": "snapshot:zle-ghost:a26c330c762164e25a60590c21a3ca106acefea267560b5b0efe57136d4a07c9",
+    "unavailable": "独立审查超时未返回报告。已用实际 Rex 会话检查编辑、高亮和延迟返回，并核对调试助手嵌入新脚本。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T08:12:24.001Z",
+      "kind": "review",
+      "text": "独立审查超时未返回报告。已用实际 Rex 会话检查编辑、高亮和延迟返回，并核对调试助手嵌入新脚本。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T08:12:24.001Z",
+    "evidence": "Completion checks passed for snapshot:zle-ghost:a26c330c762164e25a60590c21a3ca106acefea267560b5b0efe57136d4a07c9 (no report).",
+    "limitations": [
+      "独立审查超时未返回报告。已用实际 Rex 会话检查编辑、高亮和延迟返回，并核对调试助手嵌入新脚本。"
+    ]
+  },
+  "completedAt": "2026-12-29T08:12:24.001Z"
+}

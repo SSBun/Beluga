@@ -1,0 +1,42 @@
+{
+  "schema": "task/v3",
+  "id": "merge-zle-hint",
+  "title": "创建 ZLE 重复建议问题并合并修复",
+  "version": 6,
+  "updatedAt": "2026-12-29T08:30:52.963Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T08:30:10.905Z",
+  "scope": "GitHub Issue、修复分支、PR 与 main 合并核验",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "merge",
+      "description": "关联问题并通过 PR 合入主分支"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "同一项修复的提交与合并",
+  "steps": [],
+  "startedAt": "2026-12-29T08:30:25.674Z",
+  "results": {
+    "merge": "已建立 https://github.com/SSBun/Beluga/issues/1，修复分支 fix-zle-duplicate-hint。Zsh 语法、pnpm check、cargo build --locked 和 git diff --check 通过。提交后在 GitHub 核验 PR 与 Issue 状态。"
+  },
+  "childVersions": {},
+  "summary": "将 ZLE 交互修复、说明和验收记录通过关联 Issue #1 的 PR 提交至 main。",
+  "required": false,
+  "review": {
+    "reason": "仅提交已验证的修复并关联问题，原修复审查超时已记入对应任务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "891a5a60d27efdd54647d3b6c5a1a789548953d54e9a582efc56cfce88d722fb",
+    "snapshot": "snapshot:merge-zle-hint:891a5a60d27efdd54647d3b6c5a1a789548953d54e9a582efc56cfce88d722fb"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T08:30:52.963Z",
+    "evidence": "Completion checks passed for snapshot:merge-zle-hint:891a5a60d27efdd54647d3b6c5a1a789548953d54e9a582efc56cfce88d722fb (not_required)."
+  },
+  "completedAt": "2026-12-29T08:30:52.963Z"
+}
