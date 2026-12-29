@@ -8,7 +8,7 @@
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong>macOS 版をダウンロード · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#setup">クイックスタート</a></p>
+  <p><strong>macOS 版をダウンロード · v1.1.2</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip"><strong>Intel</strong></a> · <a href="#setup">クイックスタート</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="README.md"><strong>日本語</strong></a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
   <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Beluga に表示された Git コマンド、ローカルブランチ、pnpm スクリプト、オプションの説明"></a><br><sub>Beluga に表示された Git コマンド、ローカルブランチ、pnpm スクリプト、オプションの説明 · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
@@ -30,7 +30,7 @@
 
 Beluga は macOS のメニューバーに常駐するアプリです。**Terminal.app、iTerm2、Ghostty、Kaku、Rex** で Zsh を開くと、カーソルのそばに補完候補が表示されます。プロンプトや配色、ターミナルのレイアウトはそのまま使えます。
 
-**macOS 版をダウンロード** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [その他のバージョン](https://github.com/SSBun/Beluga/releases/latest)
+**macOS 版をダウンロード** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip) · [その他のバージョン](https://github.com/SSBun/Beluga/releases/latest)
 
 > **インストール前にご確認ください**　このバージョンはアドホック署名を使用しており、Apple の公証は受けていません。初回起動時に、macOS の「プライバシーとセキュリティ」で手動の許可を求められる場合があります。ターミナルサポートのインストール時には、既存の `~/.zshenv` をバックアップしてから、Beluga が管理する起動設定を追加します。デフォルトのシェルは変わりません。
 

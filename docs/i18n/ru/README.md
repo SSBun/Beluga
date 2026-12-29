@@ -8,7 +8,7 @@
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong>Скачать для macOS · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#первое-автодополнение">Быстрый старт</a></p>
+  <p><strong>Скачать для macOS · v1.1.2</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip"><strong>Intel</strong></a> · <a href="#первое-автодополнение">Быстрый старт</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="README.md"><strong>Русский</strong></a></p>
   <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Команды Git, локальные ветки, скрипты pnpm и справка по параметрам в Beluga"></a><br><sub>Команды Git, локальные ветки, скрипты pnpm и справка по параметрам в Beluga · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
@@ -28,7 +28,7 @@
 
 Beluga — приложение для строки меню macOS. Оно показывает подсказки рядом с курсором в локальных сеансах Zsh в **Terminal.app, iTerm2, Ghostty, Kaku и Rex**. Приглашение оболочки, цвета и расположение панелей терминала остаются привычными.
 
-**Скачать для macOS** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [Другие версии](https://github.com/SSBun/Beluga/releases/latest)
+**Скачать для macOS** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip) · [Другие версии](https://github.com/SSBun/Beluga/releases/latest)
 
 > **Перед установкой** учтите, что Beluga использует подпись ad hoc и не прошла нотариальное заверение Apple. При первом запуске может потребоваться разрешить открытие приложения в разделе «Конфиденциальность и безопасность». При установке поддержки терминала Beluga создаёт резервную копию существующего файла `~/.zshenv` и добавляет в него управляемый блок инициализации. Оболочка по умолчанию остаётся прежней.
 

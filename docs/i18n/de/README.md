@@ -8,7 +8,7 @@
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong>Für macOS herunterladen · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#erste-vervollständigung">Schnellstart</a></p>
+  <p><strong>Für macOS herunterladen · v1.1.2</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip"><strong>Intel</strong></a> · <a href="#erste-vervollständigung">Schnellstart</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="README.md"><strong>Deutsch</strong></a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
   <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Git-Befehle, lokale Branches, pnpm-Skripte und Hilfe zu Optionen in Beluga"></a><br><sub>Git-Befehle, lokale Branches, pnpm-Skripte und Hilfe zu Optionen in Beluga · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
@@ -28,7 +28,7 @@
 
 Beluga ist eine App für die macOS-Menüleiste. In lokalen Zsh-Sitzungen in **Terminal.app, iTerm2, Ghostty, Kaku und Rex** zeigt Beluga Vorschläge neben dem Cursor an. Ihre Eingabeaufforderung, die Farben und das Layout Ihres Terminals bleiben erhalten.
 
-**Für macOS herunterladen** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [Weitere Versionen](https://github.com/SSBun/Beluga/releases/latest)
+**Für macOS herunterladen** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip) · [Weitere Versionen](https://github.com/SSBun/Beluga/releases/latest)
 
 > **Vor der Installation** — Beluga ist ad hoc signiert und wurde von Apple nicht notarisiert. Beim ersten Start müssen Sie die App eventuell unter „Datenschutz & Sicherheit“ zulassen. Die Terminalintegration sichert Ihre vorhandene Datei `~/.zshenv` und fügt einen von Beluga verwalteten Block für den Shell-Start ein. Ihre Standardshell bleibt unverändert.
 

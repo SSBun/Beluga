@@ -1,0 +1,236 @@
+{
+  "schema": "task/v3",
+  "id": "release-112",
+  "title": "发布 Beluga 1.1.2",
+  "version": 7,
+  "updatedAt": "2026-12-29T08:51:56.885Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T08:48:09.817Z",
+  "scope": "版本号、十语下载地址、发行说明、标签和远端核验",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "release",
+      "description": "发布 1.1.2 构建 12 并核验双架构和稳定更新源"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次补丁版本发行",
+  "steps": [],
+  "startedAt": "2026-12-29T08:48:19.524Z",
+  "results": {
+    "release": "远端稳定版 1.1.1，无 v1.1.2 标签或草稿。Rust 检查、pnpm check、Zsh 语法和发行配置检查通过，十语 README 双架构地址更新。推标签后由 GitHub 工作流生成并核验产物。"
+  },
+  "deliverables": [
+    {
+      "id": "f0",
+      "path": "Cargo.toml",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "path": "Cargo.lock",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "path": "CHANGELOG.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "path": "src-tauri/tauri.conf.json",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "path": "package.json",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "path": "README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "path": "docs/i18n/de/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f7",
+      "path": "docs/i18n/es/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f8",
+      "path": "docs/i18n/fr/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f9",
+      "path": "docs/i18n/ja/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f10",
+      "path": "docs/i18n/ko/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f11",
+      "path": "docs/i18n/pt-BR/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f12",
+      "path": "docs/i18n/ru/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f13",
+      "path": "docs/i18n/zh-CN/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "f14",
+      "path": "docs/i18n/zh-TW/README.md",
+      "targetIds": [
+        "release"
+      ],
+      "kind": "file",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "准备发布修复 #1 的 1.1.2 构建 12，公开安装包可用后同步主分支。",
+  "review": {
+    "reason": "稳定更新源发布",
+    "files": [
+      {
+        "file": "CHANGELOG.md"
+      },
+      {
+        "file": "Cargo.lock"
+      },
+      {
+        "file": "Cargo.toml"
+      },
+      {
+        "file": "README.md"
+      },
+      {
+        "file": "docs/i18n/de/README.md"
+      },
+      {
+        "file": "docs/i18n/es/README.md"
+      },
+      {
+        "file": "docs/i18n/fr/README.md"
+      },
+      {
+        "file": "docs/i18n/ja/README.md"
+      },
+      {
+        "file": "docs/i18n/ko/README.md"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md"
+      },
+      {
+        "file": "docs/i18n/ru/README.md"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md"
+      },
+      {
+        "file": "package.json"
+      },
+      {
+        "file": "src-tauri/tauri.conf.json"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7d2db83c0df1e9f673d16e5dda85c0ee51b45d780d233430eed1fb2ee571434e",
+    "snapshot": "snapshot:release-112:7d2db83c0df1e9f673d16e5dda85c0ee51b45d780d233430eed1fb2ee571434e",
+    "unavailable": "独立审查超时，无报告。已核验版本、构建号、变更记录与全部十语下载链接。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T08:51:56.885Z",
+      "kind": "review",
+      "text": "独立审查超时，无报告。已核验版本、构建号、变更记录与全部十语下载链接。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T08:51:56.885Z",
+    "evidence": "Completion checks passed for snapshot:release-112:7d2db83c0df1e9f673d16e5dda85c0ee51b45d780d233430eed1fb2ee571434e (no report).",
+    "limitations": [
+      "独立审查超时，无报告。已核验版本、构建号、变更记录与全部十语下载链接。"
+    ]
+  },
+  "completedAt": "2026-12-29T08:51:56.885Z"
+}

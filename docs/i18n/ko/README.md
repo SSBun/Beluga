@@ -8,7 +8,7 @@
     <a href="https://github.com/SSBun/Beluga/releases/latest"><img src="https://img.shields.io/badge/platform-macOS-silver" alt="macOS"></a>
     <a href="../../../LICENSE.MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green" alt="MIT / Apache-2.0"></a>
   </p>
-  <p><strong>macOS용 다운로드 · v1.1.1</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip"><strong>Intel</strong></a> · <a href="#첫-자동-완성">빠른 시작</a></p>
+  <p><strong>macOS용 다운로드 · v1.1.2</strong><br><a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip"><strong>Apple Silicon (M1+)</strong></a> · <a href="https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip"><strong>Intel</strong></a> · <a href="#첫-자동-완성">빠른 시작</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="README.md"><strong>한국어</strong></a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
   <p><a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4"><img src="../../images/beluga-completion.webp" width="840" alt="Beluga의 Git 명령어, 로컬 브랜치, pnpm 스크립트와 옵션 설명"></a><br><sub>Beluga의 Git 명령어, 로컬 브랜치, pnpm 스크립트와 옵션 설명 · <a href="https://raw.githubusercontent.com/SSBun/Beluga/main/docs/images/beluga-completion.mp4">MP4</a></sub></p>
 </div>
@@ -28,7 +28,7 @@
 
 Beluga는 macOS 메뉴 막대에서 실행되는 앱입니다. **Terminal.app, iTerm2, Ghostty, Kaku, Rex**에서 Zsh를 열면 커서 옆에 자동 완성 후보가 나타납니다. 평소 쓰던 프롬프트와 색상, 터미널 레이아웃은 그대로 사용할 수 있습니다.
 
-**macOS용 다운로드** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.1/Beluga_1.1.1_x86_64.zip) · [다른 버전](https://github.com/SSBun/Beluga/releases/latest)
+**macOS용 다운로드** · [Apple Silicon (M1+)](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_aarch64.zip) · [Intel](https://github.com/SSBun/Beluga/releases/download/v1.1.2/Beluga_1.1.2_x86_64.zip) · [다른 버전](https://github.com/SSBun/Beluga/releases/latest)
 
 > **설치 전 확인 사항**　이 버전은 임시 서명(ad hoc)을 사용하며 아직 Apple 공증을 받지 않았습니다. 처음 열 때 macOS의 ‘개인정보 보호 및 보안’에서 실행을 직접 허용해야 할 수 있습니다. 터미널 지원을 설치하면 Beluga가 기존 `~/.zshenv`를 먼저 백업한 뒤 직접 관리하는 시작 설정 블록을 추가합니다. 기본 셸은 바뀌지 않습니다.
 
